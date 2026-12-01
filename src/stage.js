@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { HOLD, constrain, dot, sectionState, simulate, step } from "./balance.js";
+import { HOLD, constrain, countState, dot, sectionState, simulate, step } from "./balance.js";
 
 const GREY = 0x9aa3ab;
 const CYAN = 0x22d3ee;
@@ -9,6 +9,8 @@ const INK = 0xecebe8;
 const AXIS = 0x6b6a66;
 const MEMBER = 0x8a8680;
 const BLOCK = 0x9aa3ab;
+const FAINT = 0x3a3c42;
+const PAINT = { member: MEMBER, block: BLOCK, sand: SAND, faint: FAINT };
 
 function arrowGroup(color) {
   const material = new THREE.MeshBasicMaterial({ color });
@@ -377,6 +379,7 @@ export function createStage(container) {
     if (room.picture === "span") drawSpan(room);
     if (room.picture === "tied") drawTied(room);
     if (room.picture === "rib") drawRib(room);
+    if (room.picture === "count") drawCount(room);
   }
 
   function drawRib(room) {
@@ -407,6 +410,19 @@ export function createStage(container) {
         [state.pile.at[0] + 0.24, capY, 0],
       ));
     }
+  }
+
+  function drawCount(room) {
+    const state = countState(room.goal, student);
+    if (room.line) members.add(track(room.line));
+    for (const piece of state.slabs) {
+      const mesh = slab(piece.from, piece.to, piece.thickness);
+      if (mesh) members.add(mesh);
+    }
+    for (const block of state.solids) {
+      members.add(solid(block.size[0], block.size[1], block.size[2], block.at, PAINT[block.paint]));
+    }
+    for (const line of state.lines) members.add(axisLine(line.from, line.to));
   }
 
   function jointAt() {
@@ -553,7 +569,8 @@ export function createStage(container) {
     hideReactions();
     place([0, 0, 0]);
     camera.position.set(room.view[0], room.view[1], room.view[2]);
-    controls.target.set(0, 0, 0);
+    const look = room.look || [0, 0, 0];
+    controls.target.set(look[0], look[1], look[2]);
     controls.update();
     drawStudent();
   }

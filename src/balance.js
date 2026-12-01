@@ -333,6 +333,116 @@ export function sectionState(goal, student) {
   throw new Error(`Unknown section: ${goal.mode}`);
 }
 
+function countPass() {
+  return { ok: true, leftover: 0, force: [0, 0, 0] };
+}
+
+function countFail(reason) {
+  return { ok: false, reason, leftover: 0.4, force: [0, -1, 0] };
+}
+
+function near(value, target, reach) {
+  return Math.abs(value - target) <= reach;
+}
+
+function savingPicture(height, scale, ticks, z) {
+  const shell = Math.max(0.04, height);
+  return {
+    slabs: [],
+    solids: [
+      { size: [0.46, scale, 0.3], at: [-0.7, scale / 2, z], paint: "block" },
+      { size: [0.46, shell, 0.3], at: [0.48, shell / 2, z], paint: "member" },
+      ...ticks.map((tick) => ({
+        size: [0.86, 0.035, 0.05],
+        at: [0.48, (1 - tick) * scale, z],
+        paint: "sand",
+      })),
+    ],
+    lines: [],
+  };
+}
+
+export function countState(goal, student) {
+  if (goal.mode === "saving") {
+    const shell = student[1] / goal.scale;
+    const saving = 1 - shell;
+    let state = countFail("off");
+    if (near(saving, goal.mark, goal.grace)) state = countPass();
+    else {
+      for (const decoy of goal.decoys || []) {
+        if (near(saving, decoy.saving, decoy.reach)) {
+          state = countFail(decoy.reason);
+          break;
+        }
+      }
+    }
+    return { ...state, ...savingPicture(student[1], goal.scale, goal.ticks || [goal.mark], student[2]) };
+  }
+  if (goal.mode === "posts") {
+    const t = (student[0] - goal.from) / (goal.to - goal.from);
+    const count = goal.low + t * (goal.high - goal.low);
+    const state = near(count, goal.mark, goal.grace) ? countPass() : countFail("count");
+    const spacing = (goal.to - goal.from) / goal.posts;
+    const solids = [];
+    for (let i = 0; i < goal.posts; i++) {
+      const lit = i + 1 <= Math.round(count);
+      const h = lit ? 0.46 : 0.24;
+      solids.push({
+        size: [0.04, h, 0.08],
+        at: [goal.from + (i + 0.5) * spacing, h / 2, student[2]],
+        paint: lit ? "member" : "faint",
+      });
+    }
+    const markT = (goal.mark - goal.low) / (goal.high - goal.low);
+    const markX = goal.from + markT * (goal.to - goal.from);
+    solids.push({ size: [0.035, 0.7, 0.05], at: [markX, 0.35, student[2]], paint: "sand" });
+    return { ...state, slabs: [], solids, lines: [] };
+  }
+  if (goal.mode === "flat") {
+    const state = Math.abs(student[1] - goal.base) <= goal.grace ? countPass() : countFail("rise");
+    const solids = [];
+    for (let i = 0; i < 6; i++) {
+      const h = 0.32 + i * 0.1;
+      solids.push({
+        size: [0.16, h, 0.16],
+        at: [-1.2 + i * 0.4, h / 2, student[2]],
+        paint: "block",
+      });
+    }
+    return {
+      ...state,
+      slabs: [],
+      solids,
+      lines: [{ from: [-1.45, goal.base, student[2]], to: [student[0], student[1], student[2]] }],
+    };
+  }
+  if (goal.mode === "topping") {
+    const thickness = Math.max(0, student[1] - goal.crown);
+    const state = thickness <= goal.grace ? countPass() : countFail("thick");
+    const crown = [0, goal.crown, 0];
+    const feet = [[-1.15, 0, 0], [1.15, 0, 0]];
+    const solids = feet.map((foot) => ({
+      size: [0.16, 0.1, 0.16],
+      at: [foot[0], -0.05, 0],
+      paint: "block",
+    }));
+    if (thickness > 0.02) {
+      solids.push({
+        size: [1.5, thickness, 0.24],
+        at: [0, goal.crown + thickness / 2, 0],
+        paint: "member",
+      });
+    }
+    return {
+      ...state,
+      slabs: feet.map((foot) => ({ from: foot, to: crown, thickness: 0.07 })),
+      solids,
+      lines: [],
+    };
+  }
+  throw new Error(`Unknown count: ${goal.mode}`);
+}
+
 function judgeForm(goal, fixed, joint) {
   if (goal.hung) return judgeKink(goal, fixed, joint);
   const load = sum(fixed);
@@ -367,6 +477,10 @@ export function judge(goal, fixed, student) {
   if (goal.type === "form") return judgeForm(goal, fixed, student);
   if (goal.type === "section") {
     const state = sectionState(goal, student);
+    return { ok: state.ok, leftover: state.leftover, force: state.force, reason: state.reason };
+  }
+  if (goal.type === "count") {
+    const state = countState(goal, student);
     return { ok: state.ok, leftover: state.leftover, force: state.force, reason: state.reason };
   }
   const force = net(fixed, applied(goal, fixed, student));

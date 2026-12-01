@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { HOLD, constrain, judge, net, scale, sectionState } from "../src/balance.js";
+import { HOLD, constrain, countState, judge, net, scale, sectionState } from "../src/balance.js";
 import { rooms } from "../src/rooms.js";
 
 function answer(room) {
@@ -18,9 +18,9 @@ const arrowStarts = {
   joint: [0.5, -0.2, 0.4],
 };
 
-test("thirty-two rooms, four chapters, each id once", () => {
-  assert.equal(rooms.length, 32);
-  assert.equal(new Set(rooms.map((room) => room.id)).size, 32);
+test("forty rooms, five chapters, each id once", () => {
+  assert.equal(rooms.length, 40);
+  assert.equal(new Set(rooms.map((room) => room.id)).size, 40);
   assert.deepEqual(
     rooms.filter((room) => room.chapter === "arrows").map((room) => room.id),
     ["push", "still", "match", "slant", "two", "weight", "shove", "joint"],
@@ -36,6 +36,10 @@ test("thirty-two rooms, four chapters, each id once", () => {
   assert.deepEqual(
     rooms.filter((room) => room.chapter === "thickness").map((room) => room.id),
     ["depth", "middle", "root", "plumb", "dent", "spare", "rib", "pile"],
+  );
+  assert.deepEqual(
+    rooms.filter((room) => room.chapter === "count").map((room) => room.id),
+    ["cut", "whole", "pair", "rose", "far", "flat", "bare", "held"],
   );
 });
 
@@ -235,4 +239,93 @@ test("lifting the span lets the pile cover the dent", () => {
   const risen = sectionState(roomBy("pile").goal, [0, 0.6, 0]);
   assert.ok(flat.pile.used > flat.pile.cap);
   assert.ok(risen.pile.used <= risen.pile.cap);
+});
+
+const published = {
+  sFMedian: 0.143377,
+  sBMedian: 0.0566346,
+  sBMin: -0.00331251,
+  sBMax: 0.306756,
+  dropMedian: 0.0565499,
+  dropMax: 0.0963668,
+};
+
+function roundedPercent(fraction, digits) {
+  const factor = 10 ** digits;
+  const value = Math.round(Math.abs(fraction) * 100 * factor) / factor;
+  return value.toFixed(digits);
+}
+
+test("the count sentences round the published fractions", () => {
+  const cut = roomBy("cut");
+  const whole = roomBy("whole");
+  const rose = roomBy("rose");
+  const far = roomBy("far");
+  const held = roomBy("held");
+  assert.equal(cut.goal.mark, published.sFMedian);
+  assert.equal(whole.goal.mark, published.sBMedian);
+  assert.equal(far.goal.mark, published.sBMax);
+  assert.equal(held.goal.mark, published.sBMedian);
+  assert.equal(cut.done.includes(`${roundedPercent(published.sFMedian, 1)}%`), true);
+  assert.equal(whole.done.includes(`${roundedPercent(published.sBMedian, 2)}%`), true);
+  assert.equal(whole.done.includes(`${roundedPercent(published.sFMedian, 1)}%`), true);
+  assert.equal(rose.done.includes(`${roundedPercent(published.sBMin, 2)}%`), true);
+  assert.equal(far.done.includes(`${roundedPercent(published.sBMax, 2)}%`), true);
+  assert.equal(far.caveat.includes(`${roundedPercent(published.dropMax, 1)}%`), true);
+  assert.equal(far.caveat.includes(`${roundedPercent(published.dropMedian, 2)}%`), true);
+  assert.equal(held.done.includes(`${roundedPercent(published.sBMedian, 1)}%`), true);
+  assert.equal(held.caveat.includes(`${roundedPercent(published.sBMedian, 2)}%`), true);
+  assert.equal(whole.caveat.includes("27 of the 33"), true);
+  assert.equal(rose.done.includes("32 came in lighter"), true);
+  assert.equal(roomBy("pair").done.includes("33 buildings"), true);
+  assert.equal(roomBy("pair").done.includes("36"), true);
+  assert.equal(roomBy("flat").done.includes("0 of 6"), true);
+  assert.equal(roomBy("flat").done.includes("1 of 6"), true);
+  assert.equal(roomBy("bare").done.includes("1,180"), true);
+});
+
+test("the shell pile meets the floor tick, and misses when it matches the slab", () => {
+  const room = roomBy("cut");
+  const onTick = (1 - room.goal.mark) * room.goal.scale;
+  const picture = countState(room.goal, [0.48, onTick, room.line.at[2]]);
+  assert.equal(picture.solids[1].at[2], room.line.at[2]);
+  assert.equal(picture.solids[0].at[2], room.line.at[2]);
+  assert.equal(verdict("cut", [0.48, onTick, 0]).ok, true);
+  assert.equal(verdict("cut", room.start).reason, "same");
+  assert.equal(verdict("cut", [0.48, 1.3, 0]).reason, "deep");
+});
+
+test("the building tick is above the floor tick", () => {
+  const room = roomBy("whole");
+  const onTick = (1 - room.goal.mark) * room.goal.scale;
+  assert.equal(verdict("whole", [0.48, onTick, 0]).ok, true);
+  assert.equal(verdict("whole", room.start).reason, "floor");
+});
+
+test("the row counts pairs, and then the buildings that came in lighter", () => {
+  assert.equal(verdict("pair", [0, 0.55, 0]).ok, true);
+  assert.equal(verdict("pair", [1.5, 0.55, 0]).reason, "count");
+  assert.equal(verdict("rose", [0.4, 0.55, 0]).ok, true);
+  assert.equal(verdict("rose", [1.2, 0.55, 0]).reason, "count");
+  const picture = countState(roomBy("rose").goal, [0.4, 0.55, 0]);
+  const lit = picture.solids.filter((block) => block.paint === "member").length;
+  assert.equal(lit, 32);
+});
+
+test("the far cut is the lower tick, and the quoted cut is the median", () => {
+  const far = roomBy("far");
+  const held = roomBy("held");
+  assert.equal(verdict("far", [0.48, (1 - far.goal.mark) * far.goal.scale, 0]).ok, true);
+  assert.equal(verdict("far", far.start).reason, "median");
+  assert.equal(verdict("held", [0.48, (1 - held.goal.mark) * held.goal.scale, 0]).ok, true);
+  assert.equal(verdict("held", held.start).reason, "far");
+  assert.equal(verdict("held", [0.48, (1 - 0.143377) * 2, 0]).reason, "floor");
+});
+
+test("a flat line holds, and a topping does not", () => {
+  assert.equal(verdict("flat", [1.2, 0.5, 0]).ok, true);
+  assert.equal(verdict("flat", [1.2, 0.86, 0]).reason, "rise");
+  assert.equal(verdict("bare", [0, 0.52, 0]).ok, true);
+  assert.equal(verdict("bare", [0, 0.78, 0]).reason, "thick");
+  assert.equal(countState(roomBy("bare").goal, [0, 0.52, 0]).solids.length, 2);
 });
