@@ -1,12 +1,14 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { clampArrow, simulate, step } from "./balance.js";
+import { HOLD, constrain, dot, simulate, step } from "./balance.js";
 
 const GREY = 0x9aa3ab;
 const CYAN = 0x22d3ee;
 const SAND = 0xc6b59a;
 const INK = 0xecebe8;
 const AXIS = 0x6b6a66;
+const MEMBER = 0x8a8680;
+const BLOCK = 0x9aa3ab;
 
 function arrowGroup(color) {
   const material = new THREE.MeshBasicMaterial({ color });
@@ -61,6 +63,79 @@ function axisLine(from, to) {
   }));
 }
 
+function unitOf(vector) {
+  const length = Math.hypot(vector[0], vector[1], vector[2]);
+  if (length < 1e-8) return [0, 0, 0];
+  return [vector[0] / length, vector[1] / length, vector[2] / length];
+}
+
+function tube(from, to, radius, color, basic) {
+  const delta = [to[0] - from[0], to[1] - from[1], to[2] - from[2]];
+  const length = Math.hypot(delta[0], delta[1], delta[2]);
+  if (length < 1e-4) return null;
+  const material = basic
+    ? new THREE.MeshBasicMaterial({ color })
+    : new THREE.MeshLambertMaterial({ color });
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, length, 12), material);
+  mesh.quaternion.setFromUnitVectors(
+    new THREE.Vector3(0, 1, 0),
+    new THREE.Vector3(delta[0] / length, delta[1] / length, delta[2] / length),
+  );
+  mesh.position.set((from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2);
+  return mesh;
+}
+
+function solid(width, height, depth, at, color) {
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(width, height, depth),
+    new THREE.MeshLambertMaterial({ color }),
+  );
+  mesh.position.set(at[0], at[1], at[2]);
+  return mesh;
+}
+
+function sagDirection(axis) {
+  const u = unitOf(axis);
+  const down = [0, -1, 0];
+  const drop = dot(down, u);
+  const sag = [down[0] - u[0] * drop, down[1] - u[1] * drop, down[2] - u[2] * drop];
+  return unitOf(sag[0] === 0 && sag[1] === 0 && sag[2] === 0 ? [0, 0, -1] : sag);
+}
+
+function droop(end) {
+  const group = new THREE.Group();
+  const u = unitOf(end);
+  const sag = sagDirection(end);
+  const length = Math.hypot(end[0], end[1], end[2]);
+  const steps = 8;
+  let previous = [u[0] * length * 0.02, u[1] * length * 0.02, u[2] * length * 0.02];
+  for (let i = 1; i <= steps; i++) {
+    const t = i / steps;
+    const amount = Math.sin(Math.PI * t) * 0.45;
+    const point = [
+      u[0] * length * t + sag[0] * amount,
+      u[1] * length * t + sag[1] * amount,
+      u[2] * length * t + sag[2] * amount,
+    ];
+    const piece = tube(previous, point, 0.012, SAND, true);
+    if (piece) group.add(piece);
+    previous = point;
+  }
+  return group;
+}
+
+function rail(radius) {
+  const points = [];
+  for (let i = 0; i <= 64; i++) {
+    const angle = (i / 64) * Math.PI * 2;
+    points.push(new THREE.Vector3(Math.cos(angle) * radius, Math.sin(angle) * radius, 0));
+  }
+  return new THREE.LineLoop(
+    new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({ color: AXIS, transparent: true, opacity: 0.45 }),
+  );
+}
+
 export function createStage(container) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -111,7 +186,26 @@ export function createStage(container) {
   );
   scene.add(handle);
 
+  const members = new THREE.Group();
+  scene.add(members);
+  const wheelMaterial = new THREE.MeshLambertMaterial({ color: GREY });
+  const wheels = new THREE.Group();
+  const wheelGeo = new THREE.CylinderGeometry(0.08, 0.08, 0.05, 16);
+  for (const side of [-1, 1]) {
+    const wheel = new THREE.Mesh(wheelGeo, wheelMaterial);
+    wheel.rotation.x = Math.PI / 2;
+    wheel.position.set(0, -0.2, side * 0.13);
+    wheels.add(wheel);
+  }
+  const axle = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.22, 8), wheelMaterial);
+  axle.rotation.x = Math.PI / 2;
+  axle.position.set(0, -0.2, 0);
+  wheels.add(axle);
+  wheels.visible = false;
+  point.add(wheels);
+
   let ring = null;
+  let currentRoom = null;
   let student = [0.4, 0, 0];
   let onStudent = () => {};
   let flying = false;
@@ -124,6 +218,70 @@ export function createStage(container) {
   const planeNormal = new THREE.Vector3();
   let dragging = false;
 
+  function emptyMembers() {
+    while (members.children.length) {
+      const child = members.children[0];
+      members.remove(child);
+      child.traverse((node) => {
+        if (node.geometry) node.geometry.dispose();
+        if (node.material && node.material.dispose) node.material.dispose();
+      });
+    }
+  }
+
+  function drawMember() {
+    const room = currentRoom;
+    const live = !!(room && (room.picture === "rope" || room.control === "aim"));
+    if (!live && members.userData.frozen === room) return;
+    emptyMembers();
+    wheels.visible = !!(room && room.picture === "roller");
+    members.userData.frozen = live ? null : room;
+    if (!room || !room.picture) return;
+    if (room.picture === "rope" || room.picture === "stick") {
+      const aiming = room.control === "aim";
+      const axis = aiming ? student : room.goal.axis;
+      const u = unitOf(axis);
+      const length = room.span;
+      const end = [u[0] * length, u[1] * length, u[2] * length];
+      const slack = room.picture === "rope" && dot(student, u) < -HOLD;
+      if (aiming) members.add(rail(room.span));
+      if (slack) {
+        members.add(droop(end));
+      } else {
+        const start = [u[0] * 0.08, u[1] * 0.08, u[2] * 0.08];
+        const bar = tube(start, end, room.picture === "stick" ? 0.014 : 0.01, MEMBER, room.picture === "rope");
+        if (bar) members.add(bar);
+      }
+      if (!aiming) {
+        members.add(solid(0.16, 0.16, 0.16, [
+          end[0] + u[0] * 0.1,
+          end[1] + u[1] * 0.1,
+          end[2] + u[2] * 0.1,
+        ], BLOCK));
+      }
+      return;
+    }
+    if (room.picture === "ground") {
+      members.add(solid(2.2, 0.1, 1.4, [0, -0.13, 0], 0x3a3c42));
+      return;
+    }
+    if (room.picture === "roller") {
+      members.add(solid(3.4, 0.06, 0.55, [0.2, -0.31, 0], 0x3a3c42));
+      return;
+    }
+    if (room.picture === "pin") {
+      const ringMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(0.18, 0.012, 8, 28),
+        new THREE.MeshBasicMaterial({ color: MEMBER }),
+      );
+      ringMesh.rotation.x = Math.PI / 2;
+      members.add(ringMesh);
+      const post = tube([0, -0.2, 0], [0, -0.5, 0], 0.018, MEMBER, true);
+      if (post) members.add(post);
+      members.add(solid(0.7, 0.06, 0.46, [0, -0.56, 0], 0x3a3c42));
+    }
+  }
+
   function placeHandle() {
     const length = Math.hypot(student[0], student[1], student[2]);
     if (length < 1e-4) handle.position.set(0, 0, 0);
@@ -131,8 +289,10 @@ export function createStage(container) {
   }
 
   function drawStudent() {
-    aim(studentArrow, student);
+    if (currentRoom && currentRoom.control === "aim") studentArrow.visible = false;
+    else aim(studentArrow, student);
     placeHandle();
+    drawMember();
   }
 
   function resize() {
@@ -156,12 +316,15 @@ export function createStage(container) {
   }
 
   function moveTip(event) {
+    if (!currentRoom) return;
     ndc(event);
     raycaster.setFromCamera(pointer, camera);
     camera.getWorldDirection(planeNormal);
     plane.setFromNormalAndCoplanarPoint(planeNormal, handle.position);
     if (!raycaster.ray.intersectPlane(plane, hit)) return;
-    student = clampArrow([hit.x, hit.y, hit.z]);
+    const next = constrain([hit.x, hit.y, hit.z], currentRoom);
+    if (!next) return;
+    student = next;
     onStudent(student);
     drawStudent();
   }
@@ -196,7 +359,7 @@ export function createStage(container) {
   renderer.domElement.addEventListener("pointercancel", onPointerUp);
 
   function nudge(right, up, depth) {
-    if (flying) return;
+    if (flying || !currentRoom) return;
     const x = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
     const y = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
     const look = new THREE.Vector3();
@@ -205,14 +368,19 @@ export function createStage(container) {
     next.addScaledVector(x, right);
     next.addScaledVector(y, up);
     next.addScaledVector(look, depth);
-    student = clampArrow([next.x, next.y, next.z]);
+    const locked = constrain([next.x, next.y, next.z], currentRoom);
+    if (!locked) return;
+    student = locked;
     onStudent(student);
     drawStudent();
   }
 
   function load(room, vector) {
     cancel();
-    student = clampArrow(vector);
+    currentRoom = room;
+    members.userData.frozen = null;
+    const next = constrain(vector, room);
+    if (next) student = next;
     for (let i = 0; i < fixedArrows.length; i++) {
       const push = room.fixed[i];
       if (push) aim(fixedArrows[i], push);
@@ -320,7 +488,10 @@ export function createStage(container) {
     nudge,
     isFlying: () => flying,
     setStudent(vector) {
-      student = clampArrow(vector);
+      const next = constrain(vector, currentRoom || { control: "free" });
+      if (!next) return;
+      student = next;
+      onStudent(student);
       drawStudent();
     },
     set onStudent(fn) { onStudent = fn; },

@@ -1,5 +1,5 @@
-import { clampArrow, judge } from "./balance.js";
-import { rooms } from "./rooms.js";
+import { constrain, HOLD, judge } from "./balance.js";
+import { chapters, rooms } from "./rooms.js";
 import { createStage } from "./stage.js";
 
 const KEY = "studio-arrows-cleared";
@@ -11,6 +11,7 @@ const prompt = document.getElementById("prompt");
 const feedback = document.getElementById("feedback");
 const caveat = document.getElementById("caveat");
 const path = document.getElementById("path");
+const chaptersNav = document.getElementById("chapters");
 const tryButton = document.getElementById("try");
 const resetButton = document.getElementById("reset");
 const nextButton = document.getElementById("next");
@@ -29,7 +30,7 @@ let outcome = null;
 
 if (stage) {
   stage.onStudent = (vector) => {
-    student = clampArrow(vector);
+    student = vector.slice();
   };
 }
 
@@ -59,14 +60,47 @@ function canOpen(item) {
   return index === 0 || cleared.includes(rooms[index - 1].id);
 }
 
+function chapterRooms(id) {
+  return rooms.filter((item) => item.chapter === id);
+}
+
+function frontier(id) {
+  const list = chapterRooms(id);
+  let pick = list[0];
+  for (const item of list) {
+    if (!canOpen(item)) break;
+    pick = item;
+  }
+  return pick;
+}
+
 function roomFromHash() {
   const id = location.hash.replace(/^#\/?/, "");
   return rooms.find((item) => item.id === id) || null;
 }
 
+function paintChapters() {
+  chaptersNav.replaceChildren();
+  for (const chapter of chapters) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = chapter.title;
+    const first = rooms.find((item) => item.chapter === chapter.id);
+    const open = canOpen(first);
+    button.disabled = !open;
+    if (!open) button.title = "Locked until Arrows is clear.";
+    if (room.chapter === chapter.id) button.setAttribute("aria-current", "page");
+    button.addEventListener("click", () => {
+      if (!open || room.chapter === chapter.id) return;
+      openRoom(frontier(chapter.id).id, true);
+    });
+    chaptersNav.appendChild(button);
+  }
+}
+
 function paintPath() {
   path.replaceChildren();
-  rooms.forEach((item, index) => {
+  chapterRooms(room.chapter).forEach((item, index) => {
     const li = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
@@ -83,12 +117,23 @@ function paintPath() {
   });
 }
 
+function missLine(result) {
+  const line = room.miss && room.miss[result.reason];
+  if (line) return line;
+  if (room.goal.type === "reach") return "The point missed the ring.";
+  return `The point still has a push. What is left has length ${result.leftover.toFixed(2)}.`;
+}
+
 function paintCopy() {
-  const index = indexOf(room.id);
-  const finished = cleared.length === rooms.length;
-  kicker.textContent = finished && room.id === "joint"
-    ? "Arrows · complete"
-    : `Arrows · ${index + 1} of ${rooms.length}`;
+  const list = chapterRooms(room.chapter);
+  const index = list.findIndex((item) => item.id === room.id);
+  const chapter = chapters.find((item) => item.id === room.chapter);
+  const chapterDone = list.every((item) => cleared.includes(item.id));
+  const onLast = list[list.length - 1].id === room.id;
+  kicker.textContent = chapterDone && onLast
+    ? `${chapter.title} · complete`
+    : `${chapter.title} · ${index + 1} of ${list.length}`;
+  document.title = `Studio · ${chapter.title}`;
   title.textContent = room.title;
   prompt.textContent = room.prompt;
   const showResult = outcome !== null;
@@ -100,13 +145,11 @@ function paintCopy() {
     caveat.textContent = room.caveat;
   } else if (showResult) {
     feedback.className = "sand";
-    feedback.textContent = room.goal.type === "reach"
-      ? "The point missed the ring."
-      : `The point still has a push. What is left has length ${outcome.leftover.toFixed(2)}.`;
+    feedback.textContent = missLine(outcome);
   } else {
     feedback.textContent = "";
   }
-  const last = index === rooms.length - 1;
+  const last = indexOf(room.id) === rooms.length - 1;
   const earned = cleared.includes(room.id);
   nextButton.hidden = last || !earned;
   tryButton.disabled = false;
@@ -115,9 +158,11 @@ function paintCopy() {
 
 function present() {
   outcome = null;
-  student = clampArrow(room.start);
+  const next = constrain(room.start, room);
+  student = next || room.start.slice();
   stage.load(room, student);
   stage.setStudent(student);
+  paintChapters();
   paintPath();
   paintCopy();
   stage.element.setAttribute("aria-label", room.prompt);
@@ -142,17 +187,30 @@ function finishTry(result) {
     cleared = cleared.concat(room.id);
     save();
   }
+  paintChapters();
   paintPath();
   paintCopy();
   if (result.ok && !nextButton.hidden) nextButton.focus();
 }
 
+function keepsStill(result) {
+  return result.ok && (room.goal.type === "hold" || room.goal.type === "aim");
+}
+
+function sandForce(result) {
+  if (room.goal.type === "reach") return null;
+  if (result.ok && (room.goal.type === "hold" || room.goal.type === "aim")) return null;
+  if (result.leftover <= HOLD) return null;
+  return result.force;
+}
+
 function onTry() {
   if (stage.isFlying()) return;
-  const vector = clampArrow(student);
-  student = vector;
-  const result = judge(room.goal, room.fixed, vector);
-  stage.showLeftover(room.goal.type === "hold" && !result.ok ? result.force : null);
+  const next = constrain(student, room);
+  if (next) student = next;
+  stage.setStudent(student);
+  const result = judge(room.goal, room.fixed, student);
+  stage.showLeftover(sandForce(result));
   const seconds = room.goal.type === "reach" ? room.goal.seconds : FLIGHT;
   const stop = (position) => {
     if (!result.ok || room.goal.type !== "reach") return false;
@@ -162,7 +220,7 @@ function onTry() {
     const dz = position[2] - z;
     return Math.hypot(dx, dy, dz) <= room.goal.radius;
   };
-  if (result.ok && room.goal.type === "hold") {
+  if (keepsStill(result)) {
     stage.place([0, 0, 0]);
     finishTry(result);
     return;
@@ -204,7 +262,11 @@ if (stage) {
   });
   window.addEventListener("hashchange", () => {
     const fromHash = roomFromHash();
-    if (fromHash && canOpen(fromHash) && fromHash.id !== room.id) openRoom(fromHash.id, false);
+    if (fromHash && canOpen(fromHash)) {
+      if (fromHash.id !== room.id) openRoom(fromHash.id, false);
+      return;
+    }
+    openRoom(room.id, false);
   });
   window.addEventListener("keydown", onKey);
 

@@ -59,9 +59,25 @@ header {
   text-decoration: none;
 }
 
-.chapter {
-  margin: 0;
+.chapters {
+  display: flex;
+  gap: 0.15rem 0.85rem;
+}
+
+.chapters button {
+  padding: 0;
   color: var(--muted);
+  background: transparent;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.chapters button[aria-current="page"] { color: var(--ink); }
+
+.chapters button:disabled {
+  color: var(--faint);
+  cursor: default;
 }
 
 .path {
@@ -98,6 +114,7 @@ header {
 }
 
 .path button:focus-visible,
+.chapters button:focus-visible,
 .actions button:focus-visible,
 .mark:focus-visible {
   outline: 2px solid var(--accent);

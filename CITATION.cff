@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use Studio, please cite it as below."
-title: "Studio: eight rooms on the pushes at a joint"
+title: "Studio: arrows and members"
 type: software
 authors:
   - family-names: Hasib
     given-names: Syed Nafiz Reja
     orcid: "https://orcid.org/0009-0002-7162-7890"
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-01
 license: MIT
 repository-code: "https://github.com/syednafizreja/studio"

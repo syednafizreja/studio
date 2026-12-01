@@ -1,15 +1,44 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { HOLD, judge, net, scale } from "../src/balance.js";
+import { HOLD, constrain, judge, net, scale } from "../src/balance.js";
 import { rooms } from "../src/rooms.js";
 
 function answer(room) {
   return scale(net(room.fixed, [0, 0, 0]), -1);
 }
 
-test("eight rooms, each id once", () => {
-  assert.equal(rooms.length, 8);
-  assert.equal(new Set(rooms.map((room) => room.id)).size, 8);
+const arrowStarts = {
+  push: [0.35, 0.25, 0],
+  still: [-0.721, 0.33, 0.465],
+  match: [-1.821, 0.323, 0.259],
+  slant: [-1.324, -0.47, 0.11],
+  two: [-1.693, -0.688, 0.517],
+  weight: [-0.591, 1.344, 0.615],
+  shove: [-1.594, 1.336, 0.423],
+  joint: [0.5, -0.2, 0.4],
+};
+
+test("sixteen rooms, two chapters, each id once", () => {
+  assert.equal(rooms.length, 16);
+  assert.equal(new Set(rooms.map((room) => room.id)).size, 16);
+  assert.deepEqual(
+    rooms.filter((room) => room.chapter === "arrows").map((room) => room.id),
+    ["push", "still", "match", "slant", "two", "weight", "shove", "joint"],
+  );
+  assert.deepEqual(
+    rooms.filter((room) => room.chapter === "members").map((room) => room.id),
+    ["rope", "slack", "stick", "tie", "across", "floor", "roller", "pin"],
+  );
+});
+
+test("the arrow rooms keep their starts", () => {
+  for (const [id, start] of Object.entries(arrowStarts)) {
+    const room = rooms.find((item) => item.id === id);
+    assert.deepEqual(room.start, start);
+    assert.equal(room.chapter, "arrows");
+  }
+  const joint = rooms.find((item) => item.id === "joint");
+  assert.equal(joint.caveat.includes("next rooms"), true);
 });
 
 test("a room is not solved by the arrow it starts with", () => {
@@ -48,4 +77,51 @@ test("the new joint sums to the pushes that were set", () => {
   const wide = judge(room.goal, room.fixed, [-0.45, 0.7, 0]);
   assert.equal(wide.ok, false);
   assert.ok(wide.leftover > HOLD);
+});
+
+test("a rope holds in tension and carries nothing in compression", () => {
+  const room = rooms.find((item) => item.id === "rope");
+  assert.equal(judge(room.goal, room.fixed, [1, 0, 0]).ok, true);
+  assert.equal(judge(room.goal, room.fixed, [-1, 0, 0]).ok, false);
+  const off = constrain([1, 0.6, -0.4], room);
+  assert.ok(Math.abs(off[1]) < 1e-12);
+  assert.ok(Math.abs(off[2]) < 1e-12);
+  assert.equal(judge(room.goal, room.fixed, off).ok, true);
+});
+
+test("pushing a rope slack is the pass, and pulling it is not", () => {
+  const room = rooms.find((item) => item.id === "slack");
+  assert.equal(judge(room.goal, room.fixed, [-0.7, 0, 0]).ok, true);
+  const pull = judge(room.goal, room.fixed, [0.7, 0, 0]);
+  assert.equal(pull.ok, false);
+  assert.equal(pull.reason, "tension");
+  assert.equal(judge(room.goal, room.fixed, [0, 0, 0]).reason, "idle");
+});
+
+test("a stick holds both ways, and only when it lines up", () => {
+  const stick = rooms.find((item) => item.id === "stick");
+  const tie = rooms.find((item) => item.id === "tie");
+  assert.equal(judge(stick.goal, stick.fixed, [-1, 0.4, 0.2]).ok, true);
+  assert.equal(judge(tie.goal, tie.fixed, [1, 0, 0]).ok, true);
+  const across = rooms.find((item) => item.id === "across");
+  assert.equal(judge(across.goal, across.fixed, [1.25, 0, 0]).ok, true);
+  assert.equal(judge(across.goal, across.fixed, [-1.25, 0, 0]).ok, true);
+  assert.equal(judge(across.goal, across.fixed, [0, 1.25, 0]).ok, false);
+  const turned = constrain([0.2, 1, 0.4], across);
+  assert.equal(turned[2], 0);
+  assert.ok(Math.abs(Math.hypot(turned[0], turned[1]) - across.span) < 1e-12);
+});
+
+test("the ground and a roller push only upwards, and a pin answers both", () => {
+  const floor = rooms.find((item) => item.id === "floor");
+  assert.equal(judge(floor.goal, floor.fixed, [0, 1, 0]).ok, true);
+  assert.equal(judge(floor.goal, floor.fixed, [0, -1, 0]).ok, false);
+  const roller = rooms.find((item) => item.id === "roller");
+  const held = judge(roller.goal, roller.fixed, [0, 1, 0]);
+  assert.equal(held.ok, true);
+  assert.ok(held.leftover > HOLD);
+  assert.equal(judge(roller.goal, roller.fixed, [0, 0, 0]).ok, false);
+  assert.equal(judge(roller.goal, roller.fixed, [0.85, 1, 0]).ok, true);
+  const pin = rooms.find((item) => item.id === "pin");
+  assert.equal(judge(pin.goal, pin.fixed, [-0.85, 1, 0]).ok, true);
 });

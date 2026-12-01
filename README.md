@@ -1,12 +1,16 @@
 # Studio
 
-Eight rooms. Hold a point in space by answering its pushes.
+Two chapters. Arrows, then members.
 
-When these eight are done, you can look at the pushes on a joint and answer with one arrow that holds it still. Up is the upward arrow. Nothing here is a member, a support, or a shell. Those rooms are not written yet.
+Arrows is eight rooms. Hold a point by answering its pushes. At the end you can hold a joint with one arrow. Up is the upward arrow.
+
+Members is eight rooms. A rope, a stick, the ground, a roller, and a pin.
+
+Shells are not in these rooms yet.
 
 [Open Studio](https://syednafizreja.github.io/studio/)
 
-Drag the cyan tip. Drag the empty space to look around. Try. A miss draws what is left, in sand. The next room stays shut until this one holds.
+Drag the cyan tip. Drag the empty space to look around. Try. A miss draws what is left, in sand, and keeps the lesson back. The next room stays shut until this one is done.
 
 ```bash
 node --test
