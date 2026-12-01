@@ -338,7 +338,7 @@ function countPass() {
 }
 
 function countFail(reason) {
-  return { ok: false, reason, leftover: 0.4, force: [0, -1, 0] };
+  return { ok: false, reason, leftover: 0, force: [0, 0, 0] };
 }
 
 function near(value, target, reach) {

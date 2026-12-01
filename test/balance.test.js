@@ -291,7 +291,9 @@ test("the shell pile meets the floor tick, and misses when it matches the slab",
   assert.equal(picture.solids[1].at[2], room.line.at[2]);
   assert.equal(picture.solids[0].at[2], room.line.at[2]);
   assert.equal(verdict("cut", [0.48, onTick, 0]).ok, true);
-  assert.equal(verdict("cut", room.start).reason, "same");
+  const missed = verdict("cut", room.start);
+  assert.equal(missed.reason, "same");
+  assert.equal(missed.leftover, 0);
   assert.equal(verdict("cut", [0.48, 1.3, 0]).reason, "deep");
 });
 
