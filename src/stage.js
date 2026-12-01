@@ -178,7 +178,8 @@ export function createStage(container) {
   });
   const studentArrow = arrowGroup(CYAN);
   const leftoverArrow = arrowGroup(SAND);
-  scene.add(studentArrow, leftoverArrow);
+  const reactionArrows = [0, 1, 2, 3].map(() => arrowGroup(CYAN));
+  scene.add(studentArrow, leftoverArrow, ...reactionArrows);
 
   const handle = new THREE.Mesh(
     new THREE.SphereGeometry(0.08, 20, 14),
@@ -229,9 +230,80 @@ export function createStage(container) {
     }
   }
 
+  function shifted(from, to, amount) {
+    const u = unitOf([to[0] - from[0], to[1] - from[1], to[2] - from[2]]);
+    return [from[0] + u[0] * amount, from[1] + u[1] * amount, from[2] + u[2] * amount];
+  }
+
+  function link(from, to, kind, insetFrom, insetTo) {
+    const start = insetFrom ? shifted(from, to, 0.08) : from;
+    const end = insetTo ? shifted(to, from, 0.08) : to;
+    const bar = tube(start, end, kind === "stick" ? 0.02 : 0.012, MEMBER, kind !== "stick");
+    if (bar) members.add(bar);
+  }
+
+  function anchorBlock(from, anchor) {
+    const u = unitOf([anchor[0] - from[0], anchor[1] - from[1], anchor[2] - from[2]]);
+    return solid(0.14, 0.14, 0.14, [
+      anchor[0] + u[0] * 0.1,
+      anchor[1] + u[1] * 0.1,
+      anchor[2] + u[2] * 0.1,
+    ], BLOCK);
+  }
+
+  function knot(at) {
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.065, 24, 16),
+      new THREE.MeshLambertMaterial({ color: INK }),
+    );
+    mesh.position.set(at[0], at[1], at[2]);
+    return mesh;
+  }
+
+  function track(line) {
+    const u = unitOf(line.axis);
+    return axisLine(
+      [line.at[0] + u[0] * line.min, line.at[1] + u[1] * line.min, line.at[2] + u[2] * line.min],
+      [line.at[0] + u[0] * line.max, line.at[1] + u[1] * line.max, line.at[2] + u[2] * line.max],
+    );
+  }
+
+  function drawSpan(room) {
+    const kind = room.bars;
+    const hung = room.goal.hung;
+    if (room.line) members.add(track(room.line));
+    if (hung) {
+      const seat = hung.at;
+      members.add(knot(seat));
+      const weight = arrowGroup(GREY);
+      weight.position.set(seat[0], seat[1], seat[2]);
+      members.add(weight);
+      aim(weight, hung.load);
+      link(room.goal.anchors[0], seat, kind, true, true);
+      link(seat, student, kind, true, true);
+      link(student, room.goal.anchors[1], kind, true, true);
+      members.add(anchorBlock(seat, room.goal.anchors[0]));
+      members.add(anchorBlock(student, room.goal.anchors[1]));
+      return;
+    }
+    for (const anchor of room.goal.anchors) {
+      link(anchor, student, kind, false, true);
+      members.add(anchorBlock(student, anchor));
+    }
+  }
+
+  function drawTied(room) {
+    const [far, near] = room.feet;
+    members.add(knot(room.crown));
+    link(far, room.crown, "stick", true, true);
+    link(near, room.crown, "stick", true, true);
+    link(far, near, "rope", true, true);
+    members.add(anchorBlock(room.crown, far));
+  }
+
   function drawMember() {
     const room = currentRoom;
-    const live = !!(room && (room.picture === "rope" || room.control === "aim"));
+    const live = !!(room && (room.picture === "rope" || room.control === "aim" || room.control === "line"));
     if (!live && members.userData.frozen === room) return;
     emptyMembers();
     wheels.visible = !!(room && room.picture === "roller");
@@ -279,7 +351,23 @@ export function createStage(container) {
       const post = tube([0, -0.2, 0], [0, -0.5, 0], 0.018, MEMBER, true);
       if (post) members.add(post);
       members.add(solid(0.7, 0.06, 0.46, [0, -0.56, 0], 0x3a3c42));
+      return;
     }
+    if (room.picture === "span") drawSpan(room);
+    if (room.picture === "tied") drawTied(room);
+  }
+
+  function jointAt() {
+    if (currentRoom && currentRoom.control === "line") return student;
+    return [0, 0, 0];
+  }
+
+  function park(group, at) {
+    group.position.set(at[0], at[1], at[2]);
+  }
+
+  function hideReactions() {
+    for (const group of reactionArrows) group.visible = false;
   }
 
   function placeHandle() {
@@ -289,9 +377,17 @@ export function createStage(container) {
   }
 
   function drawStudent() {
-    if (currentRoom && currentRoom.control === "aim") studentArrow.visible = false;
+    const along = currentRoom && (currentRoom.control === "aim" || currentRoom.control === "line");
+    if (along) studentArrow.visible = false;
     else aim(studentArrow, student);
+    const at = jointAt();
+    park(studentArrow, at);
+    park(leftoverArrow, at);
+    for (const group of fixedArrows) park(group, at);
     placeHandle();
+    if (currentRoom && currentRoom.control === "line") place([0, 0, 0]);
+    home.visible = !(currentRoom && currentRoom.control === "line");
+    hideReactions();
     drawMember();
   }
 
@@ -399,7 +495,8 @@ export function createStage(container) {
       scene.add(ring);
     }
     leftoverArrow.visible = false;
-    point.position.set(0, 0, 0);
+    hideReactions();
+    place([0, 0, 0]);
     camera.position.set(room.view[0], room.view[1], room.view[2]);
     controls.target.set(0, 0, 0);
     controls.update();
@@ -414,8 +511,22 @@ export function createStage(container) {
     aim(leftoverArrow, force);
   }
 
+  function showMembers(list) {
+    reactionArrows.forEach((group, index) => {
+      const item = list && list[index];
+      const force = item && item.force;
+      if (!force || Math.hypot(force[0], force[1], force[2]) < 1e-4) {
+        group.visible = false;
+        return;
+      }
+      park(group, item.at);
+      aim(group, force);
+    });
+  }
+
   function place(vector) {
-    point.position.set(vector[0], vector[1], vector[2]);
+    const at = jointAt();
+    point.position.set(at[0] + vector[0], at[1] + vector[1], at[2] + vector[2]);
   }
 
   function fly(force, seconds, stop, onDone) {
@@ -482,6 +593,7 @@ export function createStage(container) {
   return {
     load,
     showLeftover,
+    showMembers,
     place,
     fly,
     cancel,

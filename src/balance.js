@@ -63,6 +63,13 @@ export function constrain(vector, room) {
     if (!u) return null;
     return scale(u, room.span);
   }
+  if (mode === "line") {
+    const { at, axis, min, max } = room.line;
+    const u = unit(axis);
+    if (!u) return [at[0], at[1], at[2]];
+    const t = Math.min(max, Math.max(min, dot(sub(vector, at), u)));
+    return add(at, scale(u, t));
+  }
   throw new Error(`Unknown control: ${mode}`);
 }
 
@@ -109,6 +116,104 @@ function reached(frames, center, radius) {
   return { ok, nearest };
 }
 
+function solveTwo(u, v, load) {
+  const b = scale(load, -1);
+  const a11 = dot(u, u);
+  const a12 = dot(u, v);
+  const a22 = dot(v, v);
+  const det = a11 * a22 - a12 * a12;
+  if (Math.abs(det) < 1e-10) return [0, 0];
+  const c1 = dot(u, b);
+  const c2 = dot(v, b);
+  return [(c1 * a22 - a12 * c2) / det, (a11 * c2 - a12 * c1) / det];
+}
+
+function solveShared(units, load) {
+  const gathered = units.reduce(add, [0, 0, 0]);
+  const denom = dot(gathered, gathered);
+  if (denom < 1e-10) return units.map(() => 0);
+  const tension = dot(scale(load, -1), gathered) / denom;
+  return units.map(() => tension);
+}
+
+function admit(tension, carry) {
+  if (carry === "rope" && tension < 0) return 0;
+  if (carry === "rope" || carry === "stick") return tension;
+  throw new Error(`Unknown carry: ${carry}`);
+}
+
+function clip(force, goal) {
+  if (!goal.limitOn) return { force, capped: false };
+  if (goal.limitOn === "force") {
+    const mag = len(force);
+    if (mag > goal.limit) return { force: scale(force, goal.limit / mag), capped: true };
+    return { force, capped: false };
+  }
+  if (goal.limitOn === "thrust") {
+    const horizontal = Math.hypot(force[0], force[2]);
+    if (horizontal > goal.limit) return { force: scale(force, goal.limit / horizontal), capped: true };
+    return { force, capped: false };
+  }
+  throw new Error(`Unknown limit: ${goal.limitOn}`);
+}
+
+function pack(goal, joint, load, units, tensions) {
+  let capped = false;
+  const members = [];
+  const forces = [load];
+  units.forEach((direction, index) => {
+    const clipped = clip(scale(direction, admit(tensions[index], goal.carry)), goal);
+    if (clipped.capped) capped = true;
+    members.push({ at: joint.slice(), force: clipped.force });
+    forces.push(clipped.force);
+  });
+  const force = sum(forces);
+  const leftover = len(force);
+  return { ok: leftover <= HOLD && !capped, leftover, force, members };
+}
+
+function judgeKink(goal, fixed, joint) {
+  const seat = goal.hung.at;
+  const loadP = goal.hung.load;
+  const loadQ = sum(fixed);
+  const left = unit(sub(goal.anchors[0], seat));
+  const middle = unit(sub(joint, seat));
+  const right = unit(sub(goal.anchors[1], joint));
+  if (!left || !middle || !right) {
+    return { ok: false, leftover: len(loadQ), force: loadQ.slice(), members: [] };
+  }
+  const solved = solveTwo(left, middle, loadP);
+  const tLeft = admit(solved[0], goal.carry);
+  const tMid = admit(solved[1], goal.carry);
+  const onPLeft = scale(left, tLeft);
+  const onPMid = scale(middle, tMid);
+  const residualP = sum([loadP, onPLeft, onPMid]);
+  const tRight = admit(dot(sub(scale(middle, tMid), loadQ), right), goal.carry);
+  const residualQ = sum([loadQ, scale(middle, -tMid), scale(right, tRight)]);
+  return {
+    ok: len(residualQ) <= HOLD && len(residualP) <= HOLD,
+    leftover: len(residualQ),
+    force: residualQ,
+    members: [
+      { at: seat.slice(), force: onPLeft },
+      { at: seat.slice(), force: onPMid },
+      { at: joint.slice(), force: scale(middle, -tMid) },
+      { at: joint.slice(), force: scale(right, tRight) },
+    ],
+  };
+}
+
+function judgeForm(goal, fixed, joint) {
+  if (goal.hung) return judgeKink(goal, fixed, joint);
+  const load = sum(fixed);
+  const units = goal.anchors.map((anchor) => unit(sub(anchor, joint)));
+  if (units.some((direction) => !direction)) {
+    return { ok: false, leftover: len(load), force: load.slice(), members: [] };
+  }
+  const tensions = units.length === 2 ? solveTwo(units[0], units[1], load) : solveShared(units, load);
+  return pack(goal, joint, load, units, tensions);
+}
+
 export function judge(goal, fixed, student) {
   if (goal.type === "slack") {
     const u = unit(goal.axis);
@@ -129,6 +234,7 @@ export function judge(goal, fixed, student) {
     const ok = Math.abs(scalar - ideal) <= HOLD && leftover > HOLD;
     return { ok, leftover, force, reason: ok ? "slide" : "short" };
   }
+  if (goal.type === "form") return judgeForm(goal, fixed, student);
   const force = net(fixed, applied(goal, fixed, student));
   const leftover = len(force);
   if (goal.type === "hold" || goal.type === "aim") {

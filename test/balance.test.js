@@ -18,9 +18,9 @@ const arrowStarts = {
   joint: [0.5, -0.2, 0.4],
 };
 
-test("sixteen rooms, two chapters, each id once", () => {
-  assert.equal(rooms.length, 16);
-  assert.equal(new Set(rooms.map((room) => room.id)).size, 16);
+test("twenty-four rooms, three chapters, each id once", () => {
+  assert.equal(rooms.length, 24);
+  assert.equal(new Set(rooms.map((room) => room.id)).size, 24);
   assert.deepEqual(
     rooms.filter((room) => room.chapter === "arrows").map((room) => room.id),
     ["push", "still", "match", "slant", "two", "weight", "shove", "joint"],
@@ -28,6 +28,10 @@ test("sixteen rooms, two chapters, each id once", () => {
   assert.deepEqual(
     rooms.filter((room) => room.chapter === "members").map((room) => room.id),
     ["rope", "slack", "stick", "tie", "across", "floor", "roller", "pin"],
+  );
+  assert.deepEqual(
+    rooms.filter((room) => room.chapter === "shape").map((room) => room.id),
+    ["sag", "kink", "arch", "thrust", "bound", "crossing", "vault", "edge"],
   );
 });
 
@@ -124,4 +128,50 @@ test("the ground and a roller push only upwards, and a pin answers both", () => 
   assert.equal(judge(roller.goal, roller.fixed, [0.85, 1, 0]).ok, true);
   const pin = rooms.find((item) => item.id === "pin");
   assert.equal(judge(pin.goal, pin.fixed, [-0.85, 1, 0]).ok, true);
+});
+
+test("a deeper sag holds, a flat rope does not, and the drag stays on the line", () => {
+  const room = rooms.find((item) => item.id === "sag");
+  assert.equal(judge(room.goal, room.fixed, [0, 0.4, 0]).ok, true);
+  assert.equal(judge(room.goal, room.fixed, [0, 0.43, 0]).ok, false);
+  const snapped = constrain([0.4, 0.5, -0.3], room);
+  assert.deepEqual(snapped.map((value) => Math.round(value * 1e6) / 1e6), [0, 0.5, 0]);
+  const capped = constrain([1, 2, 0], room);
+  assert.equal(capped[1], room.line.max);
+});
+
+test("the second weight holds off centre and misses in the middle", () => {
+  const room = rooms.find((item) => item.id === "kink");
+  assert.equal(judge(room.goal, room.fixed, [0.45, 0.3, 0]).ok, true);
+  assert.equal(judge(room.goal, room.fixed, [0, 0.3, 0]).ok, false);
+  assert.equal(judge(room.goal, room.fixed, [1, 0.3, 0]).ok, false);
+});
+
+test("an arch holds in compression once it has rise, and the feet care about thrust", () => {
+  const arch = rooms.find((item) => item.id === "arch");
+  const high = judge(arch.goal, arch.fixed, [0, 0.58, 0]);
+  assert.equal(high.ok, true);
+  assert.ok(high.members[0].force[1] > 0);
+  assert.equal(judge(arch.goal, arch.fixed, [0, 0.22, 0]).ok, false);
+  const thrust = rooms.find((item) => item.id === "thrust");
+  assert.equal(judge(thrust.goal, thrust.fixed, [0, 0.7, 0]).ok, false);
+  assert.equal(judge(thrust.goal, thrust.fixed, [0, 0.9, 0]).ok, true);
+});
+
+test("a tie holds the outward push and a push the other way does not", () => {
+  const room = rooms.find((item) => item.id === "bound");
+  assert.equal(judge(room.goal, room.fixed, [0.8, 0, 0]).ok, false);
+  assert.equal(judge(room.goal, room.fixed, [-1, 0, 0]).ok, true);
+});
+
+test("a crossing, a vault, and its edge each have a rise that holds", () => {
+  const crossing = rooms.find((item) => item.id === "crossing");
+  assert.equal(judge(crossing.goal, crossing.fixed, [0, 0.58, 0]).ok, true);
+  assert.equal(judge(crossing.goal, crossing.fixed, [0, 0.84, 0]).ok, false);
+  const vault = rooms.find((item) => item.id === "vault");
+  assert.equal(judge(vault.goal, vault.fixed, [0, 0.4, 0]).ok, true);
+  assert.equal(judge(vault.goal, vault.fixed, [0, 0.2, 0]).ok, false);
+  const edge = rooms.find((item) => item.id === "edge");
+  assert.equal(judge(edge.goal, edge.fixed, [0, 0.5, 0]).ok, false);
+  assert.equal(judge(edge.goal, edge.fixed, [0, 0.85, 0]).ok, true);
 });

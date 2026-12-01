@@ -88,7 +88,7 @@ function paintChapters() {
     const first = rooms.find((item) => item.chapter === chapter.id);
     const open = canOpen(first);
     button.disabled = !open;
-    if (!open) button.title = "Locked until Arrows is clear.";
+    if (!open) button.title = "Clear the previous rooms to open this chapter.";
     if (room.chapter === chapter.id) button.setAttribute("aria-current", "page");
     button.addEventListener("click", () => {
       if (!open || room.chapter === chapter.id) return;
@@ -194,12 +194,14 @@ function finishTry(result) {
 }
 
 function keepsStill(result) {
-  return result.ok && (room.goal.type === "hold" || room.goal.type === "aim");
+  const type = room.goal.type;
+  return result.ok && (type === "hold" || type === "aim" || type === "form");
 }
 
 function sandForce(result) {
   if (room.goal.type === "reach") return null;
-  if (result.ok && (room.goal.type === "hold" || room.goal.type === "aim")) return null;
+  const type = room.goal.type;
+  if (result.ok && (type === "hold" || type === "aim" || type === "form")) return null;
   if (result.leftover <= HOLD) return null;
   return result.force;
 }
@@ -211,6 +213,7 @@ function onTry() {
   stage.setStudent(student);
   const result = judge(room.goal, room.fixed, student);
   stage.showLeftover(sandForce(result));
+  stage.showMembers(room.goal.type === "form" ? result.members : null);
   const seconds = room.goal.type === "reach" ? room.goal.seconds : FLIGHT;
   const stop = (position) => {
     if (!result.ok || room.goal.type !== "reach") return false;
