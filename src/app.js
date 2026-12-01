@@ -191,6 +191,7 @@ function finishTry(result) {
   paintPath();
   paintCopy();
   if (result.ok && !nextButton.hidden) nextButton.focus();
+  else if (!result.ok && room.goal.type === "count") stageHost.focus();
 }
 
 function keepsStill(result) {

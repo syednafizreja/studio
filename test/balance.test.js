@@ -327,6 +327,9 @@ test("the far cut is the lower tick, and the quoted cut is the median", () => {
 test("a flat line holds, and a topping does not", () => {
   assert.equal(verdict("flat", [1.2, 0.5, 0]).ok, true);
   assert.equal(verdict("flat", [1.2, 0.86, 0]).reason, "rise");
+  assert.equal(verdict("flat", [1.2, 0.32, 0]).reason, "fall");
+  assert.match(roomBy("flat").miss.fall, /falls/);
+  assert.equal(roomBy("far").miss.off.includes("lower"), false);
   assert.equal(verdict("bare", [0, 0.52, 0]).ok, true);
   assert.equal(verdict("bare", [0, 0.78, 0]).reason, "thick");
   assert.equal(countState(roomBy("bare").goal, [0, 0.52, 0]).solids.length, 2);

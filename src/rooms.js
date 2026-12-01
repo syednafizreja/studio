@@ -714,7 +714,7 @@ export const rooms = [
     caveat: "Leave the seven grade-I buildings out and the largest cut is 9.6%. The median stays 5.65%.",
     miss: {
       median: "That tick is the median, not the far cut.",
-      off: "The far cut is lower than that.",
+      off: "The pile is off the far cut.",
     },
     fixed: [],
     start: [0.48, 1.8867308, 0.45],
@@ -740,7 +740,10 @@ export const rooms = [
     prompt: "The posts run from short buildings to tall ones. Tip the line with them, or leave it flat.",
     done: "A climb with the shaking shows in 0 of 6 heights. A climb with height shows in 1 of 6 levels of shaking.",
     caveat: "The hypothesis that the cut grows with height or with shaking was not supported.",
-    miss: { rise: "The line still climbs. The count does not follow the posts." },
+    miss: {
+      rise: "The line still climbs. The count does not follow the posts.",
+      fall: "The line falls away. The count does not follow the posts.",
+    },
     fixed: [],
     start: [1.2, 0.86, 0.45],
     view: [0, 0.55, 5.2],

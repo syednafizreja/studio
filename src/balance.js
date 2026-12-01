@@ -399,7 +399,8 @@ export function countState(goal, student) {
     return { ...state, slabs: [], solids, lines: [] };
   }
   if (goal.mode === "flat") {
-    const state = Math.abs(student[1] - goal.base) <= goal.grace ? countPass() : countFail("rise");
+    const gap = student[1] - goal.base;
+    const state = Math.abs(gap) <= goal.grace ? countPass() : countFail(gap > 0 ? "rise" : "fall");
     const solids = [];
     for (let i = 0; i < 6; i++) {
       const h = 0.32 + i * 0.1;
