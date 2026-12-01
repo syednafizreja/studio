@@ -157,7 +157,13 @@ h1 {
   font-weight: 500;
 }
 
-.prompt, .feedback, .sand, .hint { margin: 0; }
+.place, .learn, .prompt, .feedback, .sand, .hint { margin: 0; max-width: 40rem; }
+
+.place { color: var(--muted); font-size: 13px; }
+
+.learn { line-height: 1.5; }
+
+.prompt { font-weight: 500; }
 
 .sand { color: var(--sand); }
 

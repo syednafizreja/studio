@@ -2,7 +2,11 @@
 
 # Studio
 
-Five chapters in the browser. Hold a point, then a member, then a shape, then a thickness, then read a carbon count that is already on the record.
+A lesson for someone starting from nothing. One force on a point, then what a member will carry, then the shape that carries a load, then where a span needs depth, then how to read one published result.
+
+The figure above is only the last chapter. The school starts at the first room.
+
+These rooms are the foundation, plus a reading of the ShellBench count. They do not yet teach the diagrid study, the ribs study, or ShellForm.
 
 [![test](https://github.com/syednafizreja/studio/actions/workflows/test.yml/badge.svg)](https://github.com/syednafizreja/studio/actions/workflows/test.yml)
 
@@ -10,7 +14,7 @@ Five chapters in the browser. Hold a point, then a member, then a shape, then a 
 
 ## The question
 
-What has to be answered before a shape will stand, and what is left of a floor saving once the whole building is counted?
+What does a person have to understand, starting from a single push, before the shape of a shell and a published carbon count mean something?
 
 ## Five chapters
 

@@ -344,6 +344,19 @@ test("a flat line holds, and a topping does not", () => {
   assert.equal(countState(roomBy("bare").goal, [0, 0.78, 0]).solids.length, 3);
 });
 
+test("every room teaches the idea before the task", () => {
+  for (const room of rooms) {
+    assert.equal(typeof room.learn, "string");
+    assert.equal(room.learn.length > 80, true);
+    assert.equal(room.learn.includes("\u2014"), false);
+  }
+  assert.equal(rooms[0].learn.includes("A force is a push or a pull."), true);
+  assert.equal(roomBy("cut").learn.includes("ShellBench"), true);
+  assert.equal(roomBy("cut").learn.includes("does not calculate"), true);
+  assert.equal(roomBy("held").learn.includes("not a life-cycle total"), true);
+  assert.equal(roomBy("held").prompt.includes("upper tick"), true);
+});
+
 test("the readme board quotes the count the rooms state", () => {
   const board = readFileSync(new URL("../assets/readme_board.svg", import.meta.url), "utf8");
   const whole = roomBy("whole");

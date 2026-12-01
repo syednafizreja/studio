@@ -6,7 +6,9 @@ const KEY = "studio-arrows-cleared";
 const FLIGHT = 1.6;
 
 const kicker = document.getElementById("kicker");
+const place = document.getElementById("place");
 const title = document.getElementById("title");
+const learn = document.getElementById("learn");
 const prompt = document.getElementById("prompt");
 const feedback = document.getElementById("feedback");
 const caveat = document.getElementById("caveat");
@@ -16,6 +18,7 @@ const tryButton = document.getElementById("try");
 const resetButton = document.getElementById("reset");
 const nextButton = document.getElementById("next");
 const stageHost = document.getElementById("stage");
+const hint = document.getElementById("hint");
 
 let stage;
 try {
@@ -134,8 +137,12 @@ function paintCopy() {
     ? `${chapter.title} · complete`
     : `${chapter.title} · ${index + 1} of ${list.length}`;
   document.title = `Studio · ${chapter.title}`;
+  place.textContent = chapter.place;
   title.textContent = room.title;
+  learn.textContent = room.learn;
   prompt.textContent = room.prompt;
+  const handle = room.picture === "count" ? "The cyan handle moves the pile or the line." : "The cyan handle is the force you set.";
+  hint.textContent = `${handle} Drag it. Drag empty space to look around. Click the view, then the arrow keys nudge it. Press Try.`;
   const showResult = outcome !== null;
   feedback.hidden = !showResult;
   caveat.hidden = !(showResult && outcome.ok);
