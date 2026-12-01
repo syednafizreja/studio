@@ -203,6 +203,136 @@ function judgeKink(goal, fixed, joint) {
   };
 }
 
+const SECTION_GRACE = 0.02;
+
+function momentAlong(goal, x) {
+  if (goal.root !== undefined) {
+    const span = goal.tip - goal.root;
+    return goal.peak * Math.max(0, (goal.tip - x) / span);
+  }
+  return goal.peak * Math.max(0, 1 - Math.abs(x) / goal.half);
+}
+
+function sectionFail(reason, excess) {
+  return {
+    ok: false,
+    reason,
+    leftover: Math.max(excess, 0.4),
+    force: [0, -1, 0],
+  };
+}
+
+function withPicture(state, picture) {
+  return { ...picture, ...state };
+}
+
+export function sectionState(goal, student) {
+  if (goal.mode === "depth") {
+    const thickness = Math.max(0, student[1]);
+    const excess = goal.moment - goal.k * thickness * thickness;
+    const state = excess <= SECTION_GRACE
+      ? { ok: true, leftover: 0, force: [0, 0, 0] }
+      : sectionFail("thin", excess);
+    return withPicture(state, {
+      loadPoint: [0, thickness, 0],
+      slabs: [{ from: [-goal.half, 0, 0], to: [goal.half, 0, 0], thickness }],
+    });
+  }
+  if (goal.mode === "patch") {
+    const centre = student[0];
+    const skinCap = goal.k * goal.skin * goal.skin;
+    const thickCap = goal.k * goal.thick * goal.thick;
+    const from = goal.root ?? -goal.half;
+    const to = goal.tip ?? goal.half;
+    let worst = 0;
+    for (let i = 0; i <= 64; i++) {
+      const x = from + (to - from) * (i / 64);
+      const inside = Math.abs(x - centre) <= goal.width;
+      worst = Math.max(worst, momentAlong(goal, x) - (inside ? thickCap : skinCap));
+    }
+    const loadX = goal.load ?? 0;
+    const underLoad = Math.abs(loadX - centre) <= goal.width ? goal.thick : goal.skin;
+    const state = worst <= SECTION_GRACE
+      ? { ok: true, leftover: 0, force: [0, 0, 0] }
+      : sectionFail("place", worst);
+    return withPicture(state, {
+      loadPoint: [loadX, underLoad, 0],
+      slabs: [
+        { from: [from, 0, 0], to: [to, 0, 0], thickness: goal.skin },
+        { from: [centre - goal.width, 0, 0], to: [centre + goal.width, 0, 0], thickness: goal.thick },
+      ],
+      blocks: goal.blocks || [],
+    });
+  }
+  if (goal.mode === "plumb") {
+    const offset = student[0];
+    const excess = goal.weight * Math.abs(offset) - goal.k * goal.thick * goal.thick;
+    const state = excess <= SECTION_GRACE
+      ? { ok: true, leftover: 0, force: [0, 0, 0] }
+      : sectionFail("place", excess);
+    return withPicture(state, {
+      loadPoint: [0, goal.height, 0],
+      slabs: [{ from: [offset, 0, 0], to: [offset, goal.height, 0], thickness: goal.thick }],
+      guide: [[0, 0, 0], [0, goal.height, 0]],
+    });
+  }
+  if (goal.mode === "dent" || goal.mode === "spare") {
+    const thickness = Math.max(0, student[1] - goal.crown[1]);
+    const excess = goal.moment - goal.k * thickness * thickness;
+    const volume = thickness * goal.length;
+    let state = { ok: true, leftover: 0, force: [0, 0, 0] };
+    if (excess > SECTION_GRACE) state = sectionFail("thin", excess);
+    else if (goal.cap !== undefined && volume > goal.cap) state = sectionFail("pile", volume - goal.cap);
+    const crown = [goal.crown[0], goal.crown[1], 0];
+    return withPicture(state, {
+      loadPoint: [crown[0], crown[1] + thickness * 0.5, 0],
+      slabs: goal.feet.map((foot) => ({ from: foot, to: crown, thickness })),
+      blocks: goal.feet.map((foot) => ({ size: [0.14, 0.12, 0.14], at: [foot[0], -0.06, 0] })),
+      pile: goal.cap === undefined ? null : { used: volume, cap: goal.cap, at: [goal.half + 0.85, 0, 0] },
+    });
+  }
+  if (goal.mode === "rib") {
+    const reach = Math.max(0, student[0]);
+    const span = goal.half * 2;
+    const thickLen = Math.min(span, reach * 2);
+    const volume = goal.thick * thickLen + goal.skin * (span - thickLen);
+    let state = { ok: true, leftover: 0, force: [0, 0, 0] };
+    if (reach < goal.cover) state = sectionFail("place", goal.cover - reach);
+    else if (volume > goal.cap) state = sectionFail("pile", volume - goal.cap);
+    const crown = goal.crown;
+    return withPicture(state, {
+      loadPoint: [0, crown[1] + goal.thick * 0.5, 0],
+      slabs: [
+        ...goal.feet.map((foot) => ({ from: foot, to: crown, thickness: goal.skin })),
+        { from: [-reach, crown[1], 0], to: [reach, crown[1], 0], thickness: goal.thick },
+      ],
+      blocks: goal.feet.map((foot) => ({ size: [0.14, 0.12, 0.14], at: [foot[0], -0.06, 0] })),
+      pile: { used: volume, cap: goal.cap, at: [goal.half + 0.85, 0, 0] },
+    });
+  }
+  if (goal.mode === "rise") {
+    const rise = Math.max(0, student[1]);
+    const bending = goal.peak * Math.max(0, 1 - rise / goal.yf);
+    const thickness = Math.max(goal.dent, Math.sqrt(bending / goal.k));
+    const length = 2 * Math.hypot(goal.half, rise);
+    const volume = thickness * length;
+    const state = volume <= goal.cap
+      ? { ok: true, leftover: 0, force: [0, 0, 0] }
+      : sectionFail("pile", volume - goal.cap);
+    const crown = [0, rise, 0];
+    return withPicture(state, {
+      loadPoint: [0, rise + thickness * 0.5, 0],
+      slabs: [[-goal.half, 0, 0], [goal.half, 0, 0]].map((foot) => ({ from: foot, to: crown, thickness })),
+      blocks: [[-goal.half, 0, 0], [goal.half, 0, 0]].map((foot) => ({
+        size: [0.14, 0.12, 0.14],
+        at: [foot[0], -0.06, 0],
+      })),
+      pile: { used: volume, cap: goal.cap, at: [goal.half + 0.85, 0, 0] },
+    });
+  }
+  throw new Error(`Unknown section: ${goal.mode}`);
+}
+
 function judgeForm(goal, fixed, joint) {
   if (goal.hung) return judgeKink(goal, fixed, joint);
   const load = sum(fixed);
@@ -235,6 +365,10 @@ export function judge(goal, fixed, student) {
     return { ok, leftover, force, reason: ok ? "slide" : "short" };
   }
   if (goal.type === "form") return judgeForm(goal, fixed, student);
+  if (goal.type === "section") {
+    const state = sectionState(goal, student);
+    return { ok: state.ok, leftover: state.leftover, force: state.force, reason: state.reason };
+  }
   const force = net(fixed, applied(goal, fixed, student));
   const leftover = len(force);
   if (goal.type === "hold" || goal.type === "aim") {

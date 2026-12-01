@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { HOLD, constrain, dot, simulate, step } from "./balance.js";
+import { HOLD, constrain, dot, sectionState, simulate, step } from "./balance.js";
 
 const GREY = 0x9aa3ab;
 const CYAN = 0x22d3ee;
@@ -82,6 +82,27 @@ function tube(from, to, radius, color, basic) {
     new THREE.Vector3(delta[0] / length, delta[1] / length, delta[2] / length),
   );
   mesh.position.set((from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2);
+  return mesh;
+}
+
+function slab(from, to, thickness) {
+  const delta = [to[0] - from[0], to[1] - from[1], to[2] - from[2]];
+  const length = Math.hypot(delta[0], delta[1], delta[2]);
+  if (length < 1e-4 || thickness < 0.01) return null;
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(Math.max(thickness, 0.02), length, 0.16),
+    new THREE.MeshLambertMaterial({ color: MEMBER }),
+  );
+  const dir = new THREE.Vector3(delta[0] / length, delta[1] / length, delta[2] / length);
+  const side = new THREE.Vector3(-dir.y, dir.x, 0);
+  if (side.lengthSq() < 1e-8) side.set(1, 0, 0);
+  side.normalize();
+  if (side.y < 0) side.negate();
+  const face = new THREE.Vector3().crossVectors(side, dir).normalize();
+  mesh.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(side, dir, face));
+  const mid = new THREE.Vector3((from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2);
+  if (Math.abs(dir.y) < 0.35) mid.addScaledVector(side, thickness * 0.5);
+  mesh.position.copy(mid);
   return mesh;
 }
 
@@ -355,9 +376,43 @@ export function createStage(container) {
     }
     if (room.picture === "span") drawSpan(room);
     if (room.picture === "tied") drawTied(room);
+    if (room.picture === "rib") drawRib(room);
+  }
+
+  function drawRib(room) {
+    const state = sectionState(room.goal, student);
+    if (room.line) members.add(track(room.line));
+    for (const piece of state.slabs) {
+      const mesh = slab(piece.from, piece.to, piece.thickness);
+      if (mesh) members.add(mesh);
+    }
+    for (const block of state.blocks || []) {
+      members.add(solid(block.size[0], block.size[1], block.size[2], block.at, BLOCK));
+    }
+    if (state.guide) members.add(axisLine(state.guide[0], state.guide[1]));
+    if (state.pile) {
+      const scale = 2.8;
+      const capY = state.pile.cap * scale;
+      const usedY = Math.min(state.pile.used * scale, capY + 0.7);
+      const over = state.pile.used > state.pile.cap;
+      if (usedY > 0.02) {
+        members.add(solid(0.22, usedY, 0.16, [
+          state.pile.at[0],
+          usedY * 0.5,
+          0,
+        ], over ? SAND : MEMBER));
+      }
+      members.add(axisLine(
+        [state.pile.at[0] - 0.24, capY, 0],
+        [state.pile.at[0] + 0.24, capY, 0],
+      ));
+    }
   }
 
   function jointAt() {
+    if (currentRoom && currentRoom.picture === "rib") {
+      return sectionState(currentRoom.goal, student).loadPoint;
+    }
     if (currentRoom && currentRoom.control === "line") return student;
     return [0, 0, 0];
   }

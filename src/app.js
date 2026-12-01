@@ -195,13 +195,13 @@ function finishTry(result) {
 
 function keepsStill(result) {
   const type = room.goal.type;
-  return result.ok && (type === "hold" || type === "aim" || type === "form");
+  return result.ok && (type === "hold" || type === "aim" || type === "form" || type === "section");
 }
 
 function sandForce(result) {
   if (room.goal.type === "reach") return null;
   const type = room.goal.type;
-  if (result.ok && (type === "hold" || type === "aim" || type === "form")) return null;
+  if (result.ok && (type === "hold" || type === "aim" || type === "form" || type === "section")) return null;
   if (result.leftover <= HOLD) return null;
   return result.force;
 }

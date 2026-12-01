@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { HOLD, constrain, judge, net, scale } from "../src/balance.js";
+import { HOLD, constrain, judge, net, scale, sectionState } from "../src/balance.js";
 import { rooms } from "../src/rooms.js";
 
 function answer(room) {
@@ -18,9 +18,9 @@ const arrowStarts = {
   joint: [0.5, -0.2, 0.4],
 };
 
-test("twenty-four rooms, three chapters, each id once", () => {
-  assert.equal(rooms.length, 24);
-  assert.equal(new Set(rooms.map((room) => room.id)).size, 24);
+test("thirty-two rooms, four chapters, each id once", () => {
+  assert.equal(rooms.length, 32);
+  assert.equal(new Set(rooms.map((room) => room.id)).size, 32);
   assert.deepEqual(
     rooms.filter((room) => room.chapter === "arrows").map((room) => room.id),
     ["push", "still", "match", "slant", "two", "weight", "shove", "joint"],
@@ -32,6 +32,10 @@ test("twenty-four rooms, three chapters, each id once", () => {
   assert.deepEqual(
     rooms.filter((room) => room.chapter === "shape").map((room) => room.id),
     ["sag", "kink", "arch", "thrust", "bound", "crossing", "vault", "edge"],
+  );
+  assert.deepEqual(
+    rooms.filter((room) => room.chapter === "thickness").map((room) => room.id),
+    ["depth", "middle", "root", "plumb", "dent", "spare", "rib", "pile"],
   );
 });
 
@@ -174,4 +178,61 @@ test("a crossing, a vault, and its edge each have a rise that holds", () => {
   const edge = rooms.find((item) => item.id === "edge");
   assert.equal(judge(edge.goal, edge.fixed, [0, 0.5, 0]).ok, false);
   assert.equal(judge(edge.goal, edge.fixed, [0, 0.85, 0]).ok, true);
+});
+
+function roomBy(id) {
+  return rooms.find((item) => item.id === id);
+}
+
+function verdict(id, point) {
+  const room = roomBy(id);
+  return judge(room.goal, room.fixed, point);
+}
+
+test("depth holds once the rib is deep enough", () => {
+  const thin = verdict("depth", [0, 0.08, 0]);
+  assert.equal(thin.ok, false);
+  assert.equal(thin.reason, "thin");
+  const held = verdict("depth", [0, 0.24, 0]);
+  assert.equal(held.ok, true);
+  assert.equal(held.leftover, 0);
+  assert.deepEqual(held.force, [0, 0, 0]);
+});
+
+test("the thick patch holds in the middle and at the root", () => {
+  assert.equal(verdict("middle", [0.85, 0.22, 0]).reason, "place");
+  assert.equal(verdict("middle", [0, 0.22, 0]).ok, true);
+  assert.equal(verdict("root", [0.45, 0.22, 0]).ok, false);
+  assert.equal(verdict("root", [-0.8, 0.22, 0]).ok, true);
+});
+
+test("a pier holds on the line of the weight", () => {
+  assert.equal(verdict("plumb", [0.62, 1.15, 0]).reason, "place");
+  assert.equal(verdict("plumb", [0, 1.15, 0]).ok, true);
+});
+
+test("a little crown depth stops the dent, and spare depth overflows the pile", () => {
+  assert.equal(verdict("dent", [0, 0.66, 0]).reason, "thin");
+  assert.equal(verdict("dent", [0, 0.76, 0]).ok, true);
+  assert.equal(sectionState(roomBy("dent").goal, [0, 0.76, 0]).pile, null);
+  assert.equal(verdict("spare", [0, 0.66, 0]).reason, "thin");
+  assert.equal(verdict("spare", [0, 0.94, 0]).reason, "pile");
+  assert.equal(verdict("spare", [0, 0.78, 0]).ok, true);
+  const spare = sectionState(roomBy("spare").goal, [0, 0.78, 0]);
+  assert.ok(spare.pile.used <= spare.pile.cap);
+});
+
+test("a short rib covers the dent inside the pile", () => {
+  assert.equal(verdict("rib", [0.08, 0.78, 0]).reason, "place");
+  assert.equal(verdict("rib", [1.05, 0.78, 0]).reason, "pile");
+  assert.equal(verdict("rib", [0.35, 0.78, 0]).ok, true);
+});
+
+test("lifting the span lets the pile cover the dent", () => {
+  assert.equal(verdict("pile", [0, 0.05, 0]).reason, "pile");
+  assert.equal(verdict("pile", [0, 0.6, 0]).ok, true);
+  const flat = sectionState(roomBy("pile").goal, [0, 0.05, 0]);
+  const risen = sectionState(roomBy("pile").goal, [0, 0.6, 0]);
+  assert.ok(flat.pile.used > flat.pile.cap);
+  assert.ok(risen.pile.used <= risen.pile.cap);
 });
