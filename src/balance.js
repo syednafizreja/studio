@@ -381,11 +381,12 @@ export function countState(goal, student) {
   if (goal.mode === "posts") {
     const t = (student[0] - goal.from) / (goal.to - goal.from);
     const count = goal.low + t * (goal.high - goal.low);
-    const state = near(count, goal.mark, goal.grace) ? countPass() : countFail("count");
+    const shown = Math.min(goal.posts, Math.max(0, Math.round(count)));
+    const state = shown === goal.mark ? countPass() : countFail("count");
     const spacing = (goal.to - goal.from) / goal.posts;
     const solids = [];
     for (let i = 0; i < goal.posts; i++) {
-      const lit = i + 1 <= Math.round(count);
+      const lit = i + 1 <= shown;
       const h = lit ? 0.46 : 0.24;
       solids.push({
         size: [0.04, h, 0.08],
@@ -427,7 +428,7 @@ export function countState(goal, student) {
       at: [foot[0], -0.05, 0],
       paint: "block",
     }));
-    if (thickness > 0.02) {
+    if (!state.ok) {
       solids.push({
         size: [1.5, thickness, 0.24],
         at: [0, goal.crown + thickness / 2, 0],

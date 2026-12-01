@@ -312,6 +312,10 @@ test("the row counts pairs, and then the buildings that came in lighter", () => 
   const picture = countState(roomBy("rose").goal, [0.4, 0.55, 0]);
   const lit = picture.solids.filter((block) => block.paint === "member").length;
   assert.equal(lit, 32);
+  const edge = countState(roomBy("pair").goal, [-0.225, 0.55, 0]);
+  assert.equal(edge.ok, true);
+  assert.equal(edge.solids.filter((block) => block.paint === "member").length, 33);
+  assert.equal(verdict("pair", [-0.3, 0.55, 0]).reason, "count");
 });
 
 test("the far cut is the lower tick, and the quoted cut is the median", () => {
@@ -333,4 +337,8 @@ test("a flat line holds, and a topping does not", () => {
   assert.equal(verdict("bare", [0, 0.52, 0]).ok, true);
   assert.equal(verdict("bare", [0, 0.78, 0]).reason, "thick");
   assert.equal(countState(roomBy("bare").goal, [0, 0.52, 0]).solids.length, 2);
+  const sliver = countState(roomBy("bare").goal, [0, 0.55, 0]);
+  assert.equal(sliver.ok, true);
+  assert.equal(sliver.solids.length, 2);
+  assert.equal(countState(roomBy("bare").goal, [0, 0.78, 0]).solids.length, 3);
 });

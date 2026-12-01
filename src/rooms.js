@@ -676,7 +676,6 @@ export const rooms = [
       high: 36,
       posts: 36,
       mark: 33,
-      grace: 0.35,
     },
   },
   {
@@ -702,7 +701,6 @@ export const rooms = [
       high: 33,
       posts: 33,
       mark: 32,
-      grace: 0.35,
     },
   },
   {
