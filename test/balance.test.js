@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { HOLD, constrain, countState, judge, net, scale, sectionState } from "../src/balance.js";
 import { rooms } from "../src/rooms.js";
@@ -341,4 +342,15 @@ test("a flat line holds, and a topping does not", () => {
   assert.equal(sliver.ok, true);
   assert.equal(sliver.solids.length, 2);
   assert.equal(countState(roomBy("bare").goal, [0, 0.78, 0]).solids.length, 3);
+});
+
+test("the readme board quotes the count the rooms state", () => {
+  const board = readFileSync(new URL("../assets/readme_board.svg", import.meta.url), "utf8");
+  const whole = roomBy("whole");
+  const cut = roomBy("cut");
+  assert.equal(board.includes(`${roundedPercent(whole.goal.mark, 2)}%`), true);
+  assert.equal(board.includes(`${roundedPercent(cut.goal.mark, 1)}%`), true);
+  assert.equal(board.includes("32 of 33"), true);
+  assert.equal(board.includes("Not a life-cycle total."), true);
+  assert.equal(board.includes("\u2014"), false);
 });

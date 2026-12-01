@@ -1,26 +1,60 @@
+![The last room quotes a whole-building cut of 5.66 percent. The floor cut is 14.3 percent, and 32 of 33 buildings are lighter.](assets/readme_board.svg)
+
 # Studio
 
-Five chapters. Arrows, then members, then shape, then thickness, then a count.
+Five chapters in the browser. Hold a point, then a member, then a shape, then a thickness, then read a carbon count that is already on the record.
 
-Arrows is eight rooms. Hold a point by answering its pushes. At the end you can hold a joint with one arrow. Up is the upward arrow.
+[![test](https://github.com/syednafizreja/studio/actions/workflows/test.yml/badge.svg)](https://github.com/syednafizreja/studio/actions/workflows/test.yml)
 
-Members is eight rooms. A rope, a stick, the ground, a roller, and a pin.
+[Open Studio](https://syednafizreja.github.io/studio/) | [The count](#the-count) | [Check](#check) | [ShellBench](https://github.com/syednafizreja/ShellBench) | [Portfolio](https://syednafizreja.github.io/)
 
-Shape is eight rooms. A cable sags, the weight sits off centre, the curve turns over into an arch, and a grid does the same.
+## The question
 
-Thickness is eight rooms. A flat span takes depth, the depth sits where the bend is, a pier stands on the line of the weight, and a pile of material covers a dent.
+What has to be answered before a shape will stand, and what is left of a floor saving once the whole building is counted?
 
-Count is eight rooms. The pile becomes the ShellBench base case: a median floor cut of 14.3%, a median whole-building cut of 5.66%, in 32 of 33 buildings. The fractions are copied from `results/verdicts_summary.csv` in that study. A life-cycle total is not in these rooms.
+## Five chapters
 
-[Open Studio](https://syednafizreja.github.io/studio/)
+**Arrows.** Eight rooms. Hold a point by answering its pushes. At the end one arrow can hold a joint. Up is the upward arrow.
 
-Drag the cyan tip. Drag the empty space to look around. Try. A miss draws what is left, in sand, and keeps the lesson back. The next room stays shut until this one is done.
+**Members.** Eight rooms. A rope, a stick, the ground, a roller, and a pin.
+
+**Shape.** Eight rooms. A cable sags, the weight sits off centre, the curve turns over into an arch, and a grid does the same.
+
+**Thickness.** Eight rooms. A flat span takes depth, the depth sits where the bend is, a pier stands on the line of the weight, and a pile of material covers a dent.
+
+Drag the cyan tip. Drag empty space to look around. Try. A miss draws what is left, in sand, and keeps the lesson back. The next room stays shut until this one is done.
+
+## The count
+
+The last eight rooms quote the ShellBench base case. The marks live in `src/rooms.js` and are copied from `results/verdicts_summary.csv` in that study.
+
+The median shell floor sits 14.3% below the slab floor. The whole building falls by a median of 5.66%. In 32 of 33 buildings the shell floor lowers whole-building carbon. 5.7% is that median to one decimal place.
+
+A life-cycle total is not in these rooms. The count is A1-A3 material per square metre of floor, at screening level, on one code-checked slab per building. It is not a seismic-safety claim.
+
+## Check
+
+The pass and the picture share `src/balance.js`. Up is +y.
 
 ```bash
 node --test
+python scripts/make_readme_boards.py
+```
+
+`node --test` checks the rooms, the count marks, and that the board still quotes them. The tests run on every push.
+
+## Run it
+
+No build step. three.js and Geist are vendored in `vendor/`.
+
+```bash
 python -m http.server 8080
 ```
 
-Code is MIT. The lesson text in `src/rooms.js` is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Syed Nafiz Reja Hasib. three.js and Geist are vendored under their own licences in `vendor/`.
+Open the printed address. Any other static server works the same way.
 
-Syed Nafiz Reja Hasib, ORCID [0009-0002-7162-7890](https://orcid.org/0009-0002-7162-7890).
+## Citation
+
+See [`CITATION.cff`](CITATION.cff). Syed Nafiz Reja Hasib, ORCID [0009-0002-7162-7890](https://orcid.org/0009-0002-7162-7890).
+
+Code is MIT. The lesson text in `src/rooms.js` is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). three.js and Geist keep their own licences in `vendor/`.
