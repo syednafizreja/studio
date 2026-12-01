@@ -180,9 +180,12 @@ export function createStage(container) {
   key.position.set(3, 5, 2);
   scene.add(key);
 
-  scene.add(axisLine([-0.7, 0, 0], [0.7, 0, 0]));
-  scene.add(axisLine([0, -0.7, 0], [0, 0.7, 0]));
-  scene.add(axisLine([0, 0, -0.7], [0, 0, 0.7]));
+  const axes = [
+    axisLine([-0.7, 0, 0], [0.7, 0, 0]),
+    axisLine([0, -0.7, 0], [0, 0.7, 0]),
+    axisLine([0, 0, -0.7], [0, 0, 0.7]),
+  ];
+  for (const axis of axes) scene.add(axis);
 
   const point = new THREE.Mesh(
     new THREE.SphereGeometry(0.065, 24, 16),
@@ -567,6 +570,8 @@ export function createStage(container) {
     }
     leftoverArrow.visible = false;
     hideReactions();
+    const chart = room.picture === "count";
+    for (const axis of axes) axis.visible = !chart;
     place([0, 0, 0]);
     camera.position.set(room.view[0], room.view[1], room.view[2]);
     const look = room.look || [0, 0, 0];
