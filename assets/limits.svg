@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img">
+  <title>Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. Eleven paths have no open module.</title>
+  <desc>The quoted count remains 5.66 percent for the whole building and 14.3 percent for the floor, in 32 of 33 buildings. The count is A1-A3 material at screening level. It is not a seismic-safety claim.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0 H0 V24" fill="none" stroke="#121a26" stroke-width="1"/>
+    </pattern>
+    <clipPath id="board"><rect width="1200" height="460" rx="22"/></clipPath>
+  </defs>
+  <style>
+    .eye { fill: #66778a; font-family: "Segoe UI Mono", ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: 2.4px; }
+    .name { fill: #f4f1ea; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 28px; }
+    .sentence { fill: #93a0b0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; }
+    .result { fill: #f4f1ea; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 18px; }
+    .stat { fill: #f4f1ea; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 28px; }
+    .title { fill: #f4f1ea; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 22px; }
+    .note { fill: #93a0b0; font-family: "Segoe UI Mono", ui-monospace, Consolas, monospace; font-size: 12px; }
+    .sandnote { fill: #d2c0a0; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 16px; }
+    .label { fill: #66778a; font-family: "Segoe UI Mono", ui-monospace, Consolas, monospace; font-size: 11px; letter-spacing: 1.1px; }
+    .index { fill: #66778a; font-family: "Segoe UI Mono", ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: 1.6px; }
+    .tick { fill: none; stroke: #243246; stroke-width: 1; }
+    .steel { fill: none; stroke: #7f93a3; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+    .member { fill: none; stroke: #c5d0d8; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: square; }
+    .hot { fill: none; stroke: #9fd8dc; stroke-width: 1.7; stroke-linecap: round; }
+    .glint { fill: none; stroke: #d8f7f6; stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 16 150; animation: glide 5.4s linear infinite; }
+    .ridge { fill: none; stroke: #9fd8dc; stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 18 210; animation: glide 4.8s linear infinite; }
+    .bead { fill: #d8f7f6; }
+    .halo { fill: #9fd8dc; opacity: 0.28; }
+    .live { fill: #9fd8dc; animation: blink 2.8s ease-in-out infinite; }
+    .scan { fill: #d8f7f6; opacity: 0.20; }
+    .sandline { fill: none; stroke: #d2c0a0; stroke-width: 1.4; stroke-linecap: round; }
+    .sandmove { fill: none; stroke: #d2c0a0; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 10 90; animation: glide 7s linear infinite; }
+    @keyframes glide { to { stroke-dashoffset: -166; } }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glint, .ridge, .live, .scan, .sandmove { animation: none; }
+      .mover { display: none; }
+    }</style>
+  
+    <g clip-path="url(#board)">
+    <rect width="1200" height="460" fill="#07090f"/>
+    <rect width="1200" height="460" fill="url(#grid)"/>
+    <path class="tick" d="M28 28 H72 M28 28 V72 M1172 28 H1128 M1172 28 V72 M28 432 H72 M28 432 V388 M1172 432 H1128 M1172 432 V388"/>
+    <circle class="live" cx="36" cy="36" r="3.2"/>
+    <text class="eye" x="48" y="40">LIMITS</text>
+    <text class="eye" x="792" y="78">RUN</text>
+    <rect x="28" y="86" width="720" height="340" rx="18" fill="#0c121b" stroke="#243246"/>
+    <rect x="768" y="86" width="404" height="340" rx="18" fill="#0c121b" stroke="#243246"/>
+    <path class="sandline" d="M44 112 V400"/>
+    <path class="sandmove mover" d="M44 112 V400"/>
+    <text class="sandnote" x="56.0" y="118.0">A cleared room stays in this browser. It is not a grade.</text>
+      <text class="sandnote" x="56.0" y="160.0">Thickness is a teaching model, not a finite-element analysis.</text>
+      <text class="sandnote" x="56.0" y="202.0">The count reads stored marks. It does not calculate.</text>
+      <text class="sandnote" x="56.0" y="244.0">Not a life-cycle total. Not a seismic-safety claim.</text>
+      <text class="sandnote" x="56.0" y="286.0">Diagrid, ribs, and ShellForm are not lessons yet.</text>
+      <text class="sandnote" x="56.0" y="328.0">Eleven paths are named. No module of theirs is open.</text>
+    <text class="note" x="800.0" y="150.0">01  node --test</text><text class="label" x="800.0" y="174.0">rooms, homepage, boards</text>
+      <text class="note" x="800.0" y="228.0">02  make_readme_boards.py</text><text class="label" x="800.0" y="252.0">redraws these three boards</text>
+      <text class="note" x="800.0" y="306.0">03  python -m http.server</text><text class="label" x="800.0" y="330.0">Academy at the printed address</text>
+    <circle class="mover" r="3.2" cx="788" fill="#9fd8dc">
+      <animate attributeName="cy" dur="9s" repeatCount="indefinite"
+        values="146;146;224;224;302;302;146"
+        keyTimes="0;0.24;0.34;0.58;0.68;0.92;1"/>
+    </circle>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="459" rx="22" fill="none" stroke="#243246"/>
+</svg>

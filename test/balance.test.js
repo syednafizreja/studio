@@ -357,13 +357,29 @@ test("every room teaches the idea before the task", () => {
   assert.equal(roomBy("held").prompt.includes("upper tick"), true);
 });
 
-test("the readme board quotes the count the rooms state", () => {
-  const board = readFileSync(new URL("../assets/readme_board.svg", import.meta.url), "utf8");
+test("the readme boards quote the count the rooms state", () => {
+  const hero = readFileSync(new URL("../assets/hero.svg", import.meta.url), "utf8");
+  const pieces = readFileSync(new URL("../assets/pieces.svg", import.meta.url), "utf8");
+  const limits = readFileSync(new URL("../assets/limits.svg", import.meta.url), "utf8");
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
   const whole = roomBy("whole");
   const cut = roomBy("cut");
-  assert.equal(board.includes(`${roundedPercent(whole.goal.mark, 2)}%`), true);
-  assert.equal(board.includes(`${roundedPercent(cut.goal.mark, 1)}%`), true);
-  assert.equal(board.includes("32 of 33"), true);
-  assert.equal(board.includes("Not a life-cycle total."), true);
-  assert.equal(board.includes("\u2014"), false);
+  const building = `${roundedPercent(whole.goal.mark, 2)}%`;
+  const floor = `${roundedPercent(cut.goal.mark, 1)}%`;
+  for (const board of [hero, pieces]) {
+    assert.equal(board.includes(building), true);
+    assert.equal(board.includes(floor), true);
+    assert.equal(board.includes("32 of 33"), true);
+  }
+  assert.equal(hero.includes("Not a life-cycle total."), true);
+  assert.equal(limits.includes("Not a life-cycle total."), true);
+  for (const file of [hero, pieces, limits, readme]) {
+    assert.equal(file.includes("\u2014"), false);
+    assert.equal(file.includes("\u2013"), false);
+  }
+  assert.equal(readme.startsWith("# studio\n"), true);
+  assert.equal(readme.includes("assets/hero.svg"), true);
+  assert.equal(readme.includes("assets/pieces.svg"), true);
+  assert.equal(readme.includes("assets/limits.svg"), true);
+  assert.equal(readme.includes("readme_board.svg"), false);
 });

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img">
+  <title>Forty rooms. The whole-building median is 5.66 percent. The floor median is 14.3 percent, and 32 of 33 buildings are lighter.</title>
+  <desc>Five chapters: arrows, members, shape, thickness, and a count. 5.7 percent is the whole-building median to one decimal place. The count is the ShellBench base case. It is not a life-cycle total. Course 01, Engineering Mathematics and Computational Foundations, is open. Eleven paths are planned.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0 H0 V24" fill="none" stroke="#121a26" stroke-width="1"/>
+    </pattern>
+    <clipPath id="board"><rect width="1200" height="500" rx="22"/></clipPath>
+  </defs>
+  <style>
+    .eye { fill: #66778a; font-family: "Segoe UI Mono", ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: 2.4px; }
+    .name { fill: #f4f1ea; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 28px; }
+    .sentence { fill: #93a0b0; font-family: "Segoe UI", Helvetica, Arial, sans-serif; font-size: 15px; }
+    .result { fill: #f4f1ea; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 18px; }
+    .stat { fill: #f4f1ea; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 28px; }
+    .title { fill: #f4f1ea; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 22px; }
+    .note { fill: #93a0b0; font-family: "Segoe UI Mono", ui-monospace, Consolas, monospace; font-size: 12px; }
+    .sandnote { fill: #d2c0a0; font-family: Georgia, Palatino, "Times New Roman", serif; font-size: 16px; }
+    .label { fill: #66778a; font-family: "Segoe UI Mono", ui-monospace, Consolas, monospace; font-size: 11px; letter-spacing: 1.1px; }
+    .index { fill: #66778a; font-family: "Segoe UI Mono", ui-monospace, Consolas, monospace; font-size: 12px; letter-spacing: 1.6px; }
+    .tick { fill: none; stroke: #243246; stroke-width: 1; }
+    .steel { fill: none; stroke: #7f93a3; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+    .member { fill: none; stroke: #c5d0d8; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: square; }
+    .hot { fill: none; stroke: #9fd8dc; stroke-width: 1.7; stroke-linecap: round; }
+    .glint { fill: none; stroke: #d8f7f6; stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 16 150; animation: glide 5.4s linear infinite; }
+    .ridge { fill: none; stroke: #9fd8dc; stroke-width: 1.7; stroke-linecap: round; stroke-dasharray: 18 210; animation: glide 4.8s linear infinite; }
+    .bead { fill: #d8f7f6; }
+    .halo { fill: #9fd8dc; opacity: 0.28; }
+    .live { fill: #9fd8dc; animation: blink 2.8s ease-in-out infinite; }
+    .scan { fill: #d8f7f6; opacity: 0.20; }
+    .sandline { fill: none; stroke: #d2c0a0; stroke-width: 1.4; stroke-linecap: round; }
+    .sandmove { fill: none; stroke: #d2c0a0; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 10 90; animation: glide 7s linear infinite; }
+    @keyframes glide { to { stroke-dashoffset: -166; } }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glint, .ridge, .live, .scan, .sandmove { animation: none; }
+      .mover { display: none; }
+    }</style>
+  
+    <g clip-path="url(#board)">
+    <rect width="1200" height="500" fill="#07090f"/>
+    <rect width="1200" height="500" fill="url(#grid)"/>
+    <path class="tick" d="M28 28 H72 M28 28 V72 M1172 28 H1128 M1172 28 V72 M28 472 H72 M28 472 V428 M1172 472 H1128 M1172 472 V428"/>
+    <circle class="live" cx="48" cy="68" r="3.4"/>
+    <text class="eye" x="62" y="72">STUDIO</text>
+    <text class="name" x="48.0" y="118.0">Computational</text>
+      <text class="name" x="48.0" y="154.0">Engineering Academy</text>
+      <text class="sentence" x="48.0" y="206.0">Forty rooms, from one force</text>
+      <text class="sentence" x="48.0" y="228.0">to one published count.</text>
+      <text class="result" x="48.0" y="286.0">Whole building 5.66%.</text>
+      <text class="result" x="48.0" y="316.0">Floor median 14.3%.</text>
+      <text class="result" x="48.0" y="346.0">32 of 33 buildings lighter.</text>
+      <text class="sandnote" x="48.0" y="392.0">Not a life-cycle total.</text>
+      <text class="note" x="48.0" y="428.0">5.7% is that median to one decimal.</text>
+    <g>
+      <rect x="620" y="36" width="548" height="428" rx="16" fill="#0c121b"/>
+      <rect class="scan mover" x="620" y="52" width="548" height="1.4">
+        <animate attributeName="y" values="52;448;52" dur="9s" repeatCount="indefinite"/>
+      </rect>
+      <text class="eye" x="644" y="68">FIVE CHAPTERS</text>
+      <path class="steel" d="M680 292 H1128"/>
+      <path class="hot" d="M688 292 L724 214"/>
+      <polygon points="724,214 708,220 716,200" fill="#9fd8dc"/>
+      <circle cx="736" cy="292" r="11" class="hot"/>
+      <circle cx="736" cy="292" r="2.2" fill="#f4f1ea"/>
+      <rect x="778" y="214" width="7" height="7" fill="#c5d0d8"/>
+      <rect x="848" y="214" width="7" height="7" fill="#c5d0d8"/>
+      <path class="member" d="M782 220 Q816 286 852 220"/>
+      <path id="arch" class="member" d="M868 248 Q910 168 952 248"/>
+      <path class="ridge" d="M868 248 Q910 168 952 248"/>
+      <rect x="868" y="284" width="7" height="8" fill="#c5d0d8"/>
+      <rect x="945" y="284" width="7" height="8" fill="#c5d0d8"/>
+      <circle class="halo mover" r="7"><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#arch"/></animateMotion></circle>
+      <circle class="bead mover" r="3.1"><animateMotion dur="8s" repeatCount="indefinite"><mpath href="#arch"/></animateMotion></circle>
+      <rect x="980" y="196" width="78" height="10" class="steel"/>
+      <rect x="1008" y="206" width="16" height="40" class="hot"/>
+      <rect x="1076" y="188" width="18" height="104" class="steel"/>
+      <rect x="1104" y="250" width="18" height="42" class="hot"/>
+      <text class="label" x="706.0" y="368.0" text-anchor="middle">ARROWS</text>
+      <text class="label" x="816.0" y="368.0" text-anchor="middle">MEMBERS</text>
+      <text class="label" x="910.0" y="368.0" text-anchor="middle">SHAPE</text>
+      <text class="label" x="1016.0" y="368.0" text-anchor="middle">THICKNESS</text>
+      <text class="label" x="1104.0" y="368.0" text-anchor="middle">COUNT</text>
+    </g>
+  </g>
+  <rect x="620.5" y="36.5" width="547" height="427" rx="16" fill="none" stroke="#243246"/>
+  <rect x="0.5" y="0.5" width="1199" height="499" rx="22" fill="none" stroke="#243246"/>
+</svg>
