@@ -1,11 +1,11 @@
 <!doctype html>
-<!-- Lesson text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Computational Engineering Academy</title>
-  <meta name="description" content="Studio is the open lesson: from one force on a point to a careful reading of one published carbon result. A longer programme is planned and is not open.">
+  <meta name="description" content="Build the mathematical understanding, computational skills and research judgement needed to model, simulate, verify and defend engineering problems.">
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
@@ -25,119 +25,661 @@
   <link rel="stylesheet" href="src/style.css">
   <link rel="stylesheet" href="src/home.css">
 </head>
-<body class="home">
-  <a class="skip" href="#start">Skip to the first room</a>
+<body class="home" id="top">
+  <a class="skip" href="#start">Skip to Start learning</a>
   <header>
-    <a class="mark" href="./" aria-current="page">Computational Engineering Academy</a>
-    <nav aria-label="Site">
-      <a class="mark" href="studio.html#/push">Studio</a>
+    <a class="mark" href="#top">
+      <span class="mark-full">Computational Engineering Academy</span>
+      <span class="mark-short">Academy</span>
+    </a>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="go header-start js-start" href="studio.html#/push">Start learning</a>
+    <nav id="site-nav" aria-label="Academy">
+      <a class="nav-link" href="#top">Home</a>
+      <a class="nav-link" href="#paths">Learning paths</a>
+      <a class="nav-link" href="#laboratories">Laboratories</a>
+      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#research">Research</a>
+      <a class="nav-link" href="#about">About</a>
     </nav>
   </header>
   <main>
-    <div class="sheet">
-      <p class="kicker">The course that is open</p>
-      <h1>Computational Engineering Academy</h1>
-      <p class="lead">Learn to understand, build, verify and defend computational engineering models.</p>
-      <p class="stand">Studio is that course today. Forty rooms start from a single push and end by reading one published carbon result. A longer programme, through programming, mechanics, and a study a learner can defend, is planned. It is not open.</p>
-      <p class="stand">It is for a beginner who can read a sentence about a push, for an engineering student, and for a reader who wants this foundation before any later project.</p>
-      <a class="go" id="start" href="studio.html#/push">Start at the first room</a>
+    <section class="hero">
+      <div class="sheet hero-grid">
+        <div>
+          <p class="kicker">Computational Engineering Academy</p>
+          <h1>From first principles to research-grade engineering.</h1>
+          <p class="lead">Build the mathematical understanding, computational skills and research judgement needed to model, simulate, verify and defend engineering problems.</p>
+          <p class="stand">For a beginner, an undergraduate, a graduate, a research student, or a practising engineer. Studio is the laboratory that is open today. It begins with a force on a point and ends by reading one published carbon result. The rest of this path is planned. It is not open.</p>
+          <div class="actions">
+            <a class="go js-start" id="start" href="studio.html#/push">Start learning</a>
+            <a class="quiet" id="curriculum" href="#paths">Explore the curriculum</a>
+          </div>
+        </div>
+        <figure class="plate">
+          <svg viewBox="0 0 720 248" role="img" aria-labelledby="plate-title plate-desc">
+            <title id="plate-title">From a physical system to a mathematical model to a numerical result</title>
+            <desc id="plate-desc">Three panels. An arch with a grey load and a cyan thrust. A point held by two opposite forces. A line of nodes moved toward a sand limit. The drawing is a teaching figure, not a project result.</desc>
+            <line x1="240" y1="20" x2="240" y2="228" stroke="#222225" stroke-width="1"/>
+            <line x1="480" y1="20" x2="480" y2="228" stroke="#222225" stroke-width="1"/>
+            <path d="M48 176 Q120 56 192 176" fill="none" stroke="#9aa3ab" stroke-width="2"/>
+            <path d="M48 176 l-12 18 h24 z" fill="none" stroke="#9aa3ab" stroke-width="1.5"/>
+            <path d="M192 176 l-12 18 h24 z" fill="none" stroke="#9aa3ab" stroke-width="1.5"/>
+            <line x1="120" y1="28" x2="120" y2="78" stroke="#9aa3ab" stroke-width="2"/>
+            <path d="M112 68 l8 14 8-14" fill="none" stroke="#9aa3ab" stroke-width="2"/>
+            <line x1="214" y1="148" x2="156" y2="148" stroke="#22d3ee" stroke-width="2"/>
+            <path d="M168 140 l-14 8 14 8" fill="none" stroke="#22d3ee" stroke-width="2"/>
+            <circle cx="360" cy="108" r="5" fill="#ecebe8"/>
+            <line x1="292" y1="108" x2="340" y2="108" stroke="#9aa3ab" stroke-width="2"/>
+            <path d="M328 100 l14 8-14 8" fill="none" stroke="#9aa3ab" stroke-width="2"/>
+            <line x1="428" y1="108" x2="380" y2="108" stroke="#22d3ee" stroke-width="2"/>
+            <path d="M392 100 l-14 8 14 8" fill="none" stroke="#22d3ee" stroke-width="2"/>
+            <text x="360" y="172" text-anchor="middle" fill="#ecebe8" font-family="Geist, system-ui, sans-serif" font-size="18">Sum F = 0</text>
+            <line x1="512" y1="118" x2="704" y2="118" stroke="#6b6a66" stroke-width="1.5"/>
+            <path d="M512 118 Q608 212 704 118" fill="none" stroke="#ecebe8" stroke-width="2"/>
+            <circle cx="512" cy="118" r="3.5" fill="#ecebe8"/>
+            <circle cx="560" cy="153" r="3.5" fill="#ecebe8"/>
+            <circle cx="608" cy="165" r="3.5" fill="#22d3ee"/>
+            <circle cx="656" cy="153" r="3.5" fill="#ecebe8"/>
+            <circle cx="704" cy="118" r="3.5" fill="#ecebe8"/>
+            <line x1="536" y1="198" x2="680" y2="198" stroke="#c6b59a" stroke-width="1.5"/>
+            <path d="M536 192 v12 M680 192 v12" fill="none" stroke="#c6b59a" stroke-width="1.5"/>
+          </svg>
+          <figcaption>
+            <ol class="plate-key">
+              <li><span>01</span> Physical system</li>
+              <li><span>02</span> Mathematical model</li>
+              <li><span>03</span> Numerical result</li>
+            </ol>
+            <p>Grey is a load already there. Cyan is the force a learner sets. Sand is a limit on the picture. This is a teaching figure. It is not a result from a project.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-      <figure class="bench">
-        <svg viewBox="0 0 640 168" role="img" aria-labelledby="equilibrium">
-          <title id="equilibrium">A point held by two opposite forces</title>
-          <line x1="72" y1="84" x2="292" y2="84" stroke="#9aa3ab" stroke-width="2"/>
-          <path d="M278 76l22 8-22 8" fill="none" stroke="#9aa3ab" stroke-width="2"/>
-          <line x1="568" y1="84" x2="348" y2="84" stroke="#22d3ee" stroke-width="2"/>
-          <path d="M362 76l-22 8 22 8" fill="none" stroke="#22d3ee" stroke-width="2"/>
-          <circle cx="320" cy="84" r="5" fill="#ecebe8"/>
-        </svg>
-        <figcaption>Grey is a force already there. Cyan is the force you set. The point stays when they cancel.</figcaption>
-      </figure>
-
-      <section class="home-section" aria-labelledby="open-now">
-        <h2 id="open-now">What can be learned here now</h2>
-        <ol class="parts">
+    <section class="band" id="method" aria-labelledby="philosophy">
+      <div class="sheet">
+        <p class="kicker">The educational method</p>
+        <h2 id="philosophy">From the physics to the defence</h2>
+        <p class="measure promise">Understand the physics. Derive the mathematics. Implement the model. Use the engineering tools. Verify the results. Interpret the research. Defend the decisions.</p>
+        <ol class="cycle">
           <li>
-            <span class="part-name">Arrows</span>
-            <span class="place">Part 1. A force, and a point that stays when the forces cancel.</span>
+            <span class="step-no">01</span>
+            <div>
+              <h3>Physical understanding</h3>
+              <p>Name the body, the supports, and the load before a symbol. A later equation has to describe this system. A symbol with no body behind it cannot be checked.</p>
+            </div>
           </li>
           <li>
-            <span class="part-name">Members</span>
-            <span class="place">Part 2. What a rope, a stick, the ground, a roller, and a pin will carry.</span>
+            <span class="step-no">02</span>
+            <div>
+              <h3>Mathematical formulation</h3>
+              <p>Write the relation, the units, the assumptions, and one value worked by hand. A program that cannot be compared with that hand value has no first check.</p>
+            </div>
           </li>
           <li>
-            <span class="part-name">Shape</span>
-            <span class="place">Part 3. The shape that carries a load: a cable, an arch, then the start of a shell.</span>
+            <span class="step-no">03</span>
+            <div>
+              <h3>Computational implementation</h3>
+              <p>Make a small program compute the relation, and make a failure readable. The engineering tool is only as trustworthy as the code that calls it.</p>
+            </div>
           </li>
           <li>
-            <span class="part-name">Thickness</span>
-            <span class="place">Part 4. Where a span needs depth, and where the shape means it needs very little.</span>
+            <span class="step-no">04</span>
+            <div>
+              <h3>Engineering simulation</h3>
+              <p>Ask the same question of a member model, a mesh, or a time history. A picture on a screen is not yet evidence. The model that runs has to be the model that was written down.</p>
+            </div>
           </li>
           <li>
-            <span class="part-name">Count</span>
-            <span class="place">Part 5. How to read the ShellBench result. The diagrid study, the ribs study, and ShellForm are not lessons here yet.</span>
+            <span class="step-no">05</span>
+            <div>
+              <h3>Verification and validation</h3>
+              <p>Verification asks whether the equations were solved. Validation asks whether the model is the right one for the decision. Two plots that agree are not yet either of those.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-no">06</span>
+            <div>
+              <h3>Research and defence</h3>
+              <p>Interpret the number, state the limit, and answer a follow-up that changes one assumption. Without that defence the number is not a research claim.</p>
+            </div>
           </li>
         </ol>
-        <p class="stand">Eight rooms in each part. A later part stays shut until the rooms before it are cleared. Progress stays in this browser.</p>
-      </section>
+        <p class="stand">Studio is the first step, as a picture you can move. Steps two to six are the planned programme. They are not courses on this site.</p>
+      </div>
+    </section>
 
-      <section class="home-section" aria-labelledby="after">
-        <h2 id="after">When the forty rooms are finished</h2>
-        <p>A learner can hold a point, say what a member will carry, place a shape that carries a load, put depth where a span bends, and quote the ShellBench median with the boundary below. Clearing a room is a record in this browser. It is not a grade, and it is not a certificate.</p>
-      </section>
+    <section class="band" id="paths" aria-labelledby="pathways">
+      <div class="sheet" id="roadmap">
+        <p class="kicker">The full curriculum</p>
+        <h2 id="pathways">Learning paths</h2>
+        <p class="measure">The map runs from a first force to a research specialisation. Available now means a learner can begin that path today. In development would mean a lesson exists and is not yet open. No pathway is in development. Planned means the path is named and no module is open.</p>
+        <ol class="index">
+          <li>
+            <span class="idx">01</span>
+            <h3>Engineering and mathematical foundations</h3>
+            <p class="status" data-state="now">Available now</p>
+            <p>Equilibrium, a member, and the habit of naming a system before a program. Studio is this opening. A separate mathematics course is planned and is not open.</p>
+          </li>
+          <li>
+            <span class="idx">02</span>
+            <h3>Programming and scientific computing</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>Python as a working language, a test that can fail, and a table read without smoothing a missing value. It is not open.</p>
+          </li>
+          <li>
+            <span class="idx">03</span>
+            <h3>Computational geometry and parametric design</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>A point held to a line, then one parameter changed while the rest of the model stays still. It is not open.</p>
+          </li>
+          <li>
+            <span class="idx">04</span>
+            <h3>Structural mechanics and numerical methods</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>Studio already shows shape and depth as pictures. A beam, a frame, and a numerical method are not open as a course.</p>
+          </li>
+          <li>
+            <span class="idx">05</span>
+            <h3>Finite element methods</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>A bar and a beam checked by hand, then a mesh that can preserve a mistake. It is not open.</p>
+          </li>
+          <li>
+            <span class="idx">06</span>
+            <h3>Computational materials</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>What a stress-strain law claims about energy and dissipation. It is not open.</p>
+          </li>
+          <li>
+            <span class="idx">07</span>
+            <h3>Seismic engineering</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>When a modelling shortcut changes a drift, a force, or a design check. It is not open.</p>
+          </li>
+          <li>
+            <span class="idx">08</span>
+            <h3>Optimisation and uncertainty</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>What a cheap model may decide, and what the expensive model must still check. It is not open.</p>
+          </li>
+          <li>
+            <span class="idx">09</span>
+            <h3>Sustainable engineering and carbon assessment</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>Which quantity is saved, and on which boundary. Studio's last chapter already reads one stored count. That reading is not this course.</p>
+          </li>
+          <li>
+            <span class="idx">10</span>
+            <h3>Research software and reproducibility</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>A repository, a test on every push, and a record another person can re-run. This site is an example of that habit. It is not a course.</p>
+          </li>
+          <li>
+            <span class="idx">11</span>
+            <h3>Scientific research and publication</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>A question, evidence, and a manuscript another person can inspect. It is not open. Publication is not offered here.</p>
+          </li>
+          <li>
+            <span class="idx">12</span>
+            <h3>Advanced research specialisations</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>Earthquake engineering, shells, materials, carbon, optimisation, and pavements, after the common work. None of these specialisations is open.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-      <section class="home-section" aria-labelledby="shut">
-        <h2 id="shut">Not open</h2>
-        <ul class="plain">
-          <li>Programming</li>
-          <li>Mechanics beyond these pictures</li>
-          <li>Finite elements</li>
-          <li>The portfolio studies as lessons</li>
+    <section class="band" id="tools" aria-labelledby="tool-heading">
+      <div class="sheet">
+        <p class="kicker">Software and tools</p>
+        <h2 id="tool-heading">Where a tool sits in the work</h2>
+        <p class="measure">The families below are the tools of the wider programme and of the source studies. JavaScript and three.js are what Studio uses today. This repository also uses Git, GitHub, and GitHub Actions. That use is not a course.</p>
+        <ol class="tools">
+          <li>
+            <h3>Programming</h3>
+            <p>Write the relation so a test can fail it.</p>
+            <p class="names">Python, JavaScript, Jupyter, NumPy, SciPy, pandas, Matplotlib, pytest</p>
+          </li>
+          <li>
+            <h3>Simulation</h3>
+            <p>Ask a member model, a shell, or a time history the question the mathematics already asked.</p>
+            <p class="names">OpenSeesPy, CalculiX, Gmsh</p>
+          </li>
+          <li>
+            <h3>Design and geometry</h3>
+            <p>Hold a shape to a few parameters before a mesh exists.</p>
+            <p class="names">Rhino, Grasshopper, FreeCAD, Karamba3D</p>
+          </li>
+          <li>
+            <h3>Visualisation</h3>
+            <p>See the model and the result without treating the picture as the check.</p>
+            <p class="names">Three.js, ParaView, PyVista</p>
+          </li>
+          <li>
+            <h3>Optimisation and machine learning</h3>
+            <p>Let a cheap model propose. Keep the expensive model as the check.</p>
+            <p class="names">scikit-learn, PyTorch, Gaussian processes, NSGA-II, CMA-ES</p>
+          </li>
+          <li>
+            <h3>Research and reproducibility</h3>
+            <p>Leave a record that another person can re-run, cite, and argue with.</p>
+            <p class="names">Git, GitHub, GitHub Actions, LaTeX, Zenodo</p>
+          </li>
+        </ol>
+        <p class="sand measure">A name in this list is not a course, and it is not a claim that a learner has mastered the tool.</p>
+      </div>
+    </section>
+
+    <section class="band" id="laboratories" aria-labelledby="labs">
+      <div class="sheet">
+        <p class="kicker">The laboratory that is open</p>
+        <h2 id="labs">Interactive laboratories</h2>
+        <h3 class="stand" id="open-now">Studio</h3>
+        <p class="measure">Studio is the foundation laboratory. Five chapters, eight rooms in each, forty rooms. Drag the cyan handle, then press Try. The picture and the tests share one check. A later room stays shut until the rooms before it are cleared. Progress stays in this browser under the existing saved record. It is not a grade.</p>
+        <ol class="index chapters-now">
+          <li>
+            <span class="idx">01</span>
+            <h3><a href="studio.html#/push">Arrows</a></h3>
+            <p class="status" data-state="now">Available now</p>
+            <p>A force, and a point that stays when the forces cancel.</p>
+          </li>
+          <li>
+            <span class="idx">02</span>
+            <h3><a href="studio.html#/rope">Members</a></h3>
+            <p class="status" data-state="now">Available now</p>
+            <p>What a rope, a stick, the ground, a roller, and a pin will carry.</p>
+          </li>
+          <li>
+            <span class="idx">03</span>
+            <h3><a href="studio.html#/sag">Shape</a></h3>
+            <p class="status" data-state="now">Available now</p>
+            <p>The shape that carries a load: a cable, an arch, then the start of a shell.</p>
+          </li>
+          <li>
+            <span class="idx">04</span>
+            <h3><a href="studio.html#/depth">Thickness</a></h3>
+            <p class="status" data-state="now">Available now</p>
+            <p>Where a span needs depth, and where the shape means it needs very little.</p>
+          </li>
+          <li>
+            <span class="idx">05</span>
+            <h3><a href="studio.html#/cut">Count</a></h3>
+            <p class="status" data-state="now">Available now</p>
+            <p>How to read the ShellBench result. The diagrid study, the ribs study, and ShellForm are not lessons here yet.</p>
+          </li>
+        </ol>
+        <figure class="bench">
+          <svg viewBox="0 0 640 168" role="img" aria-labelledby="equilibrium">
+            <title id="equilibrium">A point held by two opposite forces</title>
+            <line x1="72" y1="84" x2="292" y2="84" stroke="#9aa3ab" stroke-width="2"/>
+            <path d="M278 76l22 8-22 8" fill="none" stroke="#9aa3ab" stroke-width="2"/>
+            <line x1="568" y1="84" x2="348" y2="84" stroke="#22d3ee" stroke-width="2"/>
+            <path d="M362 76l-22 8 22 8" fill="none" stroke="#22d3ee" stroke-width="2"/>
+            <circle cx="320" cy="84" r="5" fill="#ecebe8"/>
+          </svg>
+          <figcaption>Grey is a force already there. Cyan is the force you set. The point stays when they cancel. This is the control in the first rooms.</figcaption>
+        </figure>
+        <div class="actions">
+          <a class="go" id="launch" href="studio.html#/push">Open Studio</a>
+        </div>
+        <h3 class="stand" id="after">Planned laboratories</h3>
+        <p class="measure" id="shut">These subjects are named so the path is visible. No room is open for any of them. It is not open.</p>
+        <ul class="index planned-labs">
+          <li>
+            <h3>Beam and frame mechanics</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>Equilibrium of a member with bend, then a small frame.</p>
+          </li>
+          <li>
+            <h3>Computational geometry</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>A constraint, then one parameter.</p>
+          </li>
+          <li>
+            <h3>Mesh generation</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>A mesh that can preserve a mistake.</p>
+          </li>
+          <li>
+            <h3>Finite element analysis</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>A bar and a beam checked by hand before a solver is trusted.</p>
+          </li>
+          <li>
+            <h3>Shell stability and buckling</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>When a thin shape carries load, and when it does not.</p>
+          </li>
+          <li>
+            <h3>Seismic response</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>What a modelling shortcut does to a drift or a force.</p>
+          </li>
+          <li>
+            <h3>Constitutive behaviour</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>What a material law claims about energy and dissipation.</p>
+          </li>
+          <li>
+            <h3>Optimisation</h3>
+            <p class="status" data-state="planned">Planned</p>
+            <p>A search that still has to be checked by the expensive model.</p>
+          </li>
         </ul>
-        <p class="stand">These items are not links. No solver is a course on this site.</p>
-      </section>
+      </div>
+    </section>
 
-      <section class="home-section prose" aria-labelledby="count-note">
-        <h2 id="count-note">The count</h2>
-        <p>The last chapter reads the <a href="https://github.com/syednafizreja/ShellBench">ShellBench</a> base case. The rooms read a stored result. They do not calculate one. In 32 of 33 buildings the shell floor lowers whole-building carbon, by a median of 5.7%. That 5.7% is the 5.66% median written to one decimal place. The floor alone is 14.3%.</p>
-        <p class="sand">This is an A1-A3 material count at screening level, on one code-checked slab per building. It is not a life-cycle total, and it is not a seismic-safety claim.</p>
-      </section>
+    <section class="band" id="projects" aria-labelledby="studies">
+      <div class="sheet">
+        <p class="kicker">Studies, not courses</p>
+        <h2 id="studies">Research projects</h2>
+        <p class="measure">Each entry is a source study a learner will one day need to read. The page states the question, the methods, and the tools. It does not restate a result the lesson does not already quote. A drafted Academy dossier is teaching notes. It is not a page on this site. An interactive module beyond Studio is planned.</p>
 
-      <section class="home-section prose" aria-labelledby="licence">
-        <h2 id="licence">Licence and citation</h2>
-        <p>Code is <a href="LICENSE">MIT</a>. The lesson text is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cite <a href="CITATION.cff">CITATION.cff</a>, version 0.5.0, Syed Nafiz Reja Hasib. The repository is <a href="https://github.com/syednafizreja/studio">syednafizreja/studio</a>. three.js and Geist keep their own licences in <a href="vendor/three/LICENSE">vendor/three</a> and <a href="vendor/fonts/LICENSE-OFL.txt">vendor/fonts</a>.</p>
-      </section>
-    </div>
+        <article class="study">
+          <div>
+            <h3>Diaphragm nonlinear seismic verification</h3>
+          </div>
+          <dl>
+            <dt>Engineering question</dt>
+            <dd>When a floor acts as a diaphragm, what does a frame model miss, and what does a nonlinear time history still have to show?</dd>
+            <dt>Main methods</dt>
+            <dd>Continuum diaphragm models set against frame idealisations, then nonlinear time history. The public repository also records diaphragm stiffness, whole-building carbon, and a search.</dd>
+            <dt>Tools involved</dt>
+            <dd>OpenSeesPy and CalculiX, in that repository. They are not taught here.</dd>
+            <dt>Learning outcome</dt>
+            <dd>Name what a rigid-floor assumption removes, and separate a converged analysis from a validated design.</dd>
+            <dt>Educational status</dt>
+            <dd>Source research is public at <a href="https://github.com/syednafizreja/diaphragm-rom-seismic">diaphragm-rom-seismic</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: planned. It is not open.</dd>
+          </dl>
+        </article>
+
+        <article class="study">
+          <div>
+            <h3>ShellBench whole-building embodied carbon</h3>
+          </div>
+          <dl>
+            <dt>Engineering question</dt>
+            <dd>Against a slab, how much can a thin-shell floor change whole-building material carbon, and on which boundary?</dd>
+            <dt>Main methods</dt>
+            <dd>Generated frames, shell floors, and preregistered verdicts. The Count chapter reads a stored result. It does not calculate one. In 32 of 33 buildings the shell floor lowers whole-building carbon, by a median of 5.7%. That 5.7% is the 5.66% median written to one decimal place. The floor alone is 14.3%.</dd>
+            <dt>Tools involved</dt>
+            <dd>Python and CalculiX in the source study. Studio only displays the stored marks.</dd>
+            <dt>Learning outcome</dt>
+            <dd>Quote the median with the boundary, and refuse a life-cycle or seismic-safety claim the count does not make.</dd>
+            <dt>Educational status</dt>
+            <dd>Source research is public at <a href="https://github.com/syednafizreja/ShellBench">ShellBench</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: the Count chapter reads this stored result and is open. A course that computes carbon is planned. It is not open.</dd>
+          </dl>
+        </article>
+        <p class="sand measure" id="count-note">The ShellBench count is an A1-A3 material count at screening level, on one code-checked slab per building. It is not a life-cycle total, and it is not a seismic-safety claim.</p>
+
+        <article class="study">
+          <div>
+            <h3>ShellForm form-finding and shell stability</h3>
+          </div>
+          <dl>
+            <dt>Engineering question</dt>
+            <dd>What does a seismic-aware shell shape cost in material, and when is form-finding not yet a stability result?</dd>
+            <dt>Main methods</dt>
+            <dd>Force-density form-finding, member sizing, and an A1-A3 comparison. ShellLab checks the force-density step in the browser. This page does not restate the study's factors.</dd>
+            <dt>Tools involved</dt>
+            <dd>Python and CalculiX in ShellForm. ShellLab is the browser check. Studio does not teach either repository.</dd>
+            <dt>Learning outcome</dt>
+            <dd>Separate equilibrium of a network from a sized shell, and from a claim about stability.</dd>
+            <dt>Educational status</dt>
+            <dd>Source research is public at <a href="https://github.com/syednafizreja/ShellForm">ShellForm</a> and <a href="https://github.com/syednafizreja/ShellLab">ShellLab</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: planned. It is not open.</dd>
+          </dl>
+        </article>
+
+        <article class="study">
+          <div>
+            <h3>Ribs versus optimised thickness</h3>
+          </div>
+          <dl>
+            <dt>Engineering question</dt>
+            <dd>At equal volume, do stress-line ribs recover what an optimised thickness provides?</dd>
+            <dt>Main methods</dt>
+            <dd>Form-finding, a thickness layout, linear buckling, and a geometric nonlinear check. The factors stay in the repository. This page does not restate them.</dd>
+            <dt>Tools involved</dt>
+            <dd>CalculiX, Gmsh, and CMA-ES in that study. They are not a course here.</dd>
+            <dt>Learning outcome</dt>
+            <dd>Equal material is not equal resistance, and a linear factor is not the nonlinear check.</dd>
+            <dt>Educational status</dt>
+            <dd>Source research is public at <a href="https://github.com/syednafizreja/stress-line-ribs-shell-buckling">stress-line-ribs-shell-buckling</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: planned. It is not open.</dd>
+          </dl>
+        </article>
+
+        <article class="study">
+          <div>
+            <h3>Diagrid seismic optimisation</h3>
+          </div>
+          <dl>
+            <dt>Engineering question</dt>
+            <dd>How should a diagrid canopy be chosen when drift and carbon are both in the decision?</dd>
+            <dt>Main methods</dt>
+            <dd>Nonlinear analysis, a Gaussian-process surrogate, and an NSGA-II search. The fuse elements in the structural model are not the one-dimensional NiTi return map.</dd>
+            <dt>Tools involved</dt>
+            <dd>OpenSeesPy and PyTorch, in the public repository. They are not taught here.</dd>
+            <dt>Learning outcome</dt>
+            <dd>A surrogate may propose a design. The nonlinear model still has to check it. A constitutive law and a fuse element are different objects.</dd>
+            <dt>Educational status</dt>
+            <dd>Source research is public at <a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: planned. It is not open.</dd>
+          </dl>
+        </article>
+
+        <article class="study">
+          <div>
+            <h3>NiTi constitutive modelling</h3>
+          </div>
+          <dl>
+            <dt>Engineering question</dt>
+            <dd>What does a one-dimensional isothermal return map claim, and how would one identify it?</dd>
+            <dt>Main methods</dt>
+            <dd>A return map and an identification of that law. The diagrid frame does not integrate this map. There is no separate public repository for the return map.</dd>
+            <dt>Tools involved</dt>
+            <dd>Python, in the diagrid repository. The identification is part of that source. It is not a course here.</dd>
+            <dt>Learning outcome</dt>
+            <dd>A fitted curve is not yet a material law, and this law is not the structural fuse.</dd>
+            <dt>Educational status</dt>
+            <dd>Source research sits in <a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: planned. It is not open.</dd>
+          </dl>
+        </article>
+
+        <article class="study">
+          <div>
+            <h3>Pavement mechanics and carbon assessment</h3>
+          </div>
+          <dl>
+            <dt>Engineering question</dt>
+            <dd>How does a predicted life become an annualised carbon comparison for one lane?</dd>
+            <dt>Main methods</dt>
+            <dd>An axisymmetric pavement model and an A1-A3 account annualised by that life. This page reports no field measurement, and it does not restate the repository's figures.</dd>
+            <dt>Tools involved</dt>
+            <dd>The pavement repository and its carbon account. The finite-element model is part of that source. It is not taught here.</dd>
+            <dt>Learning outcome</dt>
+            <dd>Service life and annual carbon answer different questions, and a model is not a pavement that was built.</dd>
+            <dt>Educational status</dt>
+            <dd>Source research is public at <a href="https://github.com/syednafizreja/nano-wma-pavement-carbon">nano-wma-pavement-carbon</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: planned. It is not open.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="band" id="research" aria-labelledby="publication">
+      <div class="sheet">
+        <p class="kicker">From project to publication</p>
+        <h2 id="publication">The research sequence</h2>
+        <p class="measure">A study becomes a paper only by walking this sequence with evidence. The software in the tool list can sit inside several of these steps. It does not replace them.</p>
+        <ol class="sequence">
+          <li>Research question</li>
+          <li>Literature review</li>
+          <li>Hypothesis</li>
+          <li>Mathematical formulation</li>
+          <li>Model construction</li>
+          <li>Verification</li>
+          <li>Validation</li>
+          <li>Parametric investigation</li>
+          <li>Interpretation</li>
+          <li>Manuscript</li>
+          <li>Peer review</li>
+          <li>Defence</li>
+        </ol>
+        <p class="sand measure">Publication requires novelty, evidence, and methodological rigour. Advanced software does not supply those. The Academy does not offer admission to a degree, and it does not offer publication.</p>
+
+        <h2 id="defence">Interview and viva preparation</h2>
+        <p class="measure">An oral defence is a check that the person can change one assumption and still say what the model means. Completing a tutorial is not a proficiency. Clearing a room is a record in this browser. It is not research-grade practice, it is not a grade, and it is not a certificate.</p>
+        <div class="viva-grid">
+          <div>
+            <h3>Questions the work has to answer</h3>
+            <ol class="questions">
+              <li>Why did you select this method?</li>
+              <li>What assumptions does your model make?</li>
+              <li>How did you verify the numerical result?</li>
+              <li>What could make the result wrong?</li>
+              <li>What alternatives did you consider?</li>
+              <li>How would you improve or extend the research?</li>
+            </ol>
+          </div>
+          <div>
+            <h3>From a first question to a research question</h3>
+            <ol class="levels">
+              <li>
+                <h3>Beginner</h3>
+                <p>Name the object, and say what the picture shows.</p>
+              </li>
+              <li>
+                <h3>Undergraduate</h3>
+                <p>State the assumption, and produce the hand check.</p>
+              </li>
+              <li>
+                <h3>Graduate</h3>
+                <p>Name an alternative that was set aside, and the decision it would change.</p>
+              </li>
+              <li>
+                <h3>Research</h3>
+                <p>Answer the six questions above, including what could make the result wrong, and what the next study would have to add.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <p class="stand">The first rooms train the beginner question. They do not train the research question. That progression is planned. It is not open.</p>
+      </div>
+    </section>
+
+    <section class="band" id="about" aria-labelledby="about-heading">
+      <div class="sheet">
+        <p class="kicker">About</p>
+        <h2 id="about-heading">Open source and contribution</h2>
+        <p class="measure prose" id="licence">A comprehensive open-source education programme teaching computational design, mechanics and sustainable engineering from fundamental concepts to advanced research.</p>
+        <p class="measure prose">Code is <a href="LICENSE">MIT</a>. The lesson text, and the educational prose on this page, are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cite <a href="CITATION.cff">CITATION.cff</a>, version 0.5.0. The citation names the laboratory software, Studio. The repository is <a href="https://github.com/syednafizreja/studio">syednafizreja/studio</a>. three.js and Geist keep their own licences in <a href="vendor/three/LICENSE">vendor/three</a> and <a href="vendor/fonts/LICENSE-OFL.txt">vendor/fonts</a>.</p>
+        <p class="stand">A correction is an issue or a pull request that names the file and the sentence. A new laboratory needs a picture and a check the tests can share. Suggest either on <a href="https://github.com/syednafizreja/studio">GitHub</a>. Research repositories stay in their own licences. Teaching a study does not copy its history into Studio.</p>
+      </div>
+    </section>
   </main>
+  <footer class="site-footer">
+    <div class="sheet footer-grid">
+      <div>
+        <p class="footer-name">Computational Engineering Academy</p>
+        <p>Syed Nafiz Reja Hasib. Cite <a href="CITATION.cff">CITATION.cff</a>, Studio version 0.5.0.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#paths">Learning paths</a>
+        <a href="#laboratories">Laboratories</a>
+        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#defence">Oral defence</a>
+        <a href="#about">About</a>
+        <a href="studio.html#/push">Studio</a>
+      </nav>
+      <div class="footer-links">
+        <a href="https://github.com/syednafizreja/studio">GitHub</a>
+        <a href="LICENSE">MIT</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        <a href="https://orcid.org/0009-0002-7162-7890">ORCID</a>
+        <a href="https://syednafizreja.github.io/">Portfolio</a>
+      </div>
+    </div>
+  </footer>
   <script>
     (function () {
       var order = window.studioRoomOrder;
-      var link = document.getElementById("start");
-      if (!order || !link) return;
-      var cleared = [];
-      try {
-        var saved = JSON.parse(localStorage.getItem("studio-arrows-cleared") || "[]");
-        if (!Array.isArray(saved)) return;
-        cleared = saved;
-      } catch (e) {
-        return;
-      }
-      function openAt(index) {
-        return index === 0 || cleared.indexOf(order[index - 1]) !== -1;
-      }
-      var next = 0;
-      var unfinished = false;
-      for (var i = 0; i < order.length; i++) {
-        if (!openAt(i)) break;
-        next = i;
-        if (cleared.indexOf(order[i]) === -1) {
-          unfinished = true;
-          break;
+      var starts = document.querySelectorAll(".js-start");
+      if (order && starts.length) {
+        var cleared = [];
+        try {
+          var saved = JSON.parse(localStorage.getItem("studio-arrows-cleared") || "[]");
+          if (Array.isArray(saved)) cleared = saved;
+        } catch (e) {
+          cleared = [];
+        }
+        function openAt(index) {
+          return index === 0 || cleared.indexOf(order[index - 1]) !== -1;
+        }
+        var next = 0;
+        var unfinished = false;
+        for (var i = 0; i < order.length; i++) {
+          if (!openAt(i)) break;
+          next = i;
+          if (cleared.indexOf(order[i]) === -1) {
+            unfinished = true;
+            break;
+          }
+        }
+        if (!(next === 0 && cleared.indexOf(order[0]) === -1)) {
+          var label = unfinished ? "Continue in Studio" : "Return to the last room";
+          var href = "studio.html#/" + order[next];
+          starts.forEach(function (link) {
+            link.textContent = label;
+            link.setAttribute("href", href);
+          });
         }
       }
-      if (next === 0 && cleared.indexOf(order[0]) === -1) return;
-      link.textContent = unfinished ? "Continue in Studio" : "Return to the last room";
-      link.setAttribute("href", "studio.html#/" + order[next]);
+
+      var menu = document.getElementById("menu");
+      var nav = document.getElementById("site-nav");
+      function closeMenu() {
+        if (!menu || !nav) return;
+        nav.classList.remove("is-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.textContent = "Menu";
+      }
+      if (menu && nav) {
+        menu.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          menu.setAttribute("aria-expanded", open ? "true" : "false");
+          menu.textContent = open ? "Close" : "Menu";
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target.closest("a")) closeMenu();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeMenu();
+        });
+      }
+
+      var navLinks = document.querySelectorAll("#site-nav a[href^='#']");
+      var marks = [];
+      navLinks.forEach(function (item) {
+        var section = document.getElementById(item.getAttribute("href").slice(1));
+        if (section) marks.push({ link: item, section: section });
+      });
+      function markNav() {
+        if (!marks.length) return;
+        var current = marks[0];
+        marks.forEach(function (item) {
+          if (item.section.getBoundingClientRect().top <= 96) current = item;
+        });
+        var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atEnd) current = marks[marks.length - 1];
+        marks.forEach(function (item) {
+          if (item === current) item.link.setAttribute("aria-current", "location");
+          else item.link.removeAttribute("aria-current");
+        });
+      }
+      markNav();
+      window.addEventListener("scroll", markNav, { passive: true });
     })();
   </script>
 </body>

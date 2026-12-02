@@ -1,12 +1,14 @@
 ![The last room quotes a whole-building cut of 5.66 percent. The floor cut is 14.3 percent, and 32 of 33 buildings are lighter.](assets/readme_board.svg)
 
-# Studio
+# Computational Engineering Academy
 
-A lesson for someone starting from nothing. One force on a point, then what a member will carry, then the shape that carries a load, then where a span needs depth, then how to read one published result.
+An open-source programme in computational design, mechanics, and sustainable engineering. The work runs from a first force to the judgement a research defence asks for.
+
+Studio is the laboratory that is open. It is a lesson for someone starting from nothing. One force on a point, then what a member will carry, then the shape that carries a load, then where a span needs depth, then how to read one published result.
 
 The figure above is only the last chapter. The school starts at the first room.
 
-The public site opens on the Academy. Studio, this lesson, is at `studio.html`. A room address on the root, such as `#/push`, opens the same lesson.
+[The Academy homepage](https://syednafizreja.github.io/studio/) is the front door: the method, the twelve paths, the tool families, Studio, and the source studies. Only Studio is open. The other paths are planned. The lesson is at `studio.html`. A room address on the root, such as `#/push`, opens the same lesson.
 
 These rooms are the foundation, plus a reading of the ShellBench count. They do not yet teach the diagrid study, the ribs study, or ShellForm.
 
