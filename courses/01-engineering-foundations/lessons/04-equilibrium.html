@@ -1,0 +1,206 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. Vector addition and engineering equilibrium</title>
+  <meta name="description" content="Resultants, free-body diagrams, and the two-cable joint solved from sum Fx = 0 and sum Fy = 0.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 01</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-entering.html" data-id="00">00</a></li>
+        <li><a href="01-quantities.html" data-id="01">01</a></li>
+        <li><a href="02-coordinates.html" data-id="02">02</a></li>
+        <li><a href="03-components.html" data-id="03">03</a></li>
+        <li><a href="04-equilibrium.html" data-id="04">04</a></li>
+        <li><a href="05-python.html" data-id="05">05</a></li>
+        <li><a href="06-first-program.html" data-id="06">06</a></li>
+        <li><a href="07-verification.html" data-id="07">07</a></li>
+        <li><a href="08-mini-project.html" data-id="08">08</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>Vector addition and engineering equilibrium</h1>
+      <p class="stand">The cables pull. The joint stays. Equilibrium is the sum, not the absence of force.</p>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Add vectors by components and name the resultant.</li>
+        <li>Draw a free-body diagram of a particle and mark only the forces on that particle.</li>
+        <li>Write ΣFx = 0 and ΣFy = 0 from Newton's second law when the acceleration is zero.</li>
+        <li>Solve the two-cable joint, including the translation from the spoken angles into θ.</li>
+        <li>Check the solution by putting the tensions back into the sums.</li>
+      </ul>
+
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 01 to 03. You need kilonewtons, the axes, Fx = F cos θ, Fy = F sin θ, and the fact that θ is from +x, anticlockwise. The symbol Σ, capital sigma, means "sum of".</p>
+
+      <h2 id="intuitive">Intuitive understanding</h2>
+      <p>Two people pull a ring in different directions, and a weight hangs from the ring. The ring does not scoot across the room. It is not that nothing is pulling. It is that the pulls cancel. If one person lets go, the ring moves. The forces were real the whole time.</p>
+      <p>A cable works in one way only. It can pull along its own line. It cannot push. A stick might push. A cable goes slack instead. When the algebra later returns a negative tension, it is saying "this member would have to push". A cable cannot do that job, so the picture is not a possible cable joint, even if the arithmetic is neat.</p>
+
+      <h2 id="engineering">Engineering understanding</h2>
+      <p>Vector addition in components: the x component of the resultant is the sum of the x components, and the same for y and z. The resultant is the single vector that replaces the set, on a particle. Its magnitude comes from lesson 02. You do not add the magnitudes of angled forces.</p>
+      <p>A free-body diagram isolates one body and draws every force acting on it, with direction. Forces the body exerts on something else are not drawn on this diagram. They belong on the other body's diagram. For our joint the body is a particle: no size, so no moment, no rotation to consider. The forces on it are the two cable pulls and the load.</p>
+      <p>Newton's first law: a particle with no net force does not accelerate. It stays at rest if it was at rest. Newton's second law: the sum of forces equals mass times acceleration, ΣF = ma. If the joint is not accelerating, a = 0, so ΣF = 0. Written on our axes, for a planar joint,</p>
+      <p>ΣFx = 0</p>
+      <p>ΣFy = 0</p>
+      <p>Newton's third law is why the cable and the joint can both be discussed. The cable pulls the joint along the cable, toward the support. The joint pulls the cable the other way. We draw the force on the joint.</p>
+      <p>A support reaction is the force a support applies to the body. A cable support can apply tension along the cable only. It is not a pin, which could hold a force in any direction in the plane. Studio's Members rooms show ropes and pins as pictures. This lesson calculates one cable case. It does not calculate a pin reaction in general.</p>
+
+      <h2 id="mathematics">Mathematical formulation</h2>
+      <p>The problem. A joint carries a downward load of 10 kN. Cable A rises 30 degrees above the negative horizontal direction. Cable B rises 45 degrees above the positive horizontal direction. Find the cable tensions.</p>
+      <figure>
+        <img src="../assets/joint.svg" width="720" height="460" alt="Free-body diagram. Cable A goes up and to the left, 30 degrees above the negative x-axis, also marked 150 degrees from positive x. Cable B goes up and to the right at 45 degrees. A 10 kN load points down from the joint.">
+        <figcaption>Forces on the joint. Each cable arrow points away from the joint, along the cable, because tension pulls the joint toward the support. The load points down. The figure is the problem, not a measured structure.</figcaption>
+      </figure>
+      <p>Assumptions, stated before the algebra.</p>
+      <ul>
+        <li>The joint is a particle. No moment equilibrium is written.</li>
+        <li>The problem is planar. Fz = 0 for every force.</li>
+        <li>The cables carry tension only, and their own weight is ignored.</li>
+        <li>The load is vertical and constant. The supports do not move. This is static equilibrium.</li>
+        <li>Positive x is to the right. Positive y is up. θ is from +x, anticlockwise.</li>
+        <li>Nothing in the algebra checks whether a cable, an anchor, or the joint hardware can carry the tension.</li>
+      </ul>
+      <p>Translate the spoken angles. The negative horizontal is 180 degrees. Rising 30 degrees above it, toward up, reaches 180 − 30 = 150 degrees from +x. Cable B rises 45 degrees above the positive horizontal, so θB = 45 degrees.</p>
+      <p>Unknown tensions TA and TB are positive when the cables pull the joint along those directions. Components, from lesson 03:</p>
+      <p>FAx = TA cos 150° = −TA cos 30°</p>
+      <p>FAy = TA sin 150° = TA sin 30°</p>
+      <p>FBx = TB cos 45°</p>
+      <p>FBy = TB sin 45°</p>
+      <p>The load is (0, −10) kN. Equilibrium:</p>
+      <p>ΣFx = −TA cos 30° + TB cos 45° = 0</p>
+      <p>ΣFy = TA sin 30° + TB sin 45° − 10 = 0</p>
+      <p>From the horizontal equation, TA cos 30° = TB cos 45°, so</p>
+      <p>TA = TB × cos 45° / cos 30°</p>
+      <p>cos 30° = √3 / 2, sin 30° = 1/2, and cos 45° = sin 45° = √2 / 2. Substitute TA into the vertical equation:</p>
+      <p>TB × (cos 45° / cos 30°) × sin 30° + TB × cos 45° = 10</p>
+      <p>TB × cos 45° × (sin 30° / cos 30° + 1) = 10</p>
+      <p>That is one equation in one unknown. The same solve, written as a matrix so a program can reuse it, is</p>
+      <p>cos θA × TA + cos θB × TB = 0</p>
+      <p>sin θA × TA + sin θB × TB = 10</p>
+      <p>The determinant of that two-by-two system is cos θA sin θB − cos θB sin θA. If the determinant is zero, the cables are parallel and cannot balance a general load. For these angles it is not zero. The program solves</p>
+      <p>TA = −10 × cos θB / determinant</p>
+      <p>TB = 10 × cos θA / determinant</p>
+      <p>with θA = 150° and θB = 45°. To three decimal places, <code>formatForce</code> of <code>workedJoint</code> gives TA = <span data-lock="workedA">7.321</span> kN and TB = <span data-lock="workedB">8.966</span> kN. Both are positive, so both members are in tension, which cables can carry.</p>
+      <p>The equilibrium equations are the two lines with the unknowns still in them. The numerical solution is this pair of tensions for this load and these angles. Change the load and the equations keep their shape. The numbers change.</p>
+
+      <h2 id="worked">Worked example</h2>
+      <p>Put the tensions back. Using the three-decimal values as a hand check, not as the exact stored numbers:</p>
+      <p>Horizontal part of A: 7.321 × cos 150° ≈ −6.340 kN.</p>
+      <p>Horizontal part of B: 8.966 × cos 45° ≈ 6.340 kN.</p>
+      <p>Sum of horizontal parts ≈ 0.</p>
+      <p>Vertical part of A: 7.321 × sin 150° ≈ 3.660 kN.</p>
+      <p>Vertical part of B: 8.966 × sin 45° ≈ 6.340 kN.</p>
+      <p>3.660 + 6.340 − 10 = 0, at this rounding.</p>
+      <p>The full-precision residual from <code>workedJoint</code> is far smaller than 0.001 kN. A residual at that level means the two equations were solved. Lesson 07 says what it does not mean. If you only add the rounded components, a leftover of 0.001 kN can appear from rounding and still be the same solution. Do not hunt a new physical force to explain a rounding crumb.</p>
+      <p>A different joint, for practice: 5 kN downward, one cable 45 degrees above the negative horizontal and one 45 degrees above the positive horizontal. Then θA = 135° and θB = 45°. Symmetry and a vertical load make the tensions equal. Each is 5 / (2 sin 45°) = 3.536 kN to three decimal places. The check below computes that value. It is not printed in this paragraph as a substitute for doing it.</p>
+
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>Open the <a href="../labs/vectors.html#joint">laboratory on the cable joint</a>. The three arrows are cable A, cable B, and the load, taken from <code>workedJoint</code>, not from numbers typed into the picture. Press Check equilibrium. The residual rows should read 0.000 kN at three decimals. Then drag a magnitude. The residual leaves zero because you broke the solution. The page is still JavaScript. Your Python file comes in lesson 06.</p>
+
+      <h2 id="program">Toward the program</h2>
+      <p>The determinant line you will meet in the Python file is the one in the formulation:</p>
+      <pre><code>det = cos_a * sin_b - cos_b * sin_a</code></pre>
+      <p>Lesson 05 builds the language around smaller force calculations first, so this line is not the first line you type.</p>
+
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Solve the symmetric 5 kN joint by hand. Check ΣFx and ΣFy with your tensions.</li>
+        <li>Both cables at 45 degrees on the same side of the vertical, θ = 45° and θ = 60°, with a 10 kN downward load. The algebra still runs. One tension comes out negative. What do you tell the person who asked for cables?</li>
+        <li>Double the original 10 kN load and predict the tensions before you calculate. Why is the prediction a doubling, for this model?</li>
+      </ol>
+
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="symmetric" data-tol="0.01" data-digits="3">
+        <label>Each cable tension for the symmetric 5 kN joint, in kN, to three decimal places.
+          <input name="answer" inputmode="decimal" autocomplete="off">
+        </label>
+        <button type="submit" class="primary">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="cancel">
+        <fieldset>
+          <legend>Both cables are in tension and the joint does not move. Which statement is right?</legend>
+          <label><input type="radio" name="q" value="zero" data-why="Tension is a force. Equilibrium does not require each force to be zero. It requires the vector sum to be zero."> Each force is zero, otherwise the joint would move.</label>
+          <label><input type="radio" name="q" value="push" data-why="A cable in tension pulls the joint along the cable. It does not push. The upward parts of those pulls are what stand up to the load."> The cables are pushing the joint upward.</label>
+          <label><input type="radio" name="q" value="cancel" data-why="Yes. The horizontal parts of the two pulls oppose each other. The vertical parts both point up and together balance the downward load. Every cable can be in tension while the sum is zero."> The horizontal parts cancel each other, and the vertical parts cancel the load.</label>
+        </fieldset>
+        <button type="submit">Check the statement</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <button type="button" id="mark-complete">Mark this lesson in this browser</button>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Adding the 10 kN load to the cable magnitudes. Directions differ. Add components.</li>
+        <li>Using 30 degrees as θ for cable A inside cosine. 30 degrees is the rise above the negative axis. θA is 150 degrees. cos 30° is positive. cos 150° is negative. The horizontal equation flips if you skip the translation.</li>
+        <li>Drawing the cable force pointing at the joint from the support, and also drawing it on the joint's diagram as a push. Pick the body. Draw the forces on that body once.</li>
+        <li>Accepting a negative tension as "a cable in compression". A rope does not carry compression. The negative sign means the assumed pull is the wrong way for that member, or the cables cannot hold this load.</li>
+        <li>Treating ΣFx = 0 as the numerical answer. It is the equation. The answer is the pair TA, TB that satisfies it.</li>
+      </ul>
+
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why can a joint be in equilibrium even when every cable is under tension?</summary>
+        <p>Equilibrium is a statement about the vector sum. Each cable pulls the joint. In the worked joint the horizontal part of A points left and the horizontal part of B points right, and they are equal in size, about 6.340 kN. Both vertical parts point up, about 3.660 kN and 6.340 kN, and those add to the 10 kN downward load. The tensions are not zero. Their components add to zero. If a cable were slack, its tension would be zero and this particular cancellation would not be available. Tension and equilibrium are compatible because the pulls point in different directions.</p>
+      </details>
+      <details>
+        <summary>Why must we resolve forces into components?</summary>
+        <p>ΣFx = 0 and ΣFy = 0 are one statement per axis. A cable at 150 degrees is neither horizontal nor vertical, so it contributes to both. The components are how one tension enters both equations. Adding TA and TB and the 10 kN as three positive numbers skips the directions. That sum is not the resultant and it is not an equilibrium check.</p>
+      </details>
+      <details>
+        <summary>Why does the sign of a component matter?</summary>
+        <p>The sign is the direction along the axis we agreed. Positive x is to the right. FAx is negative because cable A pulls to the left. If the sign is dropped, ΣFx becomes TA cos 30° + TB cos 45° = 0, which cannot be satisfied by two positive tensions. The solver would need a negative tension, meaning compression, or it would describe a joint that is not the one in the figure. A zero residual of the wrong equations is still the wrong joint.</p>
+      </details>
+      <details>
+        <summary>What is the difference between an equilibrium equation and a numerical solution?</summary>
+        <p>ΣFx = 0, written with TA and TB still unknown, is the equilibrium equation. It is the model. The numerical solution is TA = 7.321 kN and TB = 8.966 kN for the 10 kN load at these angles. Another load, with the same directions, keeps the same equations and produces a different solution. Reporting only the equation does not answer "how hard does the cable pull?" Reporting only the number, without the equation and the axes, does not say which problem was solved.</p>
+      </details>
+      <details>
+        <summary>How would an incorrect angle convention affect the result?</summary>
+        <p>Suppose θ were measured clockwise, or from the vertical, and the formulas Fx = F cos θ and Fy = F sin θ were used unchanged. Cosine and sine would then refer to different directions from the cables on the drawing. The determinant method would still return some tensions, and those tensions would still make the wrong equations residual zero. The residual cannot see that the picture and the matrix disagree. The repair is to recompute one component by hand from the figure, with the course convention, and see whether a positive TA points along cable A.</p>
+      </details>
+      <details>
+        <summary>How can you verify that a calculation of these tensions is correct?</summary>
+        <p>Substitute them back into ΣFx and ΣFy and show the residuals are at rounding level. Compare with the hand substitution in this lesson, which a test also compares with <code>workedJoint</code>. Try the symmetric 5 kN case, where each tension is 3.536 kN. Double the load and see the tensions double, because the equations are linear in the load. A method that fails any of those is not verified. A method that passes them is verified for this particle model only.</p>
+      </details>
+      <details>
+        <summary>Can a zero equilibrium residual prove that the actual physical structure is safe?</summary>
+        <p>No. A zero residual means the forces that were written down satisfy the equilibrium equations that were written down. It does not mean a cable can carry 7.321 kN, that the built angles are 30 and 45 degrees, that the joint is a particle, or that the load is the real load. Those questions belong to validation and to a strength check. This lesson did not do either. Safety is a further claim, and the residual does not make it.</p>
+      </details>
+
+      <h2 id="summary">Summary</h2>
+      <p>Add forces by components. For a particle at rest, ΣFx = 0 and ΣFy = 0. On the worked joint, cable A is at 150 degrees from +x and cable B at 45 degrees. The tensions are 7.321 kN and 8.966 kN, both tension, and the residuals of the two equations are about zero. That verifies the solve. It does not certify a structure.</p>
+
+      <h2 id="next">Next</h2>
+      <p>Lesson 05 starts Python from nothing, using forces and lengths as the first values. The joint program is lesson 06, after those tools exist.</p>
+      <p class="pager"><a href="03-components.html">Lesson 03</a> <a href="05-python.html">Lesson 05</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../labs/vectors.html#joint">Cable joint in the laboratory</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

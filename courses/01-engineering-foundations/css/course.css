@@ -1,0 +1,380 @@
+/* MIT. Copyright 2026 Syed Nafiz Reja Hasib. */
+
+html:has(body.course) {
+  height: auto;
+}
+
+body.course {
+  display: block;
+  height: auto;
+  min-height: 100%;
+}
+
+body.course .skip {
+  position: absolute;
+}
+
+body.course header.course-head {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  background: var(--bg);
+}
+
+body.course .progress {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+body.course ol.path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+body.course ol.path a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  min-height: 2.25rem;
+  color: var(--muted);
+  text-decoration: none;
+  border: 1px solid var(--rule);
+}
+
+body.course ol.path a[aria-current="page"] {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+body.course ol.path a[data-state="done"] {
+  color: var(--ink);
+}
+
+body.course main {
+  padding: 2rem 0 1rem;
+}
+
+body.course .sheet {
+  width: min(46rem, calc(100% - 2.5rem));
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+body.course.lab .sheet,
+body.course.wide .sheet {
+  width: min(76rem, calc(100% - 2.5rem));
+}
+
+body.course h1 {
+  max-width: 18em;
+  margin: 0.3rem 0 0;
+  font-size: clamp(1.8rem, 1rem + 2vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+body.course h2 {
+  margin: 2.2rem 0 0.6rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+body.course h3 {
+  margin: 1.3rem 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+body.course p,
+body.course li,
+body.course dd {
+  line-height: 1.55;
+}
+
+body.course .stand {
+  margin: 1rem 0 0;
+  max-width: 40rem;
+}
+
+body.course .lesson-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.course .lesson-jump a,
+body.course .pager a,
+body.course a {
+  color: var(--accent);
+}
+
+body.course .lesson-jump a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+body.course figure {
+  margin: 1.2rem 0;
+}
+
+body.course figure img,
+body.course figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--stage);
+}
+
+body.course figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+}
+
+body.course table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 0.8rem 0 1rem;
+}
+
+body.course th,
+body.course td {
+  padding: 0.45rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+body.course pre {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.8rem 0 1rem;
+  padding: 0.9rem 1rem;
+  background: var(--stage);
+  border: 1px solid var(--rule);
+  line-height: 1.5;
+}
+
+body.course code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+body.course label {
+  display: block;
+  margin: 0.75rem 0;
+}
+
+body.course input,
+body.course select,
+body.course textarea {
+  display: block;
+  width: min(18rem, 100%);
+  margin-top: 0.3rem;
+  padding: 0.45rem 0.55rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  background: var(--stage);
+  border: 1px solid var(--rule-strong);
+  font: inherit;
+}
+
+body.course textarea {
+  width: 100%;
+  min-height: 8rem;
+}
+
+body.course input[type="range"] {
+  padding: 0;
+  min-height: 2.75rem;
+  accent-color: var(--accent);
+}
+
+body.course input[type="radio"] {
+  display: inline-block;
+  width: auto;
+  min-height: 0;
+  margin: 0 0.45rem 0 0;
+  vertical-align: middle;
+}
+
+body.course button {
+  margin: 0.3rem 0.4rem 0.3rem 0;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  font: inherit;
+  cursor: pointer;
+}
+
+body.course button.primary,
+body.course .go {
+  color: var(--accent);
+  border-color: var(--accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+body.course .check-result {
+  min-height: 1.4em;
+}
+
+body.course .check-result[data-state="miss"],
+body.course .note[data-state="miss"] {
+  color: var(--sand);
+}
+
+body.course details {
+  border-top: 1px solid var(--rule);
+  padding: 0.35rem 0 0.2rem;
+}
+
+body.course summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+body.course .model {
+  color: var(--ink);
+}
+
+body.course .pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.4rem;
+  margin-top: 2rem;
+}
+
+body.course footer {
+  border-top: 1px solid var(--rule);
+  padding: 1.2rem 0 2rem;
+}
+
+body.course footer .sheet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+}
+
+body.course .lab-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+body.course .view-wrap {
+  background: var(--stage);
+  border: 1px solid var(--rule);
+}
+
+body.course .view-wrap svg,
+body.course #gl {
+  display: block;
+  width: 100%;
+  height: 24rem;
+}
+
+body.course .orbit-keys,
+body.course .view-switch,
+body.course .presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.6rem 0;
+}
+
+body.course .vector-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem 0.8rem;
+}
+
+body.course fieldset {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.8rem 0.8rem;
+  border: 1px solid var(--rule);
+}
+
+body.course legend {
+  padding: 0 0.3rem;
+}
+
+body.course .meaning p {
+  margin: 0.45rem 0;
+}
+
+body.course dt {
+  margin-top: 0.55rem;
+  color: var(--muted);
+}
+
+body.course dd {
+  margin: 0;
+}
+
+body.course a:focus-visible,
+body.course button:focus-visible,
+body.course input:focus-visible,
+body.course select:focus-visible,
+body.course textarea:focus-visible,
+body.course summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  body.course header.course-head {
+    position: static;
+  }
+
+  body.course ol.path {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  body.course .sheet,
+  body.course.lab .sheet,
+  body.course.wide .sheet {
+    width: min(76rem, calc(100% - 1.25rem));
+  }
+
+  body.course .lab-layout,
+  body.course .vector-fields {
+    grid-template-columns: 1fr;
+  }
+
+  body.course .view-wrap svg,
+  body.course #gl {
+    height: 18rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.course * {
+    scroll-behavior: auto;
+  }
+}

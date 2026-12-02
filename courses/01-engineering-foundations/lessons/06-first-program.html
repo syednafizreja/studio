@@ -1,0 +1,227 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 06. Your first engineering calculation in Python</title>
+  <meta name="description" content="The two-cable joint solved in Python with the standard library, line by line, and checked against the hand result.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="06">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 01</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-entering.html" data-id="00">00</a></li>
+        <li><a href="01-quantities.html" data-id="01">01</a></li>
+        <li><a href="02-coordinates.html" data-id="02">02</a></li>
+        <li><a href="03-components.html" data-id="03">03</a></li>
+        <li><a href="04-equilibrium.html" data-id="04">04</a></li>
+        <li><a href="05-python.html" data-id="05">05</a></li>
+        <li><a href="06-first-program.html" data-id="06">06</a></li>
+        <li><a href="07-verification.html" data-id="07">07</a></li>
+        <li><a href="08-mini-project.html" data-id="08">08</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 06</p>
+      <h1>Your first engineering calculation in Python</h1>
+      <p class="stand">The hand result from lesson 04 comes first. The program is that result, written so a computer can repeat it.</p>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Translate the spoken cable angles into degrees from +x before typing them.</li>
+        <li>Write a standard-library program that solves the two equilibrium equations.</li>
+        <li>Print the tensions with units and print the equilibrium residuals.</li>
+        <li>Explain every line, including the determinant.</li>
+        <li>Say how you would check the program, and what a zero residual does not prove.</li>
+      </ul>
+
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 04's joint and lesson 05's Python. You should be able to run a <code>.py</code> file. The hand values are TA = <span data-lock="workedA">7.321</span> kN and TB = <span data-lock="workedB">8.966</span> kN.</p>
+
+      <h2 id="intuitive">Intuitive understanding</h2>
+      <p>You already know how the two pulls and the weight can cancel. The program does not add a new physical idea. It is a careful clerk. You tell it the angles in the convention it expects, it does the multiplications, and it shows its working as a residual. If you tell it the wrong angle, it is a careful clerk for the wrong joint.</p>
+
+      <h2 id="engineering">Engineering understanding</h2>
+      <p>Start from <a href="../exercises/lesson06_cable_joint.py">the starter</a>. It prints the load and the angles and then says the tensions are not calculated yet. Replace that ending with the solve below, or compare your file with <a href="../solutions/lesson06_cable_joint.py">the solution</a> after yours runs. Do the hand check from lesson 04 before you look at the solution's numbers.</p>
+      <p>Inputs the program stores: the load 10 kN, θA = 150 degrees, θB = 45 degrees. The 150 is not the spoken "30 degrees". It is 180 minus 30, from lesson 04. Comments in the file say so, because a later reader will otherwise "correct" 150 back to 30 and reverse a component.</p>
+
+      <h2 id="mathematics">Mathematical formulation</h2>
+      <p>The same matrix as lesson 04:</p>
+      <p>cos θA × TA + cos θB × TB = 0</p>
+      <p>sin θA × TA + sin θB × TB = 10</p>
+      <p>determinant = cos θA sin θB − cos θB sin θA</p>
+      <p>TA = −load × cos θB / determinant</p>
+      <p>TB = load × cos θA / determinant</p>
+      <p>Then the residuals:</p>
+      <p>rx = TA cos θA + TB cos θB</p>
+      <p>ry = TA sin θA + TB sin θB − load</p>
+      <p>A verified run has rx and ry at rounding level, tensions near 7.321 kN and 8.966 kN, and both tensions positive.</p>
+
+      <h2 id="worked">Worked example</h2>
+      <p>This is the whole program. It uses only <code>math</code>, which is in the standard library. No NumPy.</p>
+      <pre><code>import math
+
+load_kN = 10.0
+# Cable A rises 30 degrees above the negative horizontal.
+# From the positive x-axis, anticlockwise, that direction is 150 degrees.
+theta_a_deg = 150.0
+# Cable B rises 45 degrees above the positive horizontal.
+theta_b_deg = 45.0
+
+theta_a = math.radians(theta_a_deg)
+theta_b = math.radians(theta_b_deg)
+cos_a = math.cos(theta_a)
+sin_a = math.sin(theta_a)
+cos_b = math.cos(theta_b)
+sin_b = math.sin(theta_b)
+
+# [ cos A  cos B ] [TA] = [ 0    ]
+# [ sin A  sin B ] [TB]   [ load ]
+det = cos_a * sin_b - cos_b * sin_a
+if abs(det) &lt; 1e-12:
+    raise ValueError("the two directions are parallel, so two cables along them cannot balance a general load")
+
+tension_a = (-load_kN * cos_b) / det
+tension_b = (load_kN * cos_a) / det
+
+force_a_x = tension_a * cos_a
+force_a_y = tension_a * sin_a
+force_b_x = tension_b * cos_b
+force_b_y = tension_b * sin_b
+residual_x = force_a_x + force_b_x
+residual_y = force_a_y + force_b_y - load_kN
+
+print("Cable A:", tension_a, "kN")
+print("Cable B:", tension_b, "kN")
+print("Residual X:", residual_x, "kN")
+print("Residual Y:", residual_y, "kN")</code></pre>
+
+      <h2 id="python">Python</h2>
+      <p>Line by line.</p>
+      <ul>
+        <li><code>import math</code> brings in cosine, sine, and the degree conversion.</li>
+        <li><code>load_kN = 10.0</code> stores the downward load. The decimal marks it as a float. The name records the unit for the reader.</li>
+        <li>The comments under it are not executed. They record the angle translation so nobody "fixes" 150 into 30.</li>
+        <li><code>theta_a_deg</code> and <code>theta_b_deg</code> are the standard-position angles in degrees.</li>
+        <li><code>math.radians</code> converts each angle. Without this step, <code>math.cos</code> treats the number as radians.</li>
+        <li><code>cos_a</code>, <code>sin_a</code>, <code>cos_b</code>, <code>sin_b</code> are the direction cosines and sines. They are dimensionless. <code>cos_a</code> is negative for 150 degrees.</li>
+        <li>The bracket comments show the matrix equation. They are comments, not syntax.</li>
+        <li><code>det = cos_a * sin_b - cos_b * sin_a</code> is the determinant. It is zero when the directions are parallel.</li>
+        <li>The <code>if</code> stops the program with <code>raise ValueError</code> rather than dividing by zero. The message says why, in the language of the cables.</li>
+        <li><code>tension_a</code> and <code>tension_b</code> are the Cramer's-rule solutions from lesson 04. The parentheses force the unary minus to apply to the product before the division.</li>
+        <li>The four <code>force_</code> lines are the components of the two cable forces on the joint.</li>
+        <li><code>residual_x</code> and <code>residual_y</code> rebuild ΣFx and ΣFy, with the load subtracted on y because the load points down and positive y is up.</li>
+        <li>Each <code>print</code> writes a value and the unit <code>kN</code>. The unit in the print is text. It does not convert anything.</li>
+      </ul>
+      <p>Run it with <code>python solutions/lesson06_cable_joint.py</code> from the course folder, or with your own file. You should see tensions near 7.321 and 8.966, and residuals near zero. The solution file also prints whether both results are tension.</p>
+      <h3>Optional NumPy</h3>
+      <p>After the standard-library program works, you may look at <a href="../solutions/optional_numpy.py">solutions/optional_numpy.py</a>. It asks NumPy to solve the same matrix. If NumPy is not installed, that file says so and stops. You do not need it. A different library is not a different joint.</p>
+
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>The checks below call <code>workedJoint</code> in JavaScript, in this browser. They do not run the Python file. Use them to compare what you computed. Then run the file on your machine and compare the printed residual with the hand sums in lesson 04.</p>
+      <form class="check" data-check="numeric" data-source="workedA" data-tol="0.02" data-digits="3">
+        <label>Cable A tension from your hand calculation or your program, in kN.
+          <input name="answer" inputmode="decimal" autocomplete="off">
+        </label>
+        <button type="submit" class="primary">Check cable A</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="numeric" data-source="workedB" data-tol="0.02" data-digits="3">
+        <label>Cable B tension, in kN.
+          <input name="answer" inputmode="decimal" autocomplete="off">
+        </label>
+        <button type="submit">Check cable B</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form data-check="choice" data-correct="javascript">
+        <fieldset>
+          <legend>What did those two checks run?</legend>
+          <label><input type="radio" name="q" value="python" data-why="The page has no Python interpreter. The numbers come from workedJoint in js/foundations.js."> The Python file, inside the browser.</label>
+          <label><input type="radio" name="q" value="javascript" data-why="Yes. The browser ran the JavaScript function. Your Python file runs only when you start it locally. The equations are the same ones, which is why the numbers can match."> JavaScript in this page, using the same equations as the Python file.</label>
+          <label><input type="radio" name="q" value="studio" data-why="Studio's balance check is a different teaching model. It does not solve this two-cable matrix."> The Studio lesson engine.</label>
+        </fieldset>
+        <button type="submit">Check what ran</button>
+        <p class="check-result" role="status"></p>
+      </form>
+
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Change <code>load_kN</code> to 20 in a copy of the file. Predict first. The tensions should double. Record the prediction in a comment before you run it.</li>
+        <li>Change <code>theta_a_deg</code> to 30 by mistake, on purpose, and read the tensions. One of them should look like compression, or the residual of the original figure will no longer describe the drawing. Put 150 back.</li>
+        <li>Explain, to a classmate, which line would be wrong if cosine received degrees.</li>
+      </ol>
+
+      <h2 id="verification">Verification check</h2>
+      <p>A Python calculation of this joint is checked by three comparisons: the hand values 7.321 kN and 8.966 kN, residuals near zero, and the symmetric case from lesson 04 if you change the inputs to 5 kN, 135 degrees, and 45 degrees. Matching one printed digit is weaker than matching the residual and a second known case.</p>
+      <button type="button" id="mark-complete">Mark this lesson in this browser</button>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Storing 30 in <code>theta_a_deg</code> because the drawing says 30 degrees above the negative axis. The variable is the angle from +x.</li>
+        <li>Forgetting <code>math.radians</code>. The program still prints two numbers. They are not the lesson 04 tensions. The bug file in lesson 07 is this mistake.</li>
+        <li>Printing the tensions and not the residual. You then have no line in the output that is supposed to be zero.</li>
+        <li>Seeing a residual of 1e-16 and adding a fictional force to cancel it. That number is rounding.</li>
+        <li>Believing the browser check executed the file you saved. It did not. Look at your terminal.</li>
+      </ul>
+
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why can a joint be in equilibrium even when every cable is under tension?</summary>
+        <p>The program's positive tensions are pulls. <code>force_a_x</code> comes out negative and <code>force_b_x</code> positive, so the horizontal pulls oppose. Both y components come out positive and together match <code>load_kN</code>. Equilibrium is <code>residual_x</code> and <code>residual_y</code> near zero, not a tension near zero. If the program prints two positive tensions and a zero residual, that is exactly the situation: every cable works in tension, and the vector sum vanishes.</p>
+      </details>
+      <details>
+        <summary>Why must we resolve forces into components?</summary>
+        <p>The unknowns are scalars, TA and TB, but the equilibrium laws are vector statements. The lines <code>force_a_x = tension_a * cos_a</code> and its three siblings are the resolution. Without them there is nothing legitimate to add in <code>residual_x</code>. Adding <code>tension_a + tension_b - load_kN</code> would mix different directions and would not be ΣFx or ΣFy.</p>
+      </details>
+      <details>
+        <summary>Why does the sign of a component matter?</summary>
+        <p><code>cos_a</code> is negative. That minus sign makes <code>force_a_x</code> point left when the tension is positive. If you wrap <code>cos_a</code> in <code>abs</code>, you delete the direction, the determinant changes, and the tensions describe another geometry. A later residual can still be tiny, because the program solved the altered equations. The sign is doing physical work in the arithmetic.</p>
+      </details>
+      <details>
+        <summary>What is the difference between an equilibrium equation and a numerical solution?</summary>
+        <p>The equilibrium equations are the two lines that define the matrix, before <code>tension_a</code> is computed. The numerical solution is the pair of values assigned to <code>tension_a</code> and <code>tension_b</code>. The <code>print</code> lines show the solution. The residual lines test whether that solution satisfies the equations. Showing a printout without the equations hides which problem was solved.</p>
+      </details>
+      <details>
+        <summary>How would an incorrect angle convention affect the result?</summary>
+        <p>If the comment's translation is wrong and 30 is stored instead of 150, <code>math.cos</code> returns a positive number. Cable A's horizontal part then points right, the same general way as cable B's horizontal part. The solve can still finish. The picture of two cables on opposite sides is no longer what the matrix contains. You detect it by drawing <code>force_a_x</code> and <code>force_a_y</code> onto the free-body diagram, not by admiring a small residual.</p>
+      </details>
+      <details>
+        <summary>How can you verify that a Python calculation is correct?</summary>
+        <p>Compare <code>tension_a</code> and <code>tension_b</code> with the hand values 7.321 kN and 8.966 kN. Read <code>residual_x</code> and <code>residual_y</code>. Double <code>load_kN</code> and see both tensions double. Run the symmetric inputs from lesson 04 and recover 3.536 kN in each cable. If you can, also compare with <code>python/foundations.py</code>, which the tests check against the JavaScript module. Agreement of two programs only helps if they do not share one silent mistake. The hand residual is the independent check.</p>
+      </details>
+      <details>
+        <summary>Can a zero equilibrium residual prove that the actual physical structure is safe?</summary>
+        <p>No. <code>residual_x</code> near zero means these two assignments satisfy the two equations in this file. The file has no cable capacity, no anchor, no measured angle, and no load from a real project. A safe structure is a claim this program does not make. Lesson 07 separates that verification from validation.</p>
+      </details>
+
+      <h2 id="summary">Summary</h2>
+      <p>The program stores 10 kN, 150 degrees, and 45 degrees, converts to radians, builds the determinant, solves the tensions, and prints the residuals with units. The browser checks on this page are JavaScript. The file runs on your computer. Both should meet the hand result from lesson 04. A zero residual verifies that solve and does not show that a structure is safe.</p>
+
+      <h2 id="next">Next</h2>
+      <p>Lesson 07 asks you to predict a change before you run it, and it names the difference between verification and validation.</p>
+      <p class="pager"><a href="05-python.html">Lesson 05</a> <a href="07-verification.html">Lesson 07</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../solutions/lesson06_cable_joint.py">Solution program</a>
+      <a href="../notebooks/cable_joint_equilibrium.ipynb">Notebook</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

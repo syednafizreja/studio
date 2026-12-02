@@ -1,0 +1,277 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 08. Mini project and oral defence</title>
+  <meta name="description" content="Analyse a new cable joint by hand and in Python, check equilibrium, and defend the method aloud.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="08">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 01</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-entering.html" data-id="00">00</a></li>
+        <li><a href="01-quantities.html" data-id="01">01</a></li>
+        <li><a href="02-coordinates.html" data-id="02">02</a></li>
+        <li><a href="03-components.html" data-id="03">03</a></li>
+        <li><a href="04-equilibrium.html" data-id="04">04</a></li>
+        <li><a href="05-python.html" data-id="05">05</a></li>
+        <li><a href="06-first-program.html" data-id="06">06</a></li>
+        <li><a href="07-verification.html" data-id="07">07</a></li>
+        <li><a href="08-mini-project.html" data-id="08">08</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 08</p>
+      <h1>Mini project and oral defence</h1>
+      <p class="stand">A new joint, done before the solution key. The mark is yours to apply. It is not a certificate.</p>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Set up a cable joint that you have not already been shown the numbers for.</li>
+        <li>State the free-body diagram, the coordinates, the assumptions, and the equilibrium equations.</li>
+        <li>Solve the tensions by hand and with a Python program that uses only the ideas in this course.</li>
+        <li>Check the residual, name the limitations, and explain the method aloud.</li>
+      </ul>
+
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 04 to 07. You need the angle convention, the two-equation solve, a working Python file, and the habit of predicting before you run. If the lesson 04 joint is not yet clear, go back before you start this one.</p>
+
+      <h2 id="intuitive">Intuitive understanding</h2>
+      <p>Two ropes hold a hook. A weight hangs from the hook. One rope leans back to the left, steeper than the worked joint. The other leans forward to the right, also steeper. The hook does not move, so the pulls and the weight still cancel. Your job is to find how hard each rope pulls, and then to say, out loud, why you believe the number.</p>
+      <p>This is the same kind of joint as lesson 04. The numbers are different, so copying 7.321 kN and 8.966 kN is the wrong answer for this drawing. Both tensions here are smaller than those, because the load is lighter and both cables are steeper. That comparison is a check. It is not the solution.</p>
+
+      <h2 id="engineering">Engineering understanding</h2>
+      <p>The body is the joint, treated as a particle. The supports are two cables and one known downward load. The unknowns are the two cable tensions, taken positive when the cable pulls the joint.</p>
+      <ul>
+        <li>The load is 8 kN, straight down.</li>
+        <li>Cable A rises 40 degrees above the negative horizontal direction. From the positive x axis, anticlockwise, that is 180 − 40 = 140 degrees.</li>
+        <li>Cable B rises 60 degrees above the positive horizontal direction. That angle is already measured from +x, so θB is 60 degrees.</li>
+        <li>Positive x is to the right. Positive y is up. The problem is planar, so the z component of every force is zero.</li>
+      </ul>
+      <p>Assumptions, which you should be able to repeat:</p>
+      <ul>
+        <li>The cables meet at one point, so there is no moment equation in this model.</li>
+        <li>A cable carries tension only. A negative result means the cable cannot hold this load in the way you assumed.</li>
+        <li>The angles are given. The cables do not stretch, and the joint does not move, in this statics problem.</li>
+        <li>The load is already a force. You do not multiply by 9.81.</li>
+        <li>Nothing in this calculation says what steel, rope, or section can carry. A balanced joint can still be too small for the force.</li>
+      </ul>
+
+      <h2 id="mathematics">Mathematical formulation</h2>
+      <p>Keep the same convention as lesson 03. θ is measured from the positive horizontal axis, anticlockwise. Then</p>
+      <p>Fx = F cos θ, and Fy = F sin θ.</p>
+      <p>For tensions TA and TB, with the load W = 8 kN downward:</p>
+      <p>ΣFx = TA cos θA + TB cos θB = 0</p>
+      <p>ΣFy = TA sin θA + TB sin θB − W = 0</p>
+      <p>With θA = 140 degrees and θB = 60 degrees, cos 140° is negative and the other three sines and cosines in these two equations are positive. Write the numbers from a calculator before you rearrange. The determinant is</p>
+      <pre><code>det = cos_a * sin_b - cos_b * sin_a</code></pre>
+      <p>If that determinant is essentially zero, the cables are parallel and these two equations cannot find two tensions for a general load. They are not parallel here. The same rearrangement as lesson 06 then gives TA and TB. Do that arithmetic yourself. The page check below compares your result with the shared calculation. It does not print the answer in the lesson text.</p>
+
+      <h2 id="worked">Worked example</h2>
+      <p>There is no filled numerical example on this page. The worked joint stays the 10 kN case in lesson 04. This lesson is the transfer: same method, new data.</p>
+      <p>A complete submission has these ten parts.</p>
+      <ol>
+        <li>A free-body diagram of the joint, with the two cable directions and the 8 kN load, and no support drawn as a second force on top of a cable.</li>
+        <li>The coordinate statement: +x right, +y up, and both angles written from +x.</li>
+        <li>The assumptions in the list above, in your own sentences if you can say the same limits.</li>
+        <li>The two equilibrium equations, with θA and θB substituted only after you have written them in symbols.</li>
+        <li>A hand solution for the two tensions, with units, to three decimal places in kilonewtons.</li>
+        <li>A Python program, started from <a href="../exercises/lesson08_mini_project.py">exercises/lesson08_mini_project.py</a>, that stores the load and the angles, converts degrees to radians, solves the two equations, and prints the tensions and both residuals with units.</li>
+        <li>A residual check. For this arithmetic, each residual should be far below 0.001 kN. A residual of about 1 kN is a mistake, not rounding.</li>
+        <li>A sentence that says what the tensions mean: which way each cable pulls, and that both should be tension for this geometry.</li>
+        <li>At least two limitations. A zero residual is not one of them. Capacity, stretch, three dimensions, and a joint that is not a particle are real limitations.</li>
+        <li>An oral defence of about five minutes, using the questions in the rubric. You may record it or give it to another student. The site does not record it.</li>
+      </ol>
+
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>The <a href="../labs/vectors.html#joint">vector laboratory</a> opens on the lesson 04 joint, not on this project. Use it to recall what a resultant and a residual are. Then change the two cable directions toward 140 degrees and 60 degrees and set the downward force to 8 kN if you are working in components. The panel numbers come from <code>systemReport</code>. They are a picture of the same sums, not a second theory.</p>
+      <p>Before you run your program, write down what you expect relative to lesson 04: both tensions smaller than 7.321 kN and 8.966 kN, both positive, horizontal components equal and opposite, vertical components adding to 8 kN. If the program disagrees with that list, stop and find which line is wrong.</p>
+
+      <h2 id="python">Python</h2>
+      <p>The website does not run this program. Save the starter, fill in the solve, and run it locally. The instructions are in <a href="../exercises/RUN.md">exercises/RUN.md</a>.</p>
+      <pre><code>python exercises/lesson08_mini_project.py</code></pre>
+      <p>Use <code>math.radians</code> before <code>math.cos</code> and <code>math.sin</code>. Keep the determinant test from lesson 06. Print the residuals. Do not import NumPy for the submission. The optional NumPy file in the solution folder is not part of this project.</p>
+      <p>After you have a residual near zero and a hand value you trust, compare with <a href="../solutions/lesson08_mini_project.py">solutions/lesson08_mini_project.py</a>. If you open that file first, you skip the defence. The explanation of the printed values is in <a href="../solutions/README.md">solutions/README.md</a>.</p>
+
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>On paper, resolve an 8 kN force at 140 degrees and another at 60 degrees, using symbols TA and TB. Do not put a number in for TA yet.</li>
+        <li>Solve the pair. Then double the load to 16 kN in the program only. The tensions must double. If they do not, the program is not the linear model you derived.</li>
+        <li>Set both angles to 90 degrees in a copy of the file. The program should refuse the solve, because the cables are parallel. Restoring 140 and 60 must bring the original tensions back.</li>
+      </ol>
+
+      <h2 id="verification">Verification check</h2>
+      <p>Enter the tensions from your hand calculation. The check uses the same function as the tests. A match here does not run your Python file. Your terminal does that.</p>
+      <form class="check" data-check="numeric" data-source="miniA" data-tol="0.01" data-digits="3">
+        <label>Cable A tension, in kN
+          <input name="answer" inputmode="decimal" autocomplete="off">
+        </label>
+        <button type="submit" class="primary">Check cable A</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="numeric" data-source="miniB" data-tol="0.01" data-digits="3">
+        <label>Cable B tension, in kN
+          <input name="answer" inputmode="decimal" autocomplete="off">
+        </label>
+        <button type="submit" class="primary">Check cable B</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="explain" data-min="80">
+        <label>Why is a residual near zero not enough to call the joint safe?
+          <textarea name="reason"></textarea>
+        </label>
+        <button type="submit">Compare with the model answer</button>
+        <p class="check-result" role="status"></p>
+        <div class="model" hidden>
+          <p>The residual says the forces in this particle model add to about zero. It does not say the cables can carry those tensions, that the angles on site match the drawing, or that the joint is really a particle. Safety needs the member capacity and a model that still describes the structure. A verified program of the wrong model can print a residual of zero.</p>
+        </div>
+      </form>
+      <button type="button" id="mark-complete">Mark this lesson in this browser</button>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Using 40 degrees as θA. Forty degrees is the rise above the negative axis. cos 40° is positive. cos 140° is negative. The horizontal balance flips if you skip that.</li>
+        <li>Copying the lesson 04 tensions. The load and both angles have changed.</li>
+        <li>Reporting a compression because a component is negative. A negative x component with a positive tension means the cable pulls left. Read the tension, then the component.</li>
+        <li>Calling the browser check a run of your file. It compares a typed number with the JavaScript calculation.</li>
+        <li>Marking the rubric as Competent because the program printed. Competent requires the diagram, the assumptions, the hand solve, the residual, the limitations, and the oral explanation.</li>
+      </ul>
+
+      <h2 id="viva">Viva questions</h2>
+      <p>Answer these aloud. A one-line recital is not a defence. The notes below are the standard you are aiming at.</p>
+      <details>
+        <summary>Why can this joint be in equilibrium when both cables are in tension?</summary>
+        <p>Each cable pulls the joint. Cable A has a leftward horizontal component and cable B a rightward one. For these angles those components are equal in size, so the horizontal sum is zero while both tensions stay positive. Both vertical components point up and together balance the 8 kN downward load. Equilibrium is the vector sum, not a requirement that some tension be zero. If either tension came out negative, that cable would be asked to push, which this model does not allow.</p>
+      </details>
+      <details>
+        <summary>Why must you resolve the forces into components?</summary>
+        <p>The cables are not along the same line, and the load is not along either cable. A scalar sum of 8 kN with the two tensions has no direction, so it cannot state that the joint is still. Components put every force onto the same two axes. Only then can ΣFx = 0 and ΣFy = 0 be ordinary equations in TA and TB.</p>
+      </details>
+      <details>
+        <summary>Why does the sign of a component matter?</summary>
+        <p>The sign is the direction along the axis you chose. Positive x is to the right. cos 140° is negative, so cable A pulls left if TA is positive. If you drop that minus, both cables push the joint to the right and no positive pair TA, TB can satisfy ΣFx = 0. A later negative tension is a different fact: it means the assumed pull is the wrong sense for a cable.</p>
+      </details>
+      <details>
+        <summary>What is the difference between an equilibrium equation and a numerical solution?</summary>
+        <p>ΣFx = 0 and ΣFy = 0 are the conditions. They still contain TA and TB. The numerical solution is the pair of tensions that meets both conditions for W = 8 kN, θA = 140 degrees, and θB = 60 degrees. Printing the equations is not a result. Printing two numbers without showing that they meet the equations is not a check.</p>
+      </details>
+      <details>
+        <summary>How would an incorrect angle convention affect the result?</summary>
+        <p>If you send 40 degrees to cosine instead of 140, the horizontal component of cable A changes sign. The algebra then asks for a different pair of tensions, often with one negative. The residual of that wrong model can still be tiny, because the program balanced the equations you typed. The drawing and the variables have to name the same angle. The fix is to write 180 minus the rise above the negative axis, then convert degrees to radians.</p>
+      </details>
+      <details>
+        <summary>How can you verify that the Python calculation is correct?</summary>
+        <p>Compare the printed tensions with the hand solution to about 0.001 kN. Confirm both residuals are far below 0.001 kN. Double the load and confirm both tensions double. Replace the angles with the lesson 04 pair, 150 degrees and 45 degrees, and a 10 kN load, and recover 7.321 kN and 8.966 kN. Look at the terminal, not at this page. If those four checks agree, the arithmetic in the file matches the model. They still do not prove the joint on site is safe.</p>
+      </details>
+      <details>
+        <summary>Can a zero equilibrium residual prove that the actual physical structure is safe?</summary>
+        <p>No. It proves that the forces in the model sum to zero, within rounding. This model omits cable stretch, connection size, out-of-plane load, and the force each cable can carry. A safe judgement needs those comparisons. A program can be verified and still describe the wrong structure.</p>
+      </details>
+
+      <h2 id="rubric">Oral examination rubric</h2>
+      <p>Mark yourself, or ask another student to mark you. Not yet, Developing, and Competent are the only levels. Competent on every row is the end of this course. The browser button below does not award that mark. The record is not a certificate, not a grade sent anywhere, and not an offer of admission.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Part</th>
+            <th>Not yet</th>
+            <th>Developing</th>
+            <th>Competent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Free-body diagram</td>
+            <td>Forces missing, or the support drawn twice.</td>
+            <td>Cables and load present, angles unlabelled.</td>
+            <td>Joint only, two cables, 8 kN down, 40 degrees and 60 degrees labelled as rises.</td>
+          </tr>
+          <tr>
+            <td>Coordinates</td>
+            <td>No axis stated.</td>
+            <td>+x and +y named, θA left as 40 degrees.</td>
+            <td>+x right, +y up, θA = 140 degrees, θB = 60 degrees, from +x anticlockwise.</td>
+          </tr>
+          <tr>
+            <td>Assumptions</td>
+            <td>None.</td>
+            <td>Tension-only or particle named, not both.</td>
+            <td>Particle, tension only, given angles, load already in kilonewtons, no capacity check.</td>
+          </tr>
+          <tr>
+            <td>Equations</td>
+            <td>A scalar sum of the three magnitudes.</td>
+            <td>Components written, equilibrium not set to zero.</td>
+            <td>ΣFx = 0 and ΣFy = 0 with the load sign consistent with +y up.</td>
+          </tr>
+          <tr>
+            <td>Hand solution</td>
+            <td>No number, or the lesson 04 pair reused.</td>
+            <td>One tension, or units omitted.</td>
+            <td>Both tensions in kN, to three decimal places, matching the program.</td>
+          </tr>
+          <tr>
+            <td>Program</td>
+            <td>The starter still says the tensions are not calculated.</td>
+            <td>Prints tensions, uses degrees inside cosine, or omits units.</td>
+            <td>Radians, units, both residuals, and a refusal when the determinant is essentially zero.</td>
+          </tr>
+          <tr>
+            <td>Residual</td>
+            <td>Not computed.</td>
+            <td>Computed and larger than 0.001 kN, then ignored.</td>
+            <td>Each residual far below 0.001 kN, and a large residual would be treated as a mistake.</td>
+          </tr>
+          <tr>
+            <td>Interpretation</td>
+            <td>The printout is read out with no direction.</td>
+            <td>Both called tension, directions not tied to the signs of the components.</td>
+            <td>Positive tensions, A pulling left and up, B pulling right and up, vertical parts adding to 8 kN.</td>
+          </tr>
+          <tr>
+            <td>Limitations</td>
+            <td>A zero residual is offered as safety.</td>
+            <td>One real limit, stated vaguely.</td>
+            <td>Two limits that the residual cannot see: capacity, and a modelling choice such as a particle or a plane.</td>
+          </tr>
+          <tr>
+            <td>Oral defence</td>
+            <td>The file is shown and not explained.</td>
+            <td>The steps are listed, and a follow-up on the angle or the residual stops the explanation.</td>
+            <td>Five minutes, including what an incorrect angle would do and why a zero residual is not safety.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="summary">Summary</h2>
+      <p>The project is an 8 kN downward load, cable A at 40 degrees above the negative horizontal, and cable B at 60 degrees above the positive horizontal. Translate the angles, write ΣFx = 0 and ΣFy = 0, solve by hand, then in Python, and check the residual. Both tensions are smaller than the lesson 04 pair and both should be pulls. Say what the model leaves out. Then defend that sequence aloud.</p>
+
+      <h2 id="next">Next</h2>
+      <p>This is the last lesson of the course. The next pathways on the Academy homepage are planned. Studio remains the other opening: forty rooms, from a force on a point to a reading of one published count. Clearing those rooms does not replace this project.</p>
+      <p class="pager"><a href="07-verification.html">Lesson 07</a> <a href="../index.html">Course index</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/lesson08_mini_project.py">Starter program</a>
+      <a href="../solutions/README.md">Solution key</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

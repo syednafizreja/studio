@@ -1,0 +1,198 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 05. Python from absolute zero</title>
+  <meta name="description" content="Install Python, run a first program, and use variables, arithmetic, functions, lists, and conditionals on forces and lengths.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="05">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 01</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-entering.html" data-id="00">00</a></li>
+        <li><a href="01-quantities.html" data-id="01">01</a></li>
+        <li><a href="02-coordinates.html" data-id="02">02</a></li>
+        <li><a href="03-components.html" data-id="03">03</a></li>
+        <li><a href="04-equilibrium.html" data-id="04">04</a></li>
+        <li><a href="05-python.html" data-id="05">05</a></li>
+        <li><a href="06-first-program.html" data-id="06">06</a></li>
+        <li><a href="07-verification.html" data-id="07">07</a></li>
+        <li><a href="08-mini-project.html" data-id="08">08</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 05</p>
+      <h1>Python from absolute zero</h1>
+      <p class="stand">A program is a written procedure. The first names in it are a mass, a length, and a force.</p>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Say what Python is and what running a program does.</li>
+        <li>Install Python 3.12 or newer, save a file, and run it from a terminal.</li>
+        <li>Use variables, arithmetic, parentheses, and comments on engineering quantities.</li>
+        <li>Write a function with an argument and a return value.</li>
+        <li>Store a short list of forces, branch with a conditional, and read a NameError, a TypeError, and a ZeroDivisionError.</li>
+      </ul>
+
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 01 to 03. You will multiply a mass by 9.81 and resolve 10 kN at 30 degrees. You do not need lesson 04's joint yet. You do not need any previous programming. NumPy is not used in this lesson.</p>
+
+      <h2 id="intuitive">Intuitive understanding</h2>
+      <p>A recipe says: take 50 kg, multiply by 9.81, write down the weight. A person can follow it once. A program is that recipe stored so the computer follows it the same way every time you ask. The computer does not know that 9.81 is a gravitational acceleration. It knows the multiplication because you wrote the multiplication.</p>
+      <p>Python is a programming language: a set of rules for writing those recipes so a Python interpreter can carry them out. The interpreter is the program that reads your file. You install it. The Academy page is not that interpreter.</p>
+
+      <h2 id="engineering">Engineering understanding</h2>
+      <p>Install Python 3.12 or newer from python.org. On Windows, enable the installer option that adds Python to PATH, so the terminal can find it. Close the terminal and open it again after installing. Then run:</p>
+      <pre><code>python --version</code></pre>
+      <p>You want a version of 3.12 or higher. If the command is not found, the PATH option was missed. The steps for this repository are also in <a href="../exercises/RUN.md">exercises/RUN.md</a>.</p>
+      <p>VS Code is an editor that can hold the file and a terminal side by side. Any editor that saves plain text is enough. Create a file whose name ends in <code>.py</code>. The ending tells the computer the file is Python. Save it, then in a terminal whose current folder is the folder of the file, run:</p>
+      <pre><code>python lesson05_weight_and_components.py</code></pre>
+      <p>Printing means the program writes a line you can read. A variable is a name bound to a value. <code>mass_kg = 50</code> binds the name <code>mass_kg</code> to the number 50. The <code>_kg</code> is for you. Python does not convert units because of a suffix.</p>
+      <p>Arithmetic uses <code>+</code> <code>-</code> <code>*</code> <code>/</code>. The star is multiplication. Parentheses group an operation the way they do in algebra. Multiplication and division happen before addition and subtraction, so <code>2 + 3 * 4</code> is 14, not 20. A comment starts with <code>#</code> and is for the reader. The interpreter skips it.</p>
+      <p>Basic types you need now: an integer such as <code>50</code>, a float such as <code>9.81</code> (a number with a fractional part), a string such as <code>"kN"</code> which is text, and a Boolean <code>True</code> or <code>False</code>. Adding a string to a number is a TypeError. The types do not match.</p>
+      <p>A function is a named recipe you can call. An argument is a value you pass in. A return value is what the function hands back. A list is an ordered collection in square brackets. A conditional <code>if</code> chooses a branch from a condition that is true or false.</p>
+
+      <h2 id="mathematics">Mathematical formulation</h2>
+      <p>The first calculations are the ones you already did by hand.</p>
+      <p>Weight in newtons: W = m g, with g taken as 9.81 m/s². For 50 kg, W = 490.5 N.</p>
+      <p>Length: 2400 mm = 2400 / 1000 m = 2.4 m.</p>
+      <p>Components of 10 kN at 30 degrees, from lesson 03, after converting the angle to radians:</p>
+      <p>Fx = 10 cos 30° = 8.660 kN, Fy = 10 sin 30° = 5 kN.</p>
+      <p>A list of loads 10 kN, 4.5 kN, and 2 kN, all in the same unit and all to be added as scalars because this particular list is "loads already resolved onto one axis", sums to 16.5 kN. If they were angled forces, you would not add them this way. The comment in your file should say they share a direction. The code cannot infer that.</p>
+
+      <h2 id="worked">Worked example</h2>
+      <p>Type this file yourself, then compare it with <a href="../exercises/lesson05_weight_and_components.py">exercises/lesson05_weight_and_components.py</a>. Run it on your computer.</p>
+      <pre><code>import math
+
+mass_kg = 50
+g_m_s2 = 9.81
+weight_N = mass_kg * g_m_s2
+print("Weight:", weight_N, "N")
+
+length_mm = 2400
+length_m = length_mm / 1000
+print("Length:", length_m, "m")
+
+force_kN = 10
+theta_deg = 30
+theta_rad = math.radians(theta_deg)
+horizontal_kN = force_kN * math.cos(theta_rad)
+vertical_kN = force_kN * math.sin(theta_rad)
+print("Fx:", horizontal_kN, "kN")
+print("Fy:", vertical_kN, "kN")
+
+forces_kN = [10, 4.5, 2]
+total_kN = 0
+for force in forces_kN:
+    total_kN = total_kN + force
+print("Total:", total_kN, "kN")
+
+if abs(horizontal_kN) &lt; 1e-9:
+    print("No horizontal part")
+else:
+    print("Horizontal part:", horizontal_kN, "kN")</code></pre>
+      <p><code>import math</code> loads the mathematics tools, including cosine and the radian conversion. <code>print</code> writes a line. <code>for force in forces_kN</code> takes each entry in turn and binds it to the name <code>force</code>. Indentation is part of the syntax. The lines under <code>for</code> and under <code>if</code> are indented by four spaces so Python knows they belong to that block. <code>abs</code> is the absolute value. <code>1e-9</code> is scientific notation for 10⁻⁹, a tiny tolerance so a rounding crumb counts as zero.</p>
+      <p>The same file defines the idea of a function if you wrap the resolution:</p>
+      <pre><code>def components(force_kN, theta_deg):
+    theta_rad = math.radians(theta_deg)
+    horizontal_kN = force_kN * math.cos(theta_rad)
+    vertical_kN = force_kN * math.sin(theta_rad)
+    return horizontal_kN, vertical_kN
+
+fx, fy = components(10, 30)</code></pre>
+      <p><code>def</code> defines the function. <code>force_kN</code> and <code>theta_deg</code> are the arguments. <code>return</code> hands back two numbers. The line <code>fx, fy = ...</code> unpacks them into two names. Calling <code>components(10, 150)</code> is how you get the leftward force from lesson 03 without rewriting the cosine line.</p>
+
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>Run the file locally. That is the experiment. The browser check below only asks whether you can apply the order of operations. It is JavaScript marking a choice. It is not your Python file.</p>
+      <form data-check="choice" data-correct="fourteen">
+        <fieldset>
+          <legend>In Python, what is 2 + 3 * 4?</legend>
+          <label><input type="radio" name="q" value="twenty" data-why="Parentheses would make (2 + 3) * 4 equal 20. Without them, multiplication happens first."> 20</label>
+          <label><input type="radio" name="q" value="fourteen" data-why="Yes. 3 * 4 is 12, then 2 + 12 is 14. Same order as ordinary algebra."> 14</label>
+          <label><input type="radio" name="q" value="nine" data-why="That would be 2 + 3 + 4. The star is multiplication, not another plus."> 9</label>
+        </fieldset>
+        <button type="submit" class="primary">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+
+      <h2 id="python">Python</h2>
+      <p>Read an error by the last line first. It names the type. The lines above it name the file and the line number.</p>
+      <ul>
+        <li><code>NameError: name 'mass_kg' is not defined</code>. You used a name you never assigned, or you misspelled it. <code>mass_Kg</code> is not <code>mass_kg</code>. Case matters.</li>
+        <li><code>TypeError: unsupported operand type(s) for +: 'float' and 'str'</code>. You added a number to text, perhaps <code>weight_N + "N"</code>. Print them as separate items, as the worked file does, or convert on purpose.</li>
+        <li><code>ZeroDivisionError: division by zero</code>. A lever arm or a determinant was zero. In the joint, a zero determinant means the cables are parallel. Dividing is the wrong next step. Stop and look at the geometry.</li>
+        <li><code>IndentationError</code>. A block was not indented, or the indent mixed tabs and spaces. Use four spaces.</li>
+      </ul>
+      <p>When a program fails, it has not produced a tension. Do not copy a number from a previous successful run and call it today's result.</p>
+
+      <h2 id="practice">Practice</h2>
+      <p>The file <a href="../exercises/practice.py">exercises/practice.py</a> leaves three tasks unfinished. Replace the unfinished prints with a conversion and a magnitude. Check yourself against <a href="../solutions/practice.py">solutions/practice.py</a> only after the file runs. 3500 mm is 3.5 m. 2.5 kN is 2500 N. The magnitude of (3, 4, 0) is 5.</p>
+
+      <h2 id="verification">Verification check</h2>
+      <p>On your computer, the lesson file should print a weight of 490.5 N, a length of 2.4 m, and components near 8.660 kN and 5 kN. If the cosine line is wrong, the components will not rebuild a magnitude of 10. This page cannot see your terminal. The check here is the order-of-operations question above, plus the local run.</p>
+      <form class="check" data-check="numeric" data-source="weight50" data-tol="0.05" data-digits="1">
+        <label>Weight of a 50 kg mass in this course, in newtons, taking g as 9.81 m/s².
+          <input name="answer" inputmode="decimal" autocomplete="off">
+        </label>
+        <button type="submit" class="primary">Check the weight</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <button type="button" id="mark-complete">Mark this lesson in this browser</button>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Writing <code>math.cos(30)</code> and believing the 30 is in degrees. It is in radians. Use <code>math.radians</code> first.</li>
+        <li>Naming a variable <code>force</code> and also using <code>force</code> as the loop name, then being surprised that the name changed. A later assignment replaces the binding.</li>
+        <li>Saving the file as <code>notes.py.txt</code> because the editor added a text ending. The run command will not treat it as the file you think it is.</li>
+        <li>Pasting the code into the Academy page and expecting it to run. This page displays it. Python runs where you installed Python.</li>
+      </ul>
+
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What does a programming language do?</summary>
+        <p>It gives rules for writing a procedure so an interpreter or a compiler can carry the procedure out. Python's rules include indentation, the meaning of <code>*</code>, and the way a function returns a value. The language does not know structural engineering. The engineering is in the relations you write, such as weight = mass times g.</p>
+      </details>
+      <details>
+        <summary>Why put the unit in the variable name if Python ignores it?</summary>
+        <p>Because you, and the next reader, are the ones who must keep kilonewtons from being added to millimetres. The name is a reminder beside the arithmetic. It is not a unit system. Lesson 01's rejection of mixed units still has to be done by you, or by a function you wrote to check units. A suffix <code>_kN</code> will happily hold a value that is actually in newtons if you assigned the wrong number.</p>
+      </details>
+      <details>
+        <summary>What is the difference between printing a number and returning it?</summary>
+        <p>Printing shows the number to you and does not hand it to the next line of arithmetic. Returning hands it to the caller, who can bind it to a name and keep calculating. A function that only prints is awkward to test. A function that returns can be compared with the hand value.</p>
+      </details>
+      <details>
+        <summary>A traceback says NameError on line 12. What do you look at?</summary>
+        <p>Line 12, and the spelling of the name it mentions. Then you look upward for the assignment that should have created that name. The error is not a judgement of the engineering model. It is the interpreter saying a name was used before it existed. Fix that before you interpret any tension.</p>
+      </details>
+
+      <h2 id="summary">Summary</h2>
+      <p>Python is the language this course uses for a local calculation. You install it, save a <code>.py</code> file, and run it with <code>python</code>. Variables hold forces and lengths. Functions return components. Lists and conditionals are enough for this course. Errors name the line. The website did not run the file.</p>
+
+      <h2 id="next">Next</h2>
+      <p>Lesson 06 uses these tools on the cable joint from lesson 04, one line at a time.</p>
+      <p class="pager"><a href="04-equilibrium.html">Lesson 04</a> <a href="06-first-program.html">Lesson 06</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

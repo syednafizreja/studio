@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vector laboratory</title>
+  <meta name="description" content="Add up to three forces, read their components, and see the resultant and the equilibrium residual from the course calculation.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+  <script type="importmap">
+    { "imports": { "three": "../../../vendor/three/three.module.js", "three/addons/": "../../../vendor/three/addons/" } }
+  </script>
+</head>
+<body class="course lab" data-lesson="lab">
+  <a class="skip" href="#main">Skip to the laboratory</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 01</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="../lessons/00-entering.html" data-id="00" title="Entering computational engineering">00</a></li>
+        <li><a href="../lessons/01-quantities.html" data-id="01" title="Quantities, units and measurement">01</a></li>
+        <li><a href="../lessons/02-coordinates.html" data-id="02" title="Coordinates and vectors">02</a></li>
+        <li><a href="../lessons/03-components.html" data-id="03" title="Vector components and trigonometry">03</a></li>
+        <li><a href="../lessons/04-equilibrium.html" data-id="04" title="Vector addition and engineering equilibrium">04</a></li>
+        <li><a href="../lessons/05-python.html" data-id="05" title="Python from absolute zero">05</a></li>
+        <li><a href="../lessons/06-first-program.html" data-id="06" title="Your first engineering calculation in Python">06</a></li>
+        <li><a href="../lessons/07-verification.html" data-id="07" title="Verification and engineering judgement">07</a></li>
+        <li><a href="../lessons/08-mini-project.html" data-id="08" title="Mini project and oral defence">08</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 01 laboratory</p>
+      <h1>Vector laboratory</h1>
+      <p class="stand">Every arrow is a force on one point, in kilonewtons. The panel states the components, the resultant, and the residual. Those sentences are computed. They are not captions typed beside a picture.</p>
+      <p>Positive x points right. Positive y points up. Positive z points toward you. In the plane view, the angle is measured from the positive x-axis, anticlockwise, which is the convention of lesson 03. In the solid view, azimuth is the horizontal angle from +x toward +z, and elevation is the rise from that horizontal plane toward +y.</p>
+      <p>The grey axis arrows are 5 drawing units long. They are not 5 kN. A force uses 0.25 drawing units per kN. If a force is longer than the axes, the arrow is clipped and the number is not.</p>
+      <p>Cyan is the first force. The later forces are ink and grey. The resultant is drawn dashed. After Check equilibrium, an unbalanced resultant is sand, the colour this site uses for a miss. A cancelled residual stays ink. Cancelling is not a safety check.</p>
+      <div class="lab-layout">
+        <div>
+          <div class="view-switch">
+            <button type="button" id="mode-2d" aria-pressed="true">Plane</button>
+            <button type="button" id="mode-3d" aria-pressed="false">Solid</button>
+          </div>
+          <div id="view-2d" class="view-wrap"></div>
+          <div id="view-3d" class="view-wrap" hidden>
+            <canvas id="gl" width="640" height="384" aria-label="Solid view of the force arrows. The numbers are in the panel, not on this picture."></canvas>
+          </div>
+          <div class="orbit-keys">
+            <button type="button" id="turn-left">Turn left</button>
+            <button type="button" id="turn-right">Turn right</button>
+            <button type="button" id="turn-up">Turn up</button>
+            <button type="button" id="turn-down">Turn down</button>
+            <button type="button" id="reset-view">Reset view</button>
+          </div>
+          <p id="gl-note" class="note" hidden></p>
+          <p>Drag the solid view to turn it. The turn buttons do the same for a keyboard. The arrow keys are left for the number fields. This page does not spin the model on its own.</p>
+        </div>
+        <div>
+          <div class="presets">
+            <button type="button" id="preset-one">One force at 30 degrees</button>
+            <button type="button" id="preset-add">Add two forces</button>
+            <button type="button" id="preset-joint">Cable joint</button>
+            <button type="button" id="add-vector">Add a force</button>
+            <button type="button" id="check-balance" class="primary">Check equilibrium</button>
+          </div>
+          <p>Three forces is the maximum. The cable-joint preset places the lesson 04 solution: cable A, cable B, and the 10 kN load. Their residual should be about zero. That preset is still this teaching model.</p>
+          <form id="vectors"></form>
+          <p id="entry-error" class="note" data-state="miss" role="alert"></p>
+          <h2>Calculated forces</h2>
+          <div id="numbers" aria-label="Calculated forces"></div>
+          <h2>What the numbers mean</h2>
+          <div id="meaning" class="meaning"></div>
+        </div>
+      </div>
+      <h2>What this laboratory is</h2>
+      <p>It is a particle: one point, and forces drawn from that point. A particle has no size, so it has no moment. Equilibrium here means the force components add to zero. Studio's first rooms are a moving picture of the same idea. This page prints the sum.</p>
+      <p>The calculation is JavaScript, in <code>js/foundations.js</code>, the module the tests import. The same equations are in <code>python/foundations.py</code> for the files you run locally. Python is not running in this browser.</p>
+      <noscript>
+        <p>The drawing and the numbers need JavaScript. The equations are also in <code>python/foundations.py</code>, which you run on your computer. This page cannot run that file.</p>
+      </noscript>
+      <p class="pager"><a href="../lessons/03-components.html">Lesson 03, components</a> <a href="../lessons/04-equilibrium.html">Lesson 04, equilibrium</a> <a href="../index.html">Course index</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../../../index.html">Academy</a>
+      <a href="../../../studio.html#/push">Studio</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+  <script type="module" src="../js/lab.js"></script>
+</body>
+</html>

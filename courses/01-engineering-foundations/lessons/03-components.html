@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 03. Vector components and trigonometry</title>
+  <meta name="description" content="Degrees, radians, sine, cosine, and the components Fx = F cos theta, Fy = F sin theta.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="03">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 01</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-entering.html" data-id="00">00</a></li>
+        <li><a href="01-quantities.html" data-id="01">01</a></li>
+        <li><a href="02-coordinates.html" data-id="02">02</a></li>
+        <li><a href="03-components.html" data-id="03">03</a></li>
+        <li><a href="04-equilibrium.html" data-id="04">04</a></li>
+        <li><a href="05-python.html" data-id="05">05</a></li>
+        <li><a href="06-first-program.html" data-id="06">06</a></li>
+        <li><a href="07-verification.html" data-id="07">07</a></li>
+        <li><a href="08-mini-project.html" data-id="08">08</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 03</p>
+      <h1>Vector components and trigonometry</h1>
+      <p class="stand">θ is measured from the positive x-axis, anticlockwise. The sign of a component is the direction.</p>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Use degrees and radians, and say why a program wants radians.</li>
+        <li>Define sine, cosine, and tangent on a right triangle.</li>
+        <li>Derive Fx = F cos θ and Fy = F sin θ in the course convention.</li>
+        <li>Recover a magnitude from components with the Pythagorean relation.</li>
+        <li>Read the sign of a component from the quadrant, and compute one dot product.</li>
+      </ul>
+
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 01 and 02. You need kilonewtons, the axes (x right, y up), and the magnitude formula. You do not need to remember a trigonometry identity. The definitions are built here.</p>
+
+      <h2 id="intuitive">Intuitive understanding</h2>
+      <p>A ladder leans against a wall. The force along the ladder is one push. The floor cares about the horizontal part. The wall cares about the vertical part. Those parts are not extra forces. They are the same push, read along two axes.</p>
+      <p>The angle decides the split. A ladder that is almost upright puts almost all of the push upward. A ladder that is almost flat puts almost all of it sideways. Trigonometry is the agreement about that split for a right triangle, then for any direction once signs are included.</p>
+
+      <h2 id="engineering">Engineering understanding</h2>
+      <p>A degree is 1/360 of a full turn. A right angle is 90 degrees. This course writes the unit as "degrees" in sentences and uses the symbol ° on the figures. A radian is the angle at the centre of a circle when the arc length equals the radius. A full turn is 2π radians, and π is the number about 3.1416 such that half a turn, 180 degrees, is π radians. So</p>
+      <p>radians = degrees × π / 180</p>
+      <p>Python and the JavaScript functions <code>Math.cos</code> and <code>Math.sin</code> expect radians. Passing 30, meaning 30 degrees, to those functions is a different angle, about 30 radians, which is several full turns plus a bit. Lesson 07 keeps a file that makes this mistake on purpose.</p>
+      <p>On a right triangle, for an acute angle θ:</p>
+      <ul>
+        <li>sin θ = opposite / hypotenuse</li>
+        <li>cos θ = adjacent / hypotenuse</li>
+        <li>tan θ = opposite / adjacent</li>
+      </ul>
+      <p>Sine, cosine, and tangent are those three ratios. They are numbers, with no unit. The sides carry the unit. Opposite means the side across from θ. Adjacent means the side next to θ that is not the hypotenuse. The hypotenuse is the longest side, opposite the right angle.</p>
+      <figure>
+        <img src="../assets/triangle.svg" width="560" height="380" alt="A right triangle. Theta sits at the origin. The horizontal side is Fx = F cos theta. The vertical side is Fy = F sin theta. The hypotenuse is the force F, drawn in cyan.">
+        <figcaption>Theta is at the origin, between the positive x-axis and the force. The triangle in the figure is the first-quadrant case, where both components are positive. The word theta on the figure is the symbol θ.</figcaption>
+      </figure>
+
+      <h2 id="mathematics">Mathematical formulation</h2>
+      <p>Place θ at the origin, measured from the positive x-axis toward the positive y-axis. That direction is anticlockwise on the page. In the first quadrant, between 0 and 90 degrees, the force F is the hypotenuse. The adjacent side lies on x and equals Fx. The opposite side equals Fy.</p>
+      <p>cos θ = Fx / F, so Fx = F cos θ.</p>
+      <p>sin θ = Fy / F, so Fy = F sin θ.</p>
+      <p>Those two lines are the resolution of a force in this course. They are not a new force. They are F, written on the axes.</p>
+      <p>The same two formulas are kept outside the first quadrant. Cosine and sine become negative in a regular way, and the negative sign is the component pointing left or down. You do not take a positive cosine and then decide the sign by a separate rule. The sign is inside cos θ and sin θ, once θ is measured in this convention.</p>
+      <table>
+        <caption>Signs when θ is measured from +x, anticlockwise</caption>
+        <thead>
+          <tr><th>θ</th><th>Fx</th><th>Fy</th><th>The force points</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0°</td><td>+F</td><td>0</td><td>right</td></tr>
+          <tr><td>30°</td><td>positive</td><td>positive</td><td>right and up</td></tr>
+          <tr><td>90°</td><td>0</td><td>+F</td><td>up</td></tr>
+          <tr><td>150°</td><td>negative</td><td>positive</td><td>left and up</td></tr>
+          <tr><td>180°</td><td>−F</td><td>0</td><td>left</td></tr>
+          <tr><td>210°</td><td>negative</td><td>negative</td><td>left and down</td></tr>
+          <tr><td>270° or −90°</td><td>0</td><td>−F</td><td>down</td></tr>
+          <tr><td>330° or −30°</td><td>positive</td><td>negative</td><td>right and down</td></tr>
+        </tbody>
+      </table>
+      <p>Check the magnitude. Fx² + Fy² = F² cos² θ + F² sin² θ = F² (cos² θ + sin² θ) = F², because cos² θ + sin² θ = 1 for every θ. So √(Fx² + Fy²) = |F|. If your components do not rebuild the magnitude you started with, the arithmetic slipped, or the angle was not the angle on the drawing.</p>
+      <p>To go back from components to an angle, use atan2(Fy, Fx), which looks at the signs and returns the anticlockwise angle from +x. A plain arctangent of Fy/Fx loses the quadrant, because (−3)/(−4) looks like 3/4.</p>
+      <p>The dot product of two plane vectors is Ax Bx + Ay By. In three dimensions it adds Az Bz. It also equals |A| |B| cos φ, where φ is the angle between the two arrows, not the angle each one makes with x. If the dot product is zero, the arrows are perpendicular, provided neither has zero length. That is the whole of the dot product this course needs. It is a check on direction, not a second way to resolve a force.</p>
+
+      <h2 id="worked">Worked example</h2>
+      <p>Resolve 10 kN at 30 degrees from +x.</p>
+      <p>cos 30° = √3 / 2 ≈ 0.8660, and sin 30° = 1/2 = 0.5.</p>
+      <p>Fx = 10 × cos 30° = 8.660 kN.</p>
+      <p>Fy = 10 × sin 30° = 5.000 kN.</p>
+      <p>Magnitude check: √(8.660² + 5²) ≈ √(75.00 + 25) = √100 = 10 kN. The three-decimal components come from <code>formatForce</code> of <code>components2d(10, 30)</code>. The test locks 8.660 and 5.000.</p>
+      <p>Now 10 kN at 150 degrees, which is 30 degrees above the negative x-axis. cos 150° = −cos 30° and sin 150° = sin 30°.</p>
+      <p>Fx = −8.660 kN, Fy = 5.000 kN. The force points left and up. Dropping the minus sign would make it point right and up, which is a different force of the same size.</p>
+      <p>Dot product of (10, 0) kN with the 30-degree force (8.660, 5.000) kN: 10 × 8.660 + 0 × 5 = 86.603 kN², to three decimals. The angle between them is 30 degrees, and |A| |B| cos 30° = 100 × √3 / 2 = 86.603 kN². The unit of a dot product of two forces is kilonewtons squared. It is not a force. Do not put it on a free-body diagram as if it were a third arrow.</p>
+
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>The resolver calls <code>components2d</code> in the browser. Try 10 kN at 150 degrees and read the sign of Fx. Then use the <a href="../labs/vectors.html">laboratory</a>. Change the angle slider and watch the X and Y rows. They are the same function.</p>
+      <form data-tool="resolve">
+        <label>Force, kN <input name="force" value="10" inputmode="decimal" autocomplete="off"></label>
+        <label>Angle from +x, degrees <input name="angle" value="30" inputmode="decimal" autocomplete="off"></label>
+        <button type="submit" class="primary">Resolve</button>
+        <p class="check-result" role="status"></p>
+      </form>
+
+      <h2 id="program">Toward the program</h2>
+      <p>The two lines you will type in lesson 05 are the definition from this page:</p>
+      <pre><code>theta_rad = math.radians(theta_deg)
+horizontal_kN = force_kN * math.cos(theta_rad)
+vertical_kN = force_kN * math.sin(theta_rad)</code></pre>
+      <p><code>math.radians</code> is the conversion above. <code>math.cos</code> is cosine. The star is multiplication. Nothing in those lines decides a sign by hand. The cosine of 150 degrees is already negative.</p>
+
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Resolve 20 kN at 0 degrees, at 90 degrees, and at 180 degrees. The results should match the sign table without a calculator.</li>
+        <li>A force has Fx = −6 kN and Fy = 8 kN. Find the magnitude and say which quadrant the arrow is in.</li>
+        <li>Why does atan2(−8, −6) differ from arctan((−8)/(−6))?</li>
+        <li>Two forces are (1, 0) kN and (0, 5) kN. What is their dot product, and what does that say about the angle between them?</li>
+      </ol>
+      <p>The magnitude in question 2 is 10 kN, in the second quadrant if y is up and x is right: left and up. The dot product in question 4 is 0, so the forces are perpendicular.</p>
+
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="fx150" data-tol="0.01" data-digits="3">
+        <label>Fx for 10 kN at 150 degrees from +x, in kN.
+          <input name="answer" inputmode="decimal" autocomplete="off">
+        </label>
+        <button type="submit" class="primary">Check Fx</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="negative">
+        <fieldset>
+          <legend>A force at 150 degrees from +x. Before you compute the size, what is the sign of Fx?</legend>
+          <label><input type="radio" name="q" value="positive" data-why="150 degrees is past 90 degrees. The force has a leftward part. Cosine of an angle in that quadrant is negative."> Positive, because a component is a length.</label>
+          <label><input type="radio" name="q" value="negative" data-why="Yes. θ is 150 degrees from +x, so the horizontal part points left, which is negative x in this course."> Negative.</label>
+          <label><input type="radio" name="q" value="zero" data-why="The horizontal part is zero only at 90 degrees and at 270 degrees. 150 degrees is not either of those."> Zero, because the angle is measured from x.</label>
+        </fieldset>
+        <button type="submit">Check the sign</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <button type="button" id="mark-complete">Mark this lesson in this browser</button>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Measuring θ from the vertical, or clockwise, and still using Fx = F cos θ as if the convention had not changed. The formula and the picture have to name the same θ.</li>
+        <li>Taking the absolute value of a component "because a length cannot be negative". A component is not a length of rope. The sign is the direction along the axis.</li>
+        <li>Feeding degrees to cosine. cos(30 radians) is not cos(30 degrees). The magnitudes will not rebuild, or they will rebuild a force you did not draw.</li>
+        <li>Reporting a dot product in kN and drawing it as a force. The product of two forces is not a force.</li>
+      </ul>
+
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why must we resolve forces into components?</summary>
+        <p>Equilibrium of a particle will be written once along x and once along y. An angled force enters both statements. The components are that force's contribution to each statement. Adding the magnitudes instead would ignore the directions and produce a number that is not the resultant.</p>
+      </details>
+      <details>
+        <summary>Why does the sign of a component matter?</summary>
+        <p>Positive x is to the right and positive y is up. A component of −8.660 kN is 8.660 kN to the left. If the sign is removed, two horizontal pulls that should oppose each other are treated as if they point the same way. The solver then describes a different joint from the one on the page.</p>
+      </details>
+      <details>
+        <summary>Where is θ measured from, in this course?</summary>
+        <p>From the positive horizontal axis, anticlockwise, in degrees when we speak and in radians inside cosine and sine. 0 degrees points right. 90 degrees points up. 150 degrees points left and up, 30 degrees above the negative horizontal axis. A spoken phrase such as "30 degrees above the negative horizontal" has to be translated into that measurement before it is substituted. Lesson 04 does that translation in public.</p>
+      </details>
+      <details>
+        <summary>What does a zero dot product tell you, and what does it not tell you?</summary>
+        <p>If neither vector is zero, a zero dot product means the vectors are perpendicular. It does not mean either force is zero, and it does not mean the joint is in equilibrium. Equilibrium is a sum of forces, which is lesson 04. The dot product is a statement about the angle between two of them.</p>
+      </details>
+
+      <h2 id="summary">Summary</h2>
+      <p>Fx = F cos θ and Fy = F sin θ, with θ from the positive x-axis, anticlockwise. The formulas keep their signs outside the first quadrant. The Pythagorean check rebuilds |F|. Programs want the angle in radians. A dot product of zero means perpendicular, and its unit is not kilonewtons.</p>
+
+      <h2 id="next">Next</h2>
+      <p>Lesson 04 adds the components of two cables and a load, and sets the sums to zero.</p>
+      <p class="pager"><a href="02-coordinates.html">Lesson 02</a> <a href="04-equilibrium.html">Lesson 04</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../labs/vectors.html">Vector laboratory</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

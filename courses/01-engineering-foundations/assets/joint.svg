@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460">
+  <rect width="720" height="460" fill="#09090a"/>
+  <line x1="80" y1="280" x2="660" y2="280" stroke="#6b6a66" stroke-width="1.5"/>
+  <line x1="360" y1="280" x2="187" y2="180" stroke="#9aa3ab" stroke-width="2"/>
+  <line x1="360" y1="280" x2="501" y2="139" stroke="#9aa3ab" stroke-width="2"/>
+  <line x1="360" y1="280" x2="360" y2="400" stroke="#ecebe8" stroke-width="2"/>
+  <path d="M187 180 l18 2 6 16" fill="none" stroke="#9aa3ab" stroke-width="2"/>
+  <path d="M501 139 l-16 8 -2 18" fill="none" stroke="#9aa3ab" stroke-width="2"/>
+  <path d="M360 400 l-8 -16 h16" fill="none" stroke="#ecebe8" stroke-width="2"/>
+  <path d="M300 280 A 60 60 0 0 0 308 250" fill="none" stroke="#ecebe8" stroke-width="1.5"/>
+  <path d="M420 280 A 60 60 0 0 1 402 238" fill="none" stroke="#ecebe8" stroke-width="1.5"/>
+  <circle cx="360" cy="280" r="4" fill="#ecebe8"/>
+  <text x="150" y="168" fill="#ecebe8" font-family="Geist, sans-serif" font-size="16">Cable A</text>
+  <text x="508" y="140" fill="#ecebe8" font-family="Geist, sans-serif" font-size="16">Cable B</text>
+  <text x="372" y="360" fill="#ecebe8" font-family="Geist, sans-serif" font-size="16">10 kN</text>
+  <text x="250" y="246" fill="#ecebe8" font-family="Geist, sans-serif" font-size="14">30 degrees</text>
+  <text x="408" y="268" fill="#ecebe8" font-family="Geist, sans-serif" font-size="14">45 degrees</text>
+  <text x="620" y="268" fill="#8d8c88" font-family="Geist, sans-serif" font-size="14">+x</text>
+  <text x="90" y="268" fill="#8d8c88" font-family="Geist, sans-serif" font-size="14">negative x</text>
+  <text x="168" y="210" fill="#8d8c88" font-family="Geist, sans-serif" font-size="13">150 degrees from +x</text>
+  <text x="470" y="176" fill="#8d8c88" font-family="Geist, sans-serif" font-size="13">45 degrees from +x</text>
+</svg>

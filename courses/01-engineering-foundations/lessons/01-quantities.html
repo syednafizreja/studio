@@ -1,0 +1,194 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 01. Quantities, units and measurement</title>
+  <meta name="description" content="Scalars, SI units, newtons, millimetres, scientific notation, and dimensional consistency.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="01">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 01</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-entering.html" data-id="00">00</a></li>
+        <li><a href="01-quantities.html" data-id="01">01</a></li>
+        <li><a href="02-coordinates.html" data-id="02">02</a></li>
+        <li><a href="03-components.html" data-id="03">03</a></li>
+        <li><a href="04-equilibrium.html" data-id="04">04</a></li>
+        <li><a href="05-python.html" data-id="05">05</a></li>
+        <li><a href="06-first-program.html" data-id="06">06</a></li>
+        <li><a href="07-verification.html" data-id="07">07</a></li>
+        <li><a href="08-mini-project.html" data-id="08">08</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 01</p>
+      <h1>Quantities, units and measurement</h1>
+      <p class="stand">A number without a unit is not yet an engineering quantity. Two numbers with different units are not yet a sum.</p>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Say what a physical quantity is, and what a scalar is.</li>
+        <li>Use the SI base units metre, kilogram, and second, and the derived unit newton.</li>
+        <li>Convert between kilonewtons and newtons, and between metres and millimetres.</li>
+        <li>Read and write scientific notation for a load or a length.</li>
+        <li>Reject a calculation that mixes incompatible units, and say why that rejection is an engineering error rather than a style choice.</li>
+      </ul>
+
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 00. You should be able to separate a physical thing from a model of it. Arithmetic with decimals is enough. Prefixes such as kilo and milli are explained here.</p>
+
+      <h2 id="intuitive">Intuitive understanding</h2>
+      <p>A bag of cement and a winter coat can both be called "heavy" in conversation. On a site, that word is not enough. The bag has a mass. The force you feel when you hold it is its weight, and weight changes if the gravitational pull changes. The coat's warmth is a different kind of fact again. Engineering starts by naming which fact is meant.</p>
+      <p>A scalar is a quantity that is fully stated by a size and a unit. The temperature of a room, the mass of the bag, and the duration of a pour are scalars. Ten degrees, fifty kilograms, twenty minutes. No direction is required. Force needs a direction as well. That is lesson 02. This lesson stays with size and unit, and it includes force only as a unit, the newton, before the arrow is drawn.</p>
+      <p>A millimetre is a small step along a tape. A thousand of them make a metre. A kilonewton is a thousand newtons, a convenient bundle when a single newton is about the weight of a small apple and a floor load is thousands of times larger. The bundle is not a different kind of force. It is the same force written in larger steps.</p>
+
+      <h2 id="engineering">Engineering understanding</h2>
+      <p>This course uses SI units. The base units it needs are the metre (m) for length, the kilogram (kg) for mass, and the second (s) for time. A base unit is one that the system treats as a starting point. A derived unit is built from base units by a definition.</p>
+      <p>Force is derived. One newton (N) is the force that gives a mass of one kilogram an acceleration of one metre per second squared. In symbols, 1 N = 1 kg·m/s². The middle dot means "multiplied by" when it sits between units. The superscript 2 means "squared".</p>
+      <p>Structural loads in this course are written in kilonewtons. The prefix kilo means one thousand, so 1 kN = 1000 N. Drawings of members are often in millimetres. The prefix milli means one thousandth, so 1 mm = 0.001 m, and 1000 mm = 1 m.</p>
+      <table>
+        <caption>Units used in this course</caption>
+        <thead>
+          <tr><th>Quantity</th><th>Unit</th><th>Symbol</th><th>Relation used here</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Length</td><td>metre</td><td>m</td><td>base unit</td></tr>
+          <tr><td>Length</td><td>millimetre</td><td>mm</td><td>1000 mm = 1 m</td></tr>
+          <tr><td>Mass</td><td>kilogram</td><td>kg</td><td>base unit</td></tr>
+          <tr><td>Mass</td><td>gram</td><td>g</td><td>1000 g = 1 kg</td></tr>
+          <tr><td>Time</td><td>second</td><td>s</td><td>base unit</td></tr>
+          <tr><td>Force</td><td>newton</td><td>N</td><td>1 N = 1 kg·m/s²</td></tr>
+          <tr><td>Force</td><td>kilonewton</td><td>kN</td><td>1 kN = 1000 N</td></tr>
+        </tbody>
+      </table>
+      <p>Weight is a force. Mass is not. This course takes the gravitational acceleration g as 9.81 m/s² when it converts a mass to a weight. That is an assumption for these lessons, not a measurement you made. Weight in newtons is mass in kilograms multiplied by g. A 50 kg bag then weighs 50 × 9.81 = 490.5 N, which is 0.4905 kN. The bag's mass is still 50 kg on the Moon. Its weight is not.</p>
+
+      <h2 id="mathematics">Mathematical formulation</h2>
+      <p>Conversion multiplies by one, written as a ratio of equal quantities. Because 1000 mm = 1 m, the fraction (1 m) / (1000 mm) equals one. Multiplying by one does not change the length. It changes the unit.</p>
+      <p>2400 mm × (1 m / 1000 mm) = 2.4 m. The millimetre cancels. Cancelling a unit is the check that the conversion was the right way up. If you had multiplied by 1000, the millimetres would have remained and the number would have grown, which is the wrong direction when you are counting metres.</p>
+      <p>10 kN × (1000 N / 1 kN) = 10000 N. In scientific notation, 10000 = 1.0 × 10⁴. The 4 is the exponent: how many times you multiply by ten. A number written as a mantissa between 1 and 10, times ten to a power, is scientific notation. 2.4 × 10³ mm is 2400 mm. The mantissa is 2.4 and the exponent is 3.</p>
+      <p>Dimensional consistency means every term you add or equate has the same kind of unit. You may add 3 m and 0.4 m. You may not add 3 m and 400 mm until the millimetres have been converted. You may not add 10 kN and 2500 mm at all. One is a force and one is a length. No conversion makes them the same kind of quantity.</p>
+      <p>Dimensional analysis is the habit of tracking those kinds before you trust a formula. If someone offers L = 3 m + 20 kN as a length, the right-hand side is not a length, because a length plus a force is not defined. The formula is rejected before any arithmetic. The function <code>addQuantities</code> in <code>js/foundations.js</code> throws on that sum. The throw is the engineering error made visible.</p>
+
+      <h2 id="worked">Worked example</h2>
+      <p>A drawing shows a span of 2400 mm. The equilibrium work in this course wants metres only if you are mixing a length into a formula that uses metres. The conversion is 2400 / 1000 = 2.4 m. If the later formula never uses the span, you do not convert for decoration. You convert when the units in one equation must match.</p>
+      <p>A specified joint load is 10 kN. A classmate's notes are in newtons. 10 kN = 10 × 10³ N = 1.0 × 10⁴ N = 10000 N. The load has not changed. The step size has.</p>
+      <p>The same classmate then writes "total = 10 kN + 2400 mm" and gets 2410. That total has no unit that an engineer can use. The addition crossed families. <code>convertUnit(10, "kN", "mm")</code> is rejected for the same reason. There is no factor that turns a force into a length.</p>
+
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This converter runs in the browser. It calls <code>convertUnit</code>. It does not run Python. Try 10 kN to N, then 2400 mm to m, then 10 kN to mm. The third attempt should fail, and the failure is the lesson.</p>
+      <form data-tool="convert">
+        <label>Value <input name="value" value="10" inputmode="decimal" autocomplete="off"></label>
+        <label>From
+          <select name="from">
+            <option>kN</option>
+            <option>N</option>
+            <option>mm</option>
+            <option>m</option>
+            <option>kg</option>
+            <option>g</option>
+          </select>
+        </label>
+        <label>To
+          <select name="to">
+            <option>N</option>
+            <option>kN</option>
+            <option>m</option>
+            <option>mm</option>
+            <option>kg</option>
+            <option>g</option>
+          </select>
+        </label>
+        <button type="submit" class="primary">Convert</button>
+        <p class="check-result" role="status"></p>
+      </form>
+
+      <h2 id="program">Toward the program</h2>
+      <p>In lesson 05 a length in millimetres will be divided by 1000 before it is called metres, and a mass will be multiplied by 9.81 before it is called a weight in newtons. The names in the file will carry the unit: <code>length_mm</code>, <code>weight_N</code>. A name is not a conversion. The arithmetic still has to do the work. The same factors are in <code>python/foundations.py</code>.</p>
+
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Write 3500 mm in metres, and 2.5 kN in newtons. Show the ratio you multiplied by.</li>
+        <li>A note says 7.5 × 10³ N. Write that force in kilonewtons.</li>
+        <li>Which of these are defined: 2.4 m + 600 mm, 2.4 m + 0.6 m, 10 kN + 2 kN, 10 kN + 2 m? Do the ones that are defined.</li>
+        <li>Explain, without a new number, why a program that prints 2410 from 10 kN and 2400 mm has not produced a load or a length.</li>
+      </ol>
+      <p>Worked answers for the first practice set are in <a href="../solutions/README.md">the solution key</a>, after you have tried them. 3500 mm is 3.5 m. 2.5 kN is 2500 N. 7.5 × 10³ N is 7.5 kN.</p>
+
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="kn12" data-tol="0" data-digits="0">
+        <label>12.5 kN is how many newtons?
+          <input name="answer" inputmode="decimal" autocomplete="off">
+        </label>
+        <button type="submit" class="primary">Check the number</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="explain" data-min="80">
+        <label>Why is it an engineering error to add 3 m and 400 mm and call the result 403?
+          <textarea name="reason"></textarea>
+        </label>
+        <button type="submit">Compare with the model answer</button>
+        <p class="check-result" role="status"></p>
+        <div class="model" hidden>
+          <p>The 3 counts metres and the 400 counts millimetres. Adding the bare numbers treats them as the same step size. 400 mm is 0.4 m, so the length is 3.4 m, which is 3400 mm, not 403 of anything. Even after a correct conversion you add lengths to lengths. The error is dimensional: the original sum did not say what one "403" was.</p>
+        </div>
+      </form>
+      <button type="button" id="mark-complete">Mark this lesson in this browser</button>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Dropping the unit at the start of a calculation and hoping to put it back at the end. The unit is part of the quantity the whole way.</li>
+        <li>Multiplying by 1000 whenever a prefix appears, without asking which way the step size goes. Millimetres to metres divides by 1000. Kilonewtons to newtons multiplies by 1000.</li>
+        <li>Calling mass a force. 50 kg is not 50 N and not 50 kN. The weight used here is 490.5 N only because g was taken as 9.81 m/s².</li>
+        <li>Trusting a spreadsheet that has a column of mixed units because the cells are all numbers. A cell does not know that it holds millimetres unless you keep that fact somewhere the arithmetic uses.</li>
+      </ul>
+
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is a scalar?</summary>
+        <p>A scalar is a physical quantity stated by a magnitude and a unit, with no direction. Mass, time, and temperature are scalars. A force is not, because "10 kN downward" and "10 kN to the right" are different forces with the same magnitude.</p>
+      </details>
+      <details>
+        <summary>Why is the newton a derived unit?</summary>
+        <p>It is defined from base units: 1 N = 1 kg·m/s². You do not need a new base unit once mass, length, and time are fixed and force is defined as mass times acceleration. The definition is what lets a weight calculation carry units that match.</p>
+      </details>
+      <details>
+        <summary>A drawing is in millimetres and a load is in kilonewtons. What do you convert, and what do you refuse to convert?</summary>
+        <p>You convert when two quantities of the same kind must share a unit inside one equation. Lengths that will be added must all be metres, or all millimetres. Forces that will be added must all be newtons, or all kilonewtons. You refuse to convert a kilonewton into a millimetre. They are different kinds, so no ratio of equal quantities exists.</p>
+      </details>
+      <details>
+        <summary>What does dimensional analysis catch that a calculator does not?</summary>
+        <p>A calculator will add 10 and 2400 and print 2410. Dimensional analysis asks what each number counts. If one counts kilonewtons and the other millimetres, there is no sum, and the printed 2410 is not a result. The check happens before the buttons, or inside a function that knows the units.</p>
+      </details>
+
+      <h2 id="summary">Summary</h2>
+      <p>A quantity is a number with a unit, and in this course the units are SI. Length, mass, and time start from the metre, the kilogram, and the second. Force is in newtons, and our joint loads are in kilonewtons. Conversion is multiplication by a ratio that equals one. Adding across unit families is an error because the sum is not a quantity.</p>
+
+      <h2 id="next">Next</h2>
+      <p>Lesson 02 puts a direction on a quantity and draws it as an arrow before it writes coordinates.</p>
+      <p class="pager"><a href="00-entering.html">Lesson 00</a> <a href="02-coordinates.html">Lesson 02</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../../../studio.html#/push">Studio</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 00. Entering computational engineering</title>
+  <meta name="description" content="What computational engineering means, what a numerical model can establish, and how this course is organised.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="00">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 01</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-entering.html" data-id="00" title="Entering computational engineering">00</a></li>
+        <li><a href="01-quantities.html" data-id="01" title="Quantities, units and measurement">01</a></li>
+        <li><a href="02-coordinates.html" data-id="02" title="Coordinates and vectors">02</a></li>
+        <li><a href="03-components.html" data-id="03" title="Vector components and trigonometry">03</a></li>
+        <li><a href="04-equilibrium.html" data-id="04" title="Vector addition and engineering equilibrium">04</a></li>
+        <li><a href="05-python.html" data-id="05" title="Python from absolute zero">05</a></li>
+        <li><a href="06-first-program.html" data-id="06" title="Your first engineering calculation in Python">06</a></li>
+        <li><a href="07-verification.html" data-id="07" title="Verification and engineering judgement">07</a></li>
+        <li><a href="08-mini-project.html" data-id="08" title="Mini project and oral defence">08</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 00</p>
+      <h1>Entering computational engineering</h1>
+      <p class="stand">A calculation answers the question you wrote down. It does not replace the question.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuitive">Intuition</a></li>
+        <li><a href="#mathematics">Formulation</a></li>
+        <li><a href="#experiment">Check</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Say what computational engineering is doing when it calculates.</li>
+        <li>Separate physical behaviour, a mathematical model, and a computer result.</li>
+        <li>Say why an engineer writes a program, and what the program cannot establish.</li>
+        <li>Tell an exercise from a verified computation, and both of those from research evidence.</li>
+        <li>Name the six steps this course repeats: understand, formulate, calculate, implement, test, interpret.</li>
+      </ul>
+
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>None of this course assumes a programming language or a statics class. You do need ordinary arithmetic, and the idea of a right angle. Lesson 03 will rebuild sine and cosine from a right triangle rather than assume you remember them.</p>
+
+      <h2 id="intuitive">Intuitive understanding</h2>
+      <p>A washing line sags when you hang a wet sheet on it. That sag is physical behaviour. You can see it. You do not need a computer to know the line is not straight.</p>
+      <p>If you want a number, you have to decide what to keep and what to ignore. You might treat the sheet as one downward pull, the line as two straight pieces, and the posts as fixed. That decision is a mathematical model. It is a story told in quantities. A different story, one that keeps the wind and the stretch of the rope, is a different model.</p>
+      <p>A computer calculation is what happens when that story is carried out in arithmetic, by you or by a program. The computer is fast and it does not get bored. It still calculates the story it was given. If the story left out the wind, the number is a number about a day with no wind.</p>
+      <p>Computational engineering is the practice of building that story carefully, calculating it, and then saying, in ordinary language, what the number does and does not mean for the physical thing.</p>
+
+      <h2 id="engineering">Engineering understanding</h2>
+      <p>Engineers program for three practical reasons. The same arithmetic may be needed for many loads. Hand arithmetic makes slips that a test can catch. A file can be read by another person, which a calculator memory cannot.</p>
+      <p>None of those reasons supplies the model. A long program and a short program can both describe the wrong object. The length is not evidence.</p>
+      <p>Three words will be used for the rest of the course.</p>
+      <ul>
+        <li>An exercise is practice on a method whose result is already known, or can be known by a short hand calculation. The point is that you can do the method.</li>
+        <li>A verified computation is a program, or a page, that matches an independent check of the same equations. In this course the checks are a hand solution and an equilibrium residual. Verification asks: did we solve the equations we wrote?</li>
+        <li>Research evidence is a claim about the world, with a stated boundary, that survives more than a tidy plot. This course does not produce research evidence. Studio's last chapter reads one published count. It does not calculate a new one.</li>
+      </ul>
+      <p>Studio, the forty-room laboratory, is a picture of forces, members, shape, thickness, and that one count. This course writes the equilibrium of one joint as algebra and as Python. Passing a room there does not finish a lesson here.</p>
+
+      <h2 id="mathematics">Mathematical formulation</h2>
+      <p>There is no new equation in this lesson. The formulation is the order of work. Every later lesson uses it.</p>
+      <ol>
+        <li>Understand. Name the body, the supports, and the load. For the joint in lesson 04, the body is a single point, the supports are two cables, and the load is 10 kN downward.</li>
+        <li>Formulate. Choose axes, write the assumptions, and write the relations before any unknown number is replaced.</li>
+        <li>Calculate. Do it by hand once, with units visible.</li>
+        <li>Implement. Teach a program the same relations. Do not teach it a different problem.</li>
+        <li>Test. Compare the program with the hand result. Compute the residual of the equations. Change one input whose effect you can predict.</li>
+        <li>Interpret. Say what the number is, in units, and name one thing the calculation did not check.</li>
+      </ol>
+      <p>A numerical model can establish the result of its assumptions, to the accuracy of the arithmetic. It cannot establish that the assumptions match a particular structure, that a member is strong enough, or that a design is safe. Those need more models, and often a code clause or a test on the real object. This course will not invent a code clause.</p>
+
+      <h2 id="worked">Worked example</h2>
+      <p>Take the sentence "the cables hold 10 kN, so the calculation shows the joint is safe."</p>
+      <p>Split it. "The cables hold 10 kN" can be an assumption or a result. In lesson 04 it is an assumption: we put a 10 kN load on the joint and find the cable tensions. The tensions are a result of that assumption and of the angles. "The joint is safe" is a further claim. Nothing yet has compared a tension with the force a cable can carry. The sentence glues a model result to a safety claim. The glue is the mistake.</p>
+      <p>A careful sentence is: "Under a 10 kN downward load, with the angles in the figure, this particle model gives the two tensions below. The residual of equilibrium is about zero, so the equations were solved. Strength was not checked."</p>
+
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This lesson has no vector drawing. The check is the distinction the rest of the course depends on. The browser marks the choice. It does not run Python.</p>
+      <form data-check="choice" data-correct="model">
+        <fieldset>
+          <legend>A program prints 7.321 kN for a cable. Which statement is justified by that printout alone?</legend>
+          <label><input type="radio" name="q" value="safe" data-why="A printed tension is not a strength check. The program was not given the force the cable can carry."> The cable is safe.</label>
+          <label><input type="radio" name="q" value="world" data-why="The printout does not say that a particular built joint was measured. It says the program produced a number."> The built joint carries 7.321 kN.</label>
+          <label><input type="radio" name="q" value="model" data-why="Yes. The printout is the result of the inputs and the equations in the program. You still have to check that those equations were the ones you meant, and you still have not checked strength."> The program's equations, with the inputs it was given, produced 7.321 kN.</label>
+        </fieldset>
+        <button type="submit" class="primary">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+
+      <h2 id="program">Toward the program</h2>
+      <p>You will not write code in this lesson. When you do, in lesson 05, the first name in the file will be a force or a length, not a greeting. The equations the later program solves live in <code>js/foundations.js</code> for the browser and in <code>python/foundations.py</code> for your own computer. The page never claims that Python is running here.</p>
+
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Name one physical behaviour you can see without a model. Then name one decision a model would have to make before it could give a number.</li>
+        <li>A classmate says the Studio picture "proves" a roof is light. What kind of claim is that, in the three words of this lesson? The Count chapter reads a stored result. It does not calculate one.</li>
+        <li>Put these in the working order: a Python file, a free-body diagram, a residual, a sentence about what was not checked.</li>
+      </ol>
+
+      <h2 id="verification">Verification check</h2>
+      <p>Write the six steps from memory, in order. Then open the list above and mark a miss in sand in your notes, not by changing the page. The button below only records that you have been here. It does not read your list.</p>
+      <button type="button" id="mark-complete">Mark this lesson in this browser</button>
+      <p>The record is local. It is not a grade and not a certificate.</p>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Calling a picture a measurement. Studio shows a teaching check. The picture and the tests share a function. That function is not a survey of a building.</li>
+        <li>Calling a program that runs a program that is right. Running means the computer accepted the file. It does not mean the equations match the drawing.</li>
+        <li>Promoting an exercise into research evidence because the number has three decimal places. Decimal places are a printing choice.</li>
+      </ul>
+
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is the difference between physical behaviour and a mathematical model?</summary>
+        <p>Behaviour is what the object does. The line sags. A model is the set of quantities and relations you keep in order to calculate. You choose it. Two engineers can watch the same line and write different models, one with stretch and one without. The behaviour did not change when the model changed.</p>
+      </details>
+      <details>
+        <summary>Why do engineers use programming if a calculator can do one sum?</summary>
+        <p>One sum is not the usual job. The same relation is often evaluated many times, the arithmetic needs a record another person can read, and a test can fail the program when a sign is dropped. The program is a way to carry out a model. It is not a reason to trust the model.</p>
+      </details>
+      <details>
+        <summary>What can a numerical model establish?</summary>
+        <p>It can establish the result of the equations it contains, for the inputs it was given, to the accuracy of the method. If those equations are equilibrium of a particle, a residual near zero establishes that the forces you entered satisfy that equilibrium. It does not establish safety, and it does not establish that the particle was the right model of the joint.</p>
+      </details>
+      <details>
+        <summary>How is an exercise different from research evidence?</summary>
+        <p>An exercise trains a method. The 10 kN joint in this course is an exercise with a verified computation beside it: hand algebra and a residual. Research evidence would be a claim about a real system, with the boundary of the measurement or the model stated, and with enough checking that another person could argue with it. Printing 7.321 kN from the lesson file is not that claim.</p>
+      </details>
+
+      <h2 id="summary">Summary</h2>
+      <p>Computational engineering calculates a model of physical behaviour, then says what the number means. A program makes the calculation repeatable and testable. The model still has to be the one you meant, and a solved equation is not yet a safe structure. This course will build one model, a cable joint, from units up to a checked program.</p>
+
+      <h2 id="next">Next</h2>
+      <p>Lesson 01 names the quantities that model will use, and shows why a newton and a millimetre cannot be added.</p>
+      <p class="pager"><a href="../index.html">Course index</a> <a href="01-quantities.html">Lesson 01</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../../../index.html">Academy</a>
+      <a href="../../../studio.html#/push">Studio</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

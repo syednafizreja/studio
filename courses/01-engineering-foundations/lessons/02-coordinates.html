@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 02. Coordinates and vectors</title>
+  <meta name="description" content="Cartesian axes, scalars and vectors, magnitude, direction, and unit vectors, drawn before the algebra.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="02">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 01</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-entering.html" data-id="00">00</a></li>
+        <li><a href="01-quantities.html" data-id="01">01</a></li>
+        <li><a href="02-coordinates.html" data-id="02">02</a></li>
+        <li><a href="03-components.html" data-id="03">03</a></li>
+        <li><a href="04-equilibrium.html" data-id="04">04</a></li>
+        <li><a href="05-python.html" data-id="05">05</a></li>
+        <li><a href="06-first-program.html" data-id="06">06</a></li>
+        <li><a href="07-verification.html" data-id="07">07</a></li>
+        <li><a href="08-mini-project.html" data-id="08">08</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 02</p>
+      <h1>Coordinates and vectors</h1>
+      <p class="stand">An arrow has a length and a way of pointing. A coordinate system is the agreement about which way is which.</p>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Set up a Cartesian frame and say which way each axis points.</li>
+        <li>Distinguish a scalar from a vector with an engineering example of each.</li>
+        <li>Describe a vector by its magnitude and direction, and by its components.</li>
+        <li>Compute a magnitude in two and three dimensions.</li>
+        <li>Say what a unit vector is, and why a zero vector has no direction.</li>
+      </ul>
+
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 01. You need the newton and the kilonewton, and the Pythagorean relation for a right triangle: the square on the hypotenuse equals the sum of the squares on the other two sides. If that sentence is rusty, the worked magnitude below is the reminder. Trigonometry waits until lesson 03.</p>
+
+      <h2 id="intuitive">Intuitive understanding</h2>
+      <p>Stand in a room and point at a mark on the opposite wall. Your arm is an arrow. How far your hand is from your shoulder is the magnitude. Which way your arm points is the direction. "About a metre, toward the window" is already a vector description. "About a metre" alone is not, because a metre toward the floor is a different point.</p>
+      <p>To write the point down so another person can find it, you agree on three fixed directions that meet at a corner. In this course the corner is the origin. The first direction, x, runs horizontally to the right. The second, y, runs vertically upward. The third, z, comes out of the page toward you. Those three are Cartesian axes. They are perpendicular. Positive means along the arrow drawn on the axis. Negative means the opposite way.</p>
+      <p>A position is where something is, measured from the origin along those axes. A force vector uses the same axes, but it is not a position. A 10 kN force to the right can act at the origin or at the far end of a beam. The arrow that describes the force can be drawn at the point where the force acts. Sliding that arrow to the origin is allowed in this course only because we will study a particle, one point, where every force meets. On a beam with size, the line of action matters. That is a later course, and it is not open.</p>
+
+      <h2 id="engineering">Engineering understanding</h2>
+      <p>A scalar has magnitude and unit only. The mass of a node is a scalar. The temperature in a room is a scalar. Speed, as a reading on a speedometer, is a scalar. Velocity is a vector, because "20 m/s north" is not "20 m/s down".</p>
+      <p>A vector has magnitude, unit, and direction. Force is a vector. Displacement is a vector. In this course a force in the plane is written</p>
+      <p>F = (Fx, Fy)</p>
+      <p>and a force in space is</p>
+      <p>F = (Fx, Fy, Fz)</p>
+      <p>Fx is the x component: how much of the vector lies along x, with a sign. The same for Fy and Fz. The parentheses are an ordered list. (3, 4) kN is not (4, 3) kN. The first number is always x in this course, the second is y, the third is z.</p>
+      <p>Bold type, or an arrow over the letter, is also common for a vector. This course uses the component list, because that is what a program stores. The symbol F by itself will mean the magnitude when the sentence says so. Where there is any chance of confusion, the magnitude is written |F|.</p>
+      <p>The magnitude is the length of the arrow. For a plane vector,</p>
+      <p>|F| = √(Fx² + Fy²)</p>
+      <p>The square root symbol √ means the positive number whose square is inside. For three components,</p>
+      <p>|F| = √(Fx² + Fy² + Fz²)</p>
+      <p>A unit vector is a vector of magnitude 1 in the same direction. It is the original vector divided by its magnitude. It carries direction and no size. You use it when you want a direction you can scale by a force in kilonewtons. A zero vector, (0, 0, 0), has magnitude 0. Dividing by zero is undefined, so a zero vector has no direction. The code throws if you ask it for one.</p>
+
+      <h2 id="mathematics">Mathematical formulation</h2>
+      <p>Take F = (3, 4, 0) kN. Then</p>
+      <p>|F| = √(3² + 4² + 0²) = √(9 + 16) = √25 = 5 kN</p>
+      <p>The zero component did not change the length. It did tell you the force is in the xy plane. The unit vector is (3/5, 4/5, 0) = (0.6, 0.8, 0). Check: √(0.6² + 0.8²) = √(0.36 + 0.64) = √1 = 1.</p>
+      <p>In three dimensions, (1, 2, 2) kN has magnitude √(1 + 4 + 4) = √9 = 3 kN. The unit vector is (1/3, 2/3, 2/3).</p>
+      <p>Adding vectors is not in the arithmetic of this lesson beyond the idea. You do not add the magnitudes of arrows that point different ways and call that the combined arrow. Lesson 04 adds by components. The magnitude formula is already a warning: the 3 and the 4 combined to 5, not to 7.</p>
+
+      <h2 id="worked">Worked example</h2>
+      <p>A force on a joint is described as 6 kN to the right and 8 kN up, with nothing toward you. In this frame that is (6, 8, 0) kN. The magnitude is √(36 + 64) = √100 = 10 kN. The unit vector is (0.6, 0.8, 0). If a second person reverses the y axis and calls up negative, their list is (6, -8, 0). The magnitude is the same. The list is not. The frame has to be stated before the list means anything. This course keeps y upward, matching Studio, where up is +y.</p>
+
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>The box uses <code>magnitude</code> in the browser. Python is not running. Then open the <a href="../labs/vectors.html">vector laboratory</a> on the plane view. One force at 30 degrees is waiting. Read the magnitude in the panel and compare it with the slider. The panel is the calculation. The arrow is the picture of that calculation.</p>
+      <form data-tool="magnitude">
+        <label>X, kN <input name="x" value="6" inputmode="decimal" autocomplete="off"></label>
+        <label>Y, kN <input name="y" value="8" inputmode="decimal" autocomplete="off"></label>
+        <label>Z, kN <input name="z" value="0" inputmode="decimal" autocomplete="off"></label>
+        <button type="submit" class="primary">Magnitude</button>
+        <p class="check-result" role="status"></p>
+      </form>
+
+      <h2 id="program">Toward the program</h2>
+      <p>A Python list can hold the components: <code>force_kN = [6, 8, 0]</code>. The magnitude is the square root of the sum of squares. Lesson 05 introduces the list and the square root. The tested function is already <code>magnitude</code> in <code>js/foundations.js</code> and <code>magnitude</code> in <code>python/foundations.py</code>.</p>
+
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Classify each as scalar or vector: the mass of a cable, the tension in that cable, the time to run a program, the displacement from the origin to a support.</li>
+        <li>Find the magnitude of (5, 12, 0) kN and of (2, 3, 6) kN.</li>
+        <li>Write the unit vector of (0, 10, 0) kN. What goes wrong for (0, 0, 0)?</li>
+        <li>Two students report (4, 3) kN and (3, 4) kN for "the same force". What must you ask them before you decide whether they disagree?</li>
+      </ol>
+      <p>(5, 12, 0) has magnitude 13 kN. (2, 3, 6) has magnitude 7 kN, because 4 + 9 + 36 = 49. The unit vector of a 10 kN upward force is (0, 1, 0).</p>
+
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="mag68" data-tol="0" data-digits="0">
+        <label>Magnitude of (6, 8, 0) kN, in kN.
+          <input name="answer" inputmode="decimal" autocomplete="off">
+        </label>
+        <button type="submit" class="primary">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="scalar">
+        <fieldset>
+          <legend>The air temperature in a laboratory is 20 °C. What is it in this course?</legend>
+          <label><input type="radio" name="q" value="vector" data-why="Temperature as used here has no direction. Hotter is not a way of pointing."> A vector, because it can rise.</label>
+          <label><input type="radio" name="q" value="scalar" data-why="Yes. 20 °C states a magnitude and a unit. No axis is required."> A scalar.</label>
+          <label><input type="radio" name="q" value="either" data-why="Calling it either hides the definition. A scalar does not need a direction. This temperature does not have one."> Either, until a coordinate system is chosen.</label>
+        </fieldset>
+        <button type="submit">Check the choice</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <button type="button" id="mark-complete">Mark this lesson in this browser</button>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Adding 3 kN and 4 kN to get 7 kN when the arrows are perpendicular. The magnitude is 5 kN. The 7 kN figure forgot the directions.</li>
+        <li>Swapping x and y because a drawing put the vertical axis first. In this course the first component is x, to the right.</li>
+        <li>Giving a zero vector a direction such as "along x" out of habit. Magnitude zero has no direction, and the unit-vector step must stop.</li>
+        <li>Treating a coordinate as a force. (3, 4) m is a position if the unit is metres. (3, 4) kN is a force. The numbers can match and the quantities do not.</li>
+      </ul>
+
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why agree on axes before writing components?</summary>
+        <p>A component is a signed length along an agreed direction. Without the agreement, (6, -8) kN might mean 8 kN up in one notebook and 8 kN down in another. The magnitude can still match while the physical force is reversed. The axes are part of the model, like the decision to ignore wind in lesson 00.</p>
+      </details>
+      <details>
+        <summary>What is the difference between a position and a force vector that happen to have the same components?</summary>
+        <p>The position says where a point is, from the origin, in metres. The force says how the point is being pushed, in kilonewtons. They can share the arithmetic of components and magnitude because both are vectors. They cannot be added to each other. Lesson 01 already forbids adding metres to kilonewtons.</p>
+      </details>
+      <details>
+        <summary>Why is the magnitude not the sum of the components?</summary>
+        <p>The components are perpendicular. They are sides of a right triangle, or of a box in three dimensions. The arrow is the diagonal. The Pythagorean relation gives the diagonal. Adding the components would be right only if they lay on the same line and pointed the same way, and even then you add them with signs, not as a new formula for magnitude.</p>
+      </details>
+      <details>
+        <summary>What does a unit vector throw away, and what does it keep?</summary>
+        <p>It throws away the magnitude. It keeps the direction, provided the original magnitude was not zero. Scaling the unit vector by 10 kN rebuilds a 10 kN force in that direction. That rebuild is lesson 03, once the angle is defined.</p>
+      </details>
+
+      <h2 id="summary">Summary</h2>
+      <p>In this course x points right, y points up, and z points toward you. A vector is written as an ordered list of signed components. Its magnitude is the root of the sum of squares. A unit vector has length 1. A scalar, such as mass or the temperature in the room, has no direction and does not use this list.</p>
+
+      <h2 id="next">Next</h2>
+      <p>Lesson 03 turns an angle and a magnitude into components, and it fixes the meaning of θ.</p>
+      <p class="pager"><a href="01-quantities.html">Lesson 01</a> <a href="03-components.html">Lesson 03</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../labs/vectors.html">Vector laboratory</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Mathematics and Computational Foundations</title>
+  <meta name="description" content="From physical intuition to a first verified engineering program: units, vectors, equilibrium, and Python.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide" data-lesson="index">
+  <a class="skip" href="#main">Skip to the course</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 01</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="lessons/00-entering.html" data-id="00" title="Entering computational engineering">00</a></li>
+        <li><a href="lessons/01-quantities.html" data-id="01" title="Quantities, units and measurement">01</a></li>
+        <li><a href="lessons/02-coordinates.html" data-id="02" title="Coordinates and vectors">02</a></li>
+        <li><a href="lessons/03-components.html" data-id="03" title="Vector components and trigonometry">03</a></li>
+        <li><a href="lessons/04-equilibrium.html" data-id="04" title="Vector addition and engineering equilibrium">04</a></li>
+        <li><a href="lessons/05-python.html" data-id="05" title="Python from absolute zero">05</a></li>
+        <li><a href="lessons/06-first-program.html" data-id="06" title="Your first engineering calculation in Python">06</a></li>
+        <li><a href="lessons/07-verification.html" data-id="07" title="Verification and engineering judgement">07</a></li>
+        <li><a href="lessons/08-mini-project.html" data-id="08" title="Mini project and oral defence">08</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 01</p>
+      <h1>Engineering Mathematics and Computational Foundations</h1>
+      <p class="stand">From physical intuition to your first verified engineering program.</p>
+      <p class="status" data-state="now">Available now</p>
+      <p>This is the first taught course in the Academy. It is for a student who may have just finished secondary school or started university, with no programming experience and limited engineering knowledge. It reaches the start of undergraduate statics: a force, its components, equilibrium of a joint, and a Python program checked against the hand calculation.</p>
+      <p>It is not a mathematics degree and not a complete Python course. Later pathways on this site stay planned.</p>
+      <h2>Two openings, and they are not the same thing</h2>
+      <p><a href="../../studio.html#/push">Studio</a> is the foundation laboratory: forty rooms, from a force on a point to a reading of one published carbon count. You drag a force and the picture answers. This course calculates. You write the components, solve a joint, and run a program. The <a href="labs/vectors.html">vector laboratory</a> is one page of that calculation. Use both openings. Clearing a Studio room does not complete a lesson here.</p>
+      <h2>How a lesson is organised</h2>
+      <p>Each topic is taught at three levels. First the physical idea, in plain language. Then the engineering statement: names, symbols, units, assumptions, and a worked number. Then the same relation as a calculation you can test. The page does not jump from an analogy to a long program.</p>
+      <p>The working order is: understand, formulate, calculate, implement, test, interpret.</p>
+      <h2>Lessons</h2>
+      <ol>
+        <li><a href="lessons/00-entering.html">00. Entering computational engineering</a>. What a model can establish, and what it cannot.</li>
+        <li><a href="lessons/01-quantities.html">01. Quantities, units and measurement</a>. Scalars, newtons, millimetres, and why mixed units are an error.</li>
+        <li><a href="lessons/02-coordinates.html">02. Coordinates and vectors</a>. An arrow before an equation.</li>
+        <li><a href="lessons/03-components.html">03. Vector components and trigonometry</a>. Fx = F cos θ and Fy = F sin θ, with the angle convention stated.</li>
+        <li><a href="lessons/04-equilibrium.html">04. Vector addition and engineering equilibrium</a>. The two-cable joint, derived and checked.</li>
+        <li><a href="lessons/05-python.html">05. Python from absolute zero</a>. Variables, arithmetic, functions, lists, and errors, using forces and lengths.</li>
+        <li><a href="lessons/06-first-program.html">06. Your first engineering calculation in Python</a>. The cable joint, line by line.</li>
+        <li><a href="lessons/07-verification.html">07. Verification and engineering judgement</a>. Predict the change, then run it.</li>
+        <li><a href="lessons/08-mini-project.html">08. Mini project and oral defence</a>. A new joint, a program, and a rubric.</li>
+      </ol>
+      <h2>Vector laboratory</h2>
+      <p><a href="labs/vectors.html">Open the vector laboratory</a>. You can turn a solid view, switch to a plane drawing, change a magnitude and a direction, edit components, and keep up to three forces. The resultant and the residual come from <code>systemReport</code> in <code>js/foundations.js</code>. If the solid view does not start, the plane drawing remains, and it uses the same numbers.</p>
+      <p>The laboratory is a teaching model of a particle. It is not an analysis of a building.</p>
+      <h2>Python on your computer</h2>
+      <p>The website does not run Python. The browser calculates with JavaScript. You download the programs and run them with Python on your machine. The instructions are in <a href="exercises/RUN.md">exercises/RUN.md</a>.</p>
+      <ul>
+        <li><a href="exercises/lesson05_weight_and_components.py">Lesson 05 program</a></li>
+        <li><a href="exercises/lesson06_cable_joint.py">Lesson 06 starter</a></li>
+        <li><a href="exercises/lesson07_degrees_bug.py">A degrees bug, wrong on purpose</a></li>
+        <li><a href="exercises/lesson08_mini_project.py">Mini-project starter</a></li>
+        <li><a href="exercises/practice.py">Practice tasks</a></li>
+        <li><a href="python/foundations.py">The equation module</a></li>
+        <li><a href="notebooks/cable_joint_equilibrium.ipynb">Jupyter notebook</a>. Optional. The lesson 06 program does not need Jupyter.</li>
+        <li><a href="solutions/README.md">Solution key</a>. Read it after your own attempt.</li>
+      </ul>
+      <p>From the course folder:</p>
+      <pre><code>python exercises/lesson05_weight_and_components.py
+python solutions/lesson06_cable_joint.py</code></pre>
+      <h2>What you should be able to do at the end</h2>
+      <ul>
+        <li>Use engineering units and refuse a sum of incompatible ones.</li>
+        <li>Tell a scalar from a vector, and write a vector in components.</li>
+        <li>Resolve a force, add forces, and find a magnitude.</li>
+        <li>Draw a free-body diagram and write ΣFx = 0 and ΣFy = 0 for a cable joint.</li>
+        <li>Install Python, run a small program, and read a simple error.</li>
+        <li>Compare the program with a hand calculation and with the equilibrium residual.</li>
+        <li>Say what a zero residual does not prove, and explain the calculation to another student.</li>
+      </ul>
+      <h2>Marks</h2>
+      <p>Each lesson can be marked in this browser. The record stays on this computer under the key <code>academy-course-01</code>. It is not sent anywhere. It is not a grade, not a certificate, and not an offer of admission or publication.</p>
+      <p>Code on this site is <a href="../../LICENSE">MIT</a>. The lesson text is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. three.js keeps its own licence.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../../index.html">Academy</a>
+      <a href="../../studio.html#/push">Studio</a>
+      <a href="labs/vectors.html">Vector laboratory</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/course.js"></script>
+</body>
+</html>

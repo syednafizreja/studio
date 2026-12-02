@@ -4,7 +4,7 @@
 
 An open-source programme in computational design, mechanics, and sustainable engineering. The work runs from a first force to the judgement a research defence asks for.
 
-[The Academy homepage](https://syednafizreja.github.io/studio/) is the front door. It states the method, the twelve paths, the tool families, Studio, the source studies, and the defence. Only Studio is open. The other paths are planned. The lesson is at [`studio.html`](https://syednafizreja.github.io/studio/studio.html#/push). A room address on the root, such as `#/push`, opens the same lesson.
+[The Academy homepage](https://syednafizreja.github.io/studio/) is the front door. It states the method, the twelve paths, the tool families, Studio, the source studies, and the defence. Studio is open, and so is the first taught course, [Engineering Mathematics and Computational Foundations](https://syednafizreja.github.io/studio/courses/01-engineering-foundations/). The other eleven paths are planned. The Studio lesson is at [`studio.html`](https://syednafizreja.github.io/studio/studio.html#/push). A room address on the root, such as `#/push`, opens the same lesson.
 
 The figure above is only the last chapter. The school starts at the first room.
 
@@ -38,7 +38,7 @@ Studio is the first step, as a picture you can move. The later steps are planned
 
 Available now means a learner can begin that path today. No pathway is in development. Planned means the path is named and no module is open.
 
-1. Engineering and mathematical foundations. Available now. Studio is this opening. A separate mathematics course is planned and is not open.
+1. Engineering and mathematical foundations. Available now. Studio is the foundation laboratory. The taught course is Engineering Mathematics and Computational Foundations: units, vectors, a cable joint, and a first Python program. The other eleven paths stay planned.
 2. Programming and scientific computing. Planned.
 3. Computational geometry and parametric design. Planned.
 4. Structural mechanics and numerical methods. Planned. Studio already shows shape and depth as pictures. A beam, a frame, and a numerical method are not open as a course.

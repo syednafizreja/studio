@@ -1,0 +1,179 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 07. Verification and engineering judgement</title>
+  <meta name="description" content="Residuals, units, signs, rounding, bad input, and the difference between verification and validation.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="07">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 01</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-entering.html" data-id="00">00</a></li>
+        <li><a href="01-quantities.html" data-id="01">01</a></li>
+        <li><a href="02-coordinates.html" data-id="02">02</a></li>
+        <li><a href="03-components.html" data-id="03">03</a></li>
+        <li><a href="04-equilibrium.html" data-id="04">04</a></li>
+        <li><a href="05-python.html" data-id="05">05</a></li>
+        <li><a href="06-first-program.html" data-id="06">06</a></li>
+        <li><a href="07-verification.html" data-id="07">07</a></li>
+        <li><a href="08-mini-project.html" data-id="08">08</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 07</p>
+      <h1>Verification and engineering judgement</h1>
+      <p class="stand">Predict the change before you run the program. A correct solve of the wrong model is still the wrong model.</p>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Use an expected result, a residual, and a second known case as checks.</li>
+        <li>Recognise a sign error, a unit error, a rounding crumb, and a bad input.</li>
+        <li>Separate verification from validation.</li>
+        <li>Change an angle or a load only after writing what you think will happen.</li>
+      </ul>
+
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 04 and 06. You need the worked tensions <span data-lock="workedA">7.321</span> kN and <span data-lock="workedB">8.966</span> kN, and a program that prints a residual. You should be able to run a Python file locally.</p>
+
+      <h2 id="intuitive">Intuitive understanding</h2>
+      <p>You check a shopping receipt in two different ways. One way: the arithmetic of the lines you were charged. That is like verification. The other way: whether the receipt is for the shop you actually visited, and for the goods you carried home. That is closer to validation. A perfectly added receipt from the wrong shop does not become correct because the sum of the lines is tidy.</p>
+      <p>The cable program can be in the same position. It can solve its equations exactly and still be the wrong description of a joint, because the angle was measured clockwise, or because a cable that would need to push has been left in the model as if it could.</p>
+
+      <h2 id="engineering">Engineering understanding</h2>
+      <p>Verification asks whether the equations were solved. In this course the evidence is:</p>
+      <ul>
+        <li>an expected result you computed by hand, or a known case such as the symmetric 5 kN joint,</li>
+        <li>residuals rx and ry smaller than 0.001 kN,</li>
+        <li>a change you predicted, such as doubling the load and doubling both tensions, because the equations are linear in the load.</li>
+      </ul>
+      <p>Validation asks whether the model is the right one for the decision. This course does not validate the cable joint against a built structure. It tells you the question exists so you do not treat verification as if it were validation.</p>
+      <p>A correct program can represent an inappropriate physical model. Two parallel cables and a vertical load are the clearest case: if the determinant is zero, no pair of tensions satisfies equilibrium for a general load. A program that skips the determinant test and divides anyway is not being careful. A program that returns a negative tension has solved the equations and has also reported that a cable would have to act in compression. Keeping that member labelled "cable" is the modelling error. The arithmetic can be verified and the model still inappropriate.</p>
+
+      <h2 id="mathematics">Mathematical formulation</h2>
+      <p>Residual. After TA and TB are known,</p>
+      <p>rx = TA cos θA + TB cos θB</p>
+      <p>ry = TA sin θA + TB sin θB − W</p>
+      <p>The tolerance used in the browser meaning is 0.0005 kN, which prints as 0.000 kN to three decimal places. A residual of 10⁻¹⁵ kN is rounding, not a missing force.</p>
+      <p>Linearity. If every term in the two equations scales with the load, and the angles stay fixed, the tensions scale with the load. Doubling W doubles TA and TB. This prediction is available before you run anything. If your program does not double, the bug is in the program, not in the prediction.</p>
+      <p>Angle change. Cable B moves from 45 degrees to 60 degrees above the positive horizontal. θB becomes 60 degrees. θA stays 150 degrees. W stays 10 kN. Both cables get a new share of the vertical and horizontal equations, so both tensions must be recomputed. You cannot scale the old TB by sin 45° / sin 60° and leave TA alone. That shortcut freezes an equation that has changed.</p>
+      <p>The degrees bug. <a href="../exercises/lesson07_degrees_bug.py">exercises/lesson07_degrees_bug.py</a> calls <code>math.cos</code> on 150 and 45. Those functions expect radians. The file is wrong on purpose. The repair is <a href="../solutions/lesson07_degrees_fixed.py">solutions/lesson07_degrees_fixed.py</a>, which calls <code>math.radians</code> first. Run the wrong file, see that it still prints numbers, and refuse those numbers because they are not 7.321 and 8.966.</p>
+      <p>Bad input. The word "ten" is not a load. <code>parseForce</code> in the JavaScript module rejects it. A Python program should not coerce it into a tension. An empty string, a unit glued to the digits such as <code>10kN</code>, and a non-finite value are rejected the same way. The laboratory shows the rejection beside the field that failed.</p>
+
+      <h2 id="worked">Worked example</h2>
+      <p>Prediction, written before the reveal: if the load becomes 20 kN and the angles stay, both tensions double, to about 14.641 kN and 17.931 kN. The residual stays about zero. That prediction follows from linearity. It is not a new derivation.</p>
+      <p>Second prediction: raising cable B to 60 degrees changes the direction cosines of B and therefore both equations. A responsible prediction is "both tensions change, and I will not guess the size until I solve". The solve, which you should not read until you have chosen below, finds that both tensions decrease. Cable A becomes 5 kN exactly in this arithmetic, and cable B becomes 5√3 kN, which prints as 8.660 kN. The decrease is not obvious from "steeper means larger tension". Steeper can mean a smaller tension carries more vertical component. The horizontal balance then moves cable A as well.</p>
+
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>Choose before the calculation is shown. The reveal calls <code>twoCableJoint</code> in the browser. It does not run Python. After you see the numbers, you can put the same angles into your local file and compare.</p>
+      <form data-tool="predict" data-kind="scale">
+        <fieldset>
+          <legend>The 10 kN load becomes 20 kN. The angles stay 150 degrees and 45 degrees. What happens to the tensions?</legend>
+          <label><input type="radio" name="scale" value="doubles"> Both double.</label>
+          <label><input type="radio" name="scale" value="stays"> They stay the same, because the angles did not change.</label>
+          <label><input type="radio" name="scale" value="halves"> They halve, because each cable shares the extra load.</label>
+        </fieldset>
+        <button type="submit" class="primary">Show the doubled load</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form data-tool="predict" data-kind="angle">
+        <fieldset>
+          <legend>Cable B rises 60 degrees above the positive horizontal instead of 45. Cable A and the 10 kN load stay. What happens?</legend>
+          <label><input type="radio" name="angle" value="both-down"> Both tensions decrease.</label>
+          <label><input type="radio" name="angle" value="only-b"> Only cable B changes.</label>
+          <label><input type="radio" name="angle" value="both-up"> Both tensions increase.</label>
+        </fieldset>
+        <button type="submit">Show the steeper cable</button>
+        <p class="check-result" role="status"></p>
+      </form>
+
+      <h2 id="python">Python</h2>
+      <p>In your copy of the lesson 06 file, change one input only after the prediction is written as a comment. Then run. If the print disagrees with the prediction, do not edit the prediction to match the print until you know which one is wrong. A linear load change that does not double is a bug in the file. A steeper cable that moves only one tension means the other variable was not recomputed.</p>
+      <p>Run the degrees bug and the repair. The wrong file must not become the result you quote. The repair should meet 7.321 kN and 8.966 kN.</p>
+
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Write, before any run, the tensions for a 15 kN load at the original angles. Then check.</li>
+        <li>Explain a residual of 1.2 × 10⁻¹⁶ kN to someone who wants to add a force of that size to the diagram.</li>
+        <li>A program accepts the input <code>10kN</code> by stripping letters and computing a tension. Why is that a worse failure than a loud error?</li>
+      </ol>
+      <p>For a 15 kN load the tensions are 1.5 times the original, about 10.981 kN and 13.449 kN. A residual at 10⁻¹⁶ kN is rounding. Stripping letters hides a unit mistake: the characters <code>kN</code> might have been the only clue that the 10 was not already in newtons.</p>
+
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="doubleA" data-tol="0.02" data-digits="3">
+        <label>Cable A when the load is 20 kN and the angles are unchanged, in kN.
+          <input name="answer" inputmode="decimal" autocomplete="off">
+        </label>
+        <button type="submit" class="primary">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form data-check="choice" data-correct="verify">
+        <fieldset>
+          <legend>The residual is 0.000 kN and both tensions match the hand solution. What have you established?</legend>
+          <label><input type="radio" name="q" value="safe" data-why="A residual is not a strength check. Verification solved the equations. It did not validate the model or size the cable."> The joint is safe.</label>
+          <label><input type="radio" name="q" value="verify" data-why="Yes. You verified the solve of this particle model. You did not show that the model is the right description of a built joint."> The equations of this model were solved.</label>
+          <label><input type="radio" name="q" value="validate" data-why="Validation would ask whether the particle, the angles, and the vertical load are the right model for the decision. Matching a hand solution does not answer that."> The model is validated against the structure.</label>
+        </fieldset>
+        <button type="submit">Check the claim</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <button type="button" id="mark-complete">Mark this lesson in this browser</button>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Editing the prediction after the run so that the notebook looks consistent. The prediction is only evidence if it was made first.</li>
+        <li>Quoting the degrees-bug output because it printed cleanly. Clean output is not an expected result.</li>
+        <li>Treating 0.000 at three decimal places as a proof of safety. It is a statement about rounding of a residual.</li>
+        <li>Changing two inputs at once, so a wrong tension cannot be traced. One change, one prediction.</li>
+        <li>Calling agreement between the browser and the Python file a validation. They share equations on purpose. Agreement means the two implementations match. The hand algebra is what keeps that agreement honest.</li>
+      </ul>
+
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is the difference between verification and validation, in this course?</summary>
+        <p>Verification asks whether we solved the equations we wrote. The residual and the hand values answer it. Validation asks whether those equations are the right description for the decision in front of us. A particle, two massless cables, a vertical load, and no strength limit are modelling choices. This course verifies the particle solve. It does not validate it against a structure, and it does not claim the joint is safe.</p>
+      </details>
+      <details>
+        <summary>Why predict before running?</summary>
+        <p>A prediction you write first can fail. That failure is information: either the mechanics you used were wrong, or the program was. A sentence written after the print cannot fail. It only restates the output. The doubled load is a prediction you should be able to make from linearity. The steeper cable is a prediction that should at least say "both unknowns change".</p>
+      </details>
+      <details>
+        <summary>How do you tell rounding from a sign error?</summary>
+        <p>Rounding leaves a residual many orders smaller than the forces, such as 10⁻¹⁵ kN beside tensions of several kilonewtons. A sign error moves a component by twice its size and leaves a residual of several kilonewtons, or it flips a tension from pull to push. If the residual is large, do not call it rounding. If a tension is negative, do not call it a rounding of a positive cable force.</p>
+      </details>
+      <details>
+        <summary>Can a zero equilibrium residual prove that the actual physical structure is safe?</summary>
+        <p>No. It proves that the forces in the model sum to zero, within the tolerance. Safety needs the right model and a comparison with what the members can carry. Neither is in the residual. A program can be verified and still be the wrong description of the joint on site.</p>
+      </details>
+
+      <h2 id="summary">Summary</h2>
+      <p>Verify with a hand value, a residual, and a predicted change. Doubling the load doubles the tensions. Raising cable B to 60 degrees changes both tensions, and both decrease. A degrees-to-cosine bug still prints numbers. Validation is a different question, and a zero residual is not a safety proof.</p>
+
+      <h2 id="next">Next</h2>
+      <p>Lesson 08 is a new joint. You do it before you open the solution key, and you defend the method aloud.</p>
+      <p class="pager"><a href="06-first-program.html">Lesson 06</a> <a href="08-mini-project.html">Lesson 08</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/lesson07_degrees_bug.py">Degrees bug</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>
