@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 13. Integrated scientific computing project</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="13">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-environment.html" data-id="00">00</a></li>
+        <li><a href="01-variables.html" data-id="01">01</a></li>
+        <li><a href="02-decisions.html" data-id="02">02</a></li>
+        <li><a href="03-functions.html" data-id="03">03</a></li>
+        <li><a href="04-structures.html" data-id="04">04</a></li>
+        <li><a href="05-errors.html" data-id="05">05</a></li>
+        <li><a href="06-files.html" data-id="06">06</a></li>
+        <li><a href="07-numpy.html" data-id="07">07</a></li>
+        <li><a href="08-matplotlib.html" data-id="08">08</a></li>
+        <li><a href="09-scipy.html" data-id="09">09</a></li>
+        <li><a href="10-pandas.html" data-id="10">10</a></li>
+        <li><a href="11-testing.html" data-id="11">11</a></li>
+        <li><a href="12-git.html" data-id="12">12</a></li>
+        <li><a href="13-project.html" data-id="13">13</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 13</p>
+      <h1>Integrated scientific computing project</h1>
+      <p class="stand">Build the bar study yourself. The page does not grade you and does not certify you.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Technical</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Validate a small table, calculate, and keep a missing cell missing.</li>
+        <li>Use NumPy, pandas, Matplotlib, and one justified SciPy call on the same model.</li>
+        <li>Test the core functions and save the results with metadata.</li>
+        <li>Defend the model aloud, including what a passing test does not prove.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 00 to 12. In particular: T1 is 2.4 m, 20 mm by 40 mm, 25 kN, 200 GPa. Area 800 mm2. Stress 31.25 MPa. Elongation 0.375 mm. The force for 0.50 mm elongation is 33.333 kN. The complete steel mean is 83.75 MPa. The two-spring chain, a separate example, displaces 8 mm and 9.5 mm. Course 01's cable joint, about 7.321 kN and 8.966 kN, is a different problem and is not this project.</p>
+      <h2 id="intuition">Beginner intuition</h2>
+      <p>You are not collecting libraries. You are taking one transparent member, a straight bar with a constant section, and carrying it through the whole path: read, check, calculate, plot, test, save, and explain. If a library call does not correspond to a line you can derive, you do not need it. The starter prints the model and stops. The study is yours to write.</p>
+      <h2 id="technical">Technical understanding</h2>
+      <p>The starter is <a href="../project/axial_bar_study.py">project/axial_bar_study.py</a>. It checks imports and prints T1. It does not classify the table, and it does not write a result. A finished study does all of the following in code you can run again.</p>
+      <ol>
+        <li>Read <code>bars.csv</code> and reject a non-positive width. Do not take the absolute value.</li>
+        <li>Leave a missing force as missing. Do not replace it with zero.</li>
+        <li>Loop the six load cases, and also compute them with a NumPy array. The two stress sequences must agree.</li>
+        <li>Build a pandas table of the complete rows and a group mean by material.</li>
+        <li>Draw stress against force with the axis starting at zero, with units on both axes, and with the 250 MPa classroom line labelled as a classroom limit.</li>
+        <li>Use SciPy only where it earns its place. A justified use is a root for the 0.50 mm elongation, checked against the closed form.</li>
+        <li>Call the existing pytest suite, and be able to point at <code>test_tie_stress_is_31_25_megapascal</code>.</li>
+        <li>Write a CSV of results and a JSON metadata file that names the model, says it is pedagogical, and records the package versions.</li>
+        <li>Document the command in a short note a classmate could follow. <a href="../project/README.md">project/README.md</a> is the brief. <a href="../exercises/RUN.md">RUN.md</a> is the command list.</li>
+      </ol>
+      <p>The teaching solution is <a href="../solutions/axial_bar_study.py">solutions/axial_bar_study.py</a>. Read it after your own file runs. Matching it line for line is not the goal. Matching the numbers, the refusals, and the labels is the goal.</p>
+      <h2 id="engineering">Engineering application</h2>
+      <p>The model is a prismatic bar, loaded axially, with a constant modulus. Stress is force over area. Strain is stress over modulus. Elongation is strain times length. Those three sentences are the whole mechanics. They are not a frame analysis, not a shell analysis, and not a material test. The classroom limit of 250 MPa for steel is a number this course chose so a plot can show a line the six cases do not reach. It is not a code clause. You must say that when you show the figure.</p>
+      <p>The dataset's provenance is <a href="../data/PROVENANCE.md">PROVENANCE.md</a>. Quote it if you are asked where the rows came from. The honest answer is: they were written for the course.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Do this on paper before you open the solution.</p>
+      <p>Area of T1: 20 mm times 40 mm = 800 mm2 = 0.0008 m2. Force: 25 kN = 25000 N. Stress: 25000 / 0.0008 = 31.25e6 Pa = 31.25 MPa. Strain: 31.25 / 200000 = 0.00015625. Elongation: 0.00015625 times 2400 mm = 0.375 mm. Mass at the classroom density 7850 kg/m3: 7850 times 0.0008 times 2.4 = 15.072 kg.</p>
+      <p>At a fixed section, stress is proportional to force. The six cases are 6.25, 12.50, 18.75, 25.00, 31.25, and 37.50 MPa. Doubling 25 kN to 50 kN doubles 31.25 MPa to 62.5 MPa. That linearity is the model. It stops being a description of steel if the bar yields. The program will not tell you that by itself.</p>
+      <p>The elongation target 0.50 mm is 0.0005 m. Force = stiffness times elongation, and the axial stiffness is E A / L = 200e9 times 0.0008 / 2.4 = 80000 / 2.4 newtons per metre of elongation. Times 0.0005 m that is 100/3 kN, which is 33.333 kN. A root finder that returns anything else has solved a different residual or a different bar.</p>
+      <p>The governing area for 25 kN, a 250 MPa cap, and a 0.50 mm cap is set by elongation, at 600 mm2. The stress cap alone would allow 100 mm2. Reporting 100 mm2 as the answer drops the service limit you were given.</p>
+      <h2 id="python">Python</h2>
+      <p>This page does not run Python. Your file must. One shape that satisfies the brief, which the solution uses, is the following. Yours may be split differently if the numbers and the refusals match.</p>
+      <pre><code>stress_MPa = forces_kN * 1000.0 / tie["area_m2"] / 1.0e6
+root = optimize.brentq(residual, 0.0, 80_000.0, xtol=1e-10)</code></pre>
+      <ol>
+        <li>The stress line is the column version of force over area. <code>forces_kN</code> is a NumPy array of the six cases. Dividing by the scalar area broadcasts. The first entry is 6.25 and the fifth, 25 kN, is 31.25.</li>
+        <li><code>residual</code> is elongation minus 0.0005 m. You write that function from the lesson 09 derivation. <code>brentq</code> searches from 0 to 80000 N. The closed form must agree within a tight tolerance, or you stop and do not plot a root you have not checked.</li>
+      </ol>
+      <p>Save the figure with the vertical axis starting at 0. Save the CSV of complete rows. Save JSON that includes <code>"pedagogical": true</code> and a note that the run is not a finite-element model and not a research-repository result. The solution writes those files under <code>samples</code> when you run it with no argument.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This page does not run Python. The laboratories remain available while you build the study. They are JavaScript pictures of the same teaching numbers. They are not your submission.</p>
+      <ul>
+        <li><a href="../labs/loops.html">Loop laboratory</a></li>
+        <li><a href="../labs/arrays.html">Array laboratory</a></li>
+        <li><a href="../labs/roots.html">Root laboratory</a></li>
+        <li><a href="../labs/plots.html">Axis laboratory</a></li>
+      </ul>
+      <h2 id="practice">Practice</h2>
+      <p>The assessment is the program you write, the files it saves, and the oral defence below. The multiple-choice checks elsewhere in the course are practice. They do not complete this lesson.</p>
+      <ol>
+        <li>Copy the starter to a file you own, outside the solution path. Implement the nine steps in the technical section.</li>
+        <li>Run <code>python -m pytest</code> from the course folder and keep the output.</li>
+        <li>Run your study. Confirm T1 is 31.25 MPa and 0.375 mm, the root is 33.333 kN, the steel mean is 83.75 MPa, T6's force is still missing, and T7 is rejected.</li>
+        <li>Open the figure and say whether the axis starts at zero, and what the 250 MPa line is. It is a classroom limit, not a measured yield stress.</li>
+        <li>Only then read <a href="../solutions/axial_bar_study.py">the solution</a> and <a href="../solutions/README.md">the solution key</a>. Note one difference in structure. If your numbers differ, the difference is the thing to explain, not to hide.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <p>These two numbers are a private check before you defend the work. They are not the assessment. The assessment is your program and your answers to the oral questions.</p>
+      <form class="check" data-check="numeric" data-source="stressMPa" data-tol="0.01" data-digits="2">
+        <label>T1 stress your file must report, in MPa.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="numeric" data-source="forceHalfKn" data-tol="0.001" data-digits="3">
+        <label>Force for 0.50 mm elongation of T1, in kN.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Submitting the solution file unchanged and being unable to explain a line.</li>
+        <li>Filling T6 or repairing T7 so the table looks tidy.</li>
+        <li>Plotting the zoomed axis and describing 37.5 MPa as close to the classroom limit.</li>
+        <li>Reporting a converged root that you did not check against 33.333 kN.</li>
+        <li>Saying the project analysed a shell, a diaphragm, or a diagrid. It analysed a prismatic bar written for class.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <p>Answer these aloud, with the derivation or the example, not with a slogan. The model answers are here so you can check your reasoning after you have tried.</p>
+      <details>
+        <summary>Why are NumPy arrays preferable to repeated Python lists for many numerical operations?</summary>
+        <p>A list of six forces stores six Python objects and adds them with a Python loop. A NumPy array stores one typed block and can divide the whole block by the area in one expression: <code>stress_MPa = forces_N / area_m2 / 1.0e6</code>. You derived that expression first, so the array is not a new formula. The gain is speed, shorter code, and fewer index mistakes once the table grows. For six numbers the speed does not matter. The habit matters, because the same line is the one you will later use on thousands of values. An array does not check your units. A wrong area is still wrong, faster.</p>
+      </details>
+      <details>
+        <summary>What is broadcasting?</summary>
+        <p>Broadcasting is the rule NumPy uses when shapes differ. A column of forces with shape (6,) divided by a scalar area is defined: the scalar is reused for every force. A (2, 6) grid of stresses can be made by combining two areas with the six forces, and each area is reused across the row. The rule is a convenience and a trap. The 40 MPa you might see in that grid is not T2's stress unless the area in that row is T2's area. Always print the shape before you believe the table.</p>
+      </details>
+      <details>
+        <summary>What does a matrix condition number tell us?</summary>
+        <p>For the two-spring system, K u = f. The condition number of K measures how much a small relative change in the data can be amplified in u. The course pair has a condition near 10.4, so the amplification is modest. A huge condition number means two different force vectors that look almost the same can produce very different displacements, or that the matrix is close to singular. Solving the system successfully does not remove that sensitivity. Report the residual, and report the condition when a decision depends on the displacement.</p>
+      </details>
+      <details>
+        <summary>Why is floating-point equality dangerous?</summary>
+        <p><code>0.1 + 0.2 == 0.3</code> is false in binary floating point. The values are not the decimal numbers you typed. A test or a stop condition that uses exact equality can fail on a correct result, or pass on a comparison of two identical bugs. Compare with a tolerance you can justify, as <code>pytest.approx</code> does, and still derive the expected value independently. Display rounding in this course is half-up. Python's <code>round</code> uses bankers' rounding, so <code>round(2.5)</code> is 2 while the course formatter prints 3. Do not mix those rules in one table.</p>
+      </details>
+      <details>
+        <summary>What is the difference between a programming error and a model-form error?</summary>
+        <p>A programming error means the instructions do not implement the model you stated. Examples: returning 0 when the area is 0, using degrees in a function that expects radians, or filling a blank CSV cell. Tests catch these when the hand result is known. A model-form error means the stated model is the wrong idealisation. A prismatic linear bar does not represent yielding, buckling, slip, or a shell. The program can be flawless and the prediction can still be unfit. Name the idealisation in the metadata so those two errors are not collapsed into "the code ran".</p>
+      </details>
+      <details>
+        <summary>Why might an engineering computation converge but still be wrong?</summary>
+        <p>Convergence means the numerical method met its tolerance on the equations it was given. Brent can return 33.333 kN for a target of 0.50 mm and still be using the wrong length, the wrong modulus, or a model that ignores slip. A tiny residual of K u minus f means the linear system you typed was solved. It does not mean a frame was modelled. The hand derivation tells you which problem was solved. The tolerance tells you how closely. Agreement between Brent and the closed form shows those two methods match. It does not show that a physical bar elongates by 0.50 mm at that force.</p>
+      </details>
+      <details>
+        <summary>How would you test a numerical routine?</summary>
+        <p>Derive a case by hand and lock it: 31.25 MPa, 800 mm2, 0.375 mm, with a tolerance. Add neighbours that must scale, 6.25 MPa at 5 kN and 37.5 MPa at 30 kN, as the parametrised test does. Add inputs that must fail, including zero area and a negative width, and require that the failure is not replaced by zero. Check a second method on one harder number: the root against 33.333 kN, and the spring solve against 8 mm and 9.5 mm. Keep the test named <code>test_tie_stress_is_31_25_megapascal</code> so a later edit cannot move the result quietly. Then state that the suite does not prove the physical model.</p>
+      </details>
+      <details>
+        <summary>Why is a reproducible environment important for published computational research?</summary>
+        <p>The number is a claim about a program, inputs, and a stack. <code>requirements.txt</code> records the minimum versions this course asks for. The metadata JSON records the versions one run imported. Another person can install that stack and rerun <code>python -m pytest</code> and the study script. If the number changes, the difference is investigable. If the stack is unrecorded, a disagreement cannot be separated from "different laptops". A green GitHub Actions run shows one runner passed the recorded tests. It is not a certificate and not a statement that the research model is valid.</p>
+      </details>
+      <details>
+        <summary>What, exactly, is this project not?</summary>
+        <p>It is not the Course 01 cable joint. It is not a finite-element model. It is not ShellBench, not a diaphragm analysis, not a diagrid optimisation, not ShellForm, not a NiTi constitutive model, and not a pavement-carbon inventory. Those projects use the same family of tools at a scale and with a validation burden this bar does not have. Finishing the bar study means you can begin those subjects. It does not mean you have done them.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The portfolio uses the pieces you assembled, in different combinations. ShellBench automates quantity take-off with Python, NumPy, pandas, and tests. The diaphragm work automates a structural model and processes outputs. The diagrid optimisation samples designs, fits Gaussian processes, and runs a multi-objective search. ShellForm computes geometry and parameter studies. The NiTi work implements constitutive steps and checks them numerically. The pavement study analyses scientific data under uncertainty. This project is a pedagogical prismatic bar so you can see every number. It does not teach Gaussian processes, nonlinear finite elements, or those datasets. Say that distinction if you are asked whether the course "covers" the portfolio.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Write the study. Validate the rows. Match NumPy to the loop. Keep the pandas mean at 83.75 MPa for complete steel rows. Plot from zero. Check the SciPy root against 33.333 kN. Pass pytest, including the test that locks 31.25 MPa. Save the CSV and the metadata. Defend the eight questions above. The mark in this browser is not a grade and not a certificate.</p>
+      <h2 id="next">Next</h2>
+      <p>This is the last lesson of Course 02. Later pathways on the Academy homepage stay planned. Studio remains the foundation laboratory: forty rooms, from a force on a point to a reading of one published count. Clearing those rooms does not complete this project. A passing test suite does not make the bar model a research result.</p>
+      <p class="pager"><a href="12-git.html">Lesson 12</a> <a href="../index.html">Course index</a></p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-02</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

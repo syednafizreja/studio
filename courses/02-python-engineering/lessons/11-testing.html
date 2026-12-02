@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 11. Automated testing and verification</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="11">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-environment.html" data-id="00">00</a></li>
+        <li><a href="01-variables.html" data-id="01">01</a></li>
+        <li><a href="02-decisions.html" data-id="02">02</a></li>
+        <li><a href="03-functions.html" data-id="03">03</a></li>
+        <li><a href="04-structures.html" data-id="04">04</a></li>
+        <li><a href="05-errors.html" data-id="05">05</a></li>
+        <li><a href="06-files.html" data-id="06">06</a></li>
+        <li><a href="07-numpy.html" data-id="07">07</a></li>
+        <li><a href="08-matplotlib.html" data-id="08">08</a></li>
+        <li><a href="09-scipy.html" data-id="09">09</a></li>
+        <li><a href="10-pandas.html" data-id="10">10</a></li>
+        <li><a href="11-testing.html" data-id="11">11</a></li>
+        <li><a href="12-git.html" data-id="12">12</a></li>
+        <li><a href="13-project.html" data-id="13">13</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 11</p>
+      <h1>Automated testing and verification</h1>
+      <p class="stand">A test records an expectation. A passing suite is not a valid physical model.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Technical</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Write a test function that pytest can discover.</li>
+        <li>Assert a number within a tolerance, and assert that bad input raises.</li>
+        <li>Share a setup with a fixture and repeat a check with parameters.</li>
+        <li>Separate a regression of the code from a claim that the bar model is true.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>You can call <code>worked_tie</code> and obtain 31.25 MPa, 800 mm2, and 0.375 mm. You have seen a <code>ValueError</code> whose message says the result is not reported as zero. pytest is in <a href="../requirements.txt">requirements.txt</a>.</p>
+      <h2 id="intuition">Beginner intuition</h2>
+      <p>A test is a small program that already knows the answer. You run the calculation and you ask whether the answer still matches. If someone later changes the area formula, the test fails before a report is written. That is the point of the failure. A green run means those recorded expectations still hold. It does not mean a bar in a building was measured.</p>
+      <h2 id="technical">Technical understanding</h2>
+      <p>pytest collects functions whose names start with <code>test_</code>, in files whose names start with <code>test_</code>, under the paths in <a href="../pytest.ini">pytest.ini</a>. <code>assert</code> stops the test when the condition is false and shows the values. <code>pytest.approx</code> compares floats within a tolerance, so a binary rounding of 0.1 plus 0.2 does not have to match a decimal by exact equality. <code>pytest.raises</code> passes only when the expected exception is raised. A fixture is a function marked <code>@pytest.fixture</code>. Tests that name it receive its return value. <code>@pytest.mark.parametrize</code> runs one test several times with different arguments.</p>
+      <p>Discovery is the reason the names matter. A function called <code>check_stress</code> is invisible to pytest. A test living in <code>exercises</code> is also invisible, because <code>testpaths</code> is <code>tests</code>.</p>
+      <h2 id="engineering">Engineering application</h2>
+      <p>The numerical tests lock the hand derivation of T1, the load-case ratios 6.25 MPa and 37.5 MPa, the 3-4-5 vector, the spring displacements 8 mm and 9.5 mm, the elongation-governed area 600 mm2, and the refusal of a zero area. A second file checks NumPy, Brent, a linear solve, an integral, and interpolation against the same closed forms. Those are verification tests of the implementation. Validation would compare the model with a physical test. This course has no physical test.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>T1 at 25 kN on 800 mm2 gives 31.25 MPa. The test does not retype the arithmetic in a comment and then trust it. It calls <code>worked_tie</code> and compares the fields. A parametrised companion calls <code>bar_report</code> at 5 kN, 25 kN, and 30 kN and expects 6.25, 31.25, and 37.5. If stress were computed from the wrong area, all three rows would fail, which is what you want.</p>
+      <p>The zero-area test expects <code>ValueError</code> and the phrase "not reported as zero". If a future edit returns 0.0, that test fails. Silent success would be the bug.</p>
+      <h2 id="python">Python</h2>
+      <p>This page does not run Python. From <a href="../tests/test_barbench.py">tests/test_barbench.py</a>:</p>
+      <pre><code>@pytest.fixture()
+def tie():
+    return b.worked_tie()
+
+def test_tie_stress_is_31_25_megapascal(tie):
+    assert tie["area_mm2"] == pytest.approx(800.0)
+    assert tie["stress_mpa"] == pytest.approx(31.25)
+    assert tie["strain"] == pytest.approx(1.5625e-4)
+    assert tie["elongation_mm"] == pytest.approx(0.375)</code></pre>
+      <ol>
+        <li><code>tie</code> is a fixture. The test function lists <code>tie</code> as an argument, so pytest calls the fixture and passes the report in. The fixture is the setup, not the assertion.</li>
+        <li><code>def test_tie_stress_is_31_25_megapascal</code> is the name pytest collects. The digits in the name are the hand result, so a reader knows what failed.</li>
+        <li><code>pytest.approx(31.25)</code> allows a tiny numerical difference. Here the value is exact in decimal arithmetic. The tolerance is still the right habit, because the next quantity may not be a terminating binary fraction.</li>
+        <li>Strain 1.5625e-4 is 31.25 MPa divided by 200000 MPa. Elongation 0.375 mm is that strain times 2.4 m, in millimetres.</li>
+      </ol>
+      <pre><code>@pytest.mark.parametrize(
+    ("force_kN", "stress_MPa"),
+    [(5.0, 6.25), (25.0, 31.25), (30.0, 37.5)],
+)
+def test_tie_stress_scales_across_load_cases(force_kN, stress_MPa):
+    report = b.bar_report({**b.STEEL_TIE, "force_kN": force_kN})
+    assert report["stress_mpa"] == pytest.approx(stress_MPa)</code></pre>
+      <ol>
+        <li>The decorator names two arguments and supplies three pairs. pytest runs the function three times.</li>
+        <li><code>{**b.STEEL_TIE, "force_kN": force_kN}</code> copies the worked tie and replaces only the force. Length, section, and modulus stay at the T1 values.</li>
+        <li>Each pair is an independent expectation. A failure names the pair, so you do not have to guess which load case moved.</li>
+      </ol>
+      <pre><code>def test_zero_area_is_refused_and_not_returned_as_zero():
+    with pytest.raises(ValueError, match="not reported as zero"):
+        b.axial_stress_pa(25000.0, 0.0)</code></pre>
+      <p><code>with pytest.raises</code> passes only if that call raises <code>ValueError</code> and the message matches. Returning 0.0, or raising a different type, fails the test. Run the suite from the course folder with <code>python -m pytest</code>. Use the environment that installed the requirements. <code>python -I</code> ignores installed packages, so it is the wrong command for this suite.</p>
+      <p>The file <a href="../exercises/lesson11_weak_assert.py">lesson11_weak_assert.py</a> is a debugging challenge. It is wrong on purpose. It asks whether <code>0.1 + 0.2 == 0.3</code> and treats exact equality as success. Run it, read the false result, and do not copy that comparison into a test.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This page does not run Python. The <a href="../labs/tolerance.html">tolerance laboratory</a> shows why a rounded display and an exact comparison are different questions.</p>
+      <form class="check" data-check="choice" data-correct="model">
+        <fieldset>
+          <legend>Every test in this course passes. What have you established?</legend>
+          <label><input type="radio" name="q" value="safe" data-why="The tests never saw a specimen, a connection, or a code check. A green suite cannot make the bar safe."> The steel tie is safe to build.</label>
+          <label><input type="radio" name="q" value="model" data-why="Yes. The implementation still matches the recorded hand values and the recorded refusals. The prismatic-bar model itself was not validated."> The code still matches the hand values you recorded. The physical model is a separate claim.</label>
+          <label><input type="radio" name="q" value="measured" data-why="31.25 MPa was derived from 25 kN and 800 mm2. Nobody measured that bar."> The stress 31.25 MPa has been measured.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>From the course folder run <code>python -m pytest</code>. Read the count of passed tests. A skip means a package was missing, which is a different outcome from a pass.</li>
+        <li>Run <a href="../exercises/lesson11_weak_assert.py">lesson11_weak_assert.py</a> and write down the printed difference. Replace the comparison, in a scratch file, with a tolerance. Do not change the course test to use exact equality on a repeating fraction.</li>
+        <li>Add a test in a scratch copy that expects <code>rectangle_area_m2(-20, 40)</code> to raise. Confirm it fails if you delete the raise. That is the test working.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="stressMPa" data-tol="0.01" data-digits="2">
+        <label>The stress, in MPa, that test_tie_stress_is_31_25_megapascal locks for T1.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Asserting <code>==</code> on two floats that are not the same binary value, and calling the failure a physics error.</li>
+        <li>Catching an exception inside the function under test and asserting nothing, so the failure disappears.</li>
+        <li>Writing the expected stress by calling the same function twice. The test then passes for any wrong formula.</li>
+        <li>Describing a green suite as validation of the member.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>How would you test a numerical routine?</summary>
+        <p>Start from a case you can derive by hand. For T1 that is 31.25 MPa, strain 0.00015625, and 0.375 mm. Assert those with a stated tolerance, not with a second call to the same unchecked formula. Add the neighbours that should scale: 5 kN gives 6.25 MPa and 30 kN gives 37.5 MPa. Add the inputs that must fail: zero area, negative width, a boolean used as a force, and a unit conversion across families. Add one independent method for the harder number: bisection or Brent against the closed-form force 33.333 kN, and the linear solve against u1 = 8 mm and u2 = 9.5 mm. Keep a regression test so a later edit cannot move 31.25 without a visible failure. Then say, in the same breath, that none of this shows the prismatic-bar idealisation is adequate for a real member.</p>
+      </details>
+      <details>
+        <summary>Why does a passing test not prove that the physical model is valid?</summary>
+        <p>The test checks the program against expectations you typed. Those expectations come from the same assumptions: prismatic section, axial force, linear modulus, no connection slip. If every assumption is wrong together, the tests can still pass. Validation needs an observation the program did not generate. This course does not contain that observation. A green <code>pytest</code> run is evidence that the implementation matches the lesson, which is worth having, and it is not a design check.</p>
+      </details>
+      <details>
+        <summary>Why is a fixture better than copying the tie dictionary into every test?</summary>
+        <p>One setup means one place changes when the worked example changes. Each test still states its own expectation. If every test built a slightly different dictionary, a failure might be the setup rather than the function. The fixture <code>tie</code> returns <code>worked_tie()</code>. Tests that need a different force copy that report and replace one field, so the change is visible.</p>
+      </details>
+      <details>
+        <summary>What is the difference between a programming error and a model-form error?</summary>
+        <p>A programming error is a mistake in the instructions: dividing by zero and returning 0, using degrees where the function expects radians, or filling a missing force. A test can catch it because the hand result is already known. A model-form error is a mistake in the idealisation: using a prismatic bar for a member that yields, buckles, or slips at the connection. The program can be a perfect implementation of the wrong model. Tests of the implementation stay green. The defence has to name the idealisation separately from the code.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellBench tests material-quantity helpers. The NiTi work checks constitutive steps against known responses. The diaphragm and diagrid studies keep regression checks so a solver change is visible. Those suites sit next to papers and, where the work claims it, next to experiments. Passing this course's pytest file does not reproduce those suites and does not validate those models. It teaches the habit those suites depend on: a recorded number, a tolerance, and a refusal that must stay a refusal.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Name the test so pytest can find it. Lock 31.25 MPa with <code>pytest.approx</code>. Repeat the load cases with parameters. Expect a <code>ValueError</code> for a zero area, and require the message that the result is not reported as zero. A green run means the recorded expectations still hold. It does not mean the physical model is valid.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="12-git.html">Lesson 12</a> puts the same files under version control and records the environment that can run them again.</p>
+      <p class="pager"><a href="10-pandas.html">Lesson 10</a> <a href="12-git.html">Lesson 12</a></p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-02</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

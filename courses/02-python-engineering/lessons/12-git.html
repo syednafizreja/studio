@@ -1,0 +1,163 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 12. Git, research projects and reproducibility</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="12">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-environment.html" data-id="00">00</a></li>
+        <li><a href="01-variables.html" data-id="01">01</a></li>
+        <li><a href="02-decisions.html" data-id="02">02</a></li>
+        <li><a href="03-functions.html" data-id="03">03</a></li>
+        <li><a href="04-structures.html" data-id="04">04</a></li>
+        <li><a href="05-errors.html" data-id="05">05</a></li>
+        <li><a href="06-files.html" data-id="06">06</a></li>
+        <li><a href="07-numpy.html" data-id="07">07</a></li>
+        <li><a href="08-matplotlib.html" data-id="08">08</a></li>
+        <li><a href="09-scipy.html" data-id="09">09</a></li>
+        <li><a href="10-pandas.html" data-id="10">10</a></li>
+        <li><a href="11-testing.html" data-id="11">11</a></li>
+        <li><a href="12-git.html" data-id="12">12</a></li>
+        <li><a href="13-project.html" data-id="13">13</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 12</p>
+      <h1>Git, research projects and reproducibility</h1>
+      <p class="stand">A result that cannot be rerun from named files is a story, not a computation.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Technical</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Explain what a commit stores, and what a branch is for.</li>
+        <li>Read <code>git status</code> before you add files.</li>
+        <li>Record dependencies in <code>requirements.txt</code> and say what that file does not pin.</li>
+        <li>Describe a small GitHub Actions run that checks the calculation on another machine.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>You can run the course programs from <a href="../exercises/RUN.md">RUN.md</a>. You know which files are inputs (<a href="../data/bars.csv">bars.csv</a>), which are code (<a href="../python/barbench.py">barbench.py</a>), and which are outputs (the <code>samples</code> folder). You do not need an existing GitHub account to read this lesson. Creating the account, and any login check, is yours to do.</p>
+      <h2 id="intuition">Beginner intuition</h2>
+      <p>A folder of files changes. Version control keeps the history of those changes so you can see what the result was made from. A commit is a recorded snapshot with a message about why it exists. A branch is a line of commits you can work on without pretending the published line has already moved. A remote is another copy, often on GitHub. None of that calculates a stress. It lets someone else, later, obtain the same files.</p>
+      <h2 id="technical">Technical understanding</h2>
+      <p><code>git status</code> lists files that differ from the last commit. <code>git add</code> stages the files you name. <code>git commit</code> records the staged snapshot. <code>git log</code> shows the history. <code>git switch -c</code> starts a branch. <code>git push</code> sends commits to the remote you have already set. <code>git pull</code> brings remote commits into your copy. A force push rewrites history that other people may have. This course does not teach it, and you should not use it to hide a mistake.</p>
+      <p>A <code>requirements.txt</code> line such as <code>numpy&gt;=2.1</code> tells pip a minimum version. It does not freeze every transitive package, and it does not record the operating system. A lock file or an environment export is a tighter record. For this course the requirements file is the teaching record, and the sample metadata adds the versions that one run actually imported.</p>
+      <p>GitHub Actions runs a workflow when you push. The workflow file in this repository checks out the files, installs Node, installs Python 3.12, installs this course's requirements, and runs <code>node --test</code>. That command includes the course tests, which run Python. A green check on GitHub means that runner could execute those tests. It is not a certificate, and it is not a review of the engineering model.</p>
+      <h2 id="engineering">Engineering application</h2>
+      <p>A small engineering calculation repository has a stable shape. Inputs live in <code>data</code> and carry a provenance note. The calculation lives in <code>python</code>. Tests live in <code>tests</code>. A starter lives in <code>project</code> and a finished teaching solution lives in <code>solutions</code>. Outputs go to <code>samples</code> and are regenerated by a command written in <code>RUN.md</code>. A reader should be able to tell an input from an output without asking you.</p>
+      <p>The pedagogical model is a prismatic axial bar. The repository that holds it is this course folder. It is not a finite-element project and not one of the research repositories named at the end of the lesson.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Suppose you fix a unit bug and the steel mean moves. The useful history is a commit whose message says the mean now uses only complete rows, together with the test that locks 83.75 MPa. The useless history is a folder called <code>final_final</code> with no record of which CSV it read. Status, before you commit, is how you notice that you were about to add a private note or a filled copy of T6. You stage the test and the function. You leave the scratch copy unstaged.</p>
+      <p>On another machine the steps in RUN.md are the reproduction. Create the environment, install <a href="../requirements.txt">requirements.txt</a>, run <code>python -m pytest</code>, and run the solution study. The metadata JSON from that run names the Python version and the package versions. If those versions differ from a classmate's and a numeric test fails, you have a lead. If they match and the test fails, the lead is the code or the data, not the mystery of "it worked on my laptop".</p>
+      <h2 id="python">Python</h2>
+      <p>This page does not run Python, and it does not run Git for you. The commands below are what you type in a terminal, in a repository you are allowed to change. Read each line before you run it.</p>
+      <pre><code>git status
+git add courses/02-python-engineering/tests/test_barbench.py
+git commit -m "Lock the T1 stress at 31.25 MPa"
+git status</code></pre>
+      <ol>
+        <li><code>git status</code> shows what would be recorded. Read it. Do not add every file by habit.</li>
+        <li><code>git add</code> with a path stages one file. A later commit stores that staged snapshot, not whatever happens to be in the folder at some future time.</li>
+        <li>The message names the engineering fact the commit holds. A message such as "updates" does not help the next reader.</li>
+        <li>The second status should be clean for the file you committed. Other files may still be unstaged on purpose.</li>
+      </ol>
+      <pre><code>git switch -c check-mean
+git status
+git push -u origin check-mean</code></pre>
+      <p><code>git switch -c</code> creates a branch and moves onto it. The push publishes that branch. <code>-u</code> remembers the remote branch for later pushes. Do this only on a repository where you have permission. A public push is a publication of those files. Do not push data you were not given the right to share.</p>
+      <p>The workflow that checks this site is <a href="../../../.github/workflows/test.yml">.github/workflows/test.yml</a>. The Python step installs this course's requirements and the test step runs <code>node --test</code>. If you add a test that needs a package, the requirements file has to name it, or the runner will fail honestly.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This page does not run Python and does not change a Git repository. Decide what belongs in the commit.</p>
+      <form class="check" data-check="choice" data-correct="test">
+        <fieldset>
+          <legend>You fixed the mean so T6 is excluded. Which file must be in the commit for the fix to be reproducible?</legend>
+          <label><input type="radio" name="q" value="scratch" data-why="A scratch plot on your desktop is not in the repository the next person clones."> Only the plot you saved on the desktop.</label>
+          <label><input type="radio" name="q" value="test" data-why="Yes. The test that locks 83.75 MPa from complete rows, and the function it calls, are the record. A generated CSV can be rebuilt if RUN.md says how."> The test and the function that compute the mean from complete rows.</label>
+          <label><input type="radio" name="q" value="filled" data-why="The filled table is a different dataset. Committing it as if it were bars.csv changes the evidence."> A copy of bars.csv in which T6's force was filled with zero.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>In a copy of the course folder that you own, run <code>git status</code> and write down one file you would not commit. A typical answer is a filled CSV or a private note.</li>
+        <li>Read <a href="../requirements.txt">requirements.txt</a> and name the five packages the scientific lessons import.</li>
+        <li>Read the workflow file and say, in one sentence, what a failing <code>node --test</code> step would mean. It would not mean the steel tie is unsafe. It would mean the recorded checks did not pass on that runner.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="choice" data-correct="rerun">
+        <fieldset>
+          <legend>A classmate clones the repository and installs the requirements. Which outcome is a reproduction of this course's calculation?</legend>
+          <label><input type="radio" name="q" value="rerun" data-why="Yes. Same inputs, same tests, and a new run of the study script. Matching 31.25 MPa is the check."> pytest passes, and a new run of the study script reports 31.25 MPa for T1.</label>
+          <label><input type="radio" name="q" value="screenshot" data-why="A screenshot can be copied without the code. It does not rerun the calculation."> They paste your screenshot into their report.</label>
+          <label><input type="radio" name="q" value="memory" data-why="A remembered number without the file and the command is not a reproduction."> They remember that the lesson mentioned 31.25.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Committing every file, including a CSV in which missing values were filled.</li>
+        <li>Writing a commit message that does not say which result changed.</li>
+        <li>Pinning nothing, then being surprised that a later NumPy release changes a comparison you wrote with exact equality.</li>
+        <li>Treating a green Actions run as a certificate or as a validation of the member.</li>
+        <li>Rewriting published history instead of adding a new commit that corrects the record.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is a reproducible environment important for published computational research?</summary>
+        <p>A published number is a claim that a stated program, on stated inputs, produced that number. The environment is part of the program's behaviour: the Python version, the compiled libraries inside NumPy and SciPy, and the operating system. Recording <code>requirements.txt</code> and the versions written into <code>run_meta.json</code> lets another person try the same run. If they cannot install the same stack, the disagreement is not yet evidence about the engineering model. If they can, and the number moves, the change is in the code, the data, or a dependency you did not pin. Without that record, a reader has to trust a screenshot. Trust is not a rerun.</p>
+      </details>
+      <details>
+        <summary>What does version control do that a folder named final cannot?</summary>
+        <p>It stores a sequence of snapshots and the messages that explain them. You can see who changed the stress formula and you can return to the earlier snapshot without deleting the later one. A folder named final has one state and no reason. Two students can also work on branches and merge them, which a pile of copies does badly once both copies edit the same function.</p>
+      </details>
+      <details>
+        <summary>What is the difference between an input, a product of the run, and a dependency?</summary>
+        <p>An input is <code>data/bars.csv</code>, which the provenance note describes. A product is <code>samples/complete_bars.csv</code>, which the pandas script can write again. A dependency is pandas itself, named in <code>requirements.txt</code>. Mixing them up is how a filled table becomes the next person's input. The run metadata should name the input path and the package versions so a reader can tell the three apart.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Each public study in the portfolio is its own repository, with its own history, tests, and environment notes. ShellBench, the diaphragm model, the diagrid optimisation, ShellForm, the NiTi work, and the pavement-carbon study are not branches of this course. Cloning this course does not give you those codes, and a green check here does not reproduce their figures. What transfers is the discipline: status before you add, a message that names the result, requirements written down, and a test that fails when the recorded number moves.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Status tells you what would be recorded. Add the files that define the calculation and the test. Commit with a message that names the result. Keep inputs, code, and outputs in different places. Requirements and a workflow let another machine try the same checks. A green check is not a certificate and not a validation.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="13-project.html">Lesson 13</a> asks you to assemble the study yourself. The browser checks on that page are not the assessment.</p>
+      <p class="pager"><a href="11-testing.html">Lesson 11</a> <a href="13-project.html">Lesson 13</a></p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-02</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

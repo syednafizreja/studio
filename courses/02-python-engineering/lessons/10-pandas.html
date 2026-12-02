@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 10. pandas and engineering datasets</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="10">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-environment.html" data-id="00">00</a></li>
+        <li><a href="01-variables.html" data-id="01">01</a></li>
+        <li><a href="02-decisions.html" data-id="02">02</a></li>
+        <li><a href="03-functions.html" data-id="03">03</a></li>
+        <li><a href="04-structures.html" data-id="04">04</a></li>
+        <li><a href="05-errors.html" data-id="05">05</a></li>
+        <li><a href="06-files.html" data-id="06">06</a></li>
+        <li><a href="07-numpy.html" data-id="07">07</a></li>
+        <li><a href="08-matplotlib.html" data-id="08">08</a></li>
+        <li><a href="09-scipy.html" data-id="09">09</a></li>
+        <li><a href="10-pandas.html" data-id="10">10</a></li>
+        <li><a href="11-testing.html" data-id="11">11</a></li>
+        <li><a href="12-git.html" data-id="12">12</a></li>
+        <li><a href="13-project.html" data-id="13">13</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 10</p>
+      <h1>pandas and engineering datasets</h1>
+      <p class="stand">A table can remember a missing cell. Filling that cell is a new claim.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Technical</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Hold one column in a Series and a named table in a DataFrame.</li>
+        <li>Read the classroom CSV, inspect it, and leave missing cells missing.</li>
+        <li>Filter rows, group by material, and join a density table without inventing a force.</li>
+        <li>Export only the rows that passed validation, and say what that export is not.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 06 classified the same file with the standard library. Five rows are complete (T1 to T5). T6 has no force. T7 has width -20 mm and is rejected. T8 has no modulus, so stress can be computed and elongation cannot. The mean steel stress of the complete rows is 83.75 MPa. pandas is in <a href="../requirements.txt">requirements.txt</a>.</p>
+      <h2 id="intuition">Beginner intuition</h2>
+      <p>A spreadsheet is a grid. A Series is one column. A DataFrame is the grid, with names on the columns and a label on each row. An empty cell is not the number zero. Zero would mean "we measured no force". Empty means "this cell was not given".</p>
+      <p>Cleaning is allowed when you remove a row the rules already reject, and you keep the reason. Changing the evidence is when you type a number the file did not contain: a mean, a zero, or a modulus copied from another material.</p>
+      <h2 id="technical">Technical understanding</h2>
+      <p><code>pandas.read_csv</code> builds a DataFrame. A blank numeric cell becomes a missing value, which <code>isna</code> detects. <code>merge</code> attaches columns from a second table where a key matches. <code>how="left"</code> keeps every bar even when you are only adding material data. <code>groupby</code> splits the rows by a column and then reduces each group, here by the mean. <code>to_csv</code> writes a new file. <code>index=False</code> stops pandas from writing its row numbers as a column of data.</p>
+      <p>A boolean comparison such as <code>width_mm &gt; 0</code> returns a Series of true and false. Putting several of those Series together with <code>&amp;</code> keeps a row only when every condition is true. That is a filter, not a change to the stored file.</p>
+      <h2 id="engineering">Engineering application</h2>
+      <p>The file <a href="../data/bars.csv">data/bars.csv</a> was written for this course. <a href="../data/PROVENANCE.md">PROVENANCE.md</a> names every row and forbids three repairs: filling a mean into an empty cell, copying 200 GPa onto timber T8, and taking the absolute value of T7's width. <a href="../data/materials.csv">materials.csv</a> holds classroom densities and classroom stress limits. Those limits are teaching numbers, not a code clause.</p>
+      <p>Derived columns are area and stress, calculated only on rows that have a positive section, a force, and a modulus. The original force column is not overwritten. The join may add density. It must not add a force that T6 does not have.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Eight rows are read. The filter keeps T1, T2, T3, T4, and T5. T6 drops out because the force is missing. T7 drops out because the width is not positive. T8 drops out of the complete set because the modulus is missing. The steel stresses that remain are 31.25 MPa, 100 MPa, and 120 MPa. Their mean is (31.25 + 100 + 120) / 3 = 83.75 MPa. T2 aluminium is 28.8 MPa and is not in that mean. T3 timber is a complete row and has its own group.</p>
+      <p>Hand classification in <code>barbench.study_rows</code> is the check. If the grouped steel mean and that hand mean disagree, the script stops. A printed table after a disagreement would be a failed calculation wearing a heading.</p>
+      <h2 id="python">Python</h2>
+      <p>This page does not run Python. The file does, on your machine. From <a href="../exercises/lesson10_pandas_bars.py">exercises/lesson10_pandas_bars.py</a>:</p>
+      <pre><code>rows = pd.read_csv(b.DATA_BARS)
+materials = pd.read_csv(b.DATA_MATERIALS)
+joined = rows.merge(materials, on="material", how="left")
+missing_force = joined.loc[joined["name"] == "T6", "force_kN"]
+if not missing_force.isna().all():
+    raise SystemExit("T6 gained a force during the join")</code></pre>
+      <ol>
+        <li><code>read_csv</code> reads the classroom bars and the material table. Paths come from the module, so the working directory does not have to be guessed.</li>
+        <li><code>merge</code> matches the column <code>material</code>. Left join keeps T1 to T8. Steel picks up 7850 kg/m3 and 250 MPa. Aluminium picks up 2700 and 150. Timber picks up 500 and 10.</li>
+        <li><code>loc</code> selects the T6 force cell. <code>isna().all()</code> is true only when that cell is still missing. The join is not allowed to invent it.</li>
+      </ol>
+      <pre><code>valid = rows[
+    (rows["width_mm"] &gt; 0)
+    &amp; (rows["depth_mm"] &gt; 0)
+    &amp; (rows["length_m"] &gt; 0)
+    &amp; rows["force_kN"].notna()
+    &amp; rows["young_GPa"].notna()
+].copy()
+valid["area_m2"] = valid["width_mm"] * valid["depth_mm"] / 1.0e6
+valid["stress_MPa"] = valid["force_kN"] * 1000.0 / valid["area_m2"] / 1.0e6</code></pre>
+      <ol>
+        <li>Each parenthesis is a column of true or false. <code>&amp;</code> requires all of them. <code>.copy()</code> makes a table you may add columns to without a warning that you are writing into a slice.</li>
+        <li>Area is width times depth, millimetres to square metres by dividing by 1e6. T1 is 20 times 40 / 1e6 = 0.0008 m2.</li>
+        <li>Stress divides newtons by square metres, then by 1e6 to reach MPa. The same line as the NumPy lesson, now down a column. T1 at 25 kN is 31.25 MPa.</li>
+      </ol>
+      <p>The file then groups <code>stress_MPa</code> by material and compares the steel mean with <code>mean_stress_by_material</code>. It writes <code>samples/complete_bars.csv</code>. It does not call <code>fillna</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This page does not run Python. The question is about the evidence, which you can answer from the table.</p>
+      <form class="check" data-check="choice" data-correct="leave">
+        <fieldset>
+          <legend>T6 has an empty force cell. Which action preserves the evidence?</legend>
+          <label><input type="radio" name="q" value="zero" data-why="Zero is a force of 0 kN. The file did not record that measurement."> Replace the empty cell with 0 before the mean.</label>
+          <label><input type="radio" name="q" value="mean" data-why="A mean copied into T6 makes T6 look measured. The mean would then include a number you invented."> Fill the cell with the mean of the other aluminium forces.</label>
+          <label><input type="radio" name="q" value="leave" data-why="Yes. Leave the cell missing, exclude T6 from a calculation that needs a force, and say that you did so."> Leave the cell missing and exclude T6 from the stress mean.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Run the pandas file. Confirm it prints <code>complete 5</code> and <code>mean_steel 83.75</code>, and that T8's modulus is still missing.</li>
+        <li>Open <code>samples/complete_bars.csv</code>. Confirm T6, T7, and T8 are absent, and that T1's stress is 31.25.</li>
+        <li>In a copy, call <code>fillna(0)</code> on the force column and watch the T6 guard fail. Delete that copy. Do not keep the filled file as a result.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="meanSteel" data-tol="0.01" data-digits="2">
+        <label>Mean stress of the complete steel rows, in MPa.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Calling <code>fillna(0)</code> and describing the result as the measured table.</li>
+        <li>Taking a mean over a column that still contains missing values and not saying which rows were dropped.</li>
+        <li>Joining on a misspelled key, producing an empty density column, and then filling it.</li>
+        <li>Writing the row index into the CSV and later reading those integers as forces.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is the difference between cleaning data and changing the evidence?</summary>
+        <p>Cleaning applies a rule you can state before you see the answer you want. "A non-positive width is not a section, so T7 is rejected and the reason is kept" is cleaning. Changing the evidence writes a value the source did not have: 0 kN for T6, 200 GPa for timber T8, or the absolute value of a negative width. The calculation may then look complete. It is answering a different table.</p>
+      </details>
+      <details>
+        <summary>Why does a left join not entitle you to invent T6's force?</summary>
+        <p>The materials table has no force column. A left join adds density and a classroom limit to each bar that names a known material. T6 is aluminium, so it receives 2700 kg/m3 and 150 MPa. Its force cell is still empty because nothing in the join contained a force for T6. If that cell becomes a number, the script has a bug or an extra assignment. The guard exists so that bug cannot pass quietly.</p>
+      </details>
+      <details>
+        <summary>Why is 83.75 MPa not a property of steel?</summary>
+        <p>It is the arithmetic mean of three classroom stresses: 31.25, 100, and 120 MPa, from three invented bars that passed the complete-row rule. A fourth steel bar with a missing force would not enter the mean. A measured population of steel members would be a different claim and would need its own provenance. This mean checks that groupby and the hand function agree.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellBench uses pandas to organise material quantities. The diaphragm study processes analysis outputs into tables. The pavement-carbon study analyses measured and modelled datasets and reports uncertainty. Those tables have authors, instruments, and exclusion rules that this CSV does not. Course 02 teaches you to read a small educational table and to refuse a silent fill. It does not teach those studies, and a classroom mean is not their result.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Read the file. Keep missing cells missing. Filter with rules you can say aloud. Join only the columns the second table actually holds. Check the grouped mean against the hand mean, 83.75 MPa for the complete steel rows. Write the complete rows out, and do not call that file the original evidence.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="11-testing.html">Lesson 11</a> turns the hand checks into pytest, including a test that must fail when a bad input is hidden.</p>
+      <p class="pager"><a href="09-scipy.html">Lesson 09</a> <a href="11-testing.html">Lesson 11</a></p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-02</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

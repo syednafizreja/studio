@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img">
-  <title>Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Course 01 is open. One of twelve paths is open.</title>
-  <desc>Engineering Mathematics and Computational Foundations is the taught course. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Eleven paths are planned. No pathway is in development.</desc>
+  <title>Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Course 01 and Course 02 are open. Two of twelve paths are open.</title>
+  <desc>Engineering Mathematics and Computational Foundations and Python for Engineering and Scientific Computing are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Ten paths are planned. No pathway is in development.</desc>
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M24 0 H0 V24" fill="none" stroke="#121a26" stroke-width="1"/>
@@ -93,7 +93,7 @@
       <rect width="278" height="448" rx="18" fill="#0c121b" stroke="#243246"/>
       <text class="index" x="18.0" y="36.0">04</text>
       <text class="title" x="18.0" y="72.0">Paths</text>
-      <text class="stat" x="18.0" y="118.0">1 of 12</text>
+      <text class="stat" x="18.0" y="118.0">2 of 12</text>
       <text class="note" x="18.0" y="146.0">open today</text>
       <circle cx="28" cy="224" r="4" fill="#9fd8dc"/>
       <circle cx="48" cy="224" r="4" fill="#7f93a3"/>
@@ -108,7 +108,7 @@
       <circle cx="228" cy="224" r="4" fill="#7f93a3"/>
       <circle cx="248" cy="224" r="4" fill="#7f93a3"/>
       <circle class="bead mover" r="3" cy="224"><animate attributeName="cx" values="28;28;248;248;28" keyTimes="0;0.35;0.5;0.85;1" dur="8s" repeatCount="indefinite"/></circle>
-      <text class="note" x="18.0" y="328.0">eleven paths planned</text>
+      <text class="note" x="18.0" y="328.0">ten paths planned</text>
       <text class="note" x="18.0" y="356.0">none in development</text>
       <text class="sandnote" x="18.0" y="384.0">a name is not a course</text>
     </g>

@@ -1,0 +1,165 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. Engineering data structures</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-environment.html" data-id="00">00</a></li>
+        <li><a href="01-variables.html" data-id="01">01</a></li>
+        <li><a href="02-decisions.html" data-id="02">02</a></li>
+        <li><a href="03-functions.html" data-id="03">03</a></li>
+        <li><a href="04-structures.html" data-id="04">04</a></li>
+        <li><a href="05-errors.html" data-id="05">05</a></li>
+        <li><a href="06-files.html" data-id="06">06</a></li>
+        <li><a href="07-numpy.html" data-id="07">07</a></li>
+        <li><a href="08-matplotlib.html" data-id="08">08</a></li>
+        <li><a href="09-scipy.html" data-id="09">09</a></li>
+        <li><a href="10-pandas.html" data-id="10">10</a></li>
+        <li><a href="11-testing.html" data-id="11">11</a></li>
+        <li><a href="12-git.html" data-id="12">12</a></li>
+        <li><a href="13-project.html" data-id="13">13</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>Engineering data structures</h1>
+      <p class="stand">One bar is a dictionary. Six forces are a list. A section is a pair you do not reorder by accident.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Technical</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Choose a list, a tuple, a dictionary, or a set for an engineering collection, and say why.</li>
+        <li>Store a bar as one dictionary and a series of bars as a list of dictionaries.</li>
+        <li>Iterate the classroom table and separate complete, partial, and rejected rows.</li>
+        <li>Validate an input without replacing a missing force by zero or a negative width by its absolute value.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 01 to 03. You should be able to call <code>bar_report</code> and loop over <code>LOAD_CASES_KN</code>.</p>
+      <h2 id="intuition">Beginner intuition</h2>
+      <p>A single named variable was enough for one force. A table of bars is a collection. The collection has to remember which width belongs to which bar, and which cell was left blank. A list keeps an order. A tuple keeps a pair that belongs together, such as width then depth. A dictionary keeps named fields. A set keeps the question "is steel one of the materials?", without counting how many times you saw it.</p>
+      <h2 id="technical">Technical understanding</h2>
+      <p>A list is ordered and mutable: <code>[5.0, 10.0, 15.0]</code>. You index it from zero. <code>cases[0]</code> is the first force. A tuple is ordered and not mutable: <code>(20.0, 40.0)</code> for width then depth. You can build a new tuple. You do not quietly swap the two entries in place. A dictionary maps a key to a value: <code>tie["force_kN"]</code>. A set stores unique items. <code>"steel" in materials</code> is a membership test.</p>
+      <p>Nested data is ordinary: a list of dictionaries, one dictionary per bar. Iteration is the loop from lesson 02, with the loop variable bound to a whole row. Validation looks at a row and classifies it. It does not "clean" the row into a different physical object.</p>
+      <h2 id="engineering">Engineering application</h2>
+      <p>The classroom table is <a href="../data/bars.csv">data/bars.csv</a>. Its origin is written in <a href="../data/PROVENANCE.md">PROVENANCE.md</a>. The rows were invented for this course. They are not measurements and they are not copied from a research repository.</p>
+      <ul>
+        <li>T1 to T5 have every number the stress and the elongation need. They are complete.</li>
+        <li>T6 has no force. Stress is not computed. The missing force stays missing.</li>
+        <li>T7 has width -20 mm. A section width cannot be negative. The row is rejected. The program does not take the absolute value.</li>
+        <li>T8 has a force and a section, and no Young's modulus. Stress can be computed. Elongation cannot. The modulus stays missing.</li>
+      </ul>
+      <p>Materials are the set {steel, aluminium, timber}. The same names are keys in <a href="../data/materials.csv">materials.csv</a>, which holds a classroom density and a classroom stress limit. Joining that table onto the bars adds those fields. It does not fill T6's force.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>T1 as a dictionary uses the section tuple for its two millimetre dimensions. <code>section_mm[0]</code> is the width, 20. <code>section_mm[1]</code> is the depth, 40. <code>bar_report</code> on that dictionary returns 31.25 MPa, the same stress as lesson 01. If you swapped the tuple to <code>(40, 20)</code>, the area would be unchanged, because this particular section is a rectangle and multiplication commutes. A later section that is not a rectangle, or a function that treats the first entry as the dimension parallel to bending, would not forgive the swap. The tuple's order is part of the contract even when this one area hides it.</p>
+      <h2 id="python">Python</h2>
+      <p>From <a href="../exercises/lesson04_structures.py">exercises/lesson04_structures.py</a>:</p>
+      <pre><code>section_mm = (20.0, 40.0)
+tie = {"name": "T1", "material": "steel", "length_m": 2.4,
+       "width_mm": section_mm[0], "depth_mm": section_mm[1],
+       "force_kN": 25.0, "young_GPa": 200.0}
+materials = {"steel", "aluminium", "timber"}
+study = b.study_rows(b.read_bars_csv())</code></pre>
+      <ol>
+        <li>The tuple fixes the order: index 0 is width, index 1 is depth.</li>
+        <li>The dictionary gives each number a field name. <code>tie["force_kN"]</code> is clearer than a list whose third entry happens to be the force.</li>
+        <li>The set answers membership. It does not record that steel appears three times in the complete rows.</li>
+        <li><code>read_bars_csv</code> turns a blank cell into <code>None</code>. <code>None</code> is not <code>0</code>.</li>
+        <li><code>study_rows</code> returns three lists: complete reports, partial rows, and rejected rows. T7 is rejected. T6 and T8 are partial.</li>
+      </ol>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This page does not run Python. The check asks for a classification, which is a decision about the table, not a new stress.</p>
+      <form class="check" data-check="choice" data-correct="reject">
+        <fieldset>
+          <legend>T7 has width -20 mm and otherwise looks like T1. What should the program do?</legend>
+          <label><input type="radio" name="q" value="abs" data-why="Taking the absolute value invents a 20 mm width. The file did not say the sign was a typo. Record the rejection."> Use 20 mm and continue.</label>
+          <label><input type="radio" name="q" value="zero" data-why="A stress of zero would look like a successful calculation of an unloaded bar. The width is the problem, and zero hides it."> Report a stress of zero.</label>
+          <label><input type="radio" name="q" value="reject" data-why="Yes. A non-positive width is not a section. classify_row rejects it and keeps the reason."> Reject the row and keep the reason.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Run <a href="../exercises/lesson04_structures.py">lesson04_structures.py</a>. Confirm the complete names are T1, T2, T3, T4, and T5.</li>
+        <li>Say which field stops T8 from having an elongation, and which calculation T8 can still support.</li>
+        <li>Build a set of the materials on the rejected and partial rows only. It should not contain a new material name.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="areaMm2" data-tol="0.1" data-digits="0">
+        <label>Area of the T1 section, in mm2.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Using a list for a bar and remembering that "the force is index 4". A dictionary names the field.</li>
+        <li>Using a set when you need two steel bars to remain two bars. A set would collapse duplicate labels.</li>
+        <li>Filling a blank with the mean of the other rows. That writes a number the table did not have. Lesson 10 returns to this with pandas.</li>
+        <li>Calling <code>float("")</code> yourself and catching every error as zero. <code>optional_float</code> maps a blank to missing and refuses the word "missing".</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>When is a tuple a better section than a list?</summary>
+        <p>When the pair is a fixed contract: first width, then depth, and you do not want a later line to append a third number or sort the two entries. A list is right for the load cases, because the series can grow. The section pair should not grow in the middle of a calculation.</p>
+      </details>
+      <details>
+        <summary>What is the difference between a missing force and a force of zero?</summary>
+        <p>Zero would mean the bar is unloaded, and the stress would be zero for a real reason. Missing means the cell was empty. Those are different facts. Reporting zero for both makes an absent input look like a calculated result.</p>
+      </details>
+      <details>
+        <summary>Why reject T7 instead of repairing it?</summary>
+        <p>A repair is a claim about how the bad value was produced. The course has no such claim. Absolute value would be a silent edit. Rejection keeps the row out of the stress table and leaves a reason a reviewer can read.</p>
+      </details>
+      <details>
+        <summary>What does a set lose that a list keeps?</summary>
+        <p>Order and duplicates. The set of materials is the right question for "which names appear". The list of bars is the right object for "compute each row". Using the set as the calculation list would drop repeated steel bars.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Research tables are larger versions of this choice. ShellBench holds many buildings. The diaphragm journal holds many analysis rows. A missing entry in those tables is still missing. Course 02's eight-row file is a classroom table with a written provenance. It is not a substitute for those datasets, and grouping it will not reproduce a published median.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Lists keep order, tuples keep a short contract, dictionaries name fields, and sets answer membership. The classroom table has five complete bars, two partial bars, and one rejected bar. Blank is not zero. Negative width is not repaired.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="05-errors.html">Lesson 05</a> is what the program should do when the calculation cannot be completed.</p>
+      <p class="pager"><a href="03-functions.html">Lesson 03</a> <a href="05-errors.html">Lesson 05</a></p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-02</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

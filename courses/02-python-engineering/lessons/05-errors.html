@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 05. Errors, debugging and defensive programming</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="05">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-environment.html" data-id="00">00</a></li>
+        <li><a href="01-variables.html" data-id="01">01</a></li>
+        <li><a href="02-decisions.html" data-id="02">02</a></li>
+        <li><a href="03-functions.html" data-id="03">03</a></li>
+        <li><a href="04-structures.html" data-id="04">04</a></li>
+        <li><a href="05-errors.html" data-id="05">05</a></li>
+        <li><a href="06-files.html" data-id="06">06</a></li>
+        <li><a href="07-numpy.html" data-id="07">07</a></li>
+        <li><a href="08-matplotlib.html" data-id="08">08</a></li>
+        <li><a href="09-scipy.html" data-id="09">09</a></li>
+        <li><a href="10-pandas.html" data-id="10">10</a></li>
+        <li><a href="11-testing.html" data-id="11">11</a></li>
+        <li><a href="12-git.html" data-id="12">12</a></li>
+        <li><a href="13-project.html" data-id="13">13</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 05</p>
+      <h1>Errors, debugging and defensive programming</h1>
+      <p class="stand">A failed area is an error message. It is not a stress of zero.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Technical</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Tell a syntax error, a runtime error, and a logical error apart.</li>
+        <li>Raise and catch an exception without swallowing the failure.</li>
+        <li>Use an assertion for a condition that means the program is wrong, not for ordinary bad input.</li>
+        <li>Read a traceback, and describe a breakpoint in the editor.</li>
+        <li>Write an error message that names the quantity and the reason.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 01 to 04, including the refusal of a non-positive area.</p>
+      <h2 id="intuition">Beginner intuition</h2>
+      <p>There are three ways a procedure can be wrong. It can be illegal Python, so the interpreter will not start it. It can be legal Python that hits an impossible step, such as dividing by a zero area. Or it can be legal Python that finishes and gives a calm, wrong number. The third one is the dangerous one, because nothing crashes. Replacing a crash with zero is how you manufacture the third kind on purpose.</p>
+      <h2 id="technical">Technical understanding</h2>
+      <p>A syntax error is text that is not Python: a missing colon, or a quote that never ends. The file does not run. A runtime error happens while the file runs: <code>ZeroDivisionError</code>, <code>ValueError</code>, <code>TypeError</code>, <code>KeyError</code>, <code>FileNotFoundError</code>. A logical error is a program that runs and implements the wrong relation. Using degrees where a function expects radians, in Course 01, was a logical error that still printed numbers. Passing millimetres into a formula that expects metres is the same kind of failure.</p>
+      <p><code>try</code> and <code>except</code> catch a named exception. Catch the exception you expect. A bare <code>except</code> also catches mistakes you wanted to see, including a typo in a name. If you catch an error, either recover with a defined alternative that is not a fake result, or raise a new error that explains the engineering problem. Returning zero is a fake result.</p>
+      <p><code>assert</code> checks a condition while you are developing. Running Python with optimisations can strip assertions. Do not use <code>assert</code> as the only guard on a user's input. A <code>ValueError</code> remains.</p>
+      <p>A traceback lists the frames that were active, from the call you made down to the line that failed. Read it from the bottom. In VS Code you can set a breakpoint on a line, run under the debugger, and inspect <code>area_m2</code> before the division. This page cannot set that breakpoint for you. The editor on your computer can.</p>
+      <h2 id="engineering">Engineering application</h2>
+      <p>Numerical failure conditions in this model are specific. Area, length, modulus, and density must be positive. A spring stiffness must be positive. A bisection interval must change sign. A blank cell is missing, not zero. Each of those conditions raises <code>ValueError</code> with a sentence that says the result was not reported as zero.</p>
+      <p>The file <a href="../exercises/lesson05_hidden_zero.py">exercises/lesson05_hidden_zero.py</a> is wrong on purpose. It catches <code>ZeroDivisionError</code> and returns 0.0. The printed line is <code>0.0</code>. That 0.0 is not the stress of a 25 kN force on a zero area. There is no such stress in this model. The repair is <a href="../solutions/lesson05_raise.py">solutions/lesson05_raise.py</a>, which calls <code>axial_stress_pa</code> and prints the refusal.</p>
+      <p><a href="../exercises/lesson05_float_equal.py">lesson05_float_equal.py</a> prints whether <code>0.1 + 0.2 == 0.3</code>. The <a href="../labs/tolerance.html">tolerance laboratory</a> lets you move an absolute tolerance around that difference. This page does not run Python.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Hand calculation of a bad area. Force 25000 N, area 0 m2. The definition stress = F / A has a zero denominator. The algebra stops. A program that prints 0 has left the definition. A program that raises has stayed with it.</p>
+      <p>A logical error that does not raise: taking the T1 area as 800 m2 because you forgot the millimetre conversion. <code>axial_stress_pa(25000, 800)</code> returns 31.25 Pa, which is 0.00003125 MPa. The function did what you asked. The bug is the unit of the area you passed. You catch it by comparing with 31.25 MPa, not by waiting for an exception.</p>
+      <h2 id="python">Python</h2>
+      <p>The wrong function, quoted so you can see the disguise:</p>
+      <pre><code>def stress_or_zero(force_n, area_m2):
+    try:
+        return force_n / area_m2
+    except ZeroDivisionError:
+        return 0.0</code></pre>
+      <ol>
+        <li><code>try</code> attempts the division.</li>
+        <li>A zero area raises <code>ZeroDivisionError</code> before a number exists.</li>
+        <li><code>except ZeroDivisionError</code> catches that one error. It does not catch a string accidentally passed as the force.</li>
+        <li><code>return 0.0</code> invents a stress. Delete this pattern from anything you keep.</li>
+      </ol>
+      <p>The repair does not catch the error in order to hide it. <code>axial_stress_pa</code> checks the area first and raises <code>ValueError</code>. The solution file prints the message, which is how a demonstration shows a refusal. A calculation that needs the stress lets the error propagate.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This page does not run Python. Try a zero width in the calculator. The JavaScript twin refuses it.</p>
+      <form class="check" data-tool="tie">
+        <label>Length (m) <input name="length" value="2.4"></label>
+        <label>Width (mm) <input name="width" value="0"></label>
+        <label>Depth (mm) <input name="depth" value="40"></label>
+        <label>Force (kN) <input name="force" value="25"></label>
+        <label>Young's modulus (GPa) <input name="young" value="200"></label>
+        <button type="submit">Try the zero width</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <p><a href="../labs/tolerance.html">Open the tolerance laboratory</a>.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Run the hidden-zero file and the repair. Keep the repair's message, not the 0.0.</li>
+        <li>Run the float-equality file. Write down the difference it prints.</li>
+        <li>Introduce a syntax error in a copy, such as a missing colon, and confirm the traceback names that line before any stress is printed.</li>
+        <li>Pass area 800 instead of 0.0008 to <code>axial_stress_pa</code> in a copy. Explain why the absence of an exception is not a verification.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="choice" data-correct="raise">
+        <fieldset>
+          <legend>A section area is 0. What may the stress function return?</legend>
+          <label><input type="radio" name="q" value="zero" data-why="Zero would be read as a real stress. The area is not a bar."> 0.0, so the table can stay numeric.</label>
+          <label><input type="radio" name="q" value="raise" data-why="Yes. The function raises ValueError and says the stress is not reported as zero."> It should raise, with a reason.</label>
+          <label><input type="radio" name="q" value="none" data-why="Returning None quietly still forces every caller to guess. An exception makes the failure visible at the call."> None, and the caller can ignore it.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>A bare <code>except</code> that returns a safe-looking number.</li>
+        <li>Catching <code>Exception</code> so a typo in <code>lenght_m</code> becomes a skipped bar.</li>
+        <li>Using <code>assert area &gt; 0</code> as the only input check. Put the check in a <code>ValueError</code>.</li>
+        <li>Editing the formula until the exception goes away. First read the traceback. The exception may be the correct behaviour.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is the difference between a programming error and a model-form error?</summary>
+        <p>A programming error is a failure to implement the model you stated: a wrong unit factor, a swallowed division, a loop that skips a row. A model-form error is a failure of the stated model to describe the object: uniform stress in a bar that in fact bends, a linear modulus past yield, a particle joint used for a member with length. Tests are good at the first. They pass the second whenever the implementation matches the weak model. Agreement with F L / (A E) does not show that a real bar elongates only that way.</p>
+      </details>
+      <details>
+        <summary>Why might a computation converge and still be wrong?</summary>
+        <p>Convergence means the numerical procedure met its tolerance. Brentq can find the force for 0.50 mm to many digits and still be the force for the wrong length, the wrong modulus, or a model that ignores slip. A residual near zero means the equations you typed were satisfied. It does not mean those equations were the right description. Course 01 made the same point about a cable-joint residual. It applies here to a root, a linear solve, and an optimisation.</p>
+      </details>
+      <details>
+        <summary>Why is floating-point equality dangerous in a branch?</summary>
+        <p>An <code>if stress_MPa == 31.25</code> can fail after a rearrangement that is exact on paper and not exact in binary. The bar is still the same bar. Compare with a tolerance, or compare integers you control, such as a count of rows.</p>
+      </details>
+      <details>
+        <summary>What should an error message contain?</summary>
+        <p>The name of the quantity, the value that was refused, and the rule. "area_m2 is 0. A section area must be positive. The stress is not reported as zero." A message that says only "invalid" forces the next person to guess which input failed.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The NiTi constitutive routines are full of numerical steps that must fail visibly when a return map does not meet its residual. This course does not teach that return map, and it does not claim the bar model is a material law. It does teach the discipline those routines need: do not replace a failed step with zero. The same discipline sits in every tested research repository in the portfolio. Passing a test still does not validate the model form. Lesson 11 says that again, next to pytest.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Syntax errors stop the file. Runtime errors stop a step. Logical errors finish and mislead. Catch a specific exception only when you have an honest recovery. A zero area raises. A wrong unit may not raise, so you still compare with the hand value.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="06-files.html">Lesson 06</a> reads the classroom table from disk and writes a result that names its input.</p>
+      <p class="pager"><a href="04-structures.html">Lesson 04</a> <a href="06-files.html">Lesson 06</a></p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-02</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

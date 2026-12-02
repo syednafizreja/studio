@@ -1,0 +1,33 @@
+{
+  "model": "prismatic axial bar",
+  "pedagogical": true,
+  "course": "02-python-engineering",
+  "input": "data/bars.csv",
+  "python": "3.15.0",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pandas": "3.1.2",
+  "matplotlib": "3.11.2",
+  "complete": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+  ],
+  "partial": [
+    "T6",
+    "T8"
+  ],
+  "rejected": [
+    "T7"
+  ],
+  "root_kN": 33.333333333333336,
+  "closed_form_kN": 33.333333333333336,
+  "mean_stress_MPa": {
+    "steel": 83.75,
+    "aluminium": 28.8,
+    "timber": 2.666666666666667
+  },
+  "note": "Not a finite-element model and not a research-repository result."
+}

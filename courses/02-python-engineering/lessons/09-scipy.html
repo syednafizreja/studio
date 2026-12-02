@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 09. SciPy and numerical computation</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="09">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-environment.html" data-id="00">00</a></li>
+        <li><a href="01-variables.html" data-id="01">01</a></li>
+        <li><a href="02-decisions.html" data-id="02">02</a></li>
+        <li><a href="03-functions.html" data-id="03">03</a></li>
+        <li><a href="04-structures.html" data-id="04">04</a></li>
+        <li><a href="05-errors.html" data-id="05">05</a></li>
+        <li><a href="06-files.html" data-id="06">06</a></li>
+        <li><a href="07-numpy.html" data-id="07">07</a></li>
+        <li><a href="08-matplotlib.html" data-id="08">08</a></li>
+        <li><a href="09-scipy.html" data-id="09">09</a></li>
+        <li><a href="10-pandas.html" data-id="10">10</a></li>
+        <li><a href="11-testing.html" data-id="11">11</a></li>
+        <li><a href="12-git.html" data-id="12">12</a></li>
+        <li><a href="13-project.html" data-id="13">13</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 09</p>
+      <h1>SciPy and numerical computation</h1>
+      <p class="stand">Every numerical call in this lesson has a hand result beside it.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Technical</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>State the mathematics of a root, a linear solve, an integral, a one-variable minimum, and a linear interpolation before calling SciPy.</li>
+        <li>Choose a tolerance and say what convergence does and does not mean.</li>
+        <li>Compare each library result with a closed form from <code>barbench.py</code>.</li>
+        <li>Keep this lesson clear of nonlinear finite-element analysis.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 03, 05, and 07. SciPy is in the requirements file. The two-spring algebra below is derived here. You do not need a mesh.</p>
+      <h2 id="intuition">Beginner intuition</h2>
+      <p>Some equations you can rearrange. Some you can only search. SciPy is a library of careful searches and linear-algebra routines. It is not a new physical theory. If you cannot say what number would count as the right answer, the library cannot supply that meaning. This lesson uses problems small enough that the right answer is on the page.</p>
+      <h2 id="technical">Technical understanding</h2>
+      <p>A root of f is a value where f is zero. Here f(force) = elongation(force) minus 0.0005 m. Brent's method, <code>optimize.brentq</code>, needs an interval where f changes sign, and it returns a point inside that interval where f is near zero within <code>xtol</code>. Bisection, which you can see in the <a href="../labs/roots.html">root laboratory</a>, is a slower relative: it only cuts the interval in half. The laboratory is JavaScript. Brentq runs in the Python file. They are not the same algorithm. They should meet the same root, because the function is the same and it has one root.</p>
+      <p>A linear system K u = f, with K invertible, has one solution. <code>linalg.solve</code> computes it. You check it by multiplying K times u and comparing with f. The condition number, from lesson 07, says how sensitive that solution is. It is not a residual.</p>
+      <p>An integral here is the work of a linear spring. The force in the spring at extension x is k x. The work from 0 to u is the integral of k x dx, which is k u squared over 2. <code>quad</code> estimates that integral numerically and also returns an error estimate. The estimate is about the numerical approximation, not about the spring existing in a laboratory.</p>
+      <p>A one-variable minimum: the lightest prismatic bar has the smallest area that still meets the limits, because mass is density times area times length, and density and length are fixed. That smallest area is the larger of two lower bounds. <code>minimize_scalar</code> on a penalty that grows when the area drops below the bound lands on that bound only when the weight is large enough. The penalty area + W times shortfall squared is smallest a distance 1/(2W) on the forbidden side of the bound. A weak weight therefore reports an area smaller than the algebra. The file uses a weight that keeps that gap inside the check, and it still compares the search with the algebraic 600 mm2. The penalty is a teaching device. It is not a structural-optimisation algorithm, and it is not NSGA-II.</p>
+      <p>Linear interpolation reads between two table points. Outside the table, this course raises. It does not draw a line past the last point and call it data.</p>
+      <h2 id="engineering">Engineering application</h2>
+      <p>Root. Target elongation 0.50 mm = 0.0005 m on T1. F = delta A E / L = 0.0005 times 0.0008 times 2.0e11 / 2.4. The numerator is 0.0005 times 1.6e8 = 80000. Divided by 2.4, the force is 33333.333 N = 33.333 kN. That is <span data-lock="forceHalfKn" data-digits="3">33.333</span> kN.</p>
+      <p>Springs. A wall, a spring of stiffness k1 = 100000 N/m, node 1, a spring of stiffness k2 = 200000 N/m, and node 2, which is not tied to a second wall. Forces f1 = 500 N and f2 = 300 N point to the right.</p>
+      <p>Equilibrium of both nodes together: the left spring carries both forces, so k1 u1 = 500 + 300 = 800 N. u1 = 800 / 100000 = 0.008 m = 8 mm.</p>
+      <p>Equilibrium of node 2: the right spring carries f2, so k2 (u2 minus u1) = 300. u2 minus u1 = 300 / 200000 = 0.0015 m. u2 = 0.0095 m = 9.5 mm.</p>
+      <p>In matrix form, K is [[k1 + k2, minus k2], [minus k2, k2]] = [[300000, minus 200000], [minus 200000, 200000]]. K times [0.008, 0.0095] equals [500, 300].</p>
+      <p>Work of the left spring: 0.5 times 100000 times (0.008) squared = 50000 times 0.000064 = 3.2 J.</p>
+      <p>Governing area for T1 at 25 kN, with a 250 MPa classroom stress limit and a 0.50 mm elongation limit. Area from stress: 25000 / 250e6 = 0.0001 m2 = 100 mm2. Area from elongation: 25000 times 2.4 / (2.0e11 times 0.0005) = 60000 / 1e8 = 0.0006 m2 = 600 mm2. The elongation governs. The lightest area in this model is 600 mm2, shown as <span data-lock="govMm2" data-digits="0">600</span>.</p>
+      <p>The force-elongation table 0, 10, 20, 30 kN maps to 0, 0.15, 0.30, 0.45 mm. Those elongations were computed from the teaching model. They are not laboratory readings. Interpolating at 25 kN, halfway from 20 to 30, gives 0.375 mm, which matches T1 because the model is linear. Interpolation is not generally exact. It is exact here because the underlying function is a straight line and the table samples it.</p>
+      <p>There is no mesh, no plasticity, and no nonlinear finite-element analysis in this lesson.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>The numbers in the previous section are the worked example. The Python file's job is to meet them, not to replace the derivation. Tolerances used in the file: brentq within 1e-6 N of the closed form, the linear solve within 1e-12 m, the integral within 1e-8 J, the minimiser within 1e-8 m2, the interpolant within 1e-12 mm. Those tolerances are tighter than any digit you would write in a report. They are checks on the numerical method, not physical precision of a bar.</p>
+      <h2 id="python">Python</h2>
+      <p>From <a href="../exercises/lesson09_scipy_small.py">exercises/lesson09_scipy_small.py</a>:</p>
+      <pre><code>def residual(force_n: float) -&gt; float:
+    return b.elongation_m(force_n, tie["length_m"], tie["area_m2"], tie["young_pa"]) - target_m
+
+root = optimize.brentq(residual, 0.0, 80_000.0, xtol=1e-10)
+solved = linalg.solve(stiffness, np.array([b.SPRING_F1_N, b.SPRING_F2_N], dtype=float))
+work, estimate = quad(lambda x: b.SPRING_K1_N_PER_M * x, 0.0, chain["u1_m"])</code></pre>
+      <ol>
+        <li><code>residual</code> is elongation minus the target. A root is a force that produces the target elongation. Zero force gives a negative residual, because the elongation is 0, which is below 0.0005. At 80000 N the elongation is past the target, so the residual is positive. The sign change is why the bracket is legal.</li>
+        <li><code>brentq</code> searches that bracket. <code>xtol</code> is a tolerance on the force, in newtons.</li>
+        <li><code>linalg.solve</code> solves K u = f. The right-hand side is the two applied forces, not the displacements.</li>
+        <li><code>quad</code> integrates k x from 0 to u1. The lambda is that integrand. <code>estimate</code> is SciPy's error estimate for the quadrature.</li>
+      </ol>
+      <p>The file then minimises the area penalty and interpolates the table. If any comparison fails, the file exits with a message. A printed number after a failed comparison is not a result.</p>
+      <p>The <a href="../labs/roots.html">root laboratory</a> and the <a href="../labs/matrices.html">matrix laboratory</a> show the same two problems in the browser. This page does not run Python.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This page does not run Python.</p>
+      <p><a href="../labs/roots.html">Open the root laboratory</a>. <a href="../labs/matrices.html">Open the matrix laboratory</a>.</p>
+      <form class="check" data-check="numeric" data-source="u1mm" data-tol="0.001" data-digits="3">
+        <label>Displacement u1 of the two-spring chain, in mm.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Run the SciPy file. Match <code>root_kN</code> to 33.333 and <code>work_J</code> to 3.200.</li>
+        <li>Change the bracket to (0, 1000) in a copy and read the error. The sign does not change on that interval, so brentq should refuse it.</li>
+        <li>Ask the interpolant for 40 kN in a copy, with <code>bounds_error=True</code>. The refusal is the lesson. Do not extend the table silently.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="forceHalfKn" data-tol="0.001" data-digits="3">
+        <label>Force for 0.50 mm elongation of T1, in kN.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="numeric" data-source="u2mm" data-tol="0.001" data-digits="3">
+        <label>Displacement u2, in mm.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Calling a solver before writing the residual, so you cannot tell a root from a bug in the sign.</li>
+        <li>Treating a converged root as proof that the bar model is adequate.</li>
+        <li>Using the area penalty and describing the result as an optimised structure. It is the larger of two bounds you already derived.</li>
+        <li>Extrapolating a table of four exact model points and calling the extension a measurement.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why might an engineering computation converge but still be wrong?</summary>
+        <p>Convergence means the numerical method met a tolerance on the equations it was given. Brentq can return 33.333 kN for a target of 0.50 mm and still be answering the wrong length, the wrong modulus, or a model that ignores connection slip. A tiny residual of K u minus f means the linear system you typed was solved. It does not mean a frame was modelled. The hand derivation is what tells you which problem was solved. The tolerance tells you how closely that problem was solved.</p>
+      </details>
+      <details>
+        <summary>What does the condition number add to a successful solve?</summary>
+        <p>The solve can be accurate for the K and f you supplied and still be sensitive. If a 1 percent change in a force would move the displacement by far more than 1 percent, you should know that before you treat the displacement as a firm design input. For this spring pair the condition number is about 10.4, so that amplification is modest. Report the residual and, when the decision is sensitive, the condition.</p>
+      </details>
+      <details>
+        <summary>Why is the integral check not a validation of the spring?</summary>
+        <p>Both the closed form and <code>quad</code> integrate the same assumed force, k x. Agreement shows the numerical integral matches the antiderivative. It does not show that a physical spring is linear up to 8 mm. That would be an experiment, which this course does not contain.</p>
+      </details>
+      <details>
+        <summary>What is the difference between this one-variable area bound and a research optimisation?</summary>
+        <p>Here the objective is area, the constraints are two inequalities you can solve by algebra, and the answer sits on the stricter bound. The diagrid work searches many variables, with a surrogate and a population of designs, and then checks expensive analyses. Lesson 09 does not do that search and does not licence you to describe a penalty minimum as that project.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid optimisation uses sampling, Gaussian processes, and a multi-objective search. The NiTi work uses numerical constitutive steps and checks residuals. The diaphragm and shell studies solve large linear and nonlinear systems. Those methods are later courses and the papers themselves. SciPy in this lesson is the small, checkable version of four ideas you will meet there: find a root, solve a linear system, integrate a known function, and minimise one variable against a limit. It is not those projects.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Write the mathematics first. The force for 0.50 mm is 33.333 kN. The spring displacements are 8 mm and 9.5 mm. The spring work is 3.2 J. The governing area is 600 mm2, set by elongation. Interpolation at 25 kN recovers 0.375 mm because the model is linear. Convergence is not validation. This is not finite-element analysis.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="10-pandas.html">Lesson 10</a> puts the classroom table in a DataFrame and refuses to fill what is missing.</p>
+      <p class="pager"><a href="08-matplotlib.html">Lesson 08</a> <a href="10-pandas.html">Lesson 10</a></p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-02</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

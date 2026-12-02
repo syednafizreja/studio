@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 01. Variables, types and expressions</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="01">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-environment.html" data-id="00">00</a></li>
+        <li><a href="01-variables.html" data-id="01">01</a></li>
+        <li><a href="02-decisions.html" data-id="02">02</a></li>
+        <li><a href="03-functions.html" data-id="03">03</a></li>
+        <li><a href="04-structures.html" data-id="04">04</a></li>
+        <li><a href="05-errors.html" data-id="05">05</a></li>
+        <li><a href="06-files.html" data-id="06">06</a></li>
+        <li><a href="07-numpy.html" data-id="07">07</a></li>
+        <li><a href="08-matplotlib.html" data-id="08">08</a></li>
+        <li><a href="09-scipy.html" data-id="09">09</a></li>
+        <li><a href="10-pandas.html" data-id="10">10</a></li>
+        <li><a href="11-testing.html" data-id="11">11</a></li>
+        <li><a href="12-git.html" data-id="12">12</a></li>
+        <li><a href="13-project.html" data-id="13">13</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 01</p>
+      <h1>Variables, types and expressions</h1>
+      <p class="stand">A name holds a number. The unit lives in the name only if you keep it there.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Technical</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Use integers, floating-point numbers, strings, and Booleans on engineering quantities.</li>
+        <li>Convert a value within one family of units, and refuse a conversion across families.</li>
+        <li>Derive the stress, strain, and elongation of tie T1 before trusting the program.</li>
+        <li>Explain a rounding rule, and why <code>0.1 + 0.2</code> need not equal <code>0.3</code>.</li>
+        <li>Name variables so the unit is visible, and say what that name does not enforce.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 00, so you can run a file. From Course 01: a force in kilonewtons, a length in metres or millimetres, and the habit of not adding different kinds of quantity.</p>
+      <h2 id="intuition">Beginner intuition</h2>
+      <p>A variable is a named place for a value. <code>force_kN = 25</code> means: when this procedure says <code>force_kN</code>, use 25. The name is for readers. The value is what the arithmetic uses. If you later write <code>force_kN = 25</code> but the 25 is actually in newtons, every later line will treat a newton as a kilonewton. The computer will not feel the mistake.</p>
+      <p>A type is the kind of value. A count of bars is a whole number. A length is a number with a fractional part. A material name is text. "Is the stress over the classroom limit?" is a yes or no. Mixing those kinds without deciding how is how quiet bugs start.</p>
+      <h2 id="technical">Technical understanding</h2>
+      <p>An integer has no fractional part: <code>20</code> for a count, or a width you are still treating as a whole number of millimetres. A float, such as <code>2.4</code>, is stored in binary, not as the decimal you typed. Most engineering decimals are not exact in binary. That is why <code>0.1 + 0.2 == 0.3</code> is false in Python. The difference is tiny. It becomes a bug when a test or a branch demands exact equality.</p>
+      <p>A string is text: <code>"steel"</code>. A Boolean is <code>True</code> or <code>False</code>. In Python a Boolean is technically a kind of integer, which is a trap. This course's <code>finite_number</code> rejects a Boolean so that <code>True</code> cannot slip through as the number 1.</p>
+      <p>Arithmetic uses <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, and <code>**</code> for a power. Parentheses decide order. In Python 3, <code>1/2</code> is <code>0.5</code>, not <code>0</code>. Conversion between types is explicit: <code>float("25")</code>, <code>int("20")</code>, <code>str(25)</code>. <code>int("25.0")</code> fails. <code>int(float("25.0"))</code> works, and you should only do it when a fractional part is not the quantity you care about.</p>
+      <p>Python's built-in <code>round</code> uses bankers' rounding: <code>round(2.5)</code> is <code>2</code>, and <code>round(3.5)</code> is <code>4</code>, because ties go to the even digit. The course display function <code>format_number</code> rounds halves away from zero on the positive side, so <code>format_number(2.5, 0)</code> is <code>"3"</code>. Say which rule a reported number used.</p>
+      <h2 id="engineering">Engineering application</h2>
+      <p>Tie T1 is the worked bar for the whole course. It is a classroom object, not a specimen from a paper.</p>
+      <ul>
+        <li>Length 2.4 m. Width 20 mm. Depth 40 mm. Axial tension 25 kN. Young's modulus 200 GPa.</li>
+        <li>A classroom density for carbon steel, 7850 kg/m3, is used only when a mass is required. It is not a measurement of this bar.</li>
+        <li>A classroom stress limit of 250 MPa is used later as a comparison. It is not a clause from a design code. A code check would name the code, the clause, and the grade. Confirm any such clause yourself before you use it in a design.</li>
+      </ul>
+      <p>Names in this course carry the unit: <code>force_kN</code>, <code>length_m</code>, <code>area_m2</code>, <code>stress_MPa</code>. The suffix is a reminder. It is not a unit library.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Area of the rectangle, with both dimensions in millimetres:</p>
+      <p>20 mm times 40 mm = 800 mm2.</p>
+      <p>800 mm2 times (1 m / 1000 mm) squared = 800 / 1 000 000 m2 = 0.0008 m2.</p>
+      <p>Force: 25 kN times 1000 N/kN = 25000 N.</p>
+      <p>Stress = force / area = 25000 / 0.0008 = 31 250 000 Pa = 31.25 MPa.</p>
+      <p>Young's modulus: 200 GPa = 200 times 10 to the 9 Pa = 2.0 times 10 to the 11 Pa.</p>
+      <p>Strain = stress / E = 31 250 000 / 200 000 000 000 = 0.00015625. This is the linear definition. It is not a measured strain, and it is not a plastic material law.</p>
+      <p>Elongation = strain times length = 0.00015625 times 2.4 m = 0.000375 m = 0.375 mm.</p>
+      <p>Mass, if you use the classroom density: 7850 kg/m3 times 0.0008 m2 times 2.4 m = 15.072 kg.</p>
+      <p>The same relations are <code>bar_report</code>. The page shows them from the JavaScript twin, which the tests compare with the Python module. This page does not run Python.</p>
+      <p>Area <span data-lock="areaMm2" data-digits="0">800</span> mm2. Stress <span data-lock="stressMPa" data-digits="2">31.25</span> MPa. Elongation <span data-lock="elongationMm" data-digits="3">0.375</span> mm. Mass <span data-lock="massKg" data-digits="3">15.072</span> kg.</p>
+      <h2 id="python">Python</h2>
+      <p>From <a href="../exercises/lesson01_types.py">exercises/lesson01_types.py</a>:</p>
+      <pre><code>force_kN = 25
+length_m = 2.4
+material = "steel"
+over_limit = False
+print("25 kN in N", b.convert_unit(force_kN, "kN", "N"))
+report = b.bar_report(b.STEEL_TIE)</code></pre>
+      <ol>
+        <li><code>force_kN = 25</code> binds an integer to a name. The suffix <code>_kN</code> is not checked.</li>
+        <li><code>length_m = 2.4</code> binds a float.</li>
+        <li><code>material = "steel"</code> binds a string. Quotes make text. Without them, <code>steel</code> would be looked up as a variable name.</li>
+        <li><code>over_limit = False</code> binds a Boolean. Later the file also computes the comparison from the stress, which is the one that tracks the number.</li>
+        <li><code>convert_unit</code> multiplies by the factor from kilonewtons to newtons. Asking it to turn kilonewtons into millimetres raises an error, because those are different kinds of quantity.</li>
+        <li><code>bar_report</code> runs the area, stress, strain, and elongation you just derived. It returns a dictionary. The next lesson's loops, and the later files, call the same function.</li>
+      </ol>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This page does not run Python. The converter and the tie calculator are the JavaScript twin of <code>barbench.py</code>.</p>
+      <form class="check" data-tool="convert">
+        <label>Value <input name="value" value="25"></label>
+        <label>From <select name="from"><option>kN</option><option>N</option><option>m</option><option>mm</option><option>Pa</option><option>MPa</option><option>GPa</option></select></label>
+        <label>To <select name="to"><option>N</option><option>kN</option><option>mm</option><option>m</option><option>MPa</option><option>Pa</option><option>GPa</option></select></label>
+        <button type="submit">Convert</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-tool="tie">
+        <label>Length (m) <input name="length" value="2.4"></label>
+        <label>Width (mm) <input name="width" value="20"></label>
+        <label>Depth (mm) <input name="depth" value="40"></label>
+        <label>Force (kN) <input name="force" value="25"></label>
+        <label>Young's modulus (GPa) <input name="young" value="200"></label>
+        <button type="submit">Calculate the bar</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>By hand, find the stress if the force is 50 kN and every other T1 input stays the same. Predict before you edit the file.</li>
+        <li>Run <a href="../exercises/lesson01_types.py">lesson01_types.py</a>. Match the stress and the elongation to the derivation.</li>
+        <li>In the converter, try 25 kN to N, 200 GPa to MPa, and 25 kN to mm. Record which one is refused, and why.</li>
+        <li>Explain, in a sentence, the mistake of using 800 as if it were already in square metres.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="stressMPa" data-tol="0.01" data-digits="2">
+        <label>Stress in tie T1, in MPa.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="binary">
+        <fieldset>
+          <legend>Why is <code>0.1 + 0.2 == 0.3</code> false?</legend>
+          <label><input type="radio" name="q" value="python" data-why="The arithmetic is ordinary floating-point addition. Python is showing you the stored values. It has not singled out 0.3 as a special case."> Python refuses decimals in engineering programs.</label>
+          <label><input type="radio" name="q" value="binary" data-why="Yes. 0.1 and 0.2 are not exact in binary floating point, so their sum is not the same stored number as 0.3. Use a tolerance that matches the unit."> Those decimals are not exact in binary, so the stored sum differs from the stored 0.3.</label>
+          <label><input type="radio" name="q" value="units" data-why="The expression has no units in it. The mismatch is in the stored numbers, not in a unit conversion."> The numbers were left in different units.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Treating 800 mm2 as 800 m2. The stress then collapses by a factor of one million.</li>
+        <li>Adding 2.4 m and 20 mm because both are lengths. Convert first.</li>
+        <li>Using <code>==</code> on two stresses that came from different orders of arithmetic.</li>
+        <li>Calling <code>int</code> on a stress. You throw away the fraction that may be the whole result.</li>
+        <li>Trusting the suffix <code>_kN</code> after you assigned a value in newtons.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is floating-point equality dangerous?</summary>
+        <p>A float is a finite binary fraction. Many decimals you care about, including 0.1, are not finite binary fractions. Two paths to the same engineering quantity can therefore land on different stored values. <code>==</code> asks whether those stored values are identical. A stress check, a convergence check, and a test should ask whether the difference is smaller than a tolerance you chose in the unit of the quantity. Exact equality remains right for counts, for names, and for values you constructed as the same integer.</p>
+      </details>
+      <details>
+        <summary>What does putting the unit in the variable name actually do?</summary>
+        <p>It tells the next reader what you intended. It does not convert, and it does not reject a wrong assignment. A function such as <code>convert_unit</code> can reject a change of family because you wrote that check. The name <code>force_kN</code> cannot.</p>
+      </details>
+      <details>
+        <summary>Derive the elongation of T1 in one pass, naming the unit at each step.</summary>
+        <p>Area is 20 mm times 40 mm = 800 mm2 = 0.0008 m2. Force is 25 kN = 25000 N. Stress is 25000 N / 0.0008 m2 = 31.25 MPa. Strain is that stress divided by 200 GPa, which is 0.00015625. Elongation is strain times 2.4 m, which is 0.375 mm. The model is uniform stress, constant modulus, and a straight bar. It is not a code check.</p>
+      </details>
+      <details>
+        <summary>Why does the course have its own format function when Python already has round?</summary>
+        <p>Because the two rules differ on ties. <code>round(2.5)</code> is 2 under bankers' rounding. <code>format_number(2.5, 0)</code> is the text 3. A table in a report has to say which rule produced the last digit. The tests lock the course rule so the page and the Python file display the same text.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Every later numerical lesson in this course starts from a named quantity with a unit. The research programs do the same thing at a larger scale: a material modulus, a load, a length. Course 02 does not teach you their constitutive models or their carbon factors. It does teach the failure mode those programs still have, which is a number in the wrong unit that still type-checks.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Integers, floats, strings, and Booleans are the values. Names can remind you of units. Stress in T1 is 31.25 MPa and the elongation is 0.375 mm, from F L / (A E) after the area is converted to square metres. Floats need a tolerance. Bankers' rounding and the course format are not the same rule.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="02-decisions.html">Lesson 02</a> repeats the stress for a list of forces, and decides which cases sit above 30 MPa.</p>
+      <p class="pager"><a href="00-environment.html">Lesson 00</a> <a href="02-decisions.html">Lesson 02</a></p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-02</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

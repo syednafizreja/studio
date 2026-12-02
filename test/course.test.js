@@ -44,7 +44,7 @@ test("nine lessons teach the same sections", () => {
     const id = String(n).padStart(2, "0");
     const files = readdirSync(`${course}lessons`).filter((name) => name.startsWith(id));
     assert.equal(files.length, 1, id);
-    const html = readFileSync(`${course}lessons\\${files[0]}`, "utf8");
+    const html = readFileSync(path.join(course, "lessons", files[0]), "utf8");
     assert.match(html, new RegExp(`data-lesson="${id}"`));
     for (const [anchor, title] of REQUIRED) {
       assert.match(html, new RegExp(`<h2 id="${anchor}">${title}</h2>`), `${id} ${title}`);

@@ -1,0 +1,9 @@
+name,material,length_m,width_mm,depth_mm,force_kN,young_GPa
+T1,steel,2.4,20,40,25,200
+T2,aluminium,1.8,25,25,18,70
+T3,timber,3.0,100,150,40,11
+T4,steel,2.4,20,40,80,200
+T5,steel,1.2,10,10,12,200
+T6,aluminium,1.8,25,25,,70
+T7,steel,2.4,-20,40,25,200
+T8,timber,3.0,100,150,40,

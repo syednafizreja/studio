@@ -1,0 +1,159 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 00. The engineering computing environment</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="00">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-environment.html" data-id="00">00</a></li>
+        <li><a href="01-variables.html" data-id="01">01</a></li>
+        <li><a href="02-decisions.html" data-id="02">02</a></li>
+        <li><a href="03-functions.html" data-id="03">03</a></li>
+        <li><a href="04-structures.html" data-id="04">04</a></li>
+        <li><a href="05-errors.html" data-id="05">05</a></li>
+        <li><a href="06-files.html" data-id="06">06</a></li>
+        <li><a href="07-numpy.html" data-id="07">07</a></li>
+        <li><a href="08-matplotlib.html" data-id="08">08</a></li>
+        <li><a href="09-scipy.html" data-id="09">09</a></li>
+        <li><a href="10-pandas.html" data-id="10">10</a></li>
+        <li><a href="11-testing.html" data-id="11">11</a></li>
+        <li><a href="12-git.html" data-id="12">12</a></li>
+        <li><a href="13-project.html" data-id="13">13</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 00</p>
+      <h1>The engineering computing environment</h1>
+      <p class="stand">A place where a force can be calculated again, by you or by someone else.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Technical</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Say what Python does, and the difference between the interpreter and a script.</li>
+        <li>Run a <code>.py</code> file from a terminal, and read a version number.</li>
+        <li>Create a virtual environment and install the course packages into it.</li>
+        <li>Describe a project folder that separates data, calculation, and results.</li>
+        <li>Choose a notebook or a script for a reason, and say which one a test should run.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 01, through the first Python file and the cable joint. You do not need NumPy yet. You do need to know that a force has a unit, and that a printed number is the result of a model, not a measurement of a building.</p>
+      <h2 id="intuition">Beginner intuition</h2>
+      <p>A calculation you do once on paper lives in that page. A calculation you may run again, with a new length or a new load, needs a written procedure. Python is a language for that procedure. The computer does not know what a kilonewton is. It follows the lines you wrote, in order, and it will follow a wrong line just as faithfully as a right one.</p>
+      <p>Think of the interpreter as a person who can do one instruction as soon as you speak it. A script is the same kind of instruction, written down so it can be repeated without you retyping it. A virtual environment is a labelled box of extra tools for this project, so a tool you install for the course does not quietly change some other project.</p>
+      <h2 id="technical">Technical understanding</h2>
+      <p>Python reads text and executes it. If you type into a prompt that begins with <code>&gt;&gt;&gt;</code>, you are talking to the interpreter. If you save lines in a file whose name ends in <code>.py</code> and start that file with the <code>python</code> command, you are running a script. The script starts at the top and moves downward. A later line can use a name only after an earlier line has created it.</p>
+      <p>The terminal is a text window that starts programs. On Windows PowerShell, <code>Set-Location</code> changes the folder you are standing in. <code>python --version</code> asks the interpreter to name itself. If that command is not found, the installer did not put Python on PATH, or this terminal was opened before the install.</p>
+      <p>VS Code is an editor. It does not replace Python. You can use another editor if it saves plain text. A file saved as <code>notes.py.txt</code> is not a Python script until the name really ends in <code>.py</code>.</p>
+      <p>A virtual environment is a directory, often called <code>.venv</code>, with its own <code>python</code> and its own installed packages. <code>python -m venv .venv</code> creates it. Activating it makes the next <code>python</code> and <code>pip</code> refer to that box. <code>pip</code> downloads packages into the active environment. The list of packages this course expects is <a href="../requirements.txt">requirements.txt</a>.</p>
+      <p>A Jupyter notebook is a file of cells. Some cells are prose and some are code. It is useful while you are exploring. A <code>.py</code> file is easier to run from top to bottom in a test. This course uses both. The page you are reading does not run either of them.</p>
+      <h2 id="engineering">Engineering application</h2>
+      <p>An engineering result that cannot be run again is a claim without a procedure. The folder is part of the procedure. In this course the calculation lives in <code>python/barbench.py</code>, the inputs live in <code>data/</code>, the programs you run live in <code>exercises/</code>, and the finished versions live in <code>solutions/</code>. Results are written into a folder you name, so a run does not overwrite the input table.</p>
+      <p>Course 01 has two cable joints. Keep them apart. The worked joint is a 10 kN downward load, cable A at 150 degrees from the positive x axis, and cable B at 45 degrees. Its tensions are 7.321 kN and 8.966 kN. The mini project is a different joint: an 8 kN downward load, cable A at 140 degrees, and cable B at 60 degrees. Its tensions are calculated there. They are not 7.321 kN and 8.966 kN. This course does not solve either joint. The worked object here is tie T1, a straight steel bar in uniform tension.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Stand in <code>courses/02-python-engineering</code>. Create the environment, install the packages, and run the environment script. The script prints the interpreter version and the conversion 25 kN = 25000 N. That conversion is arithmetic. It is the first check that you are running the file you think you are running.</p>
+      <pre><code>python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python exercises\lesson00_environment.py
+python exercises\lesson00_packages.py</code></pre>
+      <p>On macOS or Linux the activate command is <code>source .venv/bin/activate</code>. The rest is the same. If activation is blocked on your machine, you can call the environment's Python by its path. The idea is unchanged: one interpreter, one set of packages, one folder.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/lesson00_environment.py">exercises/lesson00_environment.py</a> is the whole program. Line by line:</p>
+      <ol>
+        <li><code>import sys</code> loads the standard-library module that knows about this interpreter.</li>
+        <li><code>sys.version.split()[0]</code> takes the version text and keeps the first word, such as 3.12.15.</li>
+        <li><code>sys.executable</code> is the path of the Python program that is running the file. After you activate <code>.venv</code>, that path should point inside <code>.venv</code>.</li>
+        <li><code>25 * 1000</code> multiplies. The names in the print are for you. Python does not check that 25 was a force.</li>
+      </ol>
+      <p>This page does not run Python. The browser did not execute that file.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This page does not run Python. The questions below are marked in the browser. They do not install software.</p>
+      <form class="check" data-check="choice" data-correct="script">
+        <fieldset>
+          <legend>You fix a mistake in a saved file and want the new version every time you ask. What should you run?</legend>
+          <label><input type="radio" name="q" value="memory" data-why="The interpreter prompt forgets the session when you close it, and it does not keep the file you edited."> The same lines, typed again at the prompt from memory.</label>
+          <label><input type="radio" name="q" value="script" data-why="Yes. A script is the saved procedure. Running the file repeats the lines that are in the file now."> The <code>.py</code> file, with the python command.</label>
+          <label><input type="radio" name="q" value="page" data-why="This Academy page displays the lesson. It does not execute your file."> This web page.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Install Python 3.12 or newer if <code>python --version</code> fails. Enable the option that adds Python to PATH. Close and reopen the terminal.</li>
+        <li>Create <code>.venv</code> inside this course folder and install <a href="../requirements.txt">requirements.txt</a>.</li>
+        <li>Run both lesson 00 scripts. In the package script, a line that says <code>missing</code> means that package is not in the interpreter you just used.</li>
+        <li>Open <a href="../exercises/RUN.md">RUN.md</a> and match one command to the folder you are standing in.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <p>The environment script exits without an error and prints a version and <code>25000</code>. The package script names numpy, scipy, matplotlib, pandas, and pytest, each either with a version or with the word missing. A missing package is an installation fact. It is not a stress of zero.</p>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Installing packages for one Python, then running a different <code>python</code>. <code>sys.executable</code> tells you which one this file used.</li>
+        <li>Standing in your home folder and expecting <code>exercises\lesson00_environment.py</code> to be found. The path is relative to the folder you are in.</li>
+        <li>Treating a notebook as the tested program when the notebook was only an exploration. Copy the calculation you trust into a <code>.py</code> file and run that.</li>
+        <li>Putting results back into <code>data/bars.csv</code>. The input table stays the input. A run writes somewhere else.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is the difference between the interpreter and a script?</summary>
+        <p>The interpreter is the program that carries out Python statements. A script is a text file of those statements. You can use the interpreter interactively, one statement at a time. You can also hand it a script, and it will carry the file out from top to bottom. The engineering procedure you want to repeat belongs in the script.</p>
+      </details>
+      <details>
+        <summary>Why use a virtual environment?</summary>
+        <p>Two projects can need different versions of the same library. A virtual environment gives this course its own package folder. When you write the environment down in <code>requirements.txt</code>, another person can build a similar box. The file does not by itself prove that their numerical result will match yours. It removes one large source of silent difference.</p>
+      </details>
+      <details>
+        <summary>When would you choose a notebook, and when a <code>.py</code> file?</summary>
+        <p>A notebook is a good place to try a plot or a short derivation beside the prose. A <code>.py</code> file is the place for a calculation you will run unchanged, test, and call from another file. This course's checks run <code>.py</code> files. A notebook that only you clicked through is not yet that check.</p>
+      </details>
+      <details>
+        <summary>What does a reproducible environment not guarantee?</summary>
+        <p>It does not make the physical model true. Two people can share the same packages and the same wrong equation. Reproducibility means the procedure can be repeated. Validity is a separate argument, about whether the procedure describes the object.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellBench, the diaphragm study, the diagrid optimisation, ShellForm, the NiTi work, and the pavement-carbon study are Python projects with their own environments and their own tests. Course 02 teaches you to make a small environment and a small script. It does not install those projects, and it does not reproduce their results. Reading a research repository later starts with the same questions you asked here: which Python, which packages, which command, which input file.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Python carries out a written procedure. The interpreter runs it. A script stores it. A virtual environment holds the extra libraries. A notebook is for exploration. A <code>.py</code> file is what you re-run. This website does not do that run for you.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="01-variables.html">Lesson 01</a> gives names to a force, a length, and a stress, and shows why a name that contains <code>_kN</code> is still only a name.</p>
+      <p class="pager"><a href="../index.html">Course index</a> <a href="01-variables.html">Lesson 01</a></p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-02</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

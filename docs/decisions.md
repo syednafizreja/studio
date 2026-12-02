@@ -17,3 +17,15 @@ The shared calculation is `js/foundations.js`, with a Python twin in `python/fou
 Angles are measured from the positive x axis, anticlockwise, in degrees. Positive x is to the right and positive y is up, matching Studio. A rise above the negative horizontal is 180 degrees minus that rise. The worked joint is 10 kN down, 30 degrees above the negative horizontal, and 45 degrees above the positive horizontal. The mini project is 8 kN down, 40 degrees above the negative horizontal, and 60 degrees above the positive horizontal. Those numbers come from `twoCableJoint`. A zero residual checks the model. It is not a safety proof. The laboratory is a particle teaching model, not a building analysis.
 
 Progress for the course is `academy-course-01` in this browser. It is not `studio-arrows-cleared`, and it is not a certificate.
+
+## 2026-12-02 — Course 02 teaches the prismatic bar, not the cable joints
+
+Course 02 lives under `courses/02-python-engineering/` and is linked from pathway 02. Pathways 03 to 12 stay planned. Studio and Course 01 stay where they were. The shared cable module `js/foundations.js` and `python/foundations.py` was not changed.
+
+The Course 02 model is a prismatic axial bar written for class. T1 is 2.4 m, 20 mm by 40 mm, 25 kN, and 200 GPa, which gives 800 mm2, 31.25 MPa, and 0.375 mm. Those values come from `python/barbench.py` and the JavaScript twin `js/barbench.js`. The page calculates checks in JavaScript. Python runs on the learner's machine. The laboratories say they do not run Python.
+
+Course 01 keeps two cable joints apart. Lesson 04 is 10 kN down, 150 degrees and 45 degrees, about 7.321 kN and 8.966 kN. Lesson 08 is 8 kN down, 140 degrees and 60 degrees, and the lesson page still withholds 4.062 kN and 6.223 kN. Course 02 does not solve either joint.
+
+The classroom CSV is invented. Empty cells stay empty. A negative width is rejected. A passing pytest run checks the implementation against the hand values. It does not validate the bar as a physical member. Progress is `academy-course-02`. It is not a certificate.
+
+The site test installs Python 3.12 and this course's requirements before `node --test`, because lessons 07 to 13 import NumPy, SciPy, Matplotlib, pandas, and pytest. `python/barbench.py` itself stays on the standard library so `python -I` can still check T1.

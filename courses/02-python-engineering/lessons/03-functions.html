@@ -1,0 +1,175 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 03. Functions and modular programming</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="03">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-environment.html" data-id="00">00</a></li>
+        <li><a href="01-variables.html" data-id="01">01</a></li>
+        <li><a href="02-decisions.html" data-id="02">02</a></li>
+        <li><a href="03-functions.html" data-id="03">03</a></li>
+        <li><a href="04-structures.html" data-id="04">04</a></li>
+        <li><a href="05-errors.html" data-id="05">05</a></li>
+        <li><a href="06-files.html" data-id="06">06</a></li>
+        <li><a href="07-numpy.html" data-id="07">07</a></li>
+        <li><a href="08-matplotlib.html" data-id="08">08</a></li>
+        <li><a href="09-scipy.html" data-id="09">09</a></li>
+        <li><a href="10-pandas.html" data-id="10">10</a></li>
+        <li><a href="11-testing.html" data-id="11">11</a></li>
+        <li><a href="12-git.html" data-id="12">12</a></li>
+        <li><a href="13-project.html" data-id="13">13</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 03</p>
+      <h1>Functions and modular programming</h1>
+      <p class="stand">One definition of elongation. Every later lesson calls it.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Technical</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Define a function, pass arguments, and return a value instead of only printing it.</li>
+        <li>Use a default argument, and say when a default hides a choice.</li>
+        <li>Keep a loop variable out of the global namespace by passing it in.</li>
+        <li>Write a docstring and a type hint that a reader can check against the unit.</li>
+        <li>Call the shared functions for unit conversion, a vector magnitude, and the bar elongation.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 01 and 02. You should be able to derive 0.375 mm for T1 and to loop over the six forces.</p>
+      <h2 id="intuition">Beginner intuition</h2>
+      <p>A function is a named procedure with inputs and an output. "Elongation of a bar" should exist once. A loop, a test, a plot, and a file writer then ask that procedure for a number. If each of them keeps its own copy of F L / (A E), the day you fix the area conversion you will miss one copy.</p>
+      <h2 id="technical">Technical understanding</h2>
+      <p><code>def</code> defines the function. Names in the parentheses are parameters. The values you pass are arguments. <code>return</code> hands a value back to the caller. <code>print</code> shows a value and hands back <code>None</code>. A test can compare a returned number. It cannot compare a sentence that only appeared on the screen, unless you start capturing the screen, which is the weaker check.</p>
+      <p>A name assigned inside the function is local. It disappears when the function returns. A name assigned outside is global. Reading a global to fetch a constant is sometimes clear. Writing a global from inside a function, so a later call sees a leftover force, is a bug. Pass the force in.</p>
+      <p>A default parameter, such as <code>g_m_s2=9.81</code>, is used when the caller does not pass that argument. The default is a course choice, not a measured local gravity. A mutable default, such as a list, is shared across calls. This course does not use mutable defaults.</p>
+      <p>A docstring is the string immediately under <code>def</code>. A type hint, such as <code>mass_kg: float</code>, documents the expected kind. Python does not enforce the hint unless you run a separate checker. The hint will not catch a mass passed in grams.</p>
+      <h2 id="engineering">Engineering application</h2>
+      <p>Three families of function are enough for this part of the course.</p>
+      <ul>
+        <li>Unit conversion: <code>convert_unit(25, "kN", "N")</code> returns 25000. <code>convert_unit(25, "kN", "mm")</code> raises, because a force is not a length.</li>
+        <li>Vectors: a force of 3 kN in x and 4 kN in y has magnitude 5 kN, from the square root of 3 squared plus 4 squared. That pair is not a cable from Course 01. It is a component exercise. Order matters: <code>(3, 4)</code> is not <code>(4, 3)</code> as a direction, even though the magnitudes match.</li>
+        <li>The bar: <code>elongation_m(force_n, length_m, area_m2, young_pa)</code> returns delta = F L / (A E). <code>bar_report</code> applies it after converting the T1 inputs, and it refuses a missing value instead of inserting zero.</li>
+      </ul>
+      <p>Weight of a 50 kg mass, with g = 9.81 m/s2, is 490.5 N, which is 0.4905 kN, or 0.491 kN to three decimals. The function in the exercise returns kilonewtons so the caller does not divide again.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Magnitude. Components Fx = 3 kN and Fy = 4 kN. The square of the magnitude is 9 + 16 = 25. The magnitude is 5 kN. No angle was required, because the components were already on perpendicular axes.</p>
+      <p>Elongation, again, so the function has a derivation under it. F = 25000 N, L = 2.4 m, A = 0.0008 m2, E = 2.0e11 Pa. F L = 60000 N.m. A E = 0.0008 times 2.0e11 = 1.6e8 N. Delta = 60000 / 1.6e8 = 0.000375 m = 0.375 mm.</p>
+      <h2 id="python">Python</h2>
+      <p>From <a href="../exercises/lesson03_functions.py">exercises/lesson03_functions.py</a>:</p>
+      <pre><code>def tip_force_kN(mass_kg: float, g_m_s2: float = 9.81) -&gt; float:
+    '''Weight of a mass, returned in kilonewtons.'''
+    weight_N = mass_kg * g_m_s2
+    return weight_N / 1000.0</code></pre>
+      <ol>
+        <li><code>def tip_force_kN</code> names the procedure. The suffix states the unit of the returned number, not of every argument.</li>
+        <li><code>mass_kg: float</code> is the required argument and its hint.</li>
+        <li><code>g_m_s2: float = 9.81</code> is optional. A caller who passes 9.80665 is making a different choice, on purpose.</li>
+        <li>The docstring says what comes back. It also admits that a wrong unit in <code>mass_kg</code> will not be caught by the hint.</li>
+        <li><code>weight_N</code> is local. The caller never sees that name.</li>
+        <li><code>return weight_N / 1000.0</code> converts newtons to kilonewtons and hands the float back. There is no print inside the function, so a test can use the number.</li>
+      </ol>
+      <p>The <a href="../labs/functions.html">function laboratory</a> lets you change the five bar inputs and read the returned stress. This page does not run Python.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This page does not run Python. The form calls the JavaScript twin.</p>
+      <form class="check" data-tool="tie">
+        <label>Length (m) <input name="length" value="2.4"></label>
+        <label>Width (mm) <input name="width" value="20"></label>
+        <label>Depth (mm) <input name="depth" value="40"></label>
+        <label>Force (kN) <input name="force" value="25"></label>
+        <label>Young's modulus (GPa) <input name="young" value="200"></label>
+        <button type="submit">Call bar report</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <p><a href="../labs/functions.html">Open the function laboratory</a>.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Run the lesson 03 file. Check the 50 kg weight against 50 times 9.81 divided by 1000.</li>
+        <li>Call <code>tip_force_kN(50, 1.62)</code> in a copy and say what physical choice you just changed.</li>
+        <li>Replace <code>return</code> with <code>print</code> in a copy and try to use the result in an addition. You should get a type error, because <code>None</code> is not a number.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="mag34" data-tol="0.001" data-digits="1">
+        <label>Magnitude of a 3 kN by 4 kN force, in kN.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="numeric" data-source="elongationMm" data-tol="0.001" data-digits="3">
+        <label>Elongation of T1, in mm.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Printing inside the function and also expecting a number. Pick one. Calculations return.</li>
+        <li>A default that the reader cannot see in the call. If g matters to the result, pass it.</li>
+        <li>Two functions that both convert millimetres, one of them with the factor 1000 and one with the factor 1 000 000. Area needs the square. Length does not.</li>
+        <li>A global <code>force_kN</code> that a function silently updates. The next call starts from the wrong load.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why return a number instead of printing it?</summary>
+        <p>A printed line is for a person at a terminal. A returned number can be passed into the next function, written to a file, or compared in a test. If the only copy of the result is on the screen, the next calculation has to parse the screen. That is a brittle design.</p>
+      </details>
+      <details>
+        <summary>What is the difference between a parameter and an argument?</summary>
+        <p>The parameter is the name in the definition, such as <code>mass_kg</code>. The argument is the value at the call, such as <code>50.0</code>. The function does not know that 50 was a mass of a particular object. It knows it received a float in the first position.</p>
+      </details>
+      <details>
+        <summary>Why is a type hint not a unit check?</summary>
+        <p><code>float</code> accepts 50 and 50000 equally. Both are finite floats. Grams and kilograms are the same Python type. The unit check is either in the name and your review, or in a function that converts between named units and rejects a change of family.</p>
+      </details>
+      <details>
+        <summary>What does separation of concerns mean on this bar?</summary>
+        <p><code>axial_stress_pa</code> divides a force by an area. <code>bar_report</code> converts inputs and calls it. A plot reads the numbers and draws. A test calls <code>bar_report</code> and compares 31.25. None of those jobs is buried inside the others. When the area conversion is wrong, you fix it once.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A research code base is a set of functions with a small public surface: build the model, run one case, write one result. ShellBench's quantity calculations, the diaphragm model's case runner, and the NiTi routines are that kind of split, at a depth this course does not reach. You are learning the split on a bar whose formula you can derive on a page.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A function takes arguments and returns a value. Defaults must be visible choices. The bar elongation, the unit conversion, and the 3-4-5 magnitude each exist once, in <code>barbench.py</code>, and the lessons call them.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="04-structures.html">Lesson 04</a> stores many bars, not one variable per number.</p>
+      <p class="pager"><a href="02-decisions.html">Lesson 02</a> <a href="04-structures.html">Lesson 04</a></p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-02</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

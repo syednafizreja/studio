@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axis scale laboratory</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course lab wide" data-lab="plots">
+  <a class="skip" href="#main">Skip to the laboratory</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <nav aria-label="Laboratories"><ol class="path">
+        <li><a href="loops.html">Loops</a></li>
+        <li><a href="functions.html">Functions</a></li>
+        <li><a href="arrays.html">Arrays</a></li>
+        <li><a href="matrices.html">Matrix</a></li>
+        <li><a href="roots.html">Roots</a></li>
+        <li><a href="sweep.html">Sweep</a></li>
+        <li><a href="tolerance.html">Tolerance</a></li>
+        <li><a href="plots.html">Axes</a></li>
+</ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 02 laboratory</p>
+      <h1>Axis scale laboratory</h1>
+      <p class="stand">The same six stresses, two vertical axes.</p>
+      <p class="callout">This page does not run Python. The picture is JavaScript in your browser. The same quantities are calculated by <code>python/barbench.py</code> when you run that file on your computer.</p>
+      
+      <p>The points are the six T1 load cases. Toggle the vertical axis. The numbers do not change. The impression does. A figure used for a conclusion should show the baseline you are comparing against, and the axis labels need units.</p>
+      <svg id="chart" class="svg-lab" viewBox="0 0 640 280" role="img" aria-label="Stress against load case"></svg>
+      <p><button type="button" id="toggle">Zoom the axis to 30 MPa</button></p>
+      <pre id="readout" class="step-readout"></pre>
+      <p><a href="../lessons/08-matplotlib.html">Back to lesson 08</a></p>
+    
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the Python files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/labs.js"></script>
+</body>
+</html>

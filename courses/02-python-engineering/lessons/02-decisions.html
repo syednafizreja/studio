@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 02. Decisions and repetition</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="02">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-environment.html" data-id="00">00</a></li>
+        <li><a href="01-variables.html" data-id="01">01</a></li>
+        <li><a href="02-decisions.html" data-id="02">02</a></li>
+        <li><a href="03-functions.html" data-id="03">03</a></li>
+        <li><a href="04-structures.html" data-id="04">04</a></li>
+        <li><a href="05-errors.html" data-id="05">05</a></li>
+        <li><a href="06-files.html" data-id="06">06</a></li>
+        <li><a href="07-numpy.html" data-id="07">07</a></li>
+        <li><a href="08-matplotlib.html" data-id="08">08</a></li>
+        <li><a href="09-scipy.html" data-id="09">09</a></li>
+        <li><a href="10-pandas.html" data-id="10">10</a></li>
+        <li><a href="11-testing.html" data-id="11">11</a></li>
+        <li><a href="12-git.html" data-id="12">12</a></li>
+        <li><a href="13-project.html" data-id="13">13</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 02</p>
+      <h1>Decisions and repetition</h1>
+      <p class="stand">The same bar, six forces, and a rule for what counts as above a limit.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Technical</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Write a comparison and combine comparisons with <code>and</code>, <code>or</code>, and <code>not</code>.</li>
+        <li>Use <code>if</code>, <code>elif</code>, and <code>else</code> without changing a number you meant only to label.</li>
+        <li>Use a <code>for</code> loop to repeat one calculation over a list of load cases.</li>
+        <li>Use a <code>while</code> loop only when the number of steps is not known in advance, and give it a way to stop.</li>
+        <li>Accumulate a count, and refuse to accumulate quantities that are not the same kind.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 01. You should be able to compute the stress of tie T1, 31.25 MPa, and to run a Python file.</p>
+      <h2 id="intuition">Beginner intuition</h2>
+      <p>A decision is a fork. "If the stress is above 30 MPa, say so." The calculation of the stress happens either way. The message changes. A loop is the decision to do that calculation again for the next force, until the list is finished. You already do this on paper when a table has six rows and the formula does not change.</p>
+      <h2 id="technical">Technical understanding</h2>
+      <p>Comparisons return Booleans: <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code>. <code>==</code> is a check. <code>=</code> is an assignment. Logical <code>and</code> is true only when both sides are true. <code>or</code> is true when either side is true. <code>not</code> flips a Boolean.</p>
+      <p>A <code>for</code> loop takes each item in a collection. The name after <code>for</code> is the current item. It changes every pass. A <code>while</code> loop repeats as long as its condition stays true. If you never change the thing the condition looks at, it runs until you stop it. That is a bug, not a load case.</p>
+      <p>Accumulation means keeping a running result. A count can start at 0 and grow by 1. A peak stress can start at 0 for this tensile table, because every stress here is positive, and be replaced when a larger one appears. Do not add a stress in MPa to a force in kN and call the total either of those.</p>
+      <h2 id="engineering">Engineering application</h2>
+      <p>The six forces on T1 are 5, 10, 15, 20, 25, and 30 kN. Area, length, and modulus stay fixed. Stress is proportional to force, so the stresses are 6.25, 12.50, 18.75, 25.00, 31.25, and 37.50 MPa. The case at 30 kN is <span data-lock="case30" data-digits="2">37.50</span> MPa. Two of the six sit above 30 MPa: 25 kN and 30 kN. The 20 kN case is 25.00 MPa, which is not above 30.</p>
+      <p>Doubling the 25 kN force, with the same section, doubles the stress and the elongation. That is true because this model is linear. It is not true of a bar that yields, and this course has not modelled yield.</p>
+      <p>The <a href="../labs/sweep.html">parameter sweep laboratory</a> moves one force and redraws the stress. The <a href="../labs/loops.html">loop visualiser</a> steps through the six cases. Both are JavaScript. This page does not run Python.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>For a force F in newtons and the T1 area 0.0008 m2, stress in MPa is F / 0.0008 / 1 000 000. At 5 kN, F is 5000 N, and the stress is 6.25 MPa. At 30 kN, F is 30000 N, and the stress is 37.5 MPa. The ratio 37.5 / 6.25 is 6, and 30 / 5 is 6. The model is linear in the force.</p>
+      <h2 id="python">Python</h2>
+      <p>From <a href="../exercises/lesson02_load_cases.py">exercises/lesson02_load_cases.py</a>:</p>
+      <pre><code>count = 0
+peak_MPa = 0.0
+for force_kN in b.LOAD_CASES_KN:
+    count = count + 1
+    stress_pa = b.axial_stress_pa(b.kn_to_n(force_kN), tie["area_m2"])
+    stress_MPa = b.pa_to_mpa(stress_pa)
+    if stress_MPa &gt; peak_MPa:
+        peak_MPa = stress_MPa
+    state = "above 30 MPa" if stress_MPa &gt; 30.0 else "at or below 30 MPa"</code></pre>
+      <ol>
+        <li><code>count = 0</code> starts the accumulator before the loop. If you start it inside the loop, each pass throws the previous count away.</li>
+        <li><code>for force_kN in b.LOAD_CASES_KN</code> binds the next force, in kilonewtons, to <code>force_kN</code>.</li>
+        <li><code>count = count + 1</code> is the update. After six passes the count is 6.</li>
+        <li><code>axial_stress_pa</code> is the division you derived. <code>kn_to_n</code> does the 1000. Skipping it would treat 5 as 5 newtons.</li>
+        <li>The <code>if</code> replaces the peak only when the new stress is larger. It does not change the stored force.</li>
+        <li>The one-line <code>if</code> expression chooses a label. It does not change <code>stress_MPa</code>.</li>
+      </ol>
+      <p>A <code>while</code> version is appropriate for the root finder in lesson 09, where you do not know how many cuts you will need. It is the wrong tool for six forces you already listed.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This page does not run Python. Predict, then let the browser show the doubled case from the JavaScript twin.</p>
+      <form class="check" data-tool="double">
+        <fieldset>
+          <legend>The 25 kN force on T1 becomes 50 kN. Area, length, and modulus stay the same. What happens to stress and elongation in this model?</legend>
+          <label><input type="radio" name="q" value="doubles" data-why="Shown after the calculation."> Both double.</label>
+          <label><input type="radio" name="q" value="stress" data-why="Shown after the calculation."> Only the stress changes.</label>
+          <label><input type="radio" name="q" value="same" data-why="Shown after the calculation."> Neither changes, because the section is the same.</label>
+        </fieldset>
+        <button type="submit">Show the calculation</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <p><a href="../labs/loops.html">Open the loop visualiser</a>. <a href="../labs/sweep.html">Open the sweep</a>.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Run the lesson 02 file. Count how many lines say "above 30 MPa". You should see two.</li>
+        <li>Add a case of 0 kN in a copy of the list. The stress should be 0. Say what 0 means here, and what it would not mean if the area had been 0.</li>
+        <li>Write a condition that is true only when the stress is above 30 MPa and the force is below 30 kN. Which single case passes?</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="case30" data-tol="0.01" data-digits="2">
+        <label>Stress at 30 kN on T1, in MPa.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Using <code>=</code> inside an <code>if</code>. That assigns. The comparison is <code>==</code>, and for floats a tolerance is safer than <code>==</code>.</li>
+        <li>Indenting the accumulator reset so it sits inside the loop.</li>
+        <li>Adding the six forces and dividing by the area once, if you meant the stress of each case. The sum of the stresses is not a stress anyone applied.</li>
+        <li>A <code>while</code> whose condition uses a name you never update.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why can both stresses double when the section does not change?</summary>
+        <p>In this model stress = F / A and elongation = F L / (A E). A and E and L are held fixed, and F is doubled, so both results double. The moment you let the material yield, or the area change, the proportion stops. The loop does not know that. You do.</p>
+      </details>
+      <details>
+        <summary>When is a for loop the wrong repetition?</summary>
+        <p>When you do not have the collection yet. Bisection in lesson 09 shrinks an interval until a tolerance is met. The number of cuts depends on the tolerance. A while loop, with a maximum number of cuts that raises if it is exceeded, matches that situation. Six known forces are a for loop.</p>
+      </details>
+      <details>
+        <summary>What is wrong with summing every number the loop prints?</summary>
+        <p>The prints mix forces in kilonewtons, stresses in megapascals, and a count. A sum has a meaning only when every term is the same quantity in the same unit. The count of cases above a limit is a legitimate accumulation. The sum of a force and a stress is not.</p>
+      </details>
+      <details>
+        <summary>The 20 kN case prints 25 MPa. Is that above the 30 MPa label?</summary>
+        <p>No. 25 is not greater than 30. A test that used <code>&gt;=</code> by habit would still exclude it. The interesting boundary in this list is exact only if you chose a limit that lands on a case. Here 30 MPa sits between the 20 kN and 25 kN cases.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A parameter study is this lesson with a larger list: the same model, many values of one input. ShellForm and the diagrid sampling both vary parameters. The diaphragm study repeats an analysis over many records. Course 02's six forces are the pattern, not those studies. The sweep laboratory is a picture of one input moving. It is not a search over a building.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Comparisons label a result. A for loop applies one stress formula to each force. On T1 the six stresses run from 6.25 MPa to 37.5 MPa, and doubling a force doubles the stress only while the linear model holds. A while loop needs a stop.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="03-functions.html">Lesson 03</a> puts the formula in a function so the loop does not own a private copy of it.</p>
+      <p class="pager"><a href="01-variables.html">Lesson 01</a> <a href="03-functions.html">Lesson 03</a></p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-02</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

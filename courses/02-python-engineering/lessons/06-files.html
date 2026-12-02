@@ -1,0 +1,160 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 06. Files, engineering data and reproducibility</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="06">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 02</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-environment.html" data-id="00">00</a></li>
+        <li><a href="01-variables.html" data-id="01">01</a></li>
+        <li><a href="02-decisions.html" data-id="02">02</a></li>
+        <li><a href="03-functions.html" data-id="03">03</a></li>
+        <li><a href="04-structures.html" data-id="04">04</a></li>
+        <li><a href="05-errors.html" data-id="05">05</a></li>
+        <li><a href="06-files.html" data-id="06">06</a></li>
+        <li><a href="07-numpy.html" data-id="07">07</a></li>
+        <li><a href="08-matplotlib.html" data-id="08">08</a></li>
+        <li><a href="09-scipy.html" data-id="09">09</a></li>
+        <li><a href="10-pandas.html" data-id="10">10</a></li>
+        <li><a href="11-testing.html" data-id="11">11</a></li>
+        <li><a href="12-git.html" data-id="12">12</a></li>
+        <li><a href="13-project.html" data-id="13">13</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 06</p>
+      <h1>Files, engineering data and reproducibility</h1>
+      <p class="stand">The input file stays the input. A run writes a result and a note about what it ran.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Technical</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#python">Python</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Read and write text, CSV, and JSON without changing the meaning of a blank cell.</li>
+        <li>Use a path, and explain relative and absolute paths.</li>
+        <li>Read the classroom bar table, calculate the complete rows, and save a result file.</li>
+        <li>Write metadata that names the model, the input, and the Python version.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 04 and 05. You should be able to say what happens to T6, T7, and T8.</p>
+      <h2 id="intuition">Beginner intuition</h2>
+      <p>A calculation that only exists in a terminal scroll disappears. A file is how you hand the inputs and the outputs to a later you, or to someone else. The input file is evidence of what was asked. The output file is evidence of what the program did with it. Mixing them, or editing the input so that it already contains the answer, destroys that distinction.</p>
+      <h2 id="technical">Technical understanding</h2>
+      <p>A path is the location of a file. An absolute path starts from the root of the disk and does not depend on the folder you are standing in. A relative path starts from that folder. <code>data/bars.csv</code> works when you are standing in the course folder. It fails when you are standing in your home folder. <code>Path(__file__)</code> is the path of the current source file. Building other paths from it makes the program less sensitive to the folder you happened to launch from.</p>
+      <p>CSV is a text table. The first row of this course's files is the header. A blank field is an empty string, and <code>optional_float</code> turns that into <code>None</code>. JSON is a text record of nested values. It is a good place for metadata: the model name, the list of rows you accepted, the Python version. Neither format checks your units. A column named <code>force_kN</code> can still hold millimetres if a writer was careless.</p>
+      <h2 id="engineering">Engineering application</h2>
+      <p>The practical task is the one in the solution, after you have read the starter. Read <a href="../data/bars.csv">bars.csv</a>. Classify the rows. Write <code>bar_results.csv</code> with one row per complete bar: name, material, force, area, stress, strain, elongation. Write <code>run_meta.json</code> beside it. The JSON says the model is a prismatic axial bar, that the run is pedagogical, and that it is not a finite-element model and not a research-repository result.</p>
+      <p>The starter <a href="../exercises/lesson06_read_bars.py">lesson06_read_bars.py</a> prints the classification and does not write the result. The solution <a href="../solutions/lesson06_read_bars.py">lesson06_read_bars.py</a> writes both files into a folder you pass, or into <code>samples</code> if you pass nothing. Run it from the course folder.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>T1's output row must match the hand derivation. Area 800 mm2. Stress 31.25 MPa. Strain 0.00015625. Elongation 0.375 mm. T4, the same section at 80 kN, has stress 100 MPa, because 80 / 25 times 31.25 is 100. T5 is 10 mm by 10 mm, area 100 mm2 = 0.0001 m2, force 12 kN = 12000 N, stress 120 MPa. Those three steel stresses are the ones a later mean will use. T6, T7, and T8 do not appear in <code>bar_results.csv</code>.</p>
+      <h2 id="python">Python</h2>
+      <p>The solution's run function, in words and then in the calls that matter:</p>
+      <pre><code>rows = b.read_bars_csv()
+joined = b.join_materials(rows, b.read_materials_csv())
+study = b.study_rows(rows)
+b.write_result_csv(out_dir / "bar_results.csv", study["complete"])
+b.write_metadata(out_dir / "run_meta.json", metadata)</code></pre>
+      <ol>
+        <li><code>read_bars_csv</code> opens the course table using a path next to the module, not whatever folder the terminal is in.</li>
+        <li>The join is checked: if T6 now has a force, the solution raises. A successful join is not allowed to invent data.</li>
+        <li><code>study_rows</code> is the classification from lesson 04.</li>
+        <li><code>write_result_csv</code> writes only the complete reports. It creates the output folder if needed.</li>
+        <li><code>write_metadata</code> writes JSON. The dictionary includes <code>platform.python_version()</code> so the file records the interpreter that produced it.</li>
+      </ol>
+      <p>This page does not run Python. Opening the CSV link in the browser shows the text. It does not calculate the stresses.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>This page does not run Python. Use the check to confirm which rows are written.</p>
+      <form class="check" data-check="choice" data-correct="five">
+        <fieldset>
+          <legend>How many bars should <code>bar_results.csv</code> contain?</legend>
+          <label><input type="radio" name="q" value="eight" data-why="Eight is the number of input rows. Three of them are not complete calculations."> Eight, one per input row, with blanks filled.</label>
+          <label><input type="radio" name="q" value="five" data-why="Yes. T1 to T5 are complete. T6 and T8 are partial. T7 is rejected."> Five.</label>
+          <label><input type="radio" name="q" value="one" data-why="T1 is the worked example. The result file is the whole complete set, not only the example."> Only T1.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Run the starter and read the partial and rejected names before you open the solution.</li>
+        <li>Run the solution into a folder you create, such as <code>my_run</code>. Open the CSV and the JSON.</li>
+        <li>Change the folder you stand in and run the solution by its path. It should still find <code>bars.csv</code>, because the reader uses the module location.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="meanSteel" data-tol="0.01" data-digits="2">
+        <label>Mean stress of the complete steel bars T1, T4, and T5, in MPa.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <p>The mean is (31.25 + 100 + 120) / 3 = 83.75 MPa. It is a mean of three calculated stresses. It is not a material property, and it does not fill T6 or T8.</p>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Writing the results back into <code>data/bars.csv</code>.</li>
+        <li>Using an absolute path that exists only on your computer inside a file you hand to someone else.</li>
+        <li>Saving numbers as text with units jammed into the cell, such as <code>31.25 MPa</code>, and then being unable to add the column.</li>
+        <li>A metadata file that says "final" and does not name the input.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is the difference between a relative path and an absolute path?</summary>
+        <p>A relative path is resolved from the current working directory. An absolute path names the location from the root. Scripts in this course build paths from <code>Path(__file__)</code> so the data file is found next to the course, whether you started the command in the course folder or passed a longer path. An absolute path written by hand into the source usually breaks on the next computer.</p>
+      </details>
+      <details>
+        <summary>What belongs in the metadata that does not belong in the result table?</summary>
+        <p>The result table is one row per bar: the inputs you accepted and the quantities you computed. The metadata is about the run: which model, which input file, which Python, which rows were left out and why. Mixing a Python version into a stress column helps neither the arithmetic nor the record.</p>
+      </details>
+      <details>
+        <summary>Why is a reproducible input and output split worth the extra file?</summary>
+        <p>Because a reviewer can rerun from the input and compare. If you edited the input until it matched a hoped-for stress, there is nothing left to rerun against. The split is the smallest version of the habit a paper's repository needs.</p>
+      </details>
+      <details>
+        <summary>The mean steel stress is 83.75 MPa. What must you not say about it?</summary>
+        <p>You must not say that steel yields at 83.75 MPa, or that a building of steel averages that stress. It is the arithmetic mean of three classroom cases. A different set of forces would produce a different mean. T8 was excluded from the elongation, not because timber is unimportant, but because its modulus cell is empty.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellBench reads case tables and writes summaries. The diaphragm study stores a journal of analysis rows. The pavement-carbon work reads inventories. In each of those, the input file and the output file are different objects, and a blank is a fact about the source. Course 02's eight-row table is the classroom version of that habit. Running it does not reproduce those studies.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Read the classroom CSV, classify rows, write stresses only for complete bars, and write a JSON note that names the model and the input. Relative paths depend on where you stand. Paths from the source file do not. Blank stays blank.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="07-numpy.html">Lesson 07</a> does the six T1 stresses as one array operation, after you have already done them in a loop.</p>
+      <p class="pager"><a href="05-errors.html">Lesson 05</a> <a href="07-numpy.html">Lesson 07</a></p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-02</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <a href="../index.html">Course index</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>
