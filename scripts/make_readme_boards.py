@@ -324,7 +324,7 @@ def hero(facts: dict[str, str]) -> str:
     assert_clear("hero")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">
   <title>Forty rooms. The whole-building median is {facts["building"]} percent. The floor median is {facts["floor"]} percent, and 32 of 33 buildings are lighter.</title>
-  <desc>Five chapters: arrows, members, shape, thickness, and a count. {facts["quoted"]} percent is the whole-building median to one decimal place. The count is the ShellBench base case. It is not a life-cycle total. Course 01, {COURSE_TITLE}, and Course 02 are open. Ten paths are planned.</desc>
+  <desc>Five chapters: arrows, members, shape, thickness, and a count. {facts["quoted"]} percent is the whole-building median to one decimal place. The count is the ShellBench base case. It is not a life-cycle total. Three taught courses are open, including {COURSE_TITLE}. Ten paths are planned.</desc>
   {defs(width, height)}
   <style>{style()}</style>
   {chrome(width, height)}
@@ -461,13 +461,13 @@ def pieces(facts: dict[str, str]) -> str:
             card(
                 2,
                 "03",
-                "Course 01",
-                "Open",
-                "foundations",
+                "Courses",
+                "3",
+                "taught",
                 joint(),
                 [
-                    ("note", "units, vectors, a joint"),
-                    ("note", "one Python program"),
+                    ("note", "foundations and Python"),
+                    ("note", "calculus and equations"),
                     ("sandnote", "not a certificate"),
                 ],
             ),
@@ -494,8 +494,8 @@ def pieces(facts: dict[str, str]) -> str:
         "</circle>"
     )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">
-  <title>Four pieces. Forty rooms in five chapters. The whole-building median is {facts["building"]} percent and the floor median is {facts["floor"]} percent. Course 01 and Course 02 are open. Two of twelve paths are open.</title>
-  <desc>{COURSE_TITLE} and Python for Engineering and Scientific Computing are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Ten paths are planned. No pathway is in development.</desc>
+  <title>Four pieces. Forty rooms in five chapters. The whole-building median is {facts["building"]} percent and the floor median is {facts["floor"]} percent. Three taught courses are open. Two of twelve paths are open.</title>
+  <desc>{COURSE_TITLE}, Python for Engineering and Scientific Computing, and Engineering Mathematics I are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Ten paths are planned. No pathway is in development.</desc>
   {defs(width, height)}
   <style>{style()}</style>
   {chrome(width, height)}

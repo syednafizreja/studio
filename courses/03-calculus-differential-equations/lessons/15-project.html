@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 15. Integrated engineering mathematics project</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="15">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 15</p>
+      <h1>Integrated engineering mathematics project</h1>
+      <p class="stand">One pedagogical oscillator, derived, solved, stepped, and defended.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/maths.py</code>. A mark stored under <code>academy-course-03</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Carry one spring-mass model from a free body to an error table.</li><li>Separate the analytical solution from the numerical solution in writing.</li><li>State the assumptions that stop the model being a building.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 12 to 14. The algebra and calculus before them are the tools you will be asked to reuse without notes.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A complete argument names the body, writes the law, solves it where a closed form exists, steps it where you want a numerical check, and says how large the step error is. A plot is an illustration of that argument. The oral defence is the argument.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Use the classroom numbers unless you change them on purpose and rederive.</p>
+      <pre class='eq'>m = 2 kg,  k = 200 N/m,  c = 4 N s/m
+x(0) = 0.02 m,  v(0) = 0
+m x'' + c x' + k x = 0
+omega_n = 10 rad/s,  zeta = 0.1,  omega_d = sqrt(99) rad/s.</pre>
+      <p>The underdamped free solution is the one in lesson 12. The undamped comparison case sets <code>c = 0</code> so that <code>x = 0.02 cos(10 t)</code> is available as a judge. Euler and Runge-Kutta are judged at one period against that judge. The damped response at a time you choose is taken from the closed form, so the figure of displacement, velocity and acceleration is analytical unless you label it as a numerical overlay.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Label the model in the first line of your writing and in the first line of your script: pedagogical single-degree oscillator, not a building, not a diaphragm, not a diagrid. The twelve tasks are in <a href="../project/README.md">the project brief</a>. The reference script is <a href="../project/oscillator_study.py">oscillator_study.py</a>. The annotated solution is <a href="../solutions/oscillator_study.py">solutions/oscillator_study.py</a>. Read the solution after your own derivation.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Initial energy <code>0.5 * k * x0^2 = 0.04 J</code>, equal to the spring work because the initial velocity is zero. Initial acceleration <code>-2 m/s^2</code>. Runge-Kutta at 200 steps over one undamped period has an error far below <code>1e-8 m</code>. Euler at the same step count is orders of magnitude worse, and at 50 steps its energy ratio is about 2.2. Those comparisons are the numerical half of the defence.</p>
+      <h2 id="python">Python</h2>
+      <p>Run <code>python -I project/oscillator_study.py</code> from the course folder, then the exercises named in lesson 14, then <code>python -m pytest</code>. The notebook <a href="../notebooks/oscillator.ipynb">oscillator.ipynb</a> plots the analytical damped displacement on your computer. The Academy page does not run that notebook.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>Use the <a href="../labs/oscillator.html">oscillator</a>, <a href="../labs/resonance.html">resonance</a>, <a href="../labs/integrators.html">integrator</a> and <a href="../labs/timestep.html">time-step</a> laboratories as figures. Say in your defence which curve was analytical and which was numerical.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Change the mass to 8 kg in a copy of the study, recompute <code>omega_n</code> by hand, and explain the change in period.</li><li>Set <code>c = 80</code> and identify the overdamped roots from the characteristic equation.</li><li>Write the twelve project answers in your own sentences. Do not paste the script output as the defence.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="omega_n" data-tol="0.001" data-digits="1">
+        <label>Natural frequency you will open the defence with, in rad/s.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="energy_j" data-tol="1e-6" data-digits="4">
+        <label>Initial energy, in joules.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="explain" data-min="120">
+        <label>Which assumption fails first if someone calls this oscillator a building?
+          <textarea name="reason"></textarea>
+        </label>
+        <button type="submit">Compare</button>
+        <p class="check-result" role="status"></p>
+        <p class="model" hidden>A building does not have one rigid mass, one spring and one damper along one axis. Its stiffness is not a single k, its mass is distributed, and a ground motion is not the F(t) you may have left at zero. The linear law and the small displacement also fail when the motion leaves the classroom domain. The model remains a valid pedagogical force balance inside the assumptions written in lesson 12.</p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Presenting the reference script as your derivation.</li><li>Plotting Euler and calling it the analytical response.</li><li>Claiming a research building was analysed because the words mass, stiffness and damping appeared.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What, in one minute, is the equation, the natural frequency, and the main numerical danger?</summary>
+        <p>The equation is m x'' + c x' + k x = F. For the classroom free oscillator, omega_n is 10 rad/s. Forward Euler can look smooth while adding energy. Runge-Kutta at a resolved step stays close to the analytical undamped return.</p>
+        <p>Follow-up. What number would you recompute first if the mass changed?</p>
+      </details><details>
+        <summary>What is a passing oral defence of this project?</summary>
+        <p>You derive the force balance, the frequency and the damping ratio, you show an analytical and a numerical displacement, you quote an error against the analytical solution, and you refuse the building interpretation without being prompted. A plot with no equation is not that defence.</p>
+        <p>Follow-up. Which question on the oral page would you find hardest, and why?</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The habit of deriving an equation, checking a step, and stating a limit is the habit the portfolio studies need. Diaphragm integration, diagrid response, ShellForm equilibrium, NiTi updates, ShellBench sensitivity and pavement integrals are later uses. <a href="../applications.html">Where the mathematics goes</a>. This course does not reproduce that study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>You can defend one damped oscillator: the equation, the closed form, a numerical step, the error, and the assumptions. That is the standard of the course.</p>
+      <h2 id="next">Next</h2>
+      <p>The <a href="../oral.html">oral examination</a> and the <a href="../assessment.html">assessment</a> collect the defence. The mark button on this page is not that defence.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-03</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="14-numerical.html">Lesson 14</a> <a href="../oral.html">Oral examination</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

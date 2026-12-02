@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 03. Derivatives from first principles</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="03">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 03</p>
+      <h1>Derivatives from first principles</h1>
+      <p class="stand">Velocity is the limit of average velocity, derived before any shortcut.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/maths.py</code>. A mark stored under <code>academy-course-03</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Build the difference quotient and take its limit.</li><li>Prove the constant rule, the sum rule, and the power rule for the classroom powers.</li><li>Identify velocity as the derivative of displacement.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>The limit from lesson 02, and the motion <code>s(t) = t^2 + 3 t</code>.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Average velocity over a window is the change in displacement divided by the length of the window. Instantaneous velocity is what that average becomes as the window shrinks. The slope of the tangent is the same limit, because the secant slope is the same quotient. Notation is a name for that limit, not a new physical object.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Let <code>s(t) = t^2 + 3 t</code>, with the coefficients 1 m/s^2 and 3 m/s. For <code>h /= 0</code>,</p>
+      <pre class='eq'>s(t + h) = (t + h)^2 + 3 (t + h) = t^2 + 2 t h + h^2 + 3 t + 3 h
+[s(t + h) - s(t)] / h = 2 t + 3 + h.</pre>
+      <p>The derivative is the limit</p>
+      <pre class='eq'>s'(t) = lim(h -&gt; 0) [s(t + h) - s(t)] / h = 2 t + 3.</pre>
+      <p>This is the definition. The symbols <code>ds/dt</code>, <code>s'(t)</code> and <code>v(t)</code> name it. The second derivative is the derivative of <code>v</code>:</p>
+      <pre class='eq'>v(t + h) - v(t) = (2(t + h) + 3) - (2 t + 3) = 2 h,
+a(t) = lim(h -&gt; 0) 2 h / h = 2 m/s^2.</pre>
+      <p>Constant rule. If <code>g(t) = c</code>, the numerator <code>c - c</code> is 0, so <code>g'(t) = 0</code>.</p>
+      <p>Sum rule. The quotient of a sum is the sum of the quotients, and the limit of a sum is the sum of the limits when both limits exist. So <code>(f + g)' = f' + g'</code>.</p>
+      <p>Power rule for these powers. From the expansion above, the derivative of <code>t^2</code> is <code>2 t</code>. For <code>t^3</code>,</p>
+      <pre class='eq'>(t + h)^3 - t^3 = 3 t^2 h + 3 t h^2 + h^3,
+quotient = 3 t^2 + 3 t h + h^2,
+limit = 3 t^2.</pre>
+      <p>The pattern <code>d/dt t^n = n t^(n - 1)</code> for a positive integer follows from the binomial theorem the same way: every term with <code>h</code> still in it vanishes in the limit, and the term in <code>h^1</code> leaves <code>n t^(n - 1)</code>. The rule is that limit, not a slogan.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>If <code>s</code> is the displacement of a point, <code>v = ds/dt</code> is its velocity and <code>a = dv/dt</code> is its acceleration. The same displacement function has different velocities at different times because <code>2 t + 3</code> still contains <code>t</code>. At <code>t = 0</code> the velocity is 3 m/s. At <code>t = 2 s</code> it is 7 m/s. Nothing in the definition requires the rate to be constant. A spring force <code>F = k x</code> has derivative <code>dF/dx = k</code> with respect to extension. That derivative is stiffness. It is not an acceleration. The independent variable decides the meaning.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>At <code>t = 2 s</code>, <code>s = 10 m</code>, <code>v = 7 m/s</code>, <code>a = 2 m/s^2</code>. With <code>h = 0.1 s</code> the quotient is 7.1 m/s. The 0.1 m/s gap is <code>h</code>, from the algebra, not a measuring error.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/numerical_diff.py">numerical_diff.py</a> compares the forward quotient with <code>motion_velocity</code>. The exact function is the limit. The forward line is <code>(f(x+h) - f(x)) / h</code>. Do not replace the exact print with the forward print and call them the same.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>Use the form. It calls the JavaScript twin.</p>
+      <form class="check" data-tool="quotient">
+        <label>Time t (s) <input name="t" value="2"></label>
+        <label>Step h (s) <input name="h" value="0.1"></label>
+        <button type="submit">Compare quotient and derivative</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <p><a href="../labs/tangent.html">Tangent explorer</a> and <a href="../labs/numdiff.html">numerical differentiation explorer</a>.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Differentiate <code>s(t) = 4 t^3</code> from first principles at a general <code>t</code>.</li><li>A point has <code>s(t) = 5</code> m. Prove the velocity is zero.</li><li>Explain, without a new formula, why <code>d/dt (t^2 + 3 t) = d/dt(t^2) + d/dt(3 t)</code>.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="v_at_2" data-tol="0.001" data-digits="1">
+        <label>Exact velocity at t = 2 s, in m/s.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="quotient_t2_h01" data-tol="0.001" data-digits="1">
+        <label>Forward quotient at t = 2 s with h = 0.1 s, in m/s.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="a_constant" data-tol="0.001" data-digits="1">
+        <label>Acceleration of this motion, in m/s^2.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Cancelling <code>h</code> and then substituting <code>h = 0</code> in a term that was not expanded. Expand first.</li><li>Calling a forward difference the derivative when <code>h</code> is still visible in the answer.</li><li>Mixing <code>d/dt</code> and <code>d/dx</code> and then reading the result as an acceleration.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is velocity the derivative of displacement?</summary>
+        <p>Displacement changes with time. The instantaneous rate of that change is defined as the limit of the difference quotient. That limit is the velocity. The name does not come from a button on a calculator.</p>
+        <p>Follow-up. If the displacement is constant, what is the velocity, and which line of the definition forces that?</p>
+      </details><details>
+        <summary>How can one displacement function have different velocities at different times?</summary>
+        <p>The derivative of t^2 + 3 t is 2 t + 3, which still depends on t. The function is one rule. Its rate is another function. They are equal as numbers only at particular instants.</p>
+        <p>Follow-up. Find the time at which this velocity is 3 m/s, and say what the acceleration is there.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>An equation of motion asks for acceleration, which is a second derivative of displacement. Diaphragm time histories are built from that idea on a structural model. <a href="https://github.com/syednafizreja/diaphragm-rom-seismic">Diaphragm seismic work</a>. This course does not reproduce that study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The derivative is a limit of a difference quotient. For this motion it is <code>2 t + 3</code>. Velocity is that derivative when the function is a displacement and the input is time.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="04-rules.html">Lesson 04</a> differentiates products, quotients and compositions, still from the definition.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-03</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="02-limits.html">Lesson 02</a> <a href="04-rules.html">Lesson 04</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 11. Introduction to differential equations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="11">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 11</p>
+      <h1>Introduction to differential equations</h1>
+      <p class="stand">The law often gives a rate. The function of time is what you still have to find.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/maths.py</code>. A mark stored under <code>academy-course-03</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Classify order and degree, and separate a first-order equation.</li><li>Apply an initial condition, and say what a boundary condition asks for instead.</li><li>Distinguish the general solution from a particular one.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Derivatives, the exponential, and logarithms.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Newton's second law does not hand you <code>x(t)</code>. It hands you a relation that the acceleration, and perhaps the velocity and the displacement, must satisfy. That relation is a differential equation. Solving it means finding the functions that fit. One undetermined constant remains for a first-order equation until a condition at one time, or one place, fixes it.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>An ordinary differential equation contains derivatives with respect to one independent variable. The order is the highest derivative that appears. The degree is the power of that highest derivative after the equation is written as a polynomial in the derivatives. The classroom equations are degree 1.</p>
+      <p>A mass with linear drag and no spring has <code>m v' + c v = 0</code>. With <code>m = 2 kg</code> and <code>c = 4 N s/m</code>,</p>
+      <pre class='eq'>v' = -2 v.</pre>
+      <p>This is separable:</p>
+      <pre class='eq'>dv / v = -2 dt,    v /= 0
+ln |v| = -2 t + C
+v(t) = A exp(-2 t).</pre>
+      <p><code>A</code> is an arbitrary nonzero constant, and <code>v = 0</code> is also a solution, included when <code>A = 0</code>. The general solution is <code>v = A exp(-2 t)</code>. An initial condition <code>v(0) = 0.02 m/s</code> forces <code>A = 0.02</code>. The particular solution is <code>0.02 exp(-2 t)</code>. At <code>t = 0.5 s</code>, <code>v = 0.02 / e</code>.</p>
+      <p>The same algebra in displacement, <code>x' = -2 x</code> with <code>x(0) = 0.02 m</code>, is the classroom scalar problem used to test Euler's method in lesson 14. A boundary condition specifies the unknown at a place that is not the initial instant, often at an end of a member. A first-order equation generally accepts one such condition. Two conditions over-determine it unless they happen to agree.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>This scalar equation is a pedagogical damper discharging an initial velocity, or an initial displacement, with no restoring spring. It is not a building and not a thermal test. The exponential decay rate <code>2</code> per second is <code>c/m</code>. Change the mass and the rate changes. The form of the solution does not.</p>
+      <h2 id="worked">Worked example</h2>
+      <p><code>0.02 * exp(-1) = 0.02 / e</code>, about 0.00736 m if the unknown was displacement. Five Euler steps of 0.1 s multiply the state by 0.8 five times and give <code>0.02 * 0.8^5 = 0.0065536</code>. That gap is the numerical error. It is computed properly in lesson 14. Here the exact value is the standard.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/euler_ivp.py">euler_ivp.py</a> prints the exact exponential and the Euler values. Read the exact line first. The Euler lines are there so you can see a method miss, not so you can replace the closed form.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/first-order.html">First-order explorer</a>. Grey ticks are the slope field of <code>x' = -2 x</code>. Ink is the analytical solution. Cyan is Euler.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Separate <code>x' = -2 x</code> and apply <code>x(0) = 0.02</code>.</li><li>Show that <code>A exp(-2 t)</code> satisfies the differential equation for every <code>A</code>.</li><li>Explain why <code>x(0) = 0.02</code> and <code>x(1) = 0</code> cannot both be required of this first-order model.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="exact_scalar" data-tol="0.00002" data-digits="5">
+        <label>Exact x(0.5) for x' = -2x, x(0) = 0.02, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Losing the constant and presenting one particular solution as the general one.</li><li>Separating <code>dv/v</code> and forgetting that <code>v = 0</code> needed a look of its own.</li><li>Adding a second condition to a first-order equation because a beam has two ends. The order has to match.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why are differential equations needed when algebra already produced s(t) = t^2 + 3 t?</summary>
+        <p>That motion was given. A law such as Newton's second law constrains derivatives. The displacement is the unknown. Algebra solves the equation only after the differential equation has been integrated or otherwise solved.</p>
+        <p>Follow-up. Give the order of m x'' + c x' + k x = F(t).</p>
+      </details><details>
+        <summary>What is the difference between an initial condition and a boundary condition?</summary>
+        <p>An initial condition states the system at one time, usually the start of the motion. A boundary condition states it at a location, such as a support. Both pick a particular solution out of the general one. They are not interchangeable just because each is a number.</p>
+        <p>Follow-up. How many constants does the general solution of a second-order equation usually carry?</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A constitutive update is a rate equation for stress or strain. The NiTi routines in the diagrid repository are of that family. The separable equation here is not that return map. <a href="https://github.com/syednafizreja/diagrid-seismic-opt">Diagrid repository</a>. This course does not reproduce that study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A first-order equation specifies a rate. Separation produces a general solution with one constant. An initial condition fixes the constant. Euler is a later numerical reading of the same rate, and it is not exact at a finite step.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="12-second-order.html">Lesson 12</a> derives the spring-mass equation and solves it.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-03</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="10-multiple-integrals.html">Lesson 10</a> <a href="12-second-order.html">Lesson 12</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -29,3 +29,11 @@ Course 01 keeps two cable joints apart. Lesson 04 is 10 kN down, 150 degrees and
 The classroom CSV is invented. Empty cells stay empty. A negative width is rejected. A passing pytest run checks the implementation against the hand values. It does not validate the bar as a physical member. Progress is `academy-course-02`. It is not a certificate.
 
 The site test installs Python 3.12 and this course's requirements before `node --test`, because lessons 07 to 13 import NumPy, SciPy, Matplotlib, pandas, and pytest. `python/barbench.py` itself stays on the standard library so `python -I` can still check T1.
+
+## 2026-12-02 — Course 03 teaches one pedagogical oscillator
+
+Course 03 lives under `courses/03-calculus-differential-equations/` and is the third taught course, opened from pathway 01. Pathways 03 to 12 stay planned. Studio, Course 01, and Course 02 stay where they were. Progress is `academy-course-03` in this browser. It is not a certificate and it is not `studio-arrows-cleared`.
+
+The shared calculation is `python/maths.py`, with a JavaScript twin in `js/maths.js`. The page calculates in JavaScript. Python runs on the learner's machine. The pages say they do not run Python. The pictures are SVG graphs of scalar functions. Three.js is not used, because these quantities are not a spatial scene.
+
+The classroom oscillator is a teaching model, not a building and not a portfolio study. Mass is 2 kg, stiffness is 200 N/m, damping is 4 N s/m, and the release is 0.02 m from rest. The undamped natural frequency is 10 rad/s and the damping ratio is 0.1. Tolerances live in `tests/test_maths.py`. A function returning a number is not, by itself, a correct integral or a correct time step. SciPy is introduced only after Euler and Runge-Kutta are written by hand.

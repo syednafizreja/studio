@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 14. Numerical solutions of differential equations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="14">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 14</p>
+      <h1>Numerical solutions of differential equations</h1>
+      <p class="stand">A time step follows the slope. The analytical solution, when you have one, is the judge.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/maths.py</code>. A mark stored under <code>academy-course-03</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Rewrite the oscillator as a first-order system and apply Euler, improved Euler and classical Runge-Kutta.</li><li>Explain local error, stability, and convergence with a stated step.</li><li>Use SciPy only after those methods, and only against the analytical solution.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>The oscillator equation, the scalar exponential, and the definition of a derivative.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>If you know the state and the rate, you can estimate the next state by assuming the rate holds for a short time. That is Euler's method. It is wrong by the amount the rate changes during the step. Improved Euler averages the rate at the start with a trial rate at the end. Classical Runge-Kutta samples the rate four times and weights them. Making the step smaller should drive a convergent method toward the true solution of the equation you actually coded. It will not repair an equation that was wrong.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Write <code>y1 = x</code>, <code>y2 = v</code>. Then</p>
+      <pre class='eq'>y1' = y2
+y2' = (F(t) - c y2 - k y1) / m.</pre>
+      <p>Euler: <code>y_(n+1) = y_n + h f(t_n, y_n)</code>. Local truncation is proportional to <code>h^2</code> when <code>f</code> is smooth. Over a fixed time the global error is then proportional to <code>h</code>.</p>
+      <p>Improved Euler, or Heun, takes a trial Euler step, evaluates <code>f</code> there, and averages the two slopes. Global error is proportional to <code>h^2</code>.</p>
+      <p>Classical Runge-Kutta uses four slopes, <code>k1</code> at the start, <code>k2</code> and <code>k3</code> at the midpoint, <code>k4</code> at the end, and advances by <code>h (k1 + 2 k2 + 2 k3 + k4) / 6</code>. Global error is proportional to <code>h^4</code> when the solution is smooth enough.</p>
+      <p>For <code>x' = -lambda x</code> with <code>lambda &gt; 0</code>, Euler multiplies the state by <code>1 - h lambda</code>. The step is stable in absolute value when <code>h &lt;= 2/lambda</code>. Accuracy is a stricter demand than stability. For the undamped oscillator, forward Euler adds energy. The classroom energy ratio after 50 steps of one period is greater than 2. The numerical solution can look like a smooth wave and still be the wrong amplitude.</p>
+      <p>Convergence: at one fixed final time, the error against the analytical solution must tend to zero as <code>h</code> tends to zero. On this oscillator, doubling the Runge-Kutta step count from 100 to 200 cuts the error by more than 8, consistent with fourth-order behaviour. Euler's error falls more slowly and stays larger. A tolerance of <code>1e-8 m</code> on the Runge-Kutta error at 200 steps is a programming bound on a 0.02 m toy motion. It is not a structural tolerance.</p>
+      <p>SciPy's <code>solve_ivp</code> is a library stepper. Call it only after you can write the equation and a hand method. Accept it only when its displacement matches the analytical displacement within a stated bound, here <code>1e-7 m</code> at one undamped period for the tolerances set in the exercise.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Choose a step that resolves the period. A rough start is 20 steps per period, about 0.03 s here, and then prove the choice by the error table. The rule of 20 is not a theorem. The comparison with <code>0.02 cos(omega_n t)</code> is the theorem's substitute for this linear problem. A nonlinear spring or a recorded force may have no elementary solution. The same steppers still apply. Their error must then be studied by refining <code>h</code>, because the analytical judge is missing. Agreement of two coarse methods is not that study.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Scalar Euler: <code>x' = -2 x</code>, <code>h = 0.1</code>, five steps. The factor is 0.8. <code>0.02 * 0.8^5 = 0.0065536</code>. The exact value is <code>0.02/e</code>, about 0.007358. The difference is about 0.0008 m. Halving <code>h</code> reduces that difference. It does not remove it.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/euler_ivp.py">euler_ivp.py</a>, <a href="../exercises/rk4_ivp.py">rk4_ivp.py</a>, <a href="../exercises/error_comparison.py">error_comparison.py</a>, and <a href="../exercises/timestep_convergence.py">timestep_convergence.py</a> are the hand methods. <a href="../exercises/scipy_oscillator.py">scipy_oscillator.py</a> calls <code>solve_ivp</code> and compares it with <code>free_response</code>. Run the hand files first.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/integrators.html">Euler versus Runge-Kutta</a>. <a href="../labs/timestep.html">Time-step convergence</a>. Ink is analytical. Sand is Euler. Cyan is Runge-Kutta. The error is against the analytical displacement, not against the other method.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute the five-step scalar Euler value by hand.</li><li>Explain the stability inequality <code>h &lt;= 2/lambda</code> for <code>x' = -2 x</code>.</li><li>From the convergence script, record the factor by which the Runge-Kutta error falls when the step count doubles.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="euler_scalar" data-tol="1e-7" data-digits="7">
+        <label>Euler value of x after five steps of 0.1 s on x' = -2x, from 0.02.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="explain" data-min="100">
+        <label>Why can a numerical solution look smooth and still be inaccurate?
+          <textarea name="reason"></textarea>
+        </label>
+        <button type="submit">Compare</button>
+        <p class="check-result" role="status"></p>
+        <p class="model" hidden>Smoothness is a property of the plotted points. Accuracy is the difference from the solution of the differential equation. Forward Euler on the undamped oscillator draws a smooth wave while its mechanical energy grows. The growth is numerical. The damper is not in that run. A smaller step, or a better method, is judged by the error against the analytical solution, not by how pleasant the curve looks.</p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Judging a stepper by whether it returned an array.</li><li>Comparing Euler with Runge-Kutta and calling the difference the error, when the analytical solution is known.</li><li>Letting SciPy be the first explanation of the equation.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What causes numerical integration error?</summary>
+        <p>The method replaces the true changing rate by a finite set of samples. The leftover is truncation error. Roundoff appears as well, but on these classroom steps the truncation dominates until the step is tiny. A wrong equation adds a separate error that no small step removes, because the method then converges to the wrong problem.</p>
+        <p>Follow-up. How would you tell truncation error from a wrong spring stiffness?</p>
+      </details><details>
+        <summary>How does time-step size affect a dynamic solution?</summary>
+        <p>A smaller stable step reduces the truncation error of a convergent method. An excessively large Euler step can also make the recurrence unstable, so the computed motion grows for a numerical reason. The oscillator's period tells you the scale: the step has to resolve omega_n, and the error table has to prove that it did.</p>
+        <p>Follow-up. Why is energy growth in an undamped Euler run not a physical energy source?</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Diaphragm seismic calculations march equations of motion in time. The steppers in this lesson are the pedagogical form of that idea. <a href="https://github.com/syednafizreja/diaphragm-rom-seismic">Diaphragm seismic work</a>. This course does not reproduce that study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Euler, improved Euler and classical Runge-Kutta estimate the next state from sampled rates. On this oscillator the analytical solution sorts them. A smooth curve is not a verification. SciPy comes after that comparison.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="15-project.html">Lesson 15</a> asks you to defend one oscillator, analytically and numerically.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-03</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="13-vibrations.html">Lesson 13</a> <a href="15-project.html">Lesson 15</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

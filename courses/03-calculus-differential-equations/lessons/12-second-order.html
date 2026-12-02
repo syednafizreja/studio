@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 12. Second-order differential equations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="12">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 12</p>
+      <h1>Second-order differential equations</h1>
+      <p class="stand">Every term in the oscillator equation is a force. The natural frequency is earned from that equation.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/maths.py</code>. A mark stored under <code>academy-course-03</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Derive <code>m x'' + c x' + k x = F(t)</code> and the unit of each term.</li><li>Solve the homogeneous linear equation from the characteristic polynomial.</li><li>Write a particular solution for harmonic forcing away from resonance, and the amplitude on resonance with damping.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>First-order equations, exponentials, and sine and cosine.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A mass on a spring has a restoring force that grows with extension and a damper that grows with speed. Newton's second law says the sum of those forces, plus any applied force, equals mass times acceleration. The unknown is the motion. Trying an exponential turns the differential equation into a quadratic algebraic equation, the characteristic equation. The roots decide whether the free motion oscillates.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Take displacement <code>x</code> positive to the right, measured from the unstretched spring. The spring force on the mass is <code>-k x</code>. The damper force is <code>-c v</code>, opposing velocity. An applied force <code>F(t)</code> is positive to the right. Newton's second law along that axis is</p>
+      <pre class='eq'>F(t) - c x' - k x = m x''
+m x'' + c x' + k x = F(t).</pre>
+      <p>Units. <code>m x''</code> is kilograms times metres per second squared, which is newtons. <code>c</code> must be newtons per (metre per second), so <code>c x'</code> is newtons. <code>k</code> must be newtons per metre, so <code>k x</code> is newtons. <code>F</code> is newtons. The equation is a force balance. A missing unit is a wrong equation even if the symbols look familiar.</p>
+      <p>Homogeneous equation: <code>F = 0</code>. Try <code>x = exp(r t)</code>:</p>
+      <pre class='eq'>m r^2 + c r + k = 0
+r = [-c ± sqrt(c^2 - 4 m k)] / (2 m).</pre>
+      <p>Undamped, <code>c = 0</code>: <code>r = ± i sqrt(k/m)</code>. Define</p>
+      <pre class='eq'>omega_n = sqrt(k/m).</pre>
+      <p>The general solution is <code>A cos(omega_n t) + B sin(omega_n t)</code>. For the classroom numbers, <code>k/m = 100</code> and <code>omega_n = 10 rad/s</code>. The square root is 1/s because <code>k/m</code> is 1/s^2. Radian measure is dimensionless, so the unit people quote is rad/s.</p>
+      <p>Underdamped, <code>c^2 &lt; 4 m k</code>. Let <code>zeta = c / (2 sqrt(k m))</code> and <code>omega_d = omega_n sqrt(1 - zeta^2)</code>. The roots are <code>-zeta omega_n ± i omega_d</code>, and</p>
+      <pre class='eq'>x(t) = exp(-zeta omega_n t) [A cos(omega_d t) + B sin(omega_d t)].</pre>
+      <p>Classroom damper <code>c = 4</code>: <code>zeta = 4/40 = 0.1</code>, <code>omega_d = sqrt(99) rad/s</code>. Initial conditions <code>x(0) = 0.02</code>, <code>v(0) = 0</code> give <code>A = 0.02</code> and <code>B = (zeta omega_n A) / omega_d</code>.</p>
+      <p>Critical damping is the repeated root <code>r = -omega_n</code>, solution <code>(A + B t) exp(-omega_n t)</code>. Overdamping is two distinct negative real roots and two real exponentials, no oscillation.</p>
+      <p>Particular solution for <code>F = F0 cos(Omega t)</code>, undamped, <code>Omega /= omega_n</code>: try <code>x_p = D cos(Omega t)</code>.</p>
+      <pre class='eq'>D = F0 / (k - m Omega^2).</pre>
+      <p>With damping, the steady amplitude is</p>
+      <pre class='eq'>X = F0 / sqrt( (k - m Omega^2)^2 + (c Omega)^2 ).</pre>
+      <p>At <code>Omega = omega_n</code> the elastic term vanishes and <code>X = F0 / (c omega_n)</code>. For <code>F0 = 2 N</code> that amplitude is 0.05 m.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The oscillator is pedagogical: one mass, one spring, one damper, one axis. It is not a building. Free motion uses <code>F = 0</code>. Forced motion uses a stated <code>F(t)</code>. The initial acceleration at rest from <code>x = 0.02 m</code> with the classroom damper is <code>a = -(k x)/m = -2 m/s^2</code>, because the damper force is zero when the velocity is zero.</p>
+      <h2 id="worked">Worked example</h2>
+      <p><code>omega_n = sqrt(200/2) = 10</code>. <code>zeta = 0.1</code>. <code>a(0) = -2 m/s^2</code>. Undamped release from rest: <code>x = 0.02 cos(10 t)</code>.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/oscillator_response.py">oscillator_response.py</a> prints the three frequencies and the initial acceleration. Compare each print with the hand line above before you read the resonance print. <code>free_response</code> implements the closed form derived here.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <form class="check" data-tool="response">
+        <label>Time t (s) <input name="t" value="0"></label>
+        <button type="submit">Analytical free response</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <p><a href="../labs/oscillator.html">Oscillator explorer</a>. The curve is the closed form.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Repeat the free-body derivation with the positive direction reversed, and show that the equation for <code>x</code> is unchanged if every sign is reversed consistently.</li><li>Find <code>A</code> and <code>B</code> for the undamped release from rest.</li><li>Compute <code>X</code> at <code>Omega = 10</code> with <code>F0 = 2 N</code> and <code>c = 4</code>.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="omega_n" data-tol="0.001" data-digits="1">
+        <label>Undamped natural frequency, in rad/s.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="a_at_0" data-tol="0.001" data-digits="2">
+        <label>Initial acceleration of the damped free oscillator, in m/s^2.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="zeta" data-tol="0.001" data-digits="2">
+        <label>Damping ratio of the classroom oscillator.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Writing the spring force as <code>+k x</code> on the same side as <code>m x''</code> without rederiving the free body.</li><li>Quoting <code>omega_n = sqrt(k/m)</code> without the characteristic equation that produced it.</li><li>Using the undamped particular solution at <code>Omega = omega_n</code>. The denominator is zero. That case needs a factor of <code>t</code> in the trial solution.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What does each term in m x'' + c x' + k x = F represent, and in what unit?</summary>
+        <p>They are the inertia force, the damper force, the spring force and the applied force. Each is in newtons for the classroom equation. c is in N s/m and k is in N/m so that the products are newtons.</p>
+        <p>Follow-up. What is the unit of omega_n, starting from k and m?</p>
+      </details><details>
+        <summary>Why does a repeated real root change the form of the solution?</summary>
+        <p>Two equal roots do not give two independent exponentials. The second solution gains a factor of t, which you can verify by substitution into the differential equation. That is the critically damped case.</p>
+        <p>Follow-up. Does that factor of t mean the displacement grows without bound? Look at the exponential.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Structural dynamics writes equations of motion and integrates them. The diaphragm repository is a seismic form of that work. One mass on a spring is the pedagogical ancestor, not the building model. <a href="https://github.com/syednafizreja/diaphragm-rom-seismic">Diaphragm seismic work</a>. This course does not reproduce that study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The second-order linear oscillator is a force balance. Its free motion is fixed by the characteristic roots. <code>omega_n = sqrt(k/m)</code> is the imaginary part of those roots when damping is absent.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="13-vibrations.html">Lesson 13</a> reads the same equation as free vibration, forced vibration and resonance.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-03</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="11-first-order.html">Lesson 11</a> <a href="13-vibrations.html">Lesson 13</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

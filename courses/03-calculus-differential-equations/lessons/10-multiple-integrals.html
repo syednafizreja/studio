@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 10. Multiple integration</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="10">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 10</p>
+      <h1>Multiple integration</h1>
+      <p class="stand">A section property is an integral of a density over an area, not a formula that arrives first.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/maths.py</code>. A mark stored under <code>academy-course-03</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Define a double and a triple integral as limits of sums.</li><li>Derive <code>b h^3 / 12</code> for a rectangular area about its centroidal axis.</li><li>Interpret mass as the integral of density.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Single integrals from lesson 06, and partial derivatives from lesson 09.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A single integral adds strips. A double integral adds patches. A triple integral adds small volumes. The integrand is the density of the thing being added: 1 for area or volume, mass density for mass, <code>y^2</code> for the second moment about an axis. The domain of integration is the set of points that belong to the body. Changing the domain changes the integral even if the density formula looks the same.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>On a rectangle aligned with the axes, <code>-b/2 &lt;= x &lt;= b/2</code> and <code>-h/2 &lt;= y &lt;= h/2</code>,</p>
+      <pre class='eq'>I = double integral y^2 dA = integral_(-h/2)^(h/2) integral_(-b/2)^(b/2) y^2 dx dy.</pre>
+      <p>The inner integral in <code>x</code> multiplies by <code>b</code>, because <code>y^2</code> does not depend on <code>x</code>:</p>
+      <pre class='eq'>I = integral_(-h/2)^(h/2) b y^2 dy = b [y^3 / 3]_(-h/2)^(h/2)
+  = b * 2 * (h/2)^3 / 3 = b h^3 / 12.</pre>
+      <p>The limits are symmetric, so the odd powers would have vanished. The factor 12 is this evaluation, not a constant to memorise apart from the limits. For <code>b = 0.2 m</code> and <code>h = 0.4 m</code>, <code>I = 4/3750 m^4</code>.</p>
+      <p>Area is the same integral with integrand 1: <code>A = b h = 0.08 m^2</code>. Mass of a block with constant density <code>rho</code> is</p>
+      <pre class='eq'>m = triple integral rho dV = rho * volume,</pre>
+      <p>when <code>rho</code> can come outside. For <code>0.2 * 0.4 * 1.0 m</code> and <code>rho = 2500 kg/m^3</code>, <code>m = 200 kg</code>. If density varied, it would stay inside the integral. Pulling it out would be a different model.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The second moment enters the cantilever formula as <code>I</code>. This lesson is where that <code>I</code> comes from for a rectangle. A continuum statement, that axial force is the integral of normal stress over a section, is the same kind of sum, with stress as the density. This course stops at area, <code>y^2</code> and mass density. It does not derive a stress field, and it does not run a shell analysis.</p>
+      <h2 id="worked">Worked example</h2>
+      <p><code>0.2 * 0.4^3 / 12 = 0.2 * 0.064 / 12 = 0.0128 / 12 = 0.0010666... = 4/3750 m^4</code>. The antiderivative check <code>b [y^3/3]</code> at <code>y = 0.2</code> and <code>y = -0.2</code> gives the same value.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/partial_diff.py">partial_diff.py</a> prints <code>I</code> from <code>b h^3 / 12</code> after you have derived it. Do not start from the print. A numerical double loop, if you write one, must approach this value as the panels shrink. One coarse grid is a Riemann sum, not the integral.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>The <a href="../labs/gradient.html">gradient explorer</a> evaluates this <code>I(b, h)</code> and its partials. The <a href="../labs/riemann.html">Riemann explorer</a> is the one-dimensional sum you already used. A double sum is the same idea on a grid. This page does not pretend a flat plot is a volume.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Repeat the derivation with breadth and depth swapped and show that <code>h b^3 / 12</code> is the second moment about the other centroidal axis.</li><li>Compute the mass if the density is 2500 kg/m^3 on half the block and 0 on the other half. State the new domain.</li><li>Explain why the integrand <code>y^2</code> weights material far from the axis more heavily.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="section_i" data-tol="1e-8" data-digits="6">
+        <label>Second moment of the 0.2 m by 0.4 m rectangle, in m^4.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using <code>b h^3 / 12</code> about an axis that is not the centroidal axis parallel to the breadth.</li><li>Integrating <code>y</code> instead of <code>y^2</code> and still calling the result a second moment.</li><li>Quoting 200 kg without the density and the volume that produced it.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is the physical meaning of an integral over a domain?</summary>
+        <p>It adds a density at every piece of that domain and takes the limit as the pieces shrink. The domain says where the body is. The integrand says what is being added. Neither is optional.</p>
+        <p>Follow-up. If the integrand is 1, what does the double integral return?</p>
+      </details><details>
+        <summary>Why does material far from the axis dominate the second moment?</summary>
+        <p>The integrand is y squared. Doubling the distance multiplies the contribution of a patch by four, before the area of the patch is considered. That is why depth appears cubed after the integration.</p>
+        <p>Follow-up. Would moving the same area farther from the axis increase or decrease I?</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Shell and continuum models integrate stiffness or stress over a surface or a volume. ShellForm's equilibrium and stability calculations are that kind of statement on a shell. <a href="https://github.com/syednafizreja/ShellForm">ShellForm</a>. A rectangle's second moment is not a shell eigenvalue. This course does not reproduce that study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Multiple integrals add a density over an area or a volume. The rectangular second moment <code>b h^3 / 12</code> is the double integral of <code>y^2</code>. Mass is the triple integral of density.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="11-first-order.html">Lesson 11</a> studies equations that specify a derivative rather than the function itself.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-03</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="09-multivariable.html">Lesson 09</a> <a href="11-first-order.html">Lesson 11</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

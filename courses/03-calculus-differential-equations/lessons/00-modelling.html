@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 00. Mathematical modelling and functions</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="00">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 00</p>
+      <h1>Mathematical modelling and functions</h1>
+      <p class="stand">A symbol is a quantity with a role, a unit, and a domain.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/maths.py</code>. A mark stored under <code>academy-course-03</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Name an independent variable, a dependent variable, and a parameter.</li><li>State the domain on which a model claims to hold.</li><li>Read a response graph as a function, including its slope.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Algebra of linear expressions, and the idea of a force and a length from Course 01. Course 02's habit of returning a number rather than only printing it.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A function is a rule that takes one admissible input and returns one output. In a spring, the input you choose is the extension. The output the spring returns is the force. Stiffness is not an input you change during that one experiment. It is a parameter. The graph is the set of pairs the rule allows. The slope of a straight force-extension graph is the stiffness, because slope is rise in force divided by run in extension.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Write <code>F: D -&gt; R</code>. <code>D</code> is the domain, the set of extensions for which the claim is made. <code>R</code> is the range of forces the rule can return. For the classroom spring</p>
+      <pre class='eq'>F(x) = k x,    |x| &lt;= 0.05 m,    k = 200 N/m.</pre>
+      <p><code>x</code> is independent. <code>F</code> is dependent. <code>k</code> is a parameter. Composition: a bar of length <code>L</code> has strain <code>epsilon = x / L</code>, and a linear material has <code>sigma = E epsilon</code>, so</p>
+      <pre class='eq'>sigma(x) = E x / L.</pre>
+      <p>The classroom motion, with coefficients carrying units, is</p>
+      <pre class='eq'>s(t) = (1 m/s^2) t^2 + (3 m/s) t.</pre>
+      <p>At <code>t = 2 s</code>, <code>s = 4 + 6 = 10 m</code>. The rule does not apply for a negative time in this initial-value story, so the domain used here is <code>t &gt;= 0</code>.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Force against displacement, stress against strain, and load against deflection are response functions. The cantilever used later,</p><pre class='eq'>delta(P) = P L^3 / (3 E I),</pre><p>is a function of load when length, modulus and second moment are parameters. Changing which symbol you treat as the input changes the question. A graph with no named axes and no units is not yet a response.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Take <code>k = 200 N/m</code> and <code>x = 0.02 m</code>. Then <code>F = 4 N</code>. The point <code>(0.02, 4)</code> lies on the graph. The slope between <code>(0, 0)</code> and that point is <code>4 / 0.02 = 200 N/m</code>, which is <code>k</code>. Outside <code>|x| &gt; 0.05 m</code> the same algebra still returns a number. The model has not claimed that number.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/functions_eval.py">functions_eval.py</a> evaluates <code>s(2)</code>, the velocity formula, and <code>F(0.02)</code>. The import of <code>maths</code> puts the shared formulas on the path. <code>print</code> shows the value. The file does not decide whether the domain was respected. You do.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/functions.html">Function and graph explorer</a>. The curve is the analytical function. Changing <code>k</code> changes the parameter, not the independent variable.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>For <code>F = 200 x</code>, compute <code>F(0.01)</code> and <code>F(-0.01)</code> and say what a negative force means.</li><li>Rewrite <code>sigma = E x / L</code> with <code>E = 200 GPa</code>, <code>L = 2.4 m</code>, <code>x = 2.4 mm</code>. Keep the strain dimensionless.</li><li>Name the domain you would refuse for the linear spring, and why a program might still print a force there.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="s_at_2" data-tol="0.001" data-digits="1">
+        <label>Displacement s(2), in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="explain" data-min="80">
+        <label>What is the difference between a parameter and the independent variable?
+          <textarea name="reason"></textarea>
+        </label>
+        <button type="submit">Compare</button>
+        <p class="check-result" role="status"></p>
+        <p class="model" hidden>A parameter is held fixed while the function is evaluated. The independent variable is the input that is allowed to change. For F(x) = k x, x is independent and k is a parameter. If you vary k, you are comparing models, not moving along one graph.</p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling every letter a variable. Stiffness is a parameter until the question changes it.</li><li>A graph with an unlabelled axis. The shape alone does not say whether the slope is stiffness or something else.</li><li>Trusting a formula outside the domain written next to it.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What does a point on a force-displacement graph mean?</summary>
+        <p>It is one pair allowed by the response function: this extension, this force, for the stated parameters. It is not a history unless the axis is time.</p>
+        <p>Follow-up. If two points have the same force and different extensions, what must have changed in F = k x?</p>
+      </details><details>
+        <summary>Why can the same algebra be a wrong model?</summary>
+        <p>The algebra returns a number for any x. The model is the algebra plus the domain, the units, and the assumptions. Outside that domain the number is not a prediction.</p>
+        <p>Follow-up. Give an engineering reason the linear spring should be refused at a large extension.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Response functions are the objects later differentiated in a parameter study. ShellBench reads how an embodied-carbon count changes with a modelling choice. That reading is not a derivative computed by this lesson. <a href="https://github.com/syednafizreja/ShellBench">ShellBench</a>. This course does not reproduce that study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A function assigns one output to each input in a domain. Parameters stay fixed for that assignment. A response graph is that assignment drawn, with units.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="01-algebra.html">Lesson 01</a> rearranges the same relations and keeps the units attached.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-03</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"> <a href="01-algebra.html">Lesson 01</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

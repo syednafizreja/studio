@@ -1,0 +1,69 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where the mathematics is used</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide" data-lesson="index">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="lessons/00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="lessons/01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="lessons/02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="lessons/03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="lessons/04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="lessons/05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="lessons/06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="lessons/07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="lessons/08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="lessons/09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="lessons/10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="lessons/11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="lessons/12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="lessons/13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="lessons/14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="lessons/15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 03</p>
+      <h1>Where the mathematics is used</h1>
+      <p class="stand">Future applications. Not reproductions.</p>
+      
+      <p class="callout">This page does not run Python. These are later uses of the mathematics. Course 03 does not reproduce the studies.</p>
+      <h2>Diaphragm seismic work</h2>
+      <p>A diaphragm model writes equations of motion and integrates them in time. Modal coordinates are oscillators with frequencies and damping. Course 03 derives one such oscillator and the steppers Euler and Runge-Kutta. It does not build the diaphragm, choose its damping from a test, or make a seismic-safety claim. <a href="https://github.com/syednafizreja/diaphragm-rom-seismic">diaphragm-rom-seismic</a>.</p>
+      <h2>Diagrid optimisation</h2>
+      <p>A diagrid study evaluates a structural response as a function of geometry and then searches. Partials, gradients and a dynamic analysis live in that work. The cantilever partials and the one-variable cost in this course are the vocabulary, not that search. <a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a>.</p>
+      <h2>ShellForm</h2>
+      <p>Shell form-finding and stability use geometry, equilibrium and eigenproblems. An eigenvalue of a stiffness problem is a cousin of a characteristic equation, in the limited sense that both are algebraic problems attached to a linear operator. Course 03's characteristic polynomial is not a shell buckling load. <a href="https://github.com/syednafizreja/ShellForm">ShellForm</a>. <a href="https://github.com/syednafizreja/ShellLab">ShellLab</a>.</p>
+      <h2>NiTi</h2>
+      <p>A shape-memory constitutive model advances internal variables with a rate or an update equation. That is a differential or incremental statement. The separable equation <code>x' = -2 x</code> and the Euler step are the classroom form of an update. They are not the NiTi return map, and they are not a structural fuse. The routines sit with the diagrid repository above.</p>
+      <h2>ShellBench</h2>
+      <p>ShellBench compares embodied-carbon counts across modelling choices. Sensitivity is the question of how a result moves when a parameter moves. A partial derivative is the local language of that question. Course 03 does not compute a carbon count, and the Studio count remains a reading of stored marks. <a href="https://github.com/syednafizreja/ShellBench">ShellBench</a>.</p>
+      <h2>Pavement modelling</h2>
+      <p>A pavement response is integrated over a domain. Double and triple integrals are the language. The rectangular mass and the line-load resultant in this course are one-dimensional and uniform-density exercises, not the pavement model and not its carbon accounting. <a href="https://github.com/syednafizreja/nano-wma-pavement-carbon">nano-wma-pavement-carbon</a>.</p>
+      <p>Paths 03 to 12 on the Academy homepage stay planned. Naming these repositories is not opening those paths.</p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/course.js"></script>
+</body>
+</html>

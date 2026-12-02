@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 09. Multivariable functions</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="09">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 09</p>
+      <h1>Multivariable functions</h1>
+      <p class="stand">A partial derivative moves one input and holds the others fixed.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/maths.py</code>. A mark stored under <code>academy-course-03</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Define a partial derivative and compute it for the cantilever tip.</li><li>Distinguish a gradient from an ordinary derivative.</li><li>Use the multivariable chain rule and the total differential.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Single-variable derivatives, and the cantilever formula.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A tip displacement depends on load, length, modulus and second moment together. A partial derivative asks what happens if only one of those changes. Holding the others fixed is the definition, not an extra assumption you may forget. The gradient is the vector of all those partials. A directional derivative is the rate along one chosen direction in that input space. An ordinary derivative is the special case of a single input.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Let</p>
+      <pre class='eq'>delta(P, L, E, I) = P L^3 / (3 E I).</pre>
+      <p>By the single-variable rules, with the other symbols treated as constants,</p>
+      <pre class='eq'>d(delta)/dP = L^3 / (3 E I) = delta / P
+d(delta)/dL = P L^2 / (E I) = 3 delta / L
+d(delta)/dE = -P L^3 / (3 E^2 I) = -delta / E
+d(delta)/dI = -P L^3 / (3 E I^2) = -delta / I.</pre>
+      <p>The total differential is the linear combination</p>
+      <pre class='eq'>d(delta) = (d delta/dP) dP + (d delta/dL) dL + (d delta/dE) dE + (d delta/dI) dI.</pre>
+      <p>Divide by <code>delta</code>:</p>
+      <pre class='eq'>d(delta)/delta = dP/P + 3 dL/L - dE/E - dI/I.</pre>
+      <p>A gradient of a function of several variables is the vector of partial derivatives. For <code>I_sec(b, h) = b h^3 / 12</code>,</p>
+      <pre class='eq'>d I_sec / db = h^3 / 12,    holding h
+d I_sec / dh = b h^2 / 4,   holding b
+grad = (h^3 / 12, b h^2 / 4).</pre>
+      <p>The directional derivative along a unit vector <code>u = (cos theta, sin theta)</code> is the dot product <code>grad · u</code>. If <code>h = h(t)</code> and <code>b</code> is fixed, the chain rule says <code>d I_sec / dt = (d I_sec / dh) dh/dt</code>.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Classroom cantilever: <code>P = 1000 N</code>, <code>L = 2 m</code>, <code>E = 200 GPa</code>, <code>I = 1e-5 m^4</code>, <code>delta = 1/750 m</code>. Then <code>d(delta)/dL = 0.002</code>. A one percent length error, with the other three arguments exact, moves the tip by about three percent. A one percent modulus error moves it by about one percent, and in the opposite direction: a stiffer material shortens the tip displacement. For the rectangle <code>b = 0.2 m</code>, <code>h = 0.4 m</code>, <code>I_sec = 4/3750 m^4</code>. The partial with respect to depth is larger than the partial with respect to breadth at these values, which matches the cube of depth in the formula. This is a sensitivity, not an optimisation and not a code check.</p>
+      <h2 id="worked">Worked example</h2>
+      <p><code>d I_sec / db = 0.4^3 / 12 = 0.064/12 = 0.005333... m^3</code>. <code>d I_sec / dh = 0.2 * 0.16 / 4 = 0.008 m^3</code>. Along the depth direction, <code>theta = 90 degrees</code>, the directional derivative equals the depth partial, because the unit vector is <code>(0, 1)</code>.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/partial_diff.py">partial_diff.py</a> prints the tip partial and the section partials. The line <code>3 * tip / L</code> is the check of <code>d(delta)/dL</code>. Read it as a derivative, not as a finite-element result.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/gradient.html">Partial derivative and gradient explorer</a>. Grey arrows are gradients on a grid, each computed from the partial formulas. The cyan arrow is the gradient at the section you chose. The picture scales the arrows. The readout does not.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute the relative change in <code>delta</code> if <code>L</code> grows by 1 percent and <code>E</code> grows by 1 percent, using the total differential.</li><li>Evaluate the directional derivative of <code>I_sec</code> at 45 degrees for the classroom rectangle.</li><li>Say, in one sentence, what is held constant in <code>d(delta)/dE</code>.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="tip_partial_length" data-tol="1e-6" data-digits="4">
+        <label>Partial derivative of tip displacement with respect to length, in m/m.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="partial_h" data-tol="1e-6" data-digits="4">
+        <label>Partial of the rectangular second moment with respect to depth, in m^3.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="explain" data-min="90">
+        <label>What does a partial derivative hold constant?
+          <textarea name="reason"></textarea>
+        </label>
+        <button type="submit">Compare</button>
+        <p class="check-result" role="status"></p>
+        <p class="model" hidden>Every independent variable other than the one in the denominator. For d(delta)/dL, load, modulus and second moment stay fixed. If length changes and the second moment also changes because the section changed, you need the total differential or the chain rule, not that partial alone.</p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling a partial an ordinary derivative and then varying two inputs.</li><li>Forgetting the minus on <code>d(delta)/dE</code> and predicting the wrong direction.</li><li>Reading a scaled arrow on the figure as the value of the derivative.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>How does a gradient differ from a derivative?</summary>
+        <p>A derivative is one rate, for one input. A gradient lists every partial rate and points, in the space of inputs, toward the steepest increase. Its dot product with a unit direction is the directional derivative.</p>
+        <p>Follow-up. If the gradient is zero, what can you say about every directional derivative?</p>
+      </details><details>
+        <summary>Why can a partial with respect to length mislead a designer who also deepens the section?</summary>
+        <p>The partial holds the second moment fixed. Deepening the section changes I as well as the span's structural depth. The total change needs both partials. Using only one attributes the whole change to length.</p>
+        <p>Follow-up. Write the two terms you would keep if both L and I change.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A diagrid response depends on several geometric parameters at once. Partials are the language of that dependence. The published search is not this cantilever. <a href="https://github.com/syednafizreja/diagrid-seismic-opt">Diagrid seismic optimisation</a>. ShellBench's parameter comparisons are another use of the same idea. <a href="https://github.com/syednafizreja/ShellBench">ShellBench</a>. This course does not reproduce that study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A partial derivative holds the other inputs fixed. The gradient collects them. The total differential adds the contributions. For the cantilever, length enters three times as strongly as load, in relative terms.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="10-multiple-integrals.html">Lesson 10</a> integrates over an area and a volume, which is how a section property is defined.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-03</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="08-harmonic.html">Lesson 08</a> <a href="10-multiple-integrals.html">Lesson 10</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

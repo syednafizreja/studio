@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 07. Engineering applications of integration</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="07">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 07</p>
+      <h1>Engineering applications of integration</h1>
+      <p class="stand">A resultant is the integral of a distributed load. Derive it before you code it.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/maths.py</code>. A mark stored under <code>academy-course-03</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Derive the resultant and centroid of a uniform load and of a triangular load.</li><li>Compute an average value, an area and a volume as integrals.</li><li>Relate shear on a slice to the integral of a line load, and stop before beam design.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>The integral and the fundamental theorem from lesson 06.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A distributed load is a force density along a length. Adding it up gives a single force, the resultant, which is equal in total but not equal in effect until you also say where it acts. The centroid is the point at which that single force reproduces the first moment of the distributed load. An average is the integral divided by the length of the domain.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Uniform load <code>w(x) = 12 kN/m</code> on <code>[0, 4]</code> m.</p>
+      <pre class='eq'>R = integral_0^4 12 dx = 48 kN
+x_bar = (1/R) integral_0^4 x * 12 dx = (12 * 8) / 48 = 2 m.</pre>
+      <p>The centroid of a uniform load is the midpoint. That is a result of this integral, not a separate rule.</p>
+      <p>Triangular load <code>w(x) = (12/4) x = 3 x</code> kN/m, zero at <code>x = 0</code> and 12 kN/m at <code>x = 4</code>.</p>
+      <pre class='eq'>R = integral_0^4 3 x dx = 24 kN
+x_bar = (1/R) integral_0^4 x * 3 x dx = (integral_0^4 3 x^2 dx) / 24
+      = (64) / 24 = 8/3 m.</pre>
+      <p>Measured from the zero end, the centroid is two thirds of the length. Average intensity is <code>R / L</code>: 12 kN/m for the uniform load and 6 kN/m for the triangle.</p>
+      <p>A rectangular block 0.2 m by 0.4 m by 1.0 m has volume <code>0.08 m^3</code> because volume is the triple integral of 1. At a classroom density of 2500 kg/m^3, the mass is 200 kg. Lesson 10 derives the section integral that this volume only prepares.</p>
+      <p>Equilibrium of a short slice of a straight member, loads downward positive for this paragraph: the change in shear balances the load on the slice, <code>dV = -w dx</code> in the sign convention where positive shear and positive load are chosen so. Integrating,</p>
+      <pre class='eq'>V(x) = V(0) - integral_0^x w(s) ds.</pre>
+      <p>This is the integral relation. It is not a beam-design course, and it does not choose a section.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Replace a 12 kN/m floor load on a 4 m span by 48 kN at midspan only when the question is the total force. A moment about an end uses the centroid, 2 m, not an arbitrary point. The triangle's 24 kN acts at 8/3 m from the zero end. Using the midpoint for the triangle is a different load.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>First moment of the triangle: <code>integral_0^4 3 x^2 dx = [x^3]_0^4 = 64 kN m</code>. Divide by 24 kN to get <code>8/3 m</code>. Check: <code>(2/3)*4 = 8/3</code>.</p>
+      <h2 id="python">Python</h2>
+      <p>The resultants are in <code>python/maths.py</code> as <code>uniform_resultant_kN</code> and <code>triangular_centroid_m</code>. <a href="../exercises/numerical_integral.py">numerical_integral.py</a> is the numerical side of lesson 06. For this lesson, compute the integrals by hand and then call those two functions in a copy of the exercise. A match confirms the coding of the antiderivative. It does not confirm a load survey.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/riemann.html">Riemann explorer</a>. Switch the integrand to <code>t^2</code>, which is the shape inside the triangular first moment, and compare the sum with the exact integral.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Repeat the triangular centroid with the peak at the other end, and state the new coordinate from <code>x = 0</code>.</li><li>Find the average of <code>w(x) = 3 x</code> on <code>[0, 4]</code> two ways: <code>R/L</code> and the integral definition.</li><li>If <code>V(0) = 24 kN</code> and the triangle above acts on the member, find <code>V(4)</code> from the integral relation.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="uniform_resultant_kN" data-tol="0.001" data-digits="0">
+        <label>Resultant of 12 kN/m over 4 m, in kN.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="triangular_centroid_m" data-tol="0.001" data-digits="3">
+        <label>Centroid of the triangular load from the zero end, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Putting the resultant at the end where the load is drawn largest, without the first-moment integral.</li><li>Mixing kN and N inside the integral.</li><li>Reading the shear relation as a design check. It is equilibrium.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is a resultant not enough without a line of action?</summary>
+        <p>Two load patterns can have the same total force and different moments. The centroid is the location that preserves the first moment. Without it, equilibrium of moments is undecided.</p>
+        <p>Follow-up. Give the resultant and the centroid of the uniform 12 kN/m load.</p>
+      </details><details>
+        <summary>What is an average value an integral of?</summary>
+        <p>It is the integral of the function divided by the measure of the domain. For the triangle it is half the peak, which matches R/L = 24/4.</p>
+        <p>Follow-up. Does the average intensity, placed uniformly, reproduce the triangular moment about the zero end?</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Pavement models accumulate response over a surface. A line-load resultant is the one-dimensional version of that idea. <a href="https://github.com/syednafizreja/nano-wma-pavement-carbon">Pavement mechanics and carbon</a>. This course does not reproduce that study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Resultant, centroid, average, area and volume are integrals. The uniform and triangular loads have centroids at <code>L/2</code> and <code>2L/3</code> because the integrals say so.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="08-harmonic.html">Lesson 08</a> adds the functions whose derivatives stay inside the same family: sine, cosine and the exponential.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-03</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="06-integration.html">Lesson 06</a> <a href="08-harmonic.html">Lesson 08</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

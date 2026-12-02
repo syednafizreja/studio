@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 01. Algebraic foundations and mathematical manipulation</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="01">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 01</p>
+      <h1>Algebraic foundations and mathematical manipulation</h1>
+      <p class="stand">Rearrange a relation without dropping its units.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/maths.py</code>. A mark stored under <code>academy-course-03</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Use powers, roots, exponentials and logarithms on an engineering equation.</li><li>Solve a linear equation and recognise a polynomial equation.</li><li>Keep a unit on every term while rearranging.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 00's functions, and ordinary algebra with fractions.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Rearrangement changes which quantity is the subject. It does not change the physical claim. If a tip displacement is large, you can solve for the second moment that would have made it smaller, but only inside the same beam formula. A logarithm undoes an exponential. It is the tool for reading a decay rate from two measurements of amplitude.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Powers: in <code>delta = P L^3 / (3 E I)</code> the length is cubed because the bending derivation produces three factors of length. Solving for the second moment,</p>
+      <pre class='eq'>I = P L^3 / (3 E delta).</pre>
+      <p>Both sides are metres to the fourth when the other units cancel: newtons and pascals are consistent because <code>1 Pa = 1 N/m^2</code>. Scientific notation writes the classroom modulus as <code>200 GPa = 2.00e11 Pa</code>.</p>
+      <p>If a signal decays as <code>x / x0 = exp(-alpha t)</code>, then</p>
+      <pre class='eq'>alpha = -ln(x / x0) / t.</pre>
+      <p>The argument of <code>ln</code> is a ratio, so it is dimensionless, and <code>alpha</code> has units 1/s. A polynomial equation appears as soon as a second-order oscillator is given an exponential trial solution:</p>
+      <pre class='eq'>m r^2 + c r + k = 0.</pre>
+      <p>That equation is derived in lesson 12. Here it is only the algebraic object: degree 2, three coefficients with units that make every term 1/s^2 after dividing by mass.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The linear spring <code>200 x = 10</code> gives <code>x = 0.05 m</code> in one division. The cubic classroom spring <code>200 x + 50000 x^3 = 10</code> is still a polynomial equation, but division does not finish it. Lesson 05 uses a tangent iteration because the algebra no longer isolates <code>x</code>. Units are the first check: a stiffness in N/m times a displacement in m is a force in N. A calculation that adds those to a displacement has already failed, before any decimal is inspected.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Cantilever numbers: <code>P = 1000 N</code>, <code>L = 2 m</code>, <code>E = 2.00e11 Pa</code>, <code>I = 1e-5 m^4</code>.</p><pre class='eq'>delta = 1000 * 8 / (3 * 2.00e11 * 1e-5) = 8000 / 6e6 = 1/750 m.</pre><p>In millimetres that is <code>4/3 mm</code>, about 1.333 mm. Inverting the formula returns <code>I = 1e-5 m^4</code>. If it does not, the rearrangement dropped a factor.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/partial_diff.py">partial_diff.py</a> prints the tip and <code>1/750</code>. <a href="../exercises/newton_root.py">newton_root.py</a> prints the later cubic root so you can see that <code>0.05 m</code> is only the linear answer. Read the linear print before the iteration.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>The <a href="../labs/functions.html">function laboratory</a> evaluates <code>F = k x</code> while you change <code>k</code>. Use it to check that doubling <code>k</code> doubles <code>F</code> at a fixed <code>x</code>.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Solve <code>I</code> from the cantilever formula by hand and substitute the numbers.</li><li>If an amplitude falls from 0.02 m to 0.02/e m in one second, find <code>alpha</code>.</li><li>Write the unit of <code>k/m</code> and of <code>sqrt(k/m)</code> from kilograms, metres and seconds.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="tipMm" data-tol="0.002" data-digits="3">
+        <label>Cantilever tip displacement, in millimetres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="omega_n" data-tol="0.001" data-digits="1">
+        <label>sqrt(200 / 2), in rad/s. This is a square root, not a new physical claim yet.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Cancelling a symbol that can be zero. Division by a displacement is not the way back if the displacement is the unknown and might vanish.</li><li>Taking a logarithm of a quantity with units. Take the logarithm of a ratio.</li><li>Writing 200 GPa as 200 in an equation whose other terms are in pascals.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why does a unit mismatch falsify an equation before the number is checked?</summary>
+        <p>An equation of quantities is false if the two sides are different kinds of measurement. No numerical tolerance repairs that. The number may be finite and still be nonsense.</p>
+        <p>Follow-up. Which unit does c have in m x'' + c x' + k x = F if every term is a force?</p>
+      </details><details>
+        <summary>What is the difference between a root of a polynomial and a physical displacement?</summary>
+        <p>A root is a number that makes the polynomial zero. It is a displacement only after the polynomial was derived as a residual force and the root lies in the domain.</p>
+        <p>Follow-up. The linear equation gives 0.05 m. Why is that not the root of 200 x + 50000 x^3 - 10 = 0?</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Solving a response formula for one argument is ordinary algebra. The diagrid study treats geometry as the arguments of a structural response and searches those arguments. <a href="https://github.com/syednafizreja/diagrid-seismic-opt">Diagrid seismic optimisation</a>. This course does not reproduce that study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Powers, roots, exponentials and logarithms are the manipulations these models need. A rearrangement is checked by units and by substituting back.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="02-limits.html">Lesson 02</a> defines the limit that turns an average rate into an instantaneous one.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-03</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="00-modelling.html">Lesson 00</a> <a href="02-limits.html">Lesson 02</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

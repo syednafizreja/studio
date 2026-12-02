@@ -6,11 +6,11 @@ Computational Engineering Academy. Studio is the laboratory that is open: forty 
 
 The count reads the ShellBench base case, stored in [`src/rooms.js`](src/rooms.js). It does not calculate a building. The boundary is A1-A3 material per square metre of floor, at screening level, on one code-checked slab per building. It is not a life-cycle total, and it is not a seismic-safety claim.
 
-The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <https://syednafizreja.github.io/studio/studio.html#/push>. [Course 01, Engineering Mathematics and Computational Foundations](https://syednafizreja.github.io/studio/courses/01-engineering-foundations/), and [Course 02, Python for Engineering and Scientific Computing](https://syednafizreja.github.io/studio/courses/02-python-engineering/), are open. The other ten paths are planned.
+The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <https://syednafizreja.github.io/studio/studio.html#/push>. [Course 01, Engineering Mathematics and Computational Foundations](https://syednafizreja.github.io/studio/courses/01-engineering-foundations/), [Course 02, Python for Engineering and Scientific Computing](https://syednafizreja.github.io/studio/courses/02-python-engineering/), and [Course 03, Engineering Mathematics I](https://syednafizreja.github.io/studio/courses/03-calculus-differential-equations/), are open. The other ten paths are planned.
 
 ## The open work
 
-![Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Course 01 and Course 02 are open. Two of twelve paths are open.](assets/pieces.svg)
+![Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Three taught courses are open. Two of twelve paths are open.](assets/pieces.svg)
 
 | Piece | What is open |
 |---|---|
@@ -18,6 +18,7 @@ The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <h
 | Count | Whole-building median 5.66%. Floor median 14.3%. 32 of 33 buildings lighter. |
 | Course 01 | Units, vectors, a cable joint, and a first Python program. |
 | Course 02 | Python for engineering calculations, tests, and a reproducible bar study. |
+| Course 03 | Calculus, differential equations, and one pedagogical spring-mass oscillator. |
 | Paths | Two of twelve. Ten are named, and none is in development. |
 
 Drag the cyan tip. Drag empty space to look around. Try. A miss draws what is left, in sand, and keeps the lesson back. The next room stays shut until this one is done. Progress stays in this browser.
@@ -59,7 +60,9 @@ python -m http.server 8080
 ```text
 index.html          Academy homepage
 studio.html         the forty-room lesson
-courses/01-engineering-foundations/   the open course
+courses/01-engineering-foundations/   the first taught course
+courses/02-python-engineering/        the second taught course
+courses/03-calculus-differential-equations/   calculus and differential equations
 src/                balance.js, rooms.js, stage.js, app.js, style.css
 test/               node --test
 scripts/make_readme_boards.py         the three boards on this page
@@ -73,4 +76,4 @@ See [`CITATION.cff`](CITATION.cff), version 0.5.0. Syed Nafiz Reja Hasib, ORCID 
 
 ## Licence
 
-Code is [MIT](LICENSE). The lesson text in [`src/rooms.js`](src/rooms.js), and the educational prose on the homepage and in Course 01, are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). three.js and Geist keep their own licences in [`vendor/`](vendor/).
+Code is [MIT](LICENSE). The lesson text in [`src/rooms.js`](src/rooms.js), and the educational prose on the homepage and in Courses 01, 02, and 03, are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). three.js and Geist keep their own licences in [`vendor/`](vendor/).

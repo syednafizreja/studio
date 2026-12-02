@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Mathematics I: Calculus and differential equations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide" data-lesson="index">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="lessons/00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="lessons/01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="lessons/02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="lessons/03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="lessons/04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="lessons/05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="lessons/06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="lessons/07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="lessons/08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="lessons/09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="lessons/10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="lessons/11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="lessons/12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="lessons/13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="lessons/14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="lessons/15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 03</p>
+      <h1>Engineering Mathematics I: Calculus and differential equations</h1>
+      <p class="stand">Understand change, accumulation and the mathematical laws governing engineering systems.</p>
+      
+      <p class="status" data-state="now">Available now</p>
+      <p>This course is for a learner who has basic algebra, vectors, and the introductory Python of <a href="../01-engineering-foundations/index.html">Course 01</a> and <a href="../02-python-engineering/index.html">Course 02</a>. It does not assume advanced analysis. Every topic is taught at three levels. Intuition says what the quantity means. The mathematical derivation writes the definition and the algebra. The engineering application uses a physical system and a numerical method only after that algebra exists.</p>
+      <p>The running model is one pedagogical mass, spring and damper. It is not a building, not a diaphragm, and not a diagrid. Later pathways on this site stay planned.</p>
+      <h2>How a lesson is organised</h2>
+      <p>The page does not run Python. Browser checks use the JavaScript twin of <code>python/maths.py</code>. A smooth picture is not accepted as a correct integral or a correct time step. Tolerances are stated in <a href="tests/test_maths.py">tests/test_maths.py</a>.</p>
+      <h2>Lessons</h2>
+      <ol>
+        <li><a href="lessons/00-modelling.html">00. Mathematical modelling and functions</a></li>
+        <li><a href="lessons/01-algebra.html">01. Algebraic foundations and mathematical manipulation</a></li>
+        <li><a href="lessons/02-limits.html">02. Limits and continuity</a></li>
+        <li><a href="lessons/03-derivatives.html">03. Derivatives from first principles</a></li>
+        <li><a href="lessons/04-rules.html">04. Advanced differentiation rules</a></li>
+        <li><a href="lessons/05-applications.html">05. Applications of derivatives</a></li>
+        <li><a href="lessons/06-integration.html">06. Integration from first principles</a></li>
+        <li><a href="lessons/07-integral-applications.html">07. Engineering applications of integration</a></li>
+        <li><a href="lessons/08-harmonic.html">08. Trigonometric and exponential functions</a></li>
+        <li><a href="lessons/09-multivariable.html">09. Multivariable functions</a></li>
+        <li><a href="lessons/10-multiple-integrals.html">10. Multiple integration</a></li>
+        <li><a href="lessons/11-first-order.html">11. Introduction to differential equations</a></li>
+        <li><a href="lessons/12-second-order.html">12. Second-order differential equations</a></li>
+        <li><a href="lessons/13-vibrations.html">13. Vibrations and structural dynamics foundations</a></li>
+        <li><a href="lessons/14-numerical.html">14. Numerical solutions of differential equations</a></li>
+        <li><a href="lessons/15-project.html">15. Integrated oscillator project</a></li>
+      </ol>
+      <h2>Laboratories</h2>
+      <p>These pages are JavaScript and SVG. They do not run Python, and they do not claim to. Three.js is not used: the quantities are graphs of scalar functions, so a plane figure is the honest picture.</p>
+      <ul>
+        <li><a href="labs/functions.html">Function and graph explorer</a></li>
+        <li><a href="labs/tangent.html">Derivative and tangent explorer</a></li>
+        <li><a href="labs/numdiff.html">Numerical differentiation explorer</a></li>
+        <li><a href="labs/riemann.html">Integration and Riemann-sum explorer</a></li>
+        <li><a href="labs/gradient.html">Partial derivative and gradient explorer</a></li>
+        <li><a href="labs/first-order.html">First-order differential equation explorer</a></li>
+        <li><a href="labs/oscillator.html">Harmonic oscillator explorer</a></li>
+        <li><a href="labs/resonance.html">Damping and resonance explorer</a></li>
+        <li><a href="labs/integrators.html">Euler versus Runge-Kutta explorer</a></li>
+        <li><a href="labs/timestep.html">Time-step convergence explorer</a></li>
+      </ul>
+      <h2>Files on your computer</h2>
+      <p>Instructions: <a href="exercises/RUN.md">exercises/RUN.md</a>. Environment: <a href="requirements.txt">requirements.txt</a>.</p>
+      <ul>
+        <li><a href="exercises/functions_eval.py">Function evaluation</a></li>
+        <li><a href="exercises/numerical_diff.py">Numerical differentiation</a></li>
+        <li><a href="exercises/numerical_integral.py">Numerical integration</a></li>
+        <li><a href="exercises/partial_diff.py">Partial derivatives</a></li>
+        <li><a href="exercises/newton_root.py">Newton</a></li>
+        <li><a href="exercises/euler_ivp.py">Euler</a></li>
+        <li><a href="exercises/rk4_ivp.py">Runge-Kutta</a></li>
+        <li><a href="exercises/oscillator_response.py">Oscillator response</a></li>
+        <li><a href="exercises/error_comparison.py">Error comparison</a></li>
+        <li><a href="exercises/timestep_convergence.py">Time-step convergence</a></li>
+        <li><a href="exercises/scipy_oscillator.py">SciPy, after the hand methods</a></li>
+        <li><a href="python/maths.py">Shared calculations</a> and <a href="python/check_course.py">locked printout</a></li>
+        <li><a href="tests/test_maths.py">pytest</a></li>
+        <li><a href="notebooks/derivatives_and_integrals.ipynb">Notebook, derivatives and integrals</a></li>
+        <li><a href="notebooks/oscillator.ipynb">Notebook, oscillator</a></li>
+        <li><a href="project/README.md">Project brief</a> and <a href="project/oscillator_study.py">project script</a></li>
+        <li><a href="solutions/README.md">Solution key</a></li>
+      </ul>
+      <h2>Assessment</h2>
+      <p><a href="assessment.html">What is assessed</a>. <a href="oral.html">Oral examination</a>. <a href="applications.html">Where the mathematics is used later</a>.</p>
+      <h2>What you should be able to do at the end</h2>
+      <ul>
+        <li>Derive a derivative from a difference quotient and an integral from a Riemann sum.</li>
+        <li>Write and solve the linear oscillator equation, including the natural frequency.</li>
+        <li>Implement Euler and Runge-Kutta and judge them against an analytical solution.</li>
+        <li>Say what a partial derivative holds fixed, and what a time step must not be asked to prove.</li>
+      </ul>
+      <p>That is preparation for mechanics of materials, structural dynamics, numerical methods, finite element theory, constitutive modelling, seismic engineering and optimisation. This course does not teach those subjects.</p>
+      <h2>Marks</h2>
+      <p>Each lesson can be marked in this browser under <code>academy-course-03</code>. The mark is not a grade, not a certificate, and not an offer of admission or publication. Lesson 15 is assessed by the derivation and the oral defence, not by the browser check.</p>
+      <p>Code on this site is <a href="../../LICENSE">MIT</a>. The lesson text is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/course.js"></script>
+</body>
+</html>

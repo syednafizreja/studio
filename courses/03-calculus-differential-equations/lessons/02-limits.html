@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 02. Limits and continuity</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="02">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 02</p>
+      <h1>Limits and continuity</h1>
+      <p class="stand">An instantaneous rate is a limit, because the step cannot be zero inside the quotient.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/maths.py</code>. A mark stored under <code>academy-course-03</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>State an informal limit and one epsilon-delta proof.</li><li>Distinguish one-sided limits, removable gaps, and jumps.</li><li>Say what a limit at infinity does, and does not, claim about a structure.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Functions and algebraic rearrangement from lessons 00 and 01.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Average speed over a short time is a quotient. If you set the time step to zero, the numerator and the denominator are both zero, and the quotient is undefined. The limit is the number that quotient approaches as the step shrinks, without ever dividing by zero. Continuity means the function's value is that same number. A gap or a jump is a place where the rule and the approach do not agree, or the two sides do not agree with each other.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Informal definition: <code>lim(x -&gt; a) f(x) = L</code> means <code>f(x)</code> can be kept as close to <code>L</code> as you require, by keeping <code>x</code> close to <code>a</code> and not equal to <code>a</code>.</p>
+      <p>Formal example. Claim <code>lim(x -&gt; 2) (3x + 1) = 7</code>. Let <code>epsilon &gt; 0</code>. Then</p>
+      <pre class='eq'>|(3x + 1) - 7| = 3 |x - 2|.</pre>
+      <p>Choose <code>delta = epsilon / 3</code>. Whenever <code>0 &lt; |x - 2| &lt; delta</code>, the absolute difference is below <code>epsilon</code>. That is the proof. It does not use a picture of a line as a substitute.</p>
+      <p>For the classroom motion the difference quotient is</p>
+      <pre class='eq'>[s(t + h) - s(t)] / h = 2 t + 3 + h,    h /= 0.</pre>
+      <p>The limit as <code>h -&gt; 0</code> is <code>2 t + 3</code>. At <code>t = 2</code> the quotient at <code>h = 0.1</code> is 7.1, and the limit is 7.</p>
+      <p>Removable discontinuity: <code>(x^2 - 1) / (x - 1)</code> is undefined at <code>x = 1</code>, but for every other <code>x</code> it equals <code>x + 1</code>, so the limit is 2. Defining the missing value as 2 removes the gap. A jump does not have a limit. The sign function, used as a crude friction idealisation, approaches <code>-1</code> from the left and <code>+1</code> from the right at zero.</p>
+      <p>One-sided contact: let <code>F(x) = 0</code> for <code>x &lt; 0</code> and <code>F(x) = k x</code> for <code>x &gt;= 0</code>. Both one-sided limits of <code>F</code> at 0 are 0, so <code>F</code> is continuous there. The difference quotient from the left tends to 0 and from the right tends to <code>k</code>. Continuity does not give differentiability.</p>
+      <p>As <code>k -&gt; 0+</code>, the flexibility <code>1/k</code> grows without bound. Say the limit is infinity. Do not say a structure has an infinite displacement. The linear model has already left its domain.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A sensor that misses one sample can leave a hole like the removable gap: the neighbouring values still determine a limit, but the recorded function has no value. A contact that closes at <code>x = 0</code> can be continuous in force and discontinuous in stiffness. An infinite prediction is a signal to change the model, not a measurement.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>At <code>t = 2 s</code> and <code>h = 0.1 s</code>, <code>s(2.1) = 2.1^2 + 3*2.1 = 10.71</code> and <code>s(2) = 10</code>. The quotient is <code>0.71 / 0.1 = 7.1 m/s</code>. The limit is <code>7 m/s</code>. The error is exactly <code>h</code> for this quadratic motion, which the algebra above already showed.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/numerical_diff.py">numerical_diff.py</a> prints the forward and central quotients. The forward error column should match <code>h</code>. That match is the limit statement checked at a few steps. It is not a proof that every function behaves this way.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/tangent.html">Derivative and tangent explorer</a>. Shrink <code>h</code> and watch the secant. The tangent is drawn from the limit, which is the derivative.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Finish the epsilon-delta proof for <code>5x</code> at <code>x = 1</code>, limit 5.</li><li>Simplify <code>(x^2 - 1)/(x - 1)</code> for <code>x /= 1</code> and state the limit at 1.</li><li>For the contact force above, compute the difference quotient at 0 from the left with <code>h = -0.01</code> and from the right with <code>h = 0.01</code>, using <code>k = 200</code>.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="removable" data-tol="0.001" data-digits="0">
+        <label>Limit of (x^2 - 1) / (x - 1) as x approaches 1.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="v_at_2" data-tol="0.001" data-digits="1">
+        <label>Limit of the difference quotient of s at t = 2 s, in m/s.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Plugging <code>h = 0</code> into the quotient and calling the result the limit.</li><li>Assuming continuity implies a derivative.</li><li>Treating an unbounded limit as a structural displacement.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why does a limit refuse the value at the point?</summary>
+        <p>The definition quantifies the approach. The function may be undefined at the point, as in the removable gap, and the limit can still exist. Using the value would make the difference quotient undefined.</p>
+        <p>Follow-up. Give a function that has a limit at a point and no value there.</p>
+      </details><details>
+        <summary>What is the difference between a jump and a removable hole?</summary>
+        <p>A removable hole has one limit and a missing or wrong value. A jump has different one-sided limits, so there is no single limit to insert.</p>
+        <p>Follow-up. The contact force is continuous at zero. Why is its stiffness not?</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Time-stepping codes in structural dynamics shrink a step and hope the discrete rate approaches the derivative in the equation of motion. The diaphragm repository integrates such equations. <a href="https://github.com/syednafizreja/diaphragm-rom-seismic">Diaphragm seismic work</a>. This course does not reproduce that study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A limit is a number approached by a function. Continuity equates the function's value with that number. One-sided disagreement, or an unbounded quotient, is a property of the model, not a plotting glitch.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="03-derivatives.html">Lesson 03</a> names that limit, for the motion, as the derivative.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-03</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="01-algebra.html">Lesson 01</a> <a href="03-derivatives.html">Lesson 03</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

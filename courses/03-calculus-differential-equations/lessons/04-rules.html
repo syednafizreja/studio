@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. Advanced differentiation rules</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 03</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-modelling.html" data-id="00" title="Mathematical modelling and functions">00</a></li>
+        <li><a href="01-algebra.html" data-id="01" title="Algebraic foundations and mathematical manipulation">01</a></li>
+        <li><a href="02-limits.html" data-id="02" title="Limits and continuity">02</a></li>
+        <li><a href="03-derivatives.html" data-id="03" title="Derivatives from first principles">03</a></li>
+        <li><a href="04-rules.html" data-id="04" title="Advanced differentiation rules">04</a></li>
+        <li><a href="05-applications.html" data-id="05" title="Applications of derivatives">05</a></li>
+        <li><a href="06-integration.html" data-id="06" title="Integration from first principles">06</a></li>
+        <li><a href="07-integral-applications.html" data-id="07" title="Engineering applications of integration">07</a></li>
+        <li><a href="08-harmonic.html" data-id="08" title="Trigonometric and exponential functions">08</a></li>
+        <li><a href="09-multivariable.html" data-id="09" title="Multivariable functions">09</a></li>
+        <li><a href="10-multiple-integrals.html" data-id="10" title="Multiple integration">10</a></li>
+        <li><a href="11-first-order.html" data-id="11" title="Introduction to differential equations">11</a></li>
+        <li><a href="12-second-order.html" data-id="12" title="Second-order differential equations">12</a></li>
+        <li><a href="13-vibrations.html" data-id="13" title="Engineering vibrations and structural dynamics foundations">13</a></li>
+        <li><a href="14-numerical.html" data-id="14" title="Numerical solutions of differential equations">14</a></li>
+        <li><a href="15-project.html" data-id="15" title="Integrated engineering mathematics project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>Advanced differentiation rules</h1>
+      <p class="stand">Products, quotients and chains, then the second derivative as acceleration.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/maths.py</code>. A mark stored under <code>academy-course-03</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Derive the product, quotient and chain rules from the definition.</li><li>Differentiate an implicit constraint.</li><li>Read a second derivative as acceleration, and a partial sensitivity as a chain.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>First principles from lesson 03.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A product changes because either factor can change. A quotient changes because the numerator and the denominator can change, and they do not contribute equally. A chain is a rule inside a rule: if length changes and displacement depends on length, the displacement changes at the inner rate times the outer rate. The second derivative tells you how the first rate itself is changing.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Product rule. Let <code>p = f g</code>. Then</p>
+      <pre class='eq'>p(t + h) - p(t) = f(t + h) g(t + h) - f(t) g(t)
+= f(t + h) [g(t + h) - g(t)] + g(t) [f(t + h) - f(t)].</pre>
+      <p>Divide by <code>h</code> and take <code>h -&gt; 0</code>. Continuity of <code>f</code> makes <code>f(t + h) -&gt; f(t)</code>, so</p>
+      <pre class='eq'>p' = f g' + g f'.</pre>
+      <p>Quotient rule. Write <code>q = f / g</code> with <code>g /= 0</code>. One rearrangement gives</p>
+      <pre class='eq'>q' = (f' g - f g') / g^2.</pre>
+      <p>It is the product rule applied to <code>f * (1/g)</code>, after the derivative of <code>1/g</code> is computed from the definition.</p>
+      <p>Chain rule. If <code>y = f(u)</code> and <code>u = g(t)</code>, and the relevant derivatives exist,</p>
+      <pre class='eq'>dy/dt = (dy/du) (du/dt).</pre>
+      <p>The proof is the definition of <code>dy/du</code> multiplied by the difference quotient of <code>u</code>, with care when the inner increment is zero. The formula is that product of rates.</p>
+      <p>Implicit differentiation. On the circle <code>x^2 + y^2 = L^2</code>, differentiate both sides with respect to <code>x</code>, treating <code>y</code> as a function of <code>x</code>:</p>
+      <pre class='eq'>2 x + 2 y y' = 0,    y' = -x / y,    y /= 0.</pre>
+      <p>Higher derivatives are derivatives of derivatives. If <code>v = ds/dt</code>, then <code>a = dv/dt = d^2 s / dt^2</code>.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Cantilever: <code>delta = P L^3 / (3 E I)</code> with <code>P</code>, <code>E</code> and <code>I</code> fixed. The chain, or the power rule in <code>L</code>, gives</p><pre class='eq'>d(delta)/dL = P L^2 / (E I) = 3 delta / L.</pre><p>With the classroom numbers, <code>delta = 1/750 m</code> and <code>L = 2 m</code>, so the sensitivity is <code>0.002</code> metres of tip movement per metre of length. A relative change satisfies <code>d(delta)/delta = 3 dL/L</code>. One percent in length is about three percent in tip displacement. That factor 3 is the exponent, not a code safety factor.</p><p>Moment example, product rule: <code>F(t) = 10 + 2 t</code> newtons and lever <code>r(t) = 0.4 - 0.1 t</code> metres. <code>M = F r</code>. At <code>t = 0</code>, <code>M = 4 N m</code> and <code>M' = 2*0.4 + 10*(-0.1) = -0.2 N m/s</code>.</p><p>Acceleration of the classroom motion is the constant 2 m/s^2. For a later oscillator, <code>a = - (c v + k x) / m</code> from Newton's law. The second derivative is not optional there. It is the left side of the law.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Quotient at a shrinking area. <code>F(t) = 100 + 20 t</code> newtons, <code>A(t) = 0.002 + 0.0001 t</code> square metres. At <code>t = 0</code>, stress is <code>100 / 0.002 = 50000 Pa</code>. The quotient rule gives</p><pre class='eq'>(20 * 0.002 - 100 * 0.0001) / 0.002^2 = 0.03 / 4e-6 = 7500 Pa/s.</pre>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/partial_diff.py">partial_diff.py</a> prints <code>d(tip)/dL</code> and <code>3 * tip / L</code>. Those two prints must agree. The agreement checks the chain-rule algebra against the coded partial. It does not validate the cantilever formula as a design code.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/tangent.html">Tangent explorer</a> shows the first derivative. <a href="../labs/numdiff.html">Numerical differentiation</a> shows how a finite <code>h</code> misses it. The cantilever sensitivity is the worked number above. You can change length only by editing the Python arguments after you have the derivative.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Differentiate <code>M(t) = (10 + 2 t)(0.4 - 0.1 t)</code> and evaluate at <code>t = 1</code>.</li><li>From <code>x^2 + y^2 = 1</code>, find <code>y'</code> at <code>(0.6, 0.8)</code>.</li><li>Show that a 1 percent error in <code>L</code> produces about a 3 percent error in <code>delta</code>, using the logarithmic differential <code>d(delta)/delta = 3 dL/L</code>.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="tip_partial_length" data-tol="0.00001" data-digits="4">
+        <label>d(delta)/dL for the classroom cantilever, in metres per metre.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="a_constant" data-tol="0.001" data-digits="1">
+        <label>Second derivative of s(t) = t^2 + 3 t, in m/s^2.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Differentiating a product by multiplying the two derivatives.</li><li>Forgetting the minus in the quotient rule.</li><li>Reporting a chain-rule result without saying which variables were held fixed. That omission becomes serious in lesson 09.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is acceleration a second derivative?</summary>
+        <p>Velocity is the first derivative of displacement. Acceleration is the rate of change of velocity, so it is the derivative of a derivative. Newton's second law equates mass times that second derivative to the net force.</p>
+        <p>Follow-up. If the velocity is 7 m/s and constant, what is the acceleration?</p>
+      </details><details>
+        <summary>What does the factor 3 in d(delta)/delta = 3 dL/L mean?</summary>
+        <p>delta is proportional to L cubed when the other arguments are fixed. The relative differential of a cube is three times the relative differential of the base. A small length error is amplified by the exponent.</p>
+        <p>Follow-up. Which parameter, if it entered only to the first power, would pass a 1 percent error through unchanged?</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Sensitivity of a response to a geometric parameter is a derivative. ShellForm moves a shell by parameters and then checks equilibrium. <a href="https://github.com/syednafizreja/ShellForm">ShellForm</a>. This course does not reproduce that study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The product, quotient and chain rules are limits. The cantilever's length exponent becomes a factor 3 in the relative error. Acceleration is the second derivative of displacement.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="05-applications.html">Lesson 05</a> uses the first and second derivatives to find a minimum and a root.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-03</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="03-derivatives.html">Lesson 03</a> <a href="05-applications.html">Lesson 05</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>
