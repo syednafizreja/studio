@@ -1,0 +1,150 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 07. Numerical conditioning and floating-point error</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="07">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 04</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-systems.html" data-id="00" title="From equations to systems of equations">00</a></li>
+<li><a href="01-vectors.html" data-id="01" title="Vectors and matrices">01</a></li>
+<li><a href="02-operations.html" data-id="02" title="Matrix operations">02</a></li>
+<li><a href="03-meaning.html" data-id="03" title="Linear systems and engineering meaning">03</a></li>
+<li><a href="04-elimination.html" data-id="04" title="Gaussian elimination">04</a></li>
+<li><a href="05-factor.html" data-id="05" title="Pivoting and LU decomposition">05</a></li>
+<li><a href="06-rank.html" data-id="06" title="Determinants, rank and invertibility">06</a></li>
+<li><a href="07-conditioning.html" data-id="07" title="Numerical conditioning and floating-point error" aria-current="page">07</a></li>
+<li><a href="08-least-squares.html" data-id="08" title="Least squares and overdetermined systems">08</a></li>
+<li><a href="09-decompositions.html" data-id="09" title="QR and the singular-value decomposition">09</a></li>
+<li><a href="10-eigenvalues.html" data-id="10" title="Eigenvalues and eigenvectors">10</a></li>
+<li><a href="11-modes.html" data-id="11" title="Modal analysis foundations">11</a></li>
+<li><a href="12-sparse.html" data-id="12" title="Sparse matrices and engineering assembly">12</a></li>
+<li><a href="13-iterative.html" data-id="13" title="Iterative numerical solvers">13</a></li>
+<li><a href="14-quadrature.html" data-id="14" title="Numerical quadrature and convergence">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated engineering stiffness-matrix project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 07</p>
+      <h1>Numerical conditioning and floating-point error</h1>
+      <p class="stand">A small residual can sit beside a large error when the matrix is sensitive.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/linalg.py</code>. A mark stored under <code>academy-course-04</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Separate round-off from truncation, and a residual from a solution error.</li><li>Compute a 1-norm condition number and interpret a large one.</li><li>Use a stated numerical tolerance without pretending it is a structural code limit.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>A successful elimination, and the idea that a computer stores finitely many digits.</p>
+      <h2 id="intuition">Intuition</h2>
+      
+      <p>Some matrices are jumpy. A small shove to the load, or a small change to an entry, moves the displacement a lot. Others are calm. The condition number is a size for that jumpiness. It is a property of the matrix and the norm you chose, not of the load you happened to apply, within the definition used here.</p>
+      <p>The residual says how far <code>A x</code> is from <code>b</code>. The solution error says how far <code>x</code> is from the true unknown. A calm matrix keeps those two stories close. A jumpy matrix can satisfy the equations almost exactly with a badly wrong unknown, or can turn a tiny data error into a large displacement error.</p>
+    
+      <h2 id="technical">Mathematical derivation</h2>
+      
+      <p>Floating-point numbers are a finite set. The sum <code>(0.1 + 0.2) - 0.3</code> is not the real number 0. It is about <code>5.55e-17</code> in the arithmetic this course runs. That gap is round-off. Truncation is a different budget: a series or a quadrature stopped on purpose, throwing away a tail you could have written. Elimination of a 2 by 2 matrix, done exactly, has no truncation tail. Done in floating point, it has round-off.</p>
+      <p>The 1-norm of a matrix is its largest absolute column sum. The 1-norm condition number is <code>cond_1(A) = ||A||_1 ||A^{-1}||_1</code> when the inverse exists. For the spring matrix the column sums are 300 and 200, so <code>||K||_1 = 300</code>. The inverse is <code>[[0.01, 0.01], [0.01, 0.02]]</code>, whose 1-norm is 0.03. The product is 9. The identity has condition number 1. The integer matrix <code>[[100, 100], [100, 101]]</code> has determinant 100 and condition number 404.01 in the 1-norm. The 2-norm condition number of the spring matrix is <code>(7 + 3 sqrt(5))/2</code>, about 6.854, the ratio of its extreme eigenvalues. Lesson 10 derives those eigenvalues' cousins. You may quote either norm if you name it.</p>
+      <p>Residual versus error, with an exact construction: let <code>eps = 1/1024</code>,</p>
+      <pre class='eq'>[ 1  1 ] [ x ] = [ 2 ]
+[ 1  1+eps ] [ y ]   [ 2+eps ]</pre>
+      <p>The true solution is <code>[1, 1]</code>. The guess <code>[0, 2]</code> has residual norm <code>1/1024</code> and error norm <code>sqrt(2)</code>. The residual is small beside the load. The unknown is not close.</p>
+    
+      <h2 id="engineering">Engineering and computational application</h2>
+      
+      <p>A displacement solver should report a residual in newtons and, when a hand solution exists, an error in metres. The spring chain's residual after elimination is a numerical zero, and the error against 0.1 and 0.2 is round-off. That pair of facts is the verification available here. A tolerance of <code>1e-12</code> on an identity such as the determinant path, or <code>1e-8</code> as an iterative stopping residual, is a programming gate for these small numbers. Neither number is a code of practice for a building, a crack width, or a survey closure.</p>
+      <p>Ill conditioning of a structural matrix can come from a poor unit choice, from a nearly rigid support written as a huge spring beside a soft one, or from a nearly mechanism. The cure might be modelling, not more digits.</p>
+    
+      <h2 id="worked">Worked example</h2>
+      
+      <p>Perturb the spring load from <code>[0, 10]</code> by adding 1 N at the tip. The chain is calm: each spring now carries 11 N and the tip moves by an extra 0.02 m. Perturb the ill-conditioned integer system enough to feel the 404. The laboratory slider does that comparison live. Do not conclude that every condition number above 10 is fatal. Conclude that the number tells you how many digits of the data can survive into the answer, roughly, in that norm.</p>
+    
+      <h2 id="python">Python</h2>
+      
+      <p><a href="../exercises/condition_numbers.py">condition_numbers.py</a> prints <code>cond_1 = 9</code>, the ill-conditioned value, the float gap, and the residual-versus-error pair. <a href="../exercises/plot_chain.py">plot_chain.py</a> draws the chain displacements after the numbers exist. A smooth plot is not the condition number.</p>
+    
+      <h2 id="experiment">Interactive experiment</h2>
+      
+      <p><a href="../labs/conditioning.html">Conditioning and perturbation explorer</a>. Move the load perturbation and compare the two solutions. The readout includes the residual-versus-error example.</p>
+    
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute ||K||_1 and ||K^{-1}||_1 by hand and multiply them.</li><li>Show that the guess [0, 2] leaves a residual of size 1/1024 and an error of size sqrt(2).</li><li>Name one modelling choice that makes a spring matrix ill conditioned without making it singular.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="cond1_two" data-tol="1e-6" data-digits="1">
+        <label>1-norm condition number of the reduced spring matrix.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="resid_norm" data-tol="1e-9" data-digits="6">
+        <label>Residual norm of the guess [0, 2] in the 1/1024 example.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="forward_error" data-tol="1e-6" data-digits="3">
+        <label>Error norm of that same guess.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="explain" data-min="100">
+        <label>Why can a small residual coexist with a large solution error? Use the 1/1024 example or the condition number.
+          <textarea name="reason"></textarea>
+        </label>
+        <button type="submit">Compare</button>
+        <p class="check-result" role="status"></p>
+        <p class="model" hidden>The residual measures A times the error, not the error itself. If A shrinks some directions, a large error can land on a small residual. The guess [0, 2] has residual 1/1024 and error sqrt(2). The condition number bounds how large that amplification can be. A tiny residual is evidence that the equations are almost satisfied, not that the unknown is accurate, unless the matrix is well conditioned or an independent solution is available.</p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Treating a small residual as a small displacement error.</li><li>Calling 1e-8 a structural tolerance because a loop stopped there.</li><li>Quoting a condition number without naming the norm.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What does a matrix condition number measure?</summary>
+        <p><strong>Examiner's intention.</strong> To see the number as a sensitivity, with a norm attached, not as a pass-fail grade.</p>
+        <p><strong>Prerequisites.</strong> A norm of a matrix and one solve that can be perturbed.</p>
+        <p><strong>Model answer.</strong> It measures how much a relative change in the data can be amplified in the relative change of the solution, for the norm used in the definition. cond_1 of the spring matrix is 9. cond_1 of the integer near-duplicate rows is about 404. The identity scores 1.</p>
+        <p><strong>Mathematical justification.</strong> The definition cond(A) = ||A|| ||A^{-1}|| is the clean  statement. It requires an inverse, so a singular matrix is infinitely ill conditioned in that sense. A large finite value means sensitive, not yet singular.</p>
+        <p><strong>Common weak answer.</strong> Saying 'a big condition number means the matrix is wrong'.</p>
+        <p><strong>Challenging follow-up.</strong> Your residual is 1e-14 N and your condition number is 1e10. What are you not entitled to claim about the displacements?</p>
+        <p><strong>Expected defence.</strong> You are not entitled to many correct digits of u. The residual can be tiny while the error is large. The student should ask for a second method, a hand case, or a better-scaled model.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Ill-conditioned fits appear in parameter identification and in nearly dependent regression columns. A surrogate covariance that is nearly singular is this lesson's warning, not a licence to invert it anyway. These are later uses of the same linear algebra. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Round-off is finite arithmetic. Truncation is a stopped approximation. Condition numbers measure sensitivity. A residual of 1/1024 can hide an error of size sqrt(2).</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 08 accepts more equations than unknowns and asks for the best residual in the 2-norm, not for an exact fit.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-04</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="06-rank.html">Lesson 06</a> <a href="08-least-squares.html">Lesson 08</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

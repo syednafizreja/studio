@@ -1,0 +1,191 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oral examination</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide" data-lesson="index">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 04</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="lessons/00-systems.html" data-id="00" title="From equations to systems of equations">00</a></li>
+<li><a href="lessons/01-vectors.html" data-id="01" title="Vectors and matrices">01</a></li>
+<li><a href="lessons/02-operations.html" data-id="02" title="Matrix operations">02</a></li>
+<li><a href="lessons/03-meaning.html" data-id="03" title="Linear systems and engineering meaning">03</a></li>
+<li><a href="lessons/04-elimination.html" data-id="04" title="Gaussian elimination">04</a></li>
+<li><a href="lessons/05-factor.html" data-id="05" title="Pivoting and LU decomposition">05</a></li>
+<li><a href="lessons/06-rank.html" data-id="06" title="Determinants, rank and invertibility">06</a></li>
+<li><a href="lessons/07-conditioning.html" data-id="07" title="Numerical conditioning and floating-point error">07</a></li>
+<li><a href="lessons/08-least-squares.html" data-id="08" title="Least squares and overdetermined systems">08</a></li>
+<li><a href="lessons/09-decompositions.html" data-id="09" title="QR and the singular-value decomposition">09</a></li>
+<li><a href="lessons/10-eigenvalues.html" data-id="10" title="Eigenvalues and eigenvectors">10</a></li>
+<li><a href="lessons/11-modes.html" data-id="11" title="Modal analysis foundations">11</a></li>
+<li><a href="lessons/12-sparse.html" data-id="12" title="Sparse matrices and engineering assembly">12</a></li>
+<li><a href="lessons/13-iterative.html" data-id="13" title="Iterative numerical solvers">13</a></li>
+<li><a href="lessons/14-quadrature.html" data-id="14" title="Numerical quadrature and convergence">14</a></li>
+<li><a href="lessons/15-project.html" data-id="15" title="Integrated engineering stiffness-matrix project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      
+      <p class="kicker">Course 04</p>
+      <h1>Oral examination</h1>
+      <p class="stand">Beginner, undergraduate, advanced, and research questions. Each answer has to carry a reason.</p>
+      <p class="callout">This page does not run Python. An oral answer is spoken. The model text is there so you can compare your reasoning afterwards. It is not a certificate. A fluent reading of the model answer is not a defence.</p>
+      <h2>Beginner</h2>
+    <details>
+        <summary>Why is a linear system represented as A x = b?</summary>
+        <p><strong>Examiner's intention.</strong> To hear every symbol named as part of an engineering statement.</p>
+        <p><strong>Prerequisites.</strong> Two simultaneous linear equations.</p>
+        <p><strong>Model answer.</strong> A holds the coefficients of the unknowns in a fixed order. x holds the unknowns. b holds the known terms. A x rebuilds every left-hand side, and equating that product to b says every equation holds at once.</p>
+        <p><strong>Mathematical justification.</strong> For the beam, the first row of A is [1, 1], the first unknown is the left reaction, and the first known term is 12 kN. For the spring chain, A is the reduced stiffness, x is the free displacements, and b is the free loads.</p>
+        <p><strong>Common weak answer.</strong> Saying that A is the matrix and x is the vector, with no unknowns and no knowns.</p>
+        <p><strong>Challenging follow-up.</strong> What changes if the unknowns are listed in the other order?</p>
+        <p><strong>Expected defence.</strong> The student swaps the matching columns of A and the matching entries of x, and does not claim the beam changed.</p>
+      </details><details>
+        <summary>Why is matrix multiplication order important?</summary>
+        <p><strong>Examiner's intention.</strong> To see a product as a composition of actions, not as entrywise arithmetic.</p>
+        <p><strong>Prerequisites.</strong> The definition of a matrix-vector product.</p>
+        <p><strong>Model answer.</strong> A B means apply B first and then A, in the usual function order. B A applies A first. The shear pair in lesson 02 gives different (1, 1) entries, 2 and 1. Engineering couplings are not commutative just because both matrices are square.</p>
+        <p><strong>Mathematical justification.</strong> Entry (i, j) of A B is row i of A dotted with column j of B. Swapping the factors swaps which row meets which column.</p>
+        <p><strong>Common weak answer.</strong> Saying the order matters without a numerical counterexample.</p>
+        <p><strong>Challenging follow-up.</strong> When do A B and B A agree for the identity?</p>
+        <p><strong>Expected defence.</strong> I B = B I = B. The student should show one row, not quote a slogan.</p>
+      </details><details>
+        <summary>What does a singular matrix physically mean for this course's stiffness?</summary>
+        <p><strong>Examiner's intention.</strong> To connect a zero pivot with a mechanism or a missing support.</p>
+        <p><strong>Prerequisites.</strong> Elimination and the unrestrained chain.</p>
+        <p><strong>Model answer.</strong> The columns do not span every load. For the free spring chain the rows sum to zero, so a rigid displacement stores no force, and an unbalanced load has no solution. A singular stiffness in this model means the supports do not restrain the chain, or the members do not provide an independent equation.</p>
+        <p><strong>Mathematical justification.</strong> The determinant is zero and the rank is short of the number of unknowns. Existence then depends on the load.</p>
+        <p><strong>Common weak answer.</strong> Saying singular means the matrix is broken, or that the determinant formula failed.</p>
+        <p><strong>Challenging follow-up.</strong> Give one load that has infinitely many solutions and one load that has none.</p>
+        <p><strong>Expected defence.</strong> Balanced end loads, such as -10, 0, 10 on the free chain, have infinitely many solutions because a rigid motion can be added. A single 10 N load with no balancing support has none.</p>
+      </details>
+      <h2>Undergraduate</h2>
+    <details>
+        <summary>Why can a small residual coexist with a large solution error?</summary>
+        <p><strong>Examiner's intention.</strong> To separate the equation error from the unknown error.</p>
+        <p><strong>Prerequisites.</strong> A residual definition and one ill-conditioned example.</p>
+        <p><strong>Model answer.</strong> The residual is b - A x_guess, or A x_guess - b. It can be small while x_guess is far from the true x when A amplifies input changes. Lesson 07's guess [0, 2] has residual norm 1/1024 and solution error sqrt(2).</p>
+        <p><strong>Mathematical justification.</strong> The forward error is at most cond(A) times the relative residual, in the matching norm, up to the norm of A. A large condition number permits a small residual to hide a large error. It does not force every small residual to be misleading.</p>
+        <p><strong>Common weak answer.</strong> Saying the computer was wrong, or that residual and error are two words for one thing.</p>
+        <p><strong>Challenging follow-up.</strong> What would you compute before you trusted a printed displacement?</p>
+        <p><strong>Expected defence.</strong> The residual of the computed x, the condition number, and a hand solution of a smaller case. The student should not stop at the printed vector.</p>
+      </details><details>
+        <summary>What does a matrix condition number measure?</summary>
+        <p><strong>Examiner's intention.</strong> To attach the number to sensitivity, not to a vague idea of difficulty.</p>
+        <p><strong>Prerequisites.</strong> A norm and one inverse.</p>
+        <p><strong>Model answer.</strong> It measures how much a relative change in the data can be amplified in the solution, for the chosen norm. The 1-norm condition number is the 1-norm of A times the 1-norm of the inverse. The two-spring reduced matrix has 1-norm condition number 9. The identity has 1. A larger number means more sensitivity. It is not itself the error.</p>
+        <p><strong>Mathematical justification.</strong> For a symmetric positive-definite matrix the 2-norm condition number is the ratio of the extreme eigenvalues. That is why the modal matrix and the condition number meet.</p>
+        <p><strong>Common weak answer.</strong> Saying a high condition number means the matrix is singular. Singular is the infinite case, not the case 9.</p>
+        <p><strong>Challenging follow-up.</strong> Why is the explicit inverse a poor way to solve the system even when the condition number is modest?</p>
+        <p><strong>Expected defence.</strong> The inverse is extra work and extra rounding, and a solve by elimination already produces x. The condition number can be estimated without forming the inverse for production work. This course forms it only because the matrices are 2 by 2.</p>
+      </details><details>
+        <summary>Why is partial pivoting useful?</summary>
+        <p><strong>Examiner's intention.</strong> To connect a row exchange with a lost digit, not with a cosmetic swap.</p>
+        <p><strong>Prerequisites.</strong> Elimination and a pivot.</p>
+        <p><strong>Model answer.</strong> Naive elimination divides by the current diagonal. If that pivot is tiny relative to the other entries, the multiplier becomes large and later subtraction cancels the information in a short mantissa. Partial pivoting swaps in the largest available entry in the column. On the three-digit example the naive result loses the first unknown and the pivoted result keeps [1, 1]. A literal zero pivot cannot even start, and the swap removes that stop.</p>
+        <p><strong>Mathematical justification.</strong> The multiplier is the entry below the pivot divided by the pivot. Making the pivot the largest in the column keeps that multiplier at most 1 in exact arithmetic.</p>
+        <p><strong>Common weak answer.</strong> Saying pivoting makes the matrix more accurate, without a before-and-after number.</p>
+        <p><strong>Challenging follow-up.</strong> Does partial pivoting prove the matrix is well conditioned?</p>
+        <p><strong>Expected defence.</strong> No. Pivoting controls growth during elimination. The condition number is a property of A. The ill-conditioned pair can be factored carefully and still be sensitive.</p>
+      </details><details>
+        <summary>What is the physical meaning of an eigenvector?</summary>
+        <p><strong>Examiner's intention.</strong> To name a displacement pattern and the force or acceleration pattern it produces.</p>
+        <p><strong>Prerequisites.</strong> A v = lambda v.</p>
+        <p><strong>Model answer.</strong> It is a nonzero pattern that the matrix only stretches. For a stiffness, the stretch is a force pattern of the same shape. For the two-mass problem the eigenvalue is omega squared, and the pattern is a mode shape. The scale of the vector is not fixed by the equation.</p>
+        <p><strong>Mathematical justification.</strong> A v - lambda v = 0, with v not zero. A zero eigenvalue of a stiffness is a mechanism in that model: a motion with no elastic force.</p>
+        <p><strong>Common weak answer.</strong> Calling the eigenvector the direction the matrix prefers, with no force and no test.</p>
+        <p><strong>Challenging follow-up.</strong> Why may a computed eigenvector be flipped and still be right?</p>
+        <p><strong>Expected defence.</strong> If v works, so does -v. The student should check the residual, not the sign.</p>
+      </details>
+      <h2>Advanced</h2>
+    <details>
+        <summary>Why do structural vibration problems use a generalised eigenvalue problem?</summary>
+        <p><strong>Examiner's intention.</strong> To keep mass and stiffness as two different operators.</p>
+        <p><strong>Prerequisites.</strong> Course 03's single oscillator and lesson 11.</p>
+        <p><strong>Model answer.</strong> Free vibration without damping is M u double-dot plus K u = 0. A motion at one circular frequency turns that into K phi = omega squared M phi. If M is not a multiple of the identity, this is not an ordinary eigenvalue of K. In the classroom M is the identity, and that collapse has to be shown. The frequencies are properties of this mass and this stiffness, in radians per second, not in hertz unless the division by 2 pi is done on purpose.</p>
+        <p><strong>Mathematical justification.</strong> The scalar ancestor is omega squared = k/m. The matrix statement is the same balance at more than one node.</p>
+        <p><strong>Common weak answer.</strong> Writing K phi = omega M phi, dropping the square.</p>
+        <p><strong>Challenging follow-up.</strong> What would you reject in a printout labelled 6.18 Hz?</p>
+        <p><strong>Expected defence.</strong> The unit. The classroom lower frequency is about 6.18 rad/s. Dividing by 2 pi is a different claim. The student recomputes omega from the characteristic polynomial.</p>
+      </details><details>
+        <summary>Why are global finite-element stiffness matrices sparse?</summary>
+        <p><strong>Examiner's intention.</strong> To tie zeros to connectivity.</p>
+        <p><strong>Prerequisites.</strong> Lesson 12's assembly.</p>
+        <p><strong>Model answer.</strong> Each element writes only the degrees of freedom of its own nodes. Degrees of freedom that share no element stay zero. With a sane numbering those zeros are most of the square table. The spring chain is the one-dimensional picture: four entries per spring, bandwidth 1 after a sequential numbering.</p>
+        <p><strong>Mathematical justification.</strong> The global matrix is a scatter of local matrices. Sparsity is the pattern of that scatter, not a compression applied afterwards.</p>
+        <p><strong>Common weak answer.</strong> Saying the matrix has many zeros, with no reason.</p>
+        <p><strong>Challenging follow-up.</strong> What does renumbering change?</p>
+        <p><strong>Expected defence.</strong> The bandwidth and the storage locations. Not the couplings and not the displacements, if the loads and supports are renumbered with the nodes.</p>
+      </details><details>
+        <summary>When can conjugate gradient be used?</summary>
+        <p><strong>Examiner's intention.</strong> To hear the hypothesis, not the slogan.</p>
+        <p><strong>Prerequisites.</strong> Symmetry and a positive-definite quadratic.</p>
+        <p><strong>Model answer.</strong> When A is symmetric and the search directions satisfy p transpose A p greater than zero. The restrained spring matrix qualifies, and the method finishes in two steps because there are two unknowns. A nonsymmetric matrix is refused here. A semi-definite unrestrained chain is not a demonstration that the method succeeded.</p>
+        <p><strong>Mathematical justification.</strong> The conjugacy identity uses symmetry. A nonpositive curvature makes the step length undefined or meaningless for the energy.</p>
+        <p><strong>Common weak answer.</strong> Saying it is the solver for large sparse matrices, with no hypothesis.</p>
+        <p><strong>Challenging follow-up.</strong> What would you use for a rectangular least-squares problem?</p>
+        <p><strong>Expected defence.</strong> QR or SVD, or the normal equations with a warning about the squared condition number. Not conjugate gradient on the rectangular matrix.</p>
+      </details><details>
+        <summary>What does quadrature approximate, and where does this course refuse to use it?</summary>
+        <p><strong>Examiner's intention.</strong> To place the weighted sum in an element integral and keep it out of the given spring stiffness.</p>
+        <p><strong>Prerequisites.</strong> Course 03's integral of t squared, and lesson 14.</p>
+        <p><strong>Model answer.</strong> Quadrature approximates a definite integral by weighted samples. Two trapezoidal panels do not integrate t squared exactly. Simpson with two panels does. Gauss-Legendre with n points is exact through degree 2n-1. In a finite-element stiffness the integral is of the strain-displacement product. This course's spring is given as k = 100 N/m, so that integral is not formed.</p>
+        <p><strong>Mathematical justification.</strong> The error 0.375 minus 1/3 is approximation error. It dominates roundoff on this example.</p>
+        <p><strong>Common weak answer.</strong> Calling 0.375 the exact integral because it was printed.</p>
+        <p><strong>Challenging follow-up.</strong> When would a bar element need the rule?</p>
+        <p><strong>Expected defence.</strong> When EA varies along the bar, or the integrand's degree exceeds what a single sample can integrate. The student should not add a fake quadrature error to the constant-k chain.</p>
+      </details>
+      <h2>Research</h2>
+    <details>
+        <summary>How would you verify a numerical eigensolver?</summary>
+        <p><strong>Examiner's intention.</strong> To demand a residual and an independent check, not a trust in the library name.</p>
+        <p><strong>Prerequisites.</strong> An eigenpair residual and a 2 by 2 characteristic polynomial.</p>
+        <p><strong>Model answer.</strong> Form r = A v - lambda v, or K phi - omega squared M phi, and report its norm against the scale of A v. Compare with a hand characteristic polynomial on a 2 by 2 matrix. Accept a sign flip and a sorting choice. Check orthogonality only as extra structure when the matrix is symmetric. Do not treat a library call as verified because it returned.</p>
+        <p><strong>Mathematical justification.</strong> The residual is the equation. A Rayleigh quotient is a scalar check, not a replacement for the vector residual. Repeated eigenvalues need a count of independent eigenvectors, which the defective classroom matrix shows can be short.</p>
+        <p><strong>Common weak answer.</strong> Saying SciPy is standard, so the number is right.</p>
+        <p><strong>Challenging follow-up.</strong> What would a zero residual still fail to prove?</p>
+        <p><strong>Expected defence.</strong> That the matrix is the right structural model. Verification solves the written eigenproblem. Validation asks whether that problem is the structure.</p>
+      </details><details>
+        <summary>Why is this spring chain not evidence about a portfolio model?</summary>
+        <p><strong>Examiner's intention.</strong> To keep pedagogical arithmetic away from research claims.</p>
+        <p><strong>Prerequisites.</strong> The difference between the chain and one named study.</p>
+        <p><strong>Model answer.</strong> The chain has a handful of axial springs, a fixed left end, and a tip load or two unit masses. A diaphragm model, a shell, a ribbed floor, a diagrid surrogate, an identification algorithm, and a pavement element each have their own equations, data, and checks. Sharing the words stiffness and eigenvalue does not share the result. This course does not reproduce those studies.</p>
+        <p><strong>Mathematical justification.</strong> A residual near zero certifies the arithmetic of the matrix that was typed. It does not certify the modelling choices that produced a different matrix.</p>
+        <p><strong>Common weak answer.</strong> Quoting 0.2 m, or 6.18 rad/s, as if it came from a paper.</p>
+        <p><strong>Challenging follow-up.</strong> Which classroom number would be actively misleading if copied into a building conclusion?</p>
+        <p><strong>Expected defence.</strong> Any of the chain displacements, reactions, condition numbers, or frequencies. They belong to k = 100 N/m and the supports written here.</p>
+      </details><details>
+        <summary>A test file passed. What do you still refuse to claim?</summary>
+        <p><strong>Examiner's intention.</strong> To keep a green test from being narrated as validation.</p>
+        <p><strong>Prerequisites.</strong> The tolerances stated in the test file.</p>
+        <p><strong>Model answer.</strong> You refuse to claim that a building, a shell, a damper, or a published model was validated. The tests compare this course's functions with hand values at stated tolerances. Those tolerances are programming gates. They are not code-of-practice limits. An edge case that was not tested can still be wrong. A singular system that was classified correctly is still a model without a unique displacement.</p>
+        <p><strong>Mathematical justification.</strong> Verification is agreement with a specified calculation. Validation is agreement with the physical question. The test file does the first.</p>
+        <p><strong>Common weak answer.</strong> Saying the tests passed, so the model is correct.</p>
+        <p><strong>Challenging follow-up.</strong> Name one edge case the tests include, and one physical effect they cannot include.</p>
+        <p><strong>Expected defence.</strong> Included: a singular chain, a zero pivot, a nonsymmetric refusal. Not included: buckling, contact, a measured material, or geometric nonlinearity.</p>
+      </details>
+      <p><a href="assessment.html">Assessment rubric</a>. <a href="lessons/15-project.html">Project</a>.</p>
+    
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 09. QR and the singular-value decomposition</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="09">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 04</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-systems.html" data-id="00" title="From equations to systems of equations">00</a></li>
+<li><a href="01-vectors.html" data-id="01" title="Vectors and matrices">01</a></li>
+<li><a href="02-operations.html" data-id="02" title="Matrix operations">02</a></li>
+<li><a href="03-meaning.html" data-id="03" title="Linear systems and engineering meaning">03</a></li>
+<li><a href="04-elimination.html" data-id="04" title="Gaussian elimination">04</a></li>
+<li><a href="05-factor.html" data-id="05" title="Pivoting and LU decomposition">05</a></li>
+<li><a href="06-rank.html" data-id="06" title="Determinants, rank and invertibility">06</a></li>
+<li><a href="07-conditioning.html" data-id="07" title="Numerical conditioning and floating-point error">07</a></li>
+<li><a href="08-least-squares.html" data-id="08" title="Least squares and overdetermined systems">08</a></li>
+<li><a href="09-decompositions.html" data-id="09" title="QR and the singular-value decomposition" aria-current="page">09</a></li>
+<li><a href="10-eigenvalues.html" data-id="10" title="Eigenvalues and eigenvectors">10</a></li>
+<li><a href="11-modes.html" data-id="11" title="Modal analysis foundations">11</a></li>
+<li><a href="12-sparse.html" data-id="12" title="Sparse matrices and engineering assembly">12</a></li>
+<li><a href="13-iterative.html" data-id="13" title="Iterative numerical solvers">13</a></li>
+<li><a href="14-quadrature.html" data-id="14" title="Numerical quadrature and convergence">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated engineering stiffness-matrix project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 09</p>
+      <h1>QR and the singular-value decomposition</h1>
+      <p class="stand">QR and SVD serve rank and least squares when the matrix is not a square factorisation.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/linalg.py</code>. A mark stored under <code>academy-course-04</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Explain orthogonality and build a thin QR by classical Gram-Schmidt.</li><li>Read a singular value as a stretch, and a zero singular value as rank loss.</li><li>Say when QR or SVD is the better-conditioned way to a least-squares answer.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Least squares, dot products, and the idea of rank. You are not asked to memorise a catalogue of matrix identities.</p>
+      <h2 id="intuition">Intuition</h2>
+      
+      <p>Gram-Schmidt takes the columns you have and produces an orthonormal set that spans the same directions: each new column has the pieces parallel to the earlier ones removed, then it is scaled to length 1. Orthonormal means mutually perpendicular and of length 1. QR records the original columns' coordinates in that new basis.</p>
+      <p>SVD goes further. It finds directions that the matrix only stretches, not tilts, and the stretch factors are the singular values. A zero stretch is a direction that is collapsed. That is rank deficiency made numerical and ordered from strongest stretch to weakest.</p>
+    
+      <h2 id="technical">Mathematical derivation</h2>
+      
+      <p>Classical Gram-Schmidt on the design matrix of lesson 08 produces <code>A = Q R</code>. The first column of <code>A</code> has length <code>sqrt(3)</code>, so that diagonal entry of <code>R</code> is <code>sqrt(3)</code>. The thin <code>Q</code> is 3 by 2. <code>Q^T Q</code> should be the 2 by 2 identity, up to round-off. The least-squares solve becomes <code>R x = Q^T b</code>, a triangular back substitution. On this example it agrees with the normal equations well inside <code>1e-12</code>.</p>
+      <p>For a matrix with two columns, the squared singular values are the eigenvalues of <code>A^T A</code>. The matrix <code>[[1, 1], [2, 2]]</code> has <code>A^T A = [[5, 5], [5, 5]]</code>, eigenvalues 10 and 0, singular values <code>sqrt(10)</code> and 0. Rank at any tolerance above 0 and below <code>sqrt(10)</code> is 1. The zero is exact, not a shy pivot.</p>
+      <p>A least-squares solution from SVD uses <code>x = V Σ^{+} U^T b</code>, dropping numerically zero singular values. On the full-rank line fit it matches the normal-equation answer. You do not need the full identity catalogue to use that sentence. You need to know which factor is being inverted: only the nonzero singular values.</p>
+    
+      <h2 id="engineering">Engineering and computational application</h2>
+      
+      <p>Use LU on a square, well-behaved, invertible stiffness such as the supported spring chain. Use QR for a least-squares fit whose normal matrix <code>A^T A</code> would square the condition number. Use SVD when you must see rank, a null direction, or a least-squares problem that may be rank deficient. A nearly dependent pair of measurements, two gauges that almost repeat each other, is the engineering picture. SVD tells you the repetition. It does not decide which gauge was installed correctly.</p>
+      <p>Classical Gram-Schmidt is the introductory derivation. It is not the most stable algorithm in a library. A Householder QR is what you should expect inside mature software. The lesson's job is the meaning of Q and R, checked on a 3 by 2 matrix you can recompute.</p>
+    
+      <h2 id="worked">Worked example</h2>
+      
+      <p>Confirm <code>R_11 = sqrt(3)</code> from the first column <code>[1, 1, 1]</code>. Confirm the rank-1 example by eye: the second column is twice the first, so a singular value must be zero. The nonzero singular value is the stretch of that one direction, <code>sqrt(1+4)*sqrt(1+1) = sqrt(10)</code>, matching the eigenvalue route. If a program returns two healthy singular values for this matrix, it has computed a different matrix.</p>
+    
+      <h2 id="python">Python</h2>
+      
+      <p><a href="../exercises/qr_factor.py">qr_factor.py</a> checks <code>Q^T Q</code> and the agreement of the three least-squares routes. The gap between them on this tiny full-rank problem should be round-off. A large gap means an implementation bug, not an interesting physical disagreement.</p>
+    
+      <h2 id="experiment">Interactive experiment</h2>
+      
+      <p><a href="../labs/qr.html">QR explorer</a> and <a href="../labs/svd.html">SVD explorer</a>. The SVD bars start from the rank-1 matrix. Change one entry and watch the second singular value leave zero.</p>
+    
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute the length of [1, 1, 1] and name the R entry it becomes.</li><li>Explain why [[1, 1], [2, 2]] cannot have two positive singular values.</li><li>Say which factorisation you would reach for first on the supported spring chain, and why it is not SVD.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="gram_r00" data-tol="1e-6" data-digits="4">
+        <label>R_11 from Gram-Schmidt on the line-fit matrix.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="svd_sigma_1" data-tol="1e-9" data-digits="0">
+        <label>Second singular value of [[1, 1], [2, 2]].
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="lu">
+        <fieldset>
+          <legend>The supported two-spring stiffness is best solved, in this course, by</legend>
+          <label><input type="radio" name="answer" value="lu" data-why="Yes. SVD can solve it too. It is extra machinery for a matrix you can factor by hand."> LU or elimination, because it is small, square, and invertible.</label><label><input type="radio" name="answer" value="svd-only" data-why="SVD is the tool for rank and ill-conditioned least squares, not a rule for every stiffness."> SVD only, because every engineering matrix should be decomposed that way.</label><label><input type="radio" name="answer" value="inverse" data-why="A nonzero determinant says the inverse exists. It does not say you should form it."> An explicit inverse, because the determinant is 10000.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Memorising A = U Σ V^T and being unable to say what a zero singular value means.</li><li>Using classical Gram-Schmidt as if it were the last word on numerical stability.</li><li>Treating a tiny singular value and an exact zero as the same modelling conclusion without a tolerance.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>When does an engineering problem benefit from QR or SVD rather than elimination?</summary>
+        <p><strong>Examiner's intention.</strong> To see a choice of factorisation as a response to shape and rank, not as a hierarchy of prestige.</p>
+        <p><strong>Prerequisites.</strong> Least squares and one singular stiffness.</p>
+        <p><strong>Model answer.</strong> QR is the stable classroom route to a full-rank least-squares problem. SVD is the route when the numerical rank is in doubt or a null direction must be exhibited. A square invertible stiffness with a decent condition number does not need them. The spring chain is in that last class once the support is applied.</p>
+        <p><strong>Mathematical justification.</strong> Forming A^T A squares the condition number of A. QR avoids that squaring. SVD makes the squares of the singular values explicit as eigenvalues of A^T A and then lets you drop the ones below a tolerance.</p>
+        <p><strong>Common weak answer.</strong> Saying 'SVD is more advanced so it is more correct'.</p>
+        <p><strong>Challenging follow-up.</strong> Your second singular value is 1e-14 on a matrix whose entries are about 1. What do you need before you call the matrix rank deficient?</p>
+        <p><strong>Expected defence.</strong> A tolerance tied to the scale of the matrix and to the accuracy of the data, plus a reason that the small direction is a modelling dependence rather than round-off. The student should not use 0 as a slogan.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Principal directions of a data matrix, and a rank check on a surrogate's covariance, are SVD territory. A shell buckling load is an eigenvalue of a different pair of matrices, which is lesson 10 and not this decomposition. These are later uses of the same linear algebra. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>QR orthonormalises the columns. SVD orders the stretches. A zero singular value is a collapsed direction. The line fit does not need them in order to be understood, and they reproduce it.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 10 studies directions that a square matrix only stretches: eigenvectors.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-04</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="08-least-squares.html">Lesson 08</a> <a href="10-eigenvalues.html">Lesson 10</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

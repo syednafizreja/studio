@@ -1,0 +1,146 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 05. Pivoting and LU decomposition</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="05">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 04</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-systems.html" data-id="00" title="From equations to systems of equations">00</a></li>
+<li><a href="01-vectors.html" data-id="01" title="Vectors and matrices">01</a></li>
+<li><a href="02-operations.html" data-id="02" title="Matrix operations">02</a></li>
+<li><a href="03-meaning.html" data-id="03" title="Linear systems and engineering meaning">03</a></li>
+<li><a href="04-elimination.html" data-id="04" title="Gaussian elimination">04</a></li>
+<li><a href="05-factor.html" data-id="05" title="Pivoting and LU decomposition" aria-current="page">05</a></li>
+<li><a href="06-rank.html" data-id="06" title="Determinants, rank and invertibility">06</a></li>
+<li><a href="07-conditioning.html" data-id="07" title="Numerical conditioning and floating-point error">07</a></li>
+<li><a href="08-least-squares.html" data-id="08" title="Least squares and overdetermined systems">08</a></li>
+<li><a href="09-decompositions.html" data-id="09" title="QR and the singular-value decomposition">09</a></li>
+<li><a href="10-eigenvalues.html" data-id="10" title="Eigenvalues and eigenvectors">10</a></li>
+<li><a href="11-modes.html" data-id="11" title="Modal analysis foundations">11</a></li>
+<li><a href="12-sparse.html" data-id="12" title="Sparse matrices and engineering assembly">12</a></li>
+<li><a href="13-iterative.html" data-id="13" title="Iterative numerical solvers">13</a></li>
+<li><a href="14-quadrature.html" data-id="14" title="Numerical quadrature and convergence">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated engineering stiffness-matrix project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 05</p>
+      <h1>Pivoting and LU decomposition</h1>
+      <p class="stand">A tiny pivot can erase an unknown. A row exchange, then LU, keeps the matrix.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/linalg.py</code>. A mark stored under <code>academy-course-04</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Show, in three-digit arithmetic, how a small pivot destroys an unknown.</li><li>Use partial pivoting and a permutation.</li><li>Factor K = L U, or P K = L U, and solve two load cases without refactoring the physics.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 04 elimination. You do not need a library factorisation yet.</p>
+      <h2 id="intuition">Intuition</h2>
+      
+      <p>A pivot that is merely small, not zero, can still be a bad divisor. In short arithmetic the multiplier becomes huge, and adding the huge multiple wipes out the smaller information in the other row. Partial pivoting swaps in the largest available entry in the column before dividing. The swap is recorded so the right-hand side is reordered in the same way.</p>
+      <p>LU keeps the multipliers and the cleared upper matrix. A new load is then a forward substitution through <code>L</code> and a back substitution through <code>U</code>. The springs did not change. Only the load did.</p>
+    
+      <h2 id="technical">Mathematical derivation</h2>
+      
+      <p>In three significant digits, solve</p>
+      <pre class='eq'>1.00e-4 x + 1.00 y = 1.00
+1.00 x + 1.00 y = 2.00</pre>
+      <p>The true solution is near <code>(1, 1)</code>. Without an exchange the multiplier is <code>1.00e4</code>. The second row becomes a subtraction of two numbers that both chop to <code>1.00e4</code>, so the first unknown is computed as 0 and the second as 1. With partial pivoting the large 1.00 is the pivot. The computed solution is <code>(1, 1)</code>, which is the correctly chopped true solution.</p>
+      <p>A literal zero on the diagonal is the extreme case. For <code>[[0, 1], [1, 1]]</code> and right-hand side <code>[1, 2]</code>, naive elimination must stop. After one swap the solution is <code>(1, 1)</code>.</p>
+      <p>For the two-spring matrix the Doolittle factors, with no swap required, are</p>
+      <pre class='eq'>L = [  1    0 ]    U = [ 200  -100 ]
+    [ -0.5  1 ]        [  0     50 ]</pre>
+      <p><code>L</code> has ones on the diagonal and the multiplier below. <code>U</code> is the cleared matrix. Check <code>L U</code> by multiplication: the bottom-right entry is <code>(-0.5)*(-100) + 1*50 = 100</code>. Forward substitution solves <code>L y = b</code>. Back substitution solves <code>U x = y</code>. A permutation matrix <code>P</code> records row swaps when they happen, and the factorisation reads <code>P K = L U</code>.</p>
+    
+      <h2 id="engineering">Engineering and computational application</h2>
+      
+      <p>Structural analysis often keeps one stiffness and several load cases: dead load, live load, a unit wind. Refactoring <code>K</code> for each case repeats the expensive elimination. Substituting a new <code>F</code> through the stored factors does not. That economy is the engineering reason to learn LU, not a preference for more letters.</p>
+      <p>The three-digit example is a model of finite precision. IEEE floating point has many more digits, so the same matrix with a pivot of <code>1e-4</code> may look harmless in full precision. The mechanism is unchanged. Partial pivoting is the guard. It is not a guarantee for every ill-conditioned matrix. Conditioning is the next concern after a correct pivot strategy.</p>
+    
+      <h2 id="worked">Worked example</h2>
+      
+      <p>Solve the spring system with the factors. <code>L y = [0, 10]</code> gives <code>y1 = 0</code> and <code>y2 = 10</code>. Then <code>50 u2 = 10</code> so <code>u2 = 0.2</code>, and <code>200 u1 = 100*0.2</code> so <code>u1 = 0.1</code>. The same <code>L</code> and <code>U</code> would accept a different <code>F</code> without touching the springs. Compare this with <code>scipy.linalg.lu</code> only after the hand product <code>L U</code> matches <code>K</code>. A library permutation can be written on the opposite side. Compare residuals, not the printed letter P, until you have checked that library's convention.</p>
+    
+      <h2 id="python">Python</h2>
+      
+      <p><a href="../exercises/partial_pivoting.py">partial_pivoting.py</a> repeats the chopped example and the zero-pivot swap. <a href="../exercises/lu_decomposition.py">lu_decomposition.py</a> rebuilds <code>K</code> from <code>L</code> and <code>U</code>. <a href="../exercises/scipy_linalg.py">scipy_linalg.py</a> asks SciPy for a solve and a factorisation after those files agree with the hand values.</p>
+    
+      <h2 id="experiment">Interactive experiment</h2>
+      
+      <p><a href="../labs/pivoting.html">Pivoting and stability explorer</a>. The readout is the chopped solution with and without the exchange.</p>
+    
+      <h2 id="practice">Practice</h2>
+      <ol><li>Multiply L by U for the spring matrix and recover every entry of K.</li><li>Apply a second load, F = [10, 0], using the same factors. Interpret the displacements.</li><li>Explain why a pivot of 1e-4 can be disastrous in three digits and quiet in sixteen.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="chop_naive_x0" data-tol="1e-9" data-digits="0">
+        <label>Three-digit solution for x without pivoting.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="chop_pivoted_x0" data-tol="1e-9" data-digits="0">
+        <label>Three-digit solution for x with partial pivoting.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="zero_pivot_x0" data-tol="1e-9" data-digits="0">
+        <label>First unknown after swapping the zero pivot.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Believing partial pivoting removes ill conditioning. It removes a bad choice of pivot.</li><li>Forgetting to permute the right-hand side when rows of K were swapped.</li><li>Trusting a library factorisation whose residual was never formed.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is partial pivoting useful?</summary>
+        <p><strong>Examiner's intention.</strong> To separate a numerically small pivot from a structurally zero pivot, and to show what the swap protects.</p>
+        <p><strong>Prerequisites.</strong> One elimination on a 2 by 2 matrix and the idea of a finite number of digits.</p>
+        <p><strong>Model answer.</strong> Partial pivoting selects the largest available entry in the column as the divisor. In the three-digit example that swap changes the computed first unknown from 0 to 1. The unpivoted multiplier was so large that chopping erased the equation's real content.</p>
+        <p><strong>Mathematical justification.</strong> The multiplier is a21/a11. If a11 is tiny and a21 is not, the multiplier overflows the working precision. Swapping makes the multiplier at most 1 in absolute value for that column.</p>
+        <p><strong>Common weak answer.</strong> Saying 'pivoting makes the answer exact'. The pivoted three-digit answer is good. It is still a chopped answer. Exactness belonged to real arithmetic.</p>
+        <p><strong>Challenging follow-up.</strong> Name a matrix for which partial pivoting cannot create a unique solution.</p>
+        <p><strong>Expected defence.</strong> The unrestrained chain. Every pivot strategy still meets a zero column, because the matrix is singular. Pivoting is not a support.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Production solvers inside structural codes pivot, and they store factors for repeated loads. A course residual check is the same kind of evidence those codes owe you, at a smaller size. These are later uses of the same linear algebra. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A small pivot can erase an unknown in short arithmetic. Partial pivoting swaps first. LU stores the elimination so a new load is two substitutions.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 06 asks when a matrix has an inverse, and why a structural model should usually not form that inverse.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-04</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="04-elimination.html">Lesson 04</a> <a href="06-rank.html">Lesson 06</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

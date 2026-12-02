@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 08. Least squares and overdetermined systems</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="08">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 04</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-systems.html" data-id="00" title="From equations to systems of equations">00</a></li>
+<li><a href="01-vectors.html" data-id="01" title="Vectors and matrices">01</a></li>
+<li><a href="02-operations.html" data-id="02" title="Matrix operations">02</a></li>
+<li><a href="03-meaning.html" data-id="03" title="Linear systems and engineering meaning">03</a></li>
+<li><a href="04-elimination.html" data-id="04" title="Gaussian elimination">04</a></li>
+<li><a href="05-factor.html" data-id="05" title="Pivoting and LU decomposition">05</a></li>
+<li><a href="06-rank.html" data-id="06" title="Determinants, rank and invertibility">06</a></li>
+<li><a href="07-conditioning.html" data-id="07" title="Numerical conditioning and floating-point error">07</a></li>
+<li><a href="08-least-squares.html" data-id="08" title="Least squares and overdetermined systems" aria-current="page">08</a></li>
+<li><a href="09-decompositions.html" data-id="09" title="QR and the singular-value decomposition">09</a></li>
+<li><a href="10-eigenvalues.html" data-id="10" title="Eigenvalues and eigenvectors">10</a></li>
+<li><a href="11-modes.html" data-id="11" title="Modal analysis foundations">11</a></li>
+<li><a href="12-sparse.html" data-id="12" title="Sparse matrices and engineering assembly">12</a></li>
+<li><a href="13-iterative.html" data-id="13" title="Iterative numerical solvers">13</a></li>
+<li><a href="14-quadrature.html" data-id="14" title="Numerical quadrature and convergence">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated engineering stiffness-matrix project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 08</p>
+      <h1>Least squares and overdetermined systems</h1>
+      <p class="stand">The measurements need not lie on one line. Least squares finds the smallest residual.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/linalg.py</code>. A mark stored under <code>academy-course-04</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Set up an overdetermined system from measurements that need not agree.</li><li>Derive the normal equations and the geometry of the residual.</li><li>Connect the construction to a straight-line fit without calling it a validated material law.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Matrix multiplication, transpose, and a residual. Course 02's habit of not smoothing a missing measurement.</p>
+      <h2 id="intuition">Intuition</h2>
+      
+      <p>Three measurements of one straight line give three equations for two unknowns, the intercept and the slope. Unless the points are exactly collinear, no line hits all three. The honest question changes. Instead of 'which line satisfies every equation?', ask 'which line makes the vector of vertical misses as short as possible?'.</p>
+      <p>That shortest miss is perpendicular to every column of the design matrix. If it were not, you could slide the coefficients a little and make the miss shorter. Perpendicularity is the normal equation.</p>
+    
+      <h2 id="technical">Mathematical derivation</h2>
+      
+      <p>Points <code>(0, 1)</code>, <code>(1, 2)</code>, <code>(2, 2)</code>. Unknowns <code>c</code> and <code>m</code> in <code>y = c + m t</code>.</p>
+      <pre class='eq'>[ 1  0 ] [ c ] = [ 1 ]
+[ 1  1 ] [ m ]   [ 2 ]
+[ 1  2 ]         [ 2 ]</pre>
+      <p>Call this <code>A x = b</code>. It is 3 by 2. The normal equations are <code>A^T A x = A^T b</code>.</p>
+      <pre class='eq'>A^T A = [ 3  3 ]    A^T b = [ 5 ]
+        [ 3  5 ]              [ 6 ]</pre>
+      <p>Subtract: <code>2 m = 1</code>, so <code>m = 1/2</code>. Then <code>3 c + 3/2 = 5</code>, so <code>c = 7/6</code>. The fitted values are <code>7/6</code>, <code>5/3</code>, and <code>13/6</code>. The residuals are <code>-1/6</code>, <code>1/3</code>, and <code>-1/6</code>. They are orthogonal to both columns of <code>A</code>. Their 2-norm is <code>1/sqrt(6)</code>.</p>
+      <p>Geometrically, <code>A x</code> is the projection of <code>b</code> onto the column space. The residual is the perpendicular from <code>b</code> onto that plane, here a plane through the origin in three dimensions spanned by two columns.</p>
+    
+      <h2 id="engineering">Engineering and computational application</h2>
+      
+      <p>Surveyed lengths, gauge readings, and repeated load tests overdetermine a small model. The miss is the point. Forcing an exact solve by deleting measurements until the matrix is square throws away data and hides the choice. Least squares keeps every row and reports the residual. It assumes the miss is the quantity you are willing to measure in the 2-norm, usually with an implicit equal weight on each row. Unequal trust in the rows needs weights. This lesson does not fit a nonlinear material law. That would be a different residual and a different algorithm.</p>
+    
+      <h2 id="worked">Worked example</h2>
+      
+      <p>Check orthogonality: residual dot <code>[1, 1, 1] = -1/6 + 1/3 - 1/6 = 0</code>. Residual dot <code>[0, 1, 2] = 0 + 1/3 - 1/3 = 0</code>. The normal equation is satisfied, not by luck of these integers. A fourth point would change <code>A^T A</code>. It would not require a new theory.</p>
+    
+      <h2 id="python">Python</h2>
+      
+      <p><a href="../exercises/least_squares.py">least_squares.py</a> builds the normal equations and checks the residual dots. The SciPy file compares <code>lstsq</code> with this hand fit. Agreement of two solvers is not a statement that the three points were measured.</p>
+    
+      <h2 id="experiment">Interactive experiment</h2>
+      
+      <p><a href="../labs/least-squares.html">Least-squares laboratory</a>. Move the three ordinates and watch the residual sticks. The line is computed from the normal equations, not drawn by eye.</p>
+    
+      <h2 id="practice">Practice</h2>
+      <ol><li>Form A^T A and A^T b for these three points without looking at the numbers above, then solve.</li><li>Add the point (3, 3) and write the new normal matrix. You need not finish the arithmetic if time is short, but the shape must be right.</li><li>Explain a case in which the 2-norm of the vertical residual is the wrong thing to minimise.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="ls_slope" data-tol="1e-9" data-digits="1">
+        <label>Least-squares slope m for the three classroom points.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="ls_intercept" data-tol="1e-9" data-digits="4">
+        <label>Least-squares intercept c.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Deleting a point so that a square solve becomes possible.</li><li>Reporting a least-squares line as if every measurement lay on it.</li><li>Using the normal equations on a nearly dependent pair of columns without looking at the conditioning of A^T A.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why may measurements fail to satisfy every equation exactly?</summary>
+        <p><strong>Examiner's intention.</strong> To connect overdetermination to noise, model error, and the change in the question being asked.</p>
+        <p><strong>Prerequisites.</strong> One tall design matrix and a residual.</p>
+        <p><strong>Model answer.</strong> The model has fewer free parameters than observations. Even perfect arithmetic cannot hit every point unless the points lie in the column space. Measurement error and model error both push b out of that space. Least squares chooses the parameter that makes the 2-norm residual smallest. It does not claim the residual is zero.</p>
+        <p><strong>Mathematical justification.</strong> For the classroom points the residual is not zero and it is orthogonal to the columns. That orthogonality is A^T r = 0, which is the normal equation.</p>
+        <p><strong>Common weak answer.</strong> Saying 'experiments are messy' without the count of equations and unknowns.</p>
+        <p><strong>Challenging follow-up.</strong> If you minimised the maximum residual instead of the sum of squares, which sentence of your answer would you have to rewrite?</p>
+        <p><strong>Expected defence.</strong> The perpendicularity argument is special to the 2-norm. A different norm gives a different stationarity condition and, often, no normal equation of this form. The student should not pretend the same A^T A covers every fit.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Identifying a NiTi parameter from a curve is a cousin of this residual, usually nonlinear. A Gaussian-process fit also builds Gram matrices from data. Neither is done by these three classroom points. These are later uses of the same linear algebra. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Three points and two line parameters leave a residual. The normal equations give slope 1/2 and intercept 7/6. The residual is perpendicular to the columns of A.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 09 reaches the same fit by QR and by singular vectors, which behave better when the columns are nearly dependent.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-04</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="07-conditioning.html">Lesson 07</a> <a href="09-decompositions.html">Lesson 09</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

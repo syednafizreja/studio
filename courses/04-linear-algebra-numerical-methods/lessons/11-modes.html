@@ -1,0 +1,150 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 11. Modal analysis foundations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="11">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 04</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-systems.html" data-id="00" title="From equations to systems of equations">00</a></li>
+<li><a href="01-vectors.html" data-id="01" title="Vectors and matrices">01</a></li>
+<li><a href="02-operations.html" data-id="02" title="Matrix operations">02</a></li>
+<li><a href="03-meaning.html" data-id="03" title="Linear systems and engineering meaning">03</a></li>
+<li><a href="04-elimination.html" data-id="04" title="Gaussian elimination">04</a></li>
+<li><a href="05-factor.html" data-id="05" title="Pivoting and LU decomposition">05</a></li>
+<li><a href="06-rank.html" data-id="06" title="Determinants, rank and invertibility">06</a></li>
+<li><a href="07-conditioning.html" data-id="07" title="Numerical conditioning and floating-point error">07</a></li>
+<li><a href="08-least-squares.html" data-id="08" title="Least squares and overdetermined systems">08</a></li>
+<li><a href="09-decompositions.html" data-id="09" title="QR and the singular-value decomposition">09</a></li>
+<li><a href="10-eigenvalues.html" data-id="10" title="Eigenvalues and eigenvectors">10</a></li>
+<li><a href="11-modes.html" data-id="11" title="Modal analysis foundations" aria-current="page">11</a></li>
+<li><a href="12-sparse.html" data-id="12" title="Sparse matrices and engineering assembly">12</a></li>
+<li><a href="13-iterative.html" data-id="13" title="Iterative numerical solvers">13</a></li>
+<li><a href="14-quadrature.html" data-id="14" title="Numerical quadrature and convergence">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated engineering stiffness-matrix project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 11</p>
+      <h1>Modal analysis foundations</h1>
+      <p class="stand">Two masses on the chain have two frequencies. Neither frequency belongs to a building.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/linalg.py</code>. A mark stored under <code>academy-course-04</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Derive the two-mass matrices from the spring chain and from Newton's second law.</li><li>Solve the generalised problem K phi = omega^2 M phi by hand for this example.</li><li>Keep the example clear of any claim about a building mode.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 10, and Course 03's one-mass oscillator: m x'' + k x = 0, with omega = sqrt(k/m).</p>
+      <h2 id="intuition">Intuition</h2>
+      
+      <p>Course 03 had one mass and one spring. The motion was a single cosine at one frequency. Two masses can move together or in opposition. Each of those patterns has its own frequency. The pattern is a mode shape. The frequency is not a property of one spring alone, because both masses and both springs join the eigenvalue problem.</p>
+      <p>If the masses were not equal, or were not a diagonal matrix, the force balance would still be <code>M u'' + K u = 0</code> for free vibration. The shapes that oscillate in time at one frequency are the eigenvectors of a pair, not of K alone.</p>
+    
+      <h2 id="technical">Mathematical derivation</h2>
+      
+      <p>Take the two-spring chain, left end fixed, and put a mass of 1 kg at each free node. There is no damper and no applied force. Equilibrium of forces, with inertia written on the same side as in Course 03's scalar habit, is</p>
+      <pre class='eq'>M u'' + K u = 0
+M = I
+K = [ 200  -100 ]
+    [ -100   100 ]</pre>
+      <p>Look for <code>u = phi sin(omega t)</code> or the complex form <code>phi e^{i omega t}</code>. Either way, <code>u'' = -omega^2 phi</code> times the time factor, and</p>
+      <pre class='eq'>K phi = omega^2 M phi</pre>
+      <p>Because <code>M = I</code>, <code>omega^2</code> is an ordinary eigenvalue of <code>K</code>. Divide <code>K</code> by 100:</p>
+      <pre class='eq'>[ 2  -1 ] phi = (omega^2 / 100) phi
+[ -1  1 ]</pre>
+      <p>The characteristic equation is <code>lambda^2 - 3 lambda + 1 = 0</code>, so <code>lambda = (3 ± sqrt(5))/2</code>. Then <code>omega^2 = 100 lambda</code>. The larger circular frequency is <code>10 * (1 + sqrt(5))/2</code> radians per second, and the smaller is <code>10 * (sqrt(5) - 1)/2</code>. The lower mode has displacement ratio <code>phi2 / phi1 = (1 + sqrt(5))/2</code>. The upper mode's ratio is <code>(1 - sqrt(5))/2</code>, a node of opposite sign: the masses move against each other.</p>
+      <p>Modal orthogonality for this symmetric pair: <code>phi_i^T M phi_j = 0</code> when the frequencies differ. With <code>M = I</code> that is the ordinary dot product. It is a property of these modes, useful later for decoupling. It is not a reason to skip the residual check <code>K phi - omega^2 M phi</code>.</p>
+    
+      <h2 id="engineering">Engineering and computational application</h2>
+      
+      <p>Natural frequencies are properties of the mass and stiffness you wrote down, and of the supports. They are not properties of an earthquake and not a comfort criterion. A two-mass chain cannot represent a floor diaphragm, a diagrid, or the single oscillator of Course 03 except as a relative. Course 03 is the one-mass reduction. This lesson is the smallest system in which a mode shape has a shape.</p>
+      <p>SciPy's generalised solver accepts <code>K</code> and <code>M</code>. Use it after the hand values. A sign flip of <code>phi</code> is the same mode. A swapped order of the two frequencies is a sorting choice, not a new structure.</p>
+    
+      <h2 id="worked">Worked example</h2>
+      
+      <p>For <code>k = 100</code> and unit masses, <code>omega_high</code> is about 16.180 rad/s and <code>omega_low</code> about 6.180 rad/s. Check the ratio identity before you trust a printout: the lower frequency times the golden ratio equals 10, and the higher frequency divided by that ratio equals 10. Those are algebraic consequences of <code>lambda = (3 ± sqrt(5))/2</code> and <code>omega = 10 sqrt(lambda)</code>, not a coincidence to memorise. Change <code>k</code> and the 10, which is <code>sqrt(k)</code> for unit mass, changes.</p>
+    
+      <h2 id="python">Python</h2>
+      
+      <p><a href="../exercises/modal_analysis.py">modal_analysis.py</a> prints both frequencies and the eigenpair residual. <a href="../notebooks/modes_and_quadrature.ipynb">The modes notebook</a> plots the two shapes. The plot is a teaching figure of this chain.</p>
+    
+      <h2 id="experiment">Interactive experiment</h2>
+      
+      <p><a href="../labs/modal.html">Two-degree modal laboratory</a>. Change the common spring stiffness and read both frequencies. The masses stay 1 kg so you can see the square-root dependence.</p>
+    
+      <h2 id="practice">Practice</h2>
+      <ol><li>Write M and K for this chain with symbols k and m, before inserting 100 and 1.</li><li>Show that a rigid vector is not a mode once the left node is fixed.</li><li>Explain what would be illegal about feeding this K to a buckling formula from a paper.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="mode_ratio_low" data-tol="1e-4" data-digits="3">
+        <label>Ratio phi2/phi1 of the lower mode.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="omega_low" data-tol="1e-4" data-digits="3">
+        <label>Lower circular frequency, in rad/s, at k = 100 and unit mass.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="explain" data-min="100">
+        <label>Why does this vibration problem use a generalised eigenvalue, and why is the chain not a building?
+          <textarea name="reason"></textarea>
+        </label>
+        <button type="submit">Compare</button>
+        <p class="check-result" role="status"></p>
+        <p class="model" hidden>Newton's second law for the free nodes is M u'' + K u = 0. A motion at one frequency turns that into K phi = omega^2 M phi. Even though M is the identity in the numbers, the equation is generalised: mass and stiffness play different roles. The chain has two lumped masses, two axial springs, one fixed end, no damping, no bending, and no ground motion. A building has none of that simplicity. The frequencies belong to this teaching model only.</p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Quoting omega as a building frequency.</li><li>Forgetting the square: the eigenvalue of K is omega squared, not omega, when M is I.</li><li>Normalising a mode and thinking the scale was set by physics. The eigenvector scale is free until you choose it.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why do structural vibration problems use a generalised eigenvalue problem?</summary>
+        <p><strong>Examiner's intention.</strong> To see mass and stiffness as two operators, even in a case where mass happens to be the identity.</p>
+        <p><strong>Prerequisites.</strong> Course 03's omega = sqrt(k/m) and lesson 10's ordinary eigenvalue.</p>
+        <p><strong>Model answer.</strong> The free equation is M u'' + K u = 0. Substituting a harmonic time factor produces K phi = omega^2 M phi. If M is not a multiple of I, this is not an ordinary eigenvalue of K. If M is I, it collapses to one, and the collapse should be shown, not assumed for every structure.</p>
+        <p><strong>Mathematical justification.</strong> The scalar reduction omega^2 = k/m is the one-mass version of the same balance. The matrix version is what you get when the nodes couple.</p>
+        <p><strong>Common weak answer.</strong> Saying 'generalised means more complicated' or writing K phi = omega M phi without the square.</p>
+        <p><strong>Challenging follow-up.</strong> What would you hand-check first if a solver returned 6.18 Hz instead of 6.18 rad/s?</p>
+        <p><strong>Expected defence.</strong> The units. Dividing by 2 pi is a different number. The student should recompute omega from lambda and refuse a hertz label that was not derived.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Diaphragm and diagrid studies compute modes of models with many degrees of freedom and a mass that is not this identity. The check K phi - omega^2 M phi is the same kind of residual. The numbers are not transferable. These are later uses of the same linear algebra. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Two unit masses on the spring chain have circular frequencies about 6.180 and 16.180 rad/s. The eigenvalue is omega squared. The chain is a teaching model, not a building.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 12 stores the same stiffness as a sparse table and assembles it from local springs.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-04</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="10-eigenvalues.html">Lesson 10</a> <a href="12-sparse.html">Lesson 12</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

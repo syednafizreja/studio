@@ -37,3 +37,11 @@ Course 03 lives under `courses/03-calculus-differential-equations/` and is the t
 The shared calculation is `python/maths.py`, with a JavaScript twin in `js/maths.js`. The page calculates in JavaScript. Python runs on the learner's machine. The pages say they do not run Python. The pictures are SVG graphs of scalar functions. Three.js is not used, because these quantities are not a spatial scene.
 
 The classroom oscillator is a teaching model, not a building and not a portfolio study. Mass is 2 kg, stiffness is 200 N/m, damping is 4 N s/m, and the release is 0.02 m from rest. The undamped natural frequency is 10 rad/s and the damping ratio is 0.1. Tolerances live in `tests/test_maths.py`. A function returning a number is not, by itself, a correct integral or a correct time step. SciPy is introduced only after Euler and Runge-Kutta are written by hand.
+
+## 2026-12-02 — Course 04 teaches a spring chain, not a finite-element code
+
+Course 04 lives under `courses/04-linear-algebra-numerical-methods/` and is the fourth taught course, opened from pathway 01. Pathways 03 to 12 stay planned. Studio and Courses 01, 02, and 03 stay where they were. Progress is `academy-course-04` in this browser. It is not a certificate and it is not `studio-arrows-cleared`.
+
+The shared calculation is `python/linalg.py`, with a JavaScript twin in `js/linalg.js`. The page calculates in JavaScript. Python runs on the learner's machine. The pages say they do not run Python. The pictures are SVG. Three.js is not used, because a matrix and a one-dimensional chain are not a spatial scene.
+
+The classroom model is two or three axial springs of 100 N/m, a fixed left node, and 10 N at the free end. The two-spring displacements are 0.1 m and 0.2 m, the support is -10 N, and the stored energy is 1 J. A simply supported beam of span 6 m with 12 kN placed 2 m from the left has reactions 8 kN and 4 kN. These are teaching numbers. They are not a building, not a frame, and not a reproduction of the diaphragm, shell, rib, diagrid, NiTi, or pavement studies. Tolerances live in `tests/test_linalg.py`. A passing test does not validate the physical model. SciPy is introduced only after elimination, LU, and the hand eigenpairs.

@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jacobi and Gauss-Seidel convergence explorer</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course lab wide" data-lab="iterative">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 04</a>
+    <nav aria-label="Laboratories"><ol class="path"><li><a href="multiply.html">Matrix</a></li><li><a href="elimination.html">Gaussian</a></li><li><a href="pivoting.html">Pivoting</a></li><li><a href="conditioning.html">Conditioning</a></li><li><a href="least-squares.html">Least-squares</a></li><li><a href="qr.html">QR</a></li><li><a href="svd.html">SVD</a></li><li><a href="eigen.html">Eigenvalue</a></li><li><a href="modal.html">Two-degree</a></li><li><a href="assembly.html">Sparse</a></li><li><a href="iterative.html">Jacobi</a></li><li><a href="quadrature.html">Quadrature</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 04 laboratory</p>
+      <h1>Jacobi and Gauss-Seidel convergence explorer</h1>
+      <p class="stand">Grey is Jacobi. Cyan is Gauss-Seidel. Conjugate gradient is counted in the readout.</p>
+      <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/linalg.py</code>. The picture is SVG. A spring chain drawn here is a teaching model, not a finite-element analysis and not a building.</p>
+      
+      <p>The picture is the residual history of the two-spring system, computed for 30 steps from a zero start. The stopped counts in the readout use the residual gate 1e-8.</p>
+    
+      <svg id="plot" class="svg-lab" viewBox="0 0 640 280" role="img" aria-label="Jacobi and Gauss-Seidel convergence explorer"></svg>
+      <pre id="readout" class="step-readout"></pre>
+      <p><a href="../index.html">Back to the course</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/labs.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 02. Matrix operations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="02">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 04</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-systems.html" data-id="00" title="From equations to systems of equations">00</a></li>
+<li><a href="01-vectors.html" data-id="01" title="Vectors and matrices">01</a></li>
+<li><a href="02-operations.html" data-id="02" title="Matrix operations" aria-current="page">02</a></li>
+<li><a href="03-meaning.html" data-id="03" title="Linear systems and engineering meaning">03</a></li>
+<li><a href="04-elimination.html" data-id="04" title="Gaussian elimination">04</a></li>
+<li><a href="05-factor.html" data-id="05" title="Pivoting and LU decomposition">05</a></li>
+<li><a href="06-rank.html" data-id="06" title="Determinants, rank and invertibility">06</a></li>
+<li><a href="07-conditioning.html" data-id="07" title="Numerical conditioning and floating-point error">07</a></li>
+<li><a href="08-least-squares.html" data-id="08" title="Least squares and overdetermined systems">08</a></li>
+<li><a href="09-decompositions.html" data-id="09" title="QR and the singular-value decomposition">09</a></li>
+<li><a href="10-eigenvalues.html" data-id="10" title="Eigenvalues and eigenvectors">10</a></li>
+<li><a href="11-modes.html" data-id="11" title="Modal analysis foundations">11</a></li>
+<li><a href="12-sparse.html" data-id="12" title="Sparse matrices and engineering assembly">12</a></li>
+<li><a href="13-iterative.html" data-id="13" title="Iterative numerical solvers">13</a></li>
+<li><a href="14-quadrature.html" data-id="14" title="Numerical quadrature and convergence">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated engineering stiffness-matrix project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 02</p>
+      <h1>Matrix operations</h1>
+      <p class="stand">Multiplication is a sum of products. The other order is a different sum.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/linalg.py</code>. A mark stored under <code>academy-course-04</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Add matrices, multiply by a scalar, and multiply two matrices by the row-column rule.</li><li>Explain why A B and B A are different objects in general.</li><li>Connect a matrix-vector product to forces produced by displacements.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 01 shapes, and the dot product of two short lists of numbers.</p>
+      <h2 id="intuition">Intuition</h2>
+      
+      <p>Adding two stiffness contributions at the same pair of nodes is ordinary addition of the corresponding entries. Doubling a spring stiffness doubles every entry that spring wrote. Multiplication is different. A row of coefficients consumes a column of unknowns and returns one equation's left-hand side. That consumption is a dot product. Doing it for every row builds the product.</p>
+      <p>Order matters because the row that consumes is not the column that is consumed. Shearing and then rotating a small displacement is not the same map as rotating and then shearing. Springs assembled by addition do commute. Transformation matrices multiplied in two orders do not.</p>
+    
+      <h2 id="technical">Mathematical derivation</h2>
+      
+      <p>If <code>A</code> and <code>B</code> have the same shape, <code>(A + B)_ij = A_ij + B_ij</code>. Scalar multiplication is <code>(alpha A)_ij = alpha A_ij</code>. For the product, <code>A</code> must be m by n and <code>B</code> n by p. The entry</p>
+      <pre class='eq'>(A B)_ij = sum_k A_ik B_kj</pre>
+      <p>is the i-th row of <code>A</code> dotted with the j-th column of <code>B</code>. Take</p>
+      <pre class='eq'>A = [ 1  1 ]    B = [ 1  0 ]
+    [ 0  1 ]        [ 1  1 ]</pre>
+      <p>Then <code>A B = [[2, 1], [1, 1]]</code> because the top-left entry is <code>1*1 + 1*1 = 2</code>. <code>B A = [[1, 1], [1, 2]]</code> because its top-left entry is <code>1*1 + 0*0 = 1</code>. The products are not equal. Matrix multiplication is not commutative.</p>
+      <p>The dot product <code>u · v = u1 v1 + u2 v2 + u3 v3</code>. For <code>u = [1, 2, 3]</code> and <code>v = [1, 2, 2]</code> it is <code>1 + 4 + 6 = 11</code>. A matrix-vector product is the special case of one column. The identity satisfies <code>I u = u</code>. A symmetric matrix satisfies <code>A_ij = A_ji</code>. The transpose <code>A^T</code> swaps rows and columns.</p>
+    
+      <h2 id="engineering">Engineering and computational application</h2>
+      
+      <p>If <code>u</code> is a displacement column in metres and <code>K</code> is a stiffness in newtons per metre, <code>K u</code> is a force column in newtons. Each row of <code>K</code> asks one node for equilibrium. The dot product <code>F · u</code> has the units of work, newton-metres, when <code>F</code> and <code>u</code> are in matching order. It is not itself the stored energy of a linear spring. Stored energy uses the factor one half, because the force grows with the displacement.</p>
+      <p>Symmetry of a linear elastic stiffness is Maxwell's reciprocal statement in a table: the force at i due to a unit displacement at j equals the force at j due to a unit displacement at i. You can see it in a single spring, where the off-diagonal entries are both <code>-k</code>.</p>
+    
+      <h2 id="worked">Worked example</h2>
+      
+      <p>One spring of stiffness <code>k = 100 N/m</code> between two nodes has the local matrix</p>
+      <pre class='eq'>k_local = [  100  -100 ]
+          [ -100   100 ]</pre>
+      <p>Displace the ends by <code>u = [0, 0.1] m</code>. Then <code>k_local u = [-10, 10] N</code>. The first node is pulled backward by 10 N. The second is pushed forward by 10 N. The two forces sum to zero, so the spring does not invent a net external force. The product <code>u^T k_local u = 1 N m</code>, and the stored energy is half of that, <code>0.5 J</code>, only if this displacement is the actual extension from zero. Read the factor one half from the integral of <code>k x</code>, which Course 03 already computed for a spring.</p>
+    
+      <h2 id="python">Python</h2>
+      
+      <p><a href="../exercises/matrix_ops.py">matrix_ops.py</a> multiplies the two shears both ways and dots <code>[1, 2, 3]</code> with <code>[1, 2, 2]</code>. The comments in the lesson, not the printout, are the reason the products differ. A shape mismatch raises an error before a wrong number can look plausible.</p>
+    
+      <h2 id="experiment">Interactive experiment</h2>
+      
+      <p><a href="../labs/multiply.html">Matrix multiplication explorer</a>. Change one entry and watch entry (1, 1) of both products. The readout writes the sum that produced it.</p>
+    
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute A B and B A for the shears in the derivation, by hand, including the bottom-right entry.</li><li>Multiply the local spring matrix by [0.1, 0.1]. Explain the zero force vector physically.</li><li>State the shapes required before A B exists, and give one pair of shapes where B A exists and A B does not.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="product_ab_00" data-tol="1e-9" data-digits="0">
+        <label>Top-left entry of A B for the shear pair.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="product_ba_00" data-tol="1e-9" data-digits="0">
+        <label>Top-left entry of B A for the shear pair.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="dot_example" data-tol="1e-9" data-digits="0">
+        <label>Dot product of [1, 2, 3] and [1, 2, 2].
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Multiplying entries that sit in the same position and calling that matrix multiplication.</li><li>Assuming A B = B A because addition is commutative.</li><li>Forgetting the one-half when a product u^T K u is reported as stored energy.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is matrix multiplication order important?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether non-commutativity is a memorised slogan or a calculated fact with a physical reading.</p>
+        <p><strong>Prerequisites.</strong> The row-column rule on a 2 by 2 pair.</p>
+        <p><strong>Model answer.</strong> The entry (A B)_ij uses row i of A and column j of B. Swapping the order uses different rows and columns, so the sums change unless the matrices happen to commute. In a structure, K u is a force. u K is not even a legal product when u is a column.</p>
+        <p><strong>Mathematical justification.</strong> The shear calculation gives top-left entries 2 and 1. Those two numbers are the proof for this pair. A proof for every pair is the definition, not one example.</p>
+        <p><strong>Common weak answer.</strong> Saying 'order matters' and stopping, or claiming that stiffness assembly fails if members are visited in another order. Assembly adds. Addition commutes.</p>
+        <p><strong>Challenging follow-up.</strong> Give one operation in this course that is commutative and one that is not.</p>
+        <p><strong>Expected defence.</strong> Addition of stiffness contributions at the same degrees of freedom is commutative. Multiplication of transformation matrices is not. The student should not call assembly non-commutative.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Coordinate transformations in a shell or diagrid model are multiplications. Assembly of element stiffness is addition. Mixing those two operations is a standard way to corrupt a model while keeping it square. These are later uses of the same linear algebra. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Addition and scalar multiplication act entry by entry. Multiplication is a family of dot products, and the order of the factors is part of the operation.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 03 writes the spring chain as K u = F and reads every symbol as a force balance.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-04</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="01-vectors.html">Lesson 01</a> <a href="03-meaning.html">Lesson 03</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

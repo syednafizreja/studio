@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 13. Iterative numerical solvers</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="13">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 04</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-systems.html" data-id="00" title="From equations to systems of equations">00</a></li>
+<li><a href="01-vectors.html" data-id="01" title="Vectors and matrices">01</a></li>
+<li><a href="02-operations.html" data-id="02" title="Matrix operations">02</a></li>
+<li><a href="03-meaning.html" data-id="03" title="Linear systems and engineering meaning">03</a></li>
+<li><a href="04-elimination.html" data-id="04" title="Gaussian elimination">04</a></li>
+<li><a href="05-factor.html" data-id="05" title="Pivoting and LU decomposition">05</a></li>
+<li><a href="06-rank.html" data-id="06" title="Determinants, rank and invertibility">06</a></li>
+<li><a href="07-conditioning.html" data-id="07" title="Numerical conditioning and floating-point error">07</a></li>
+<li><a href="08-least-squares.html" data-id="08" title="Least squares and overdetermined systems">08</a></li>
+<li><a href="09-decompositions.html" data-id="09" title="QR and the singular-value decomposition">09</a></li>
+<li><a href="10-eigenvalues.html" data-id="10" title="Eigenvalues and eigenvectors">10</a></li>
+<li><a href="11-modes.html" data-id="11" title="Modal analysis foundations">11</a></li>
+<li><a href="12-sparse.html" data-id="12" title="Sparse matrices and engineering assembly">12</a></li>
+<li><a href="13-iterative.html" data-id="13" title="Iterative numerical solvers" aria-current="page">13</a></li>
+<li><a href="14-quadrature.html" data-id="14" title="Numerical quadrature and convergence">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated engineering stiffness-matrix project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 13</p>
+      <h1>Iterative numerical solvers</h1>
+      <p class="stand">Jacobi and Gauss-Seidel walk toward one solution. Conjugate gradient asks for more.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/linalg.py</code>. A mark stored under <code>academy-course-04</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Distinguish a direct factorisation from an iterative update.</li><li>Carry out Jacobi and Gauss-Seidel on the two-spring system and read a residual stop.</li><li>State the symmetry and positive-definiteness that conjugate gradient asks for in this course.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 04's elimination, lesson 07's residual, and the reduced spring matrix from lesson 03.</p>
+      <h2 id="intuition">Intuition</h2>
+      
+      <p>Gaussian elimination finishes the whole table and then reads the answer. An iterative method keeps a guess and improves it. Jacobi builds the next guess entirely from the old one, as if every equation spoke at once using last round's numbers. Gauss-Seidel uses a new value as soon as it exists, so the second equation already sees the first unknown's update.</p>
+      <p>Conjugate gradient is a different walk. It is not 'Jacobi, but faster' for an arbitrary matrix. On a symmetric positive-definite matrix it searches directions that do not undo earlier progress. A matrix that is only square does not earn that search.</p>
+    
+      <h2 id="technical">Mathematical derivation</h2>
+      
+      <p>For row <code>i</code>, Jacobi writes</p>
+      <pre class='eq'>x_i(new) = (b_i - sum_{j != i} A_ij x_j(old)) / A_ii</pre>
+      <p>Gauss-Seidel uses the same formula, but the sum takes <code>x_j(new)</code> when <code>j</code> has already been updated in this sweep. Both start here from the zero vector. The stop is a residual norm at or below <code>1e-8</code>. That number is a programming gate for this toy. It is not a structural tolerance and not a code-of-practice limit.</p>
+      <p>On the reduced two-spring matrix, from zero, Jacobi takes 60 steps, Gauss-Seidel takes 31, and conjugate gradient takes 2. Two steps is what exact arithmetic leads you to expect on a 2 by 2 positive-definite system: the method can finish in at most as many steps as there are unknowns. The residual after those 2 steps is a numerical zero on this example.</p>
+      <p>Conjugate gradient, in this course, refuses a nonsymmetric matrix. It also stops if a search direction <code>p</code> has <code>p^T A p</code> that is not positive. Positive definite means that quadratic value is positive for every nonzero <code>p</code>. The restrained spring matrix is symmetric positive definite. The unrestrained chain is only positive semi-definite: a rigid displacement stores no energy, so it is not a success story for this solver. A small diagonal preconditioner <code>D^(-1/2) A D^(-1/2)</code> keeps symmetry and trims the 2-norm condition number of the two-spring matrix only a little, from about 6.85 to about 5.83. Left multiplication by <code>D^(-1)</code> would destroy the symmetry the method uses.</p>
+    
+      <h2 id="engineering">Engineering and computational application</h2>
+      
+      <p>Direct elimination is the right tool when the matrix is tiny and you can afford to factor it, which is this whole course's hand work. Iterative methods earn their place when the matrix is large and sparse and a good approximate solution is enough. The comparison on two unknowns is about the ideas, not about speed. Sixty Jacobi steps on a 2 by 2 matrix is a lesson in slow error reduction, not a recommendation.</p>
+      <p>A residual going down means the equations you typed are being satisfied more closely. It does not repair a wrong support, a wrong stiffness, or a singular model.</p>
+    
+      <h2 id="worked">Worked example</h2>
+      
+      <p>One Jacobi step on <code>[[200, -100], [-100, 100]]</code> with load <code>[0, 10]</code>, starting at <code>[0, 0]</code>: the first unknown becomes <code>0 / 200 = 0</code>, and the second becomes <code>10 / 100 = 0.1</code>. Gauss-Seidel updates the first unknown to 0 and then uses that 0 immediately, so the second unknown is still 0.1 on the first sweep. The exact answer is <code>[0.1, 0.2]</code>. The first sweep is not there yet. The residual of <code>[0, 0.1]</code> is not the stop.</p>
+    
+      <h2 id="python">Python</h2>
+      
+      <p><a href="../exercises/iterative_solvers.py">iterative_solvers.py</a> prints the three step counts and then asks conjugate gradient to refuse a nonsymmetric matrix. Read the refusal. A solver that accepts every matrix has left this course's rule.</p>
+    
+      <h2 id="experiment">Interactive experiment</h2>
+      
+      <p><a href="../labs/iterative.html">Jacobi and Gauss-Seidel explorer</a>. Grey is the Jacobi residual. Cyan is Gauss-Seidel. The readout includes the conjugate-gradient count and the nonsymmetric refusal. The curves are computed, not sketched.</p>
+    
+      <h2 id="practice">Practice</h2>
+      <ol><li>Do the first Gauss-Seidel sweep by hand and compare it with the first Jacobi sweep.</li><li>Explain why the unrestrained chain is the wrong matrix to celebrate with conjugate gradient.</li><li>Say what the stop <code>1e-8</code> does not mean for a building.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="jacobi_steps" data-tol="0" data-digits="0">
+        <label>Jacobi steps to the residual stop, two-spring chain.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="gs_steps" data-tol="0" data-digits="0">
+        <label>Gauss-Seidel steps to the same stop.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="cg_steps" data-tol="0" data-digits="0">
+        <label>Conjugate-gradient steps on the same matrix.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="spd">
+        <fieldset>
+          <legend>When does this course allow conjugate gradient?</legend>
+          <label><input type="radio" name="answer" value="spd" data-why="Yes. A square matrix is not enough, and a singular stiffness is not a success."> When the matrix is symmetric and the search stays positive definite.</label><label><input type="radio" name="answer" value="any" data-why="The unrestrained chain is singular. The method is not claimed for it."> On every square matrix, including a singular stiffness.</label><label><input type="radio" name="answer" value="rect" data-why="Least squares uses the normal equations, QR, or SVD in this course. Conjugate gradient is not applied to the rectangular matrix itself."> On a rectangular least-squares matrix.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using new Jacobi values inside the same sweep and still calling it Jacobi.</li><li>Treating a falling residual as proof that the structural model is right.</li><li>Sending every matrix, including a nonsymmetric one, to conjugate gradient.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>When can conjugate gradient be used?</summary>
+        <p><strong>Examiner's intention.</strong> To stop the student treating one successful 2 by 2 run as a universal solver.</p>
+        <p><strong>Prerequisites.</strong> Symmetry, a residual, and one example that is positive definite.</p>
+        <p><strong>Model answer.</strong> In this course, when the matrix is symmetric and every search direction used by the algorithm satisfies p^T A p greater than zero. The restrained spring chain qualifies. A nonsymmetric matrix is refused. A direction that is not positive definite stops the method. Finishing in two steps on a 2 by 2 example is the small-system behaviour, not a promise about a structural model.</p>
+        <p><strong>Mathematical justification.</strong> The update is built so that successive directions are conjugate with respect to A. That identity needs symmetry. Positive curvature keeps the step length defined and the energy decreasing.</p>
+        <p><strong>Common weak answer.</strong> Saying 'use it when the matrix is large' with no hypothesis on A.</p>
+        <p><strong>Challenging follow-up.</strong> What would you do with a least-squares problem instead?</p>
+        <p><strong>Expected defence.</strong> The student should name QR or SVD, or the normal equations, and should not feed the rectangular design matrix to conjugate gradient.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Large structural solves in the portfolio codes are not these three step counts. Diagrid surrogates and identification algorithms also use numerical linear algebra, under their own hypotheses. These are later uses of the same linear algebra. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Jacobi takes 60 steps, Gauss-Seidel 31, and conjugate gradient 2, on the restrained two-spring matrix, to a residual of 1e-8. That stop is a programming gate. Conjugate gradient is not for every matrix.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 14 returns to Course 03's integrals and shows which rule is exact for which polynomial. The spring chain does not need those rules to build K.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-04</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="12-sparse.html">Lesson 12</a> <a href="14-quadrature.html">Lesson 14</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

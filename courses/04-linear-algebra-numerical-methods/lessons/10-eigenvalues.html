@@ -1,0 +1,135 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 10. Eigenvalues and eigenvectors</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="10">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 04</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-systems.html" data-id="00" title="From equations to systems of equations">00</a></li>
+<li><a href="01-vectors.html" data-id="01" title="Vectors and matrices">01</a></li>
+<li><a href="02-operations.html" data-id="02" title="Matrix operations">02</a></li>
+<li><a href="03-meaning.html" data-id="03" title="Linear systems and engineering meaning">03</a></li>
+<li><a href="04-elimination.html" data-id="04" title="Gaussian elimination">04</a></li>
+<li><a href="05-factor.html" data-id="05" title="Pivoting and LU decomposition">05</a></li>
+<li><a href="06-rank.html" data-id="06" title="Determinants, rank and invertibility">06</a></li>
+<li><a href="07-conditioning.html" data-id="07" title="Numerical conditioning and floating-point error">07</a></li>
+<li><a href="08-least-squares.html" data-id="08" title="Least squares and overdetermined systems">08</a></li>
+<li><a href="09-decompositions.html" data-id="09" title="QR and the singular-value decomposition">09</a></li>
+<li><a href="10-eigenvalues.html" data-id="10" title="Eigenvalues and eigenvectors" aria-current="page">10</a></li>
+<li><a href="11-modes.html" data-id="11" title="Modal analysis foundations">11</a></li>
+<li><a href="12-sparse.html" data-id="12" title="Sparse matrices and engineering assembly">12</a></li>
+<li><a href="13-iterative.html" data-id="13" title="Iterative numerical solvers">13</a></li>
+<li><a href="14-quadrature.html" data-id="14" title="Numerical quadrature and convergence">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated engineering stiffness-matrix project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 10</p>
+      <h1>Eigenvalues and eigenvectors</h1>
+      <p class="stand">An eigenvector is a direction the matrix only stretches. This one stretches by 3 and by 1.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/linalg.py</code>. A mark stored under <code>academy-course-04</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Derive A v = lambda v and the characteristic polynomial of a 2 by 2 matrix.</li><li>Distinguish algebraic repetition from a full set of eigenvectors.</li><li>Connect a zero eigenvalue of a stiffness to a mechanism, and leave buckling for a different matrix.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Determinants, singular matrices, and a symmetric spring matrix. Course 03's characteristic habit for a scalar oscillator is useful but not required.</p>
+      <h2 id="intuition">Intuition</h2>
+      
+      <p>Most vectors change direction when a matrix acts on them. An eigenvector does not. It is only stretched or flipped. The stretch factor is the eigenvalue. For a stiffness, an eigenvector is a displacement pattern whose spring forces are that same pattern scaled. A zero factor means the forces vanish: the pattern is a mechanism. A negative factor would mean the force helps the displacement along, which a stable spring chain made of positive k does not do.</p>
+    
+      <h2 id="technical">Mathematical derivation</h2>
+      
+      <p><code>A v = lambda v</code> with <code>v</code> not zero rearranges to <code>(A - lambda I) v = 0</code>. A nonzero <code>v</code> exists only when <code>A - lambda I</code> is singular, so <code>det(A - lambda I) = 0</code>. For</p>
+      <pre class='eq'>A = [ 2  1 ]
+    [ 1  2 ]</pre>
+      <p>the characteristic polynomial is <code>(2 - lambda)^2 - 1 = lambda^2 - 4 lambda + 3 = 0</code>, so <code>lambda = 3</code> or <code>lambda = 1</code>. For 3, <code>(2 - 3) v1 + v2 = 0</code>, hence <code>v = [1, 1]</code>. For 1, <code>v = [1, -1]</code>. Their dot product is zero. That orthogonality is a property of a real symmetric matrix with distinct eigenvalues, not of every matrix.</p>
+      <p>The identity-like <code>[[2, 0], [0, 2]]</code> has a repeated eigenvalue 2 and every nonzero vector is an eigenvector. The defective matrix <code>[[2, 1], [0, 2]]</code> also has a repeated root 2, but <code>A - 2 I = [[0, 1], [0, 0]]</code> has rank 1 and only one independent eigenvector direction. Algebraic multiplicity counts the root. Geometric multiplicity counts independent eigenvectors. They can differ.</p>
+      <p>Power iteration multiplies by <code>A</code> and rescales. On this symmetric example, twelve steps from <code>[1, 0]</code> produce a Rayleigh quotient indistinguishable from 3 at plotting accuracy, and within <code>1e-8</code> as a number. It finds one dominant value. It is not a general eigensolver, and it does not by itself prove a mode shape of a structure.</p>
+    
+      <h2 id="engineering">Engineering and computational application</h2>
+      
+      <p>A stiffness eigenvalue near zero is a soft or rigid mechanism in that matrix. Vibration needs a mass matrix as well. That is the next lesson. Buckling eigenvalues come from a stiffness plus a load-dependent geometric matrix. The polynomial you just formed is not a buckling load. Stability language in a shell paper is not a licence to rename lambda.</p>
+    
+      <h2 id="worked">Worked example</h2>
+      
+      <p>Check <code>A [1, 1] = [3, 3] = 3 [1, 1]</code> and <code>A [1, -1] = [1, -1]</code>. The residual of each eigenpair, <code>A v - lambda v</code>, is the zero vector. That residual, not the smoothness of an arrow plot, is the verification. Normalise only when a later inner product needs a unit vector. The equation itself does not.</p>
+    
+      <h2 id="python">Python</h2>
+      
+      <p><a href="../exercises/eigenvalues.py">eigenvalues.py</a> prints the two roots, the eigenpair residual, and the Rayleigh quotient from power iteration. SciPy's symmetric eigensolver is asked the same question afterwards. Match residuals before you match printed signs. An eigenvector may be flipped and still be right.</p>
+    
+      <h2 id="experiment">Interactive experiment</h2>
+      
+      <p><a href="../labs/eigen.html">Eigenvalue explorer</a>. The arrows are the two eigenvectors of the symmetric matrix you set. Compare <code>A v</code> with <code>lambda v</code> in the readout.</p>
+    
+      <h2 id="practice">Practice</h2>
+      <ol><li>Expand det(A - lambda I) for [[2, 1], [1, 2]] without the shortcut.</li><li>Show that [1, 1] and [1, -1] are orthogonal, and that a sign flip of one of them still works.</li><li>Give the geometric multiplicity of eigenvalue 2 for [[2, 1], [0, 2]].</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="eigen_large" data-tol="1e-9" data-digits="0">
+        <label>Larger eigenvalue of [[2, 1], [1, 2]].
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="eigen_small" data-tol="1e-9" data-digits="0">
+        <label>Smaller eigenvalue of [[2, 1], [1, 2]].
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Forgetting that v = 0 satisfies the equation and is not an eigenvector.</li><li>Assuming a repeated root always has a full set of eigenvectors.</li><li>Calling every eigenvalue a natural frequency. Frequency needs mass and a time equation.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is the physical meaning of an eigenvector of a stiffness matrix?</summary>
+        <p><strong>Examiner's intention.</strong> To attach the algebraic direction to a displacement pattern and its force pattern.</p>
+        <p><strong>Prerequisites.</strong> A v = lambda v and one spring matrix.</p>
+        <p><strong>Model answer.</strong> It is a displacement pattern that the stiffness turns into a force pattern of the same shape, scaled by lambda. If lambda is zero, that displacement produces no spring force. If lambda is positive, in this course's spring sign, the force opposes the pattern in the energy inner product. The scale of v is arbitrary.</p>
+        <p><strong>Mathematical justification.</strong> A v - lambda v = 0 is the whole test. Orthogonality of different eigenvectors is extra structure that symmetry gives.</p>
+        <p><strong>Common weak answer.</strong> Saying 'the eigenvector is the direction the matrix prefers' without a force or a displacement.</p>
+        <p><strong>Challenging follow-up.</strong> Why is a buckling eigenvalue not this lambda?</p>
+        <p><strong>Expected defence.</strong> Buckling asks when a stiffness plus a load term becomes singular. The unknown is a load factor, and the matrix is not the elastic K alone. The student must not quote the spring eigenvalue  as a critical load.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellForm and the ribs study talk about stability eigenvalues. Diagrid and diaphragm models talk about vibration modes. Both are eigenproblems. They are not the polynomial of [[2, 1], [1, 2]]. These are later uses of the same linear algebra. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Eigenvectors are directions a matrix only stretches. The classroom symmetric matrix has eigenvalues 3 and 1, with orthogonal eigenvectors. A zero eigenvalue of a stiffness is a mechanism in that model.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 11 puts a mass matrix beside K and reads the stretches as squares of natural frequencies.</p>
+    
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-04</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="09-decompositions.html">Lesson 09</a> <a href="11-modes.html">Lesson 11</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>
