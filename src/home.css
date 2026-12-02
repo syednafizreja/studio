@@ -1,0 +1,136 @@
+/* MIT. Copyright 2026 Syed Nafiz Reja Hasib. */
+
+body.home {
+  display: block;
+  height: auto;
+  min-height: 100%;
+}
+
+body.home header nav {
+  margin-left: auto;
+}
+
+body.home main {
+  padding: 3.5rem 1.25rem 4.5rem;
+}
+
+body.home .sheet {
+  max-width: 40rem;
+}
+
+body.home h1 {
+  max-width: 14em;
+  font-size: clamp(1.85rem, 1.15rem + 2.1vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+body.home .lead {
+  max-width: 36rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+body.home .stand {
+  margin: 1.1rem 0 0;
+  line-height: 1.5;
+}
+
+body.home .go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 1.75rem;
+  padding: 0 1rem;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  text-decoration: none;
+}
+
+body.home .bench {
+  width: 100%;
+  margin: 2.25rem 0 0;
+}
+
+body.home .bench svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--stage);
+  border: 1px solid var(--rule);
+}
+
+body.home figcaption {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+body.home .home-section {
+  margin-top: 2.75rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--rule);
+}
+
+body.home h2 {
+  margin: 0 0 0.75rem;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+body.home .home-section p,
+body.home .home-section li {
+  line-height: 1.5;
+}
+
+body.home .parts {
+  display: grid;
+  gap: 1.05rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.home .parts li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+body.home .part-name {
+  font-weight: 500;
+}
+
+body.home .plain {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+body.home .plain li + li {
+  margin-top: 0.35rem;
+}
+
+body.home a:not(.go) {
+  color: inherit;
+}
+
+body.home .prose a {
+  text-underline-offset: 0.18em;
+}
+
+body.home a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  body.home main {
+    padding-top: 2.25rem;
+  }
+
+  body.home h1 {
+    font-size: 1.7rem;
+  }
+}

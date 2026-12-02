@@ -6,11 +6,13 @@ A lesson for someone starting from nothing. One force on a point, then what a me
 
 The figure above is only the last chapter. The school starts at the first room.
 
+The public site opens on the Academy. Studio, this lesson, is at `studio.html`. A room address on the root, such as `#/push`, opens the same lesson.
+
 These rooms are the foundation, plus a reading of the ShellBench count. They do not yet teach the diagrid study, the ribs study, or ShellForm.
 
 [![test](https://github.com/syednafizreja/studio/actions/workflows/test.yml/badge.svg)](https://github.com/syednafizreja/studio/actions/workflows/test.yml)
 
-[Open Studio](https://syednafizreja.github.io/studio/) | [The count](#the-count) | [Check](#check) | [ShellBench](https://github.com/syednafizreja/ShellBench) | [Portfolio](https://syednafizreja.github.io/)
+[Academy](https://syednafizreja.github.io/studio/) | [Open Studio](https://syednafizreja.github.io/studio/studio.html#/push) | [The count](#the-count) | [Check](#check) | [ShellBench](https://github.com/syednafizreja/ShellBench) | [Portfolio](https://syednafizreja.github.io/)
 
 ## The question
 
@@ -55,7 +57,7 @@ No build step. three.js and Geist are vendored in `vendor/`.
 python -m http.server 8080
 ```
 
-Open the printed address. Any other static server works the same way.
+Open the printed address for the Academy. The lesson is `studio.html`. Any other static server works the same way.
 
 ## Citation
 

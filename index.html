@@ -1,41 +1,144 @@
 <!doctype html>
+<!-- Lesson text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Studio</title>
-  <meta name="description" content="A lesson from one force on a point, through what a member will carry, to the shape and the depth of a span, then how to read one published carbon result.">
+  <title>Computational Engineering Academy</title>
+  <meta name="description" content="Studio is the open lesson: from one force on a point to a careful reading of one published carbon result. A longer programme is planned and is not open.">
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="src/style.css">
-  <script type="importmap">
-    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  <script>
+    window.studioRoomOrder = ["push","still","match","slant","two","weight","shove","joint","rope","slack","stick","tie","across","floor","roller","pin","sag","kink","arch","thrust","bound","crossing","vault","edge","depth","middle","root","plumb","dent","spare","rib","pile","cut","whole","pair","rose","far","flat","bare","held"];
+    (function () {
+      function redirectRoom() {
+        var id = location.hash.replace(/^#\/?/, "");
+        if (window.studioRoomOrder.indexOf(id) !== -1) {
+          location.replace("studio.html" + location.search + location.hash);
+        }
+      }
+      redirectRoom();
+      window.addEventListener("hashchange", redirectRoom);
+    })();
   </script>
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/home.css">
 </head>
-<body>
-  <a class="skip" href="#try">Skip to Try</a>
+<body class="home">
+  <a class="skip" href="#start">Skip to the first room</a>
   <header>
-    <a class="mark" href="#/push">Studio</a>
-    <nav class="chapters" id="chapters" aria-label="Chapters"></nav>
-    <ol class="path" id="path" aria-label="Rooms"></ol>
+    <a class="mark" href="./" aria-current="page">Computational Engineering Academy</a>
+    <nav aria-label="Site">
+      <a class="mark" href="studio.html#/push">Studio</a>
+    </nav>
   </header>
-  <div id="stage" tabindex="0" role="application" aria-label="A point in space"></div>
-  <section class="lesson" aria-labelledby="title">
-    <p class="kicker" id="kicker"></p>
-    <p class="place" id="place"></p>
-    <h1 id="title"></h1>
-    <p class="learn" id="learn"></p>
-    <p class="prompt" id="prompt"></p>
-    <p class="feedback" id="feedback" aria-live="polite" hidden></p>
-    <p class="sand" id="caveat" hidden></p>
-    <div class="actions">
-      <button id="try" type="button">Try</button>
-      <button id="reset" type="button">Reset</button>
-      <button id="next" type="button" hidden>Next</button>
+  <main>
+    <div class="sheet">
+      <p class="kicker">The course that is open</p>
+      <h1>Computational Engineering Academy</h1>
+      <p class="lead">Learn to understand, build, verify and defend computational engineering models.</p>
+      <p class="stand">Studio is that course today. Forty rooms start from a single push and end by reading one published carbon result. A longer programme, through programming, mechanics, and a study a learner can defend, is planned. It is not open.</p>
+      <p class="stand">It is for a beginner who can read a sentence about a push, for an engineering student, and for a reader who wants this foundation before any later project.</p>
+      <a class="go" id="start" href="studio.html#/push">Start at the first room</a>
+
+      <figure class="bench">
+        <svg viewBox="0 0 640 168" role="img" aria-labelledby="equilibrium">
+          <title id="equilibrium">A point held by two opposite forces</title>
+          <line x1="72" y1="84" x2="292" y2="84" stroke="#9aa3ab" stroke-width="2"/>
+          <path d="M278 76l22 8-22 8" fill="none" stroke="#9aa3ab" stroke-width="2"/>
+          <line x1="568" y1="84" x2="348" y2="84" stroke="#22d3ee" stroke-width="2"/>
+          <path d="M362 76l-22 8 22 8" fill="none" stroke="#22d3ee" stroke-width="2"/>
+          <circle cx="320" cy="84" r="5" fill="#ecebe8"/>
+        </svg>
+        <figcaption>Grey is a force already there. Cyan is the force you set. The point stays when they cancel.</figcaption>
+      </figure>
+
+      <section class="home-section" aria-labelledby="open-now">
+        <h2 id="open-now">What can be learned here now</h2>
+        <ol class="parts">
+          <li>
+            <span class="part-name">Arrows</span>
+            <span class="place">Part 1. A force, and a point that stays when the forces cancel.</span>
+          </li>
+          <li>
+            <span class="part-name">Members</span>
+            <span class="place">Part 2. What a rope, a stick, the ground, a roller, and a pin will carry.</span>
+          </li>
+          <li>
+            <span class="part-name">Shape</span>
+            <span class="place">Part 3. The shape that carries a load: a cable, an arch, then the start of a shell.</span>
+          </li>
+          <li>
+            <span class="part-name">Thickness</span>
+            <span class="place">Part 4. Where a span needs depth, and where the shape means it needs very little.</span>
+          </li>
+          <li>
+            <span class="part-name">Count</span>
+            <span class="place">Part 5. How to read the ShellBench result. The diagrid study, the ribs study, and ShellForm are not lessons here yet.</span>
+          </li>
+        </ol>
+        <p class="stand">Eight rooms in each part. A later part stays shut until the rooms before it are cleared. Progress stays in this browser.</p>
+      </section>
+
+      <section class="home-section" aria-labelledby="after">
+        <h2 id="after">When the forty rooms are finished</h2>
+        <p>A learner can hold a point, say what a member will carry, place a shape that carries a load, put depth where a span bends, and quote the ShellBench median with the boundary below. Clearing a room is a record in this browser. It is not a grade, and it is not a certificate.</p>
+      </section>
+
+      <section class="home-section" aria-labelledby="shut">
+        <h2 id="shut">Not open</h2>
+        <ul class="plain">
+          <li>Programming</li>
+          <li>Mechanics beyond these pictures</li>
+          <li>Finite elements</li>
+          <li>The portfolio studies as lessons</li>
+        </ul>
+        <p class="stand">These items are not links. No solver is a course on this site.</p>
+      </section>
+
+      <section class="home-section prose" aria-labelledby="count-note">
+        <h2 id="count-note">The count</h2>
+        <p>The last chapter reads the <a href="https://github.com/syednafizreja/ShellBench">ShellBench</a> base case. The rooms read a stored result. They do not calculate one. In 32 of 33 buildings the shell floor lowers whole-building carbon, by a median of 5.7%. That 5.7% is the 5.66% median written to one decimal place. The floor alone is 14.3%.</p>
+        <p class="sand">This is an A1-A3 material count at screening level, on one code-checked slab per building. It is not a life-cycle total, and it is not a seismic-safety claim.</p>
+      </section>
+
+      <section class="home-section prose" aria-labelledby="licence">
+        <h2 id="licence">Licence and citation</h2>
+        <p>Code is <a href="LICENSE">MIT</a>. The lesson text is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cite <a href="CITATION.cff">CITATION.cff</a>, version 0.5.0, Syed Nafiz Reja Hasib. The repository is <a href="https://github.com/syednafizreja/studio">syednafizreja/studio</a>. three.js and Geist keep their own licences in <a href="vendor/three/LICENSE">vendor/three</a> and <a href="vendor/fonts/LICENSE-OFL.txt">vendor/fonts</a>.</p>
+      </section>
     </div>
-    <p class="hint" id="hint"></p>
-  </section>
-  <script type="module" src="src/app.js"></script>
+  </main>
+  <script>
+    (function () {
+      var order = window.studioRoomOrder;
+      var link = document.getElementById("start");
+      if (!order || !link) return;
+      var cleared = [];
+      try {
+        var saved = JSON.parse(localStorage.getItem("studio-arrows-cleared") || "[]");
+        if (!Array.isArray(saved)) return;
+        cleared = saved;
+      } catch (e) {
+        return;
+      }
+      function openAt(index) {
+        return index === 0 || cleared.indexOf(order[index - 1]) !== -1;
+      }
+      var next = 0;
+      var unfinished = false;
+      for (var i = 0; i < order.length; i++) {
+        if (!openAt(i)) break;
+        next = i;
+        if (cleared.indexOf(order[i]) === -1) {
+          unfinished = true;
+          break;
+        }
+      }
+      if (next === 0 && cleared.indexOf(order[0]) === -1) return;
+      link.textContent = unfinished ? "Continue in Studio" : "Return to the last room";
+      link.setAttribute("href", "studio.html#/" + order[next]);
+    })();
+  </script>
 </body>
 </html>
