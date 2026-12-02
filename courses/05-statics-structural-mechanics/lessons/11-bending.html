@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 11. Bending Stress</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="11">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
+<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
+<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
+<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
+<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
+<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
+<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="11-bending.html" data-id="11" title="Bending Stress" aria-current="page">11</a></li>
+<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
+<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 11</p>
+      <h1>Bending Stress</h1>
+      <p class="stand">At the 16 kN m sagging moment, the top fibre is at 48 MPa in compression and the bottom fibre is at 48 MPa in tension.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Derive sigma = -M y / I on the course sign convention.</li><li>Evaluate the outer-fibre stress at the peak moment.</li><li>State the Euler-Bernoulli hypotheses and what they exclude.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 06 and 10. Euler-Bernoulli kinematics is stated here, not assumed from a design course.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Bending stress is the normal stress that varies over the depth because the fibres change length by different amounts. On the centroidal axis the bending stress is zero: that is the neutral axis of this model. Above it, a sagging moment shortens the fibres, so the stress is compressive. Below it, the fibres lengthen, so the stress is tensile.</p><p>The picture is linear only while plane sections remain plane and the material remains linear elastic. A plastic hinge, a crack, or a shear deformation large enough to warp the section leaves this diagram. The 48 MPa figure will not announce that. You have to keep the hypotheses next to the number.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>With <code>y</code> positive upward from the centroid and <code>M</code> positive for sagging,</p>
+<pre class='eq'>sigma = - M y / I
+M = 16 kN m = 16000 N m
+y_top = 0.10 m
+sigma_top = -48 MPa</pre>
+<p>The minus sign is compression when <code>M</code> and <code>y</code> are both positive. At the bottom, <code>y = -0.10 m</code>, so <code>sigma = +48 MPa</code>, tension. The magnitude is <code>M c / I</code> with <code>c = h/2</code>. Substitute <code>I = 1/30000</code>: <code>16000 * 0.10 * 30000 = 48 * 10^6 Pa</code>.</p>
+<p>The formula assumes pure bending or, in practice here, that the axial force is zero and the shear stress is considered separately. It assumes constant <code>I</code>, a centroidal axis, linear elastic material, and plane sections. It does not include the axial 80 MPa from lesson 09, because that was a different member. Adding 48 and 80 would invent a combined section this course does not have.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A finite-element beam prints a moment, and the stress recovery is this formula or a fibre integral that reduces to it when the strain is linear. If you recover stress from the wrong <code>I</code>, the moment can still satisfy equilibrium. Equilibrium and stress are different checks. Lesson 02's zero residual does not imply 48 MPa.</p><p>48 MPa is not an allowable bending stress. No partial factor and no code clause is used on this page. The author would have to confirm any later comparison with a published resistance.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>At mid-depth, <code>y = 0</code>, so bending stress is zero even though the shear there is not zero. Shear is the next lesson. At <code>x = 4 m</code> the moment is 8 kN m, so the outer-fibre bending stress is half of 48 MPa, 24 MPa, because stress is linear in <code>M</code> while the section stays elastic. That halving is not true past yield.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/bending_stress.py">bending_stress.py</a> prints the top compression and the bottom tension. A zero at the centroid is part of the printout.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/bending.html">The bending laboratory</a> draws the stress diagram through the depth. The sand line is compression. The cyan line is tension. The neutral axis is the crossing.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>The moment falls to 8 kN m. State the top-fibre stress without re-deriving I.</li><li>Explain why the neutral axis would move if an axial force were added, and why this page does not move it.</li><li>Give one observation that would tell you plane sections had stopped being a fair model.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="bending_stress_MPa" data-tol="0.05" data-digits="0">
+        <label>Top-fibre compressive stress at the peak moment, in megapascals.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="moment_peak_kNm" data-tol="0.01" data-digits="0">
+        <label>The moment that produces that stress, in kilonewton-metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="top">
+        <fieldset>
+          <legend>Under the sagging moment, the top fibre is</legend>
+          <label><input type="radio" name="answer" value="top" data-why="Yes. Sagging shortens the top fibres. The sign in sigma = -M y / I says so."> in compression.</label><label><input type="radio" name="answer" value="tension" data-why="The load direction is not the fibre stress."> in tension, because the beam is being pulled down.</label><label><input type="radio" name="answer" value="zero" data-why="Equilibrium of the whole beam does not make the fibres unstressed."> unstressed, because the reactions balance the load.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Dropping the sign and then forgetting which face is in tension.</li><li>Adding the axial-bar stress to the bending stress.</li><li>Calling 48 MPa an allowable stress.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether 48 MPa is derived from M, y, and I, with the face identified.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether 48 MPa is derived from M, y, and I, with the face identified.</p>
+        <p><strong>Prerequisites.</strong> The peak moment and the rectangle.</p>
+        <p><strong>Model answer.</strong> sigma = -M y / I gives -48 MPa at the top and +48 MPa at the bottom. The section is elastic, plane sections remain plane, and there is no axial force on this beam.</p>
+        <p><strong>Mathematical justification.</strong> 16000 * 0.1 / (1/30000) = 48e6 Pa. The minus sign is the course convention for compression on the positive-y face.</p>
+        <p><strong>Common weak answer.</strong> Quoting Mc/I with no statement of which face yields which sign.</p>
+        <p><strong>Challenging follow-up.</strong> I is taken about the bottom by mistake, using I + A (h/2)^2. Which way does the reported outer stress move, and why is the formula then invalid rather than conservative?</p>
+        <p><strong>Expected defence.</strong> That I is larger, so a blind substitution gives a smaller stress, which is not a safe error. The y in the formula would also be measured from the wrong axis. The student should reject the substitution rather than argue that smaller is conservative.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>At 16 kN m the teaching rectangle is at 48 MPa compression on top and 48 MPa tension on the bottom. The neutral axis is at the centroid. The number is not an allowable stress.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 12 asks what the shear, which the bending formula set aside, does to the same rectangle.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="10-centroids.html">Lesson 10</a> <a href="12-shear-stress.html">Lesson 12</a></p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

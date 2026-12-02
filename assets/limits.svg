@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img">
-  <title>Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. Ten paths have no open module.</title>
+  <title>Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. Nine paths have no open module.</title>
   <desc>The quoted count remains 5.66 percent for the whole building and 14.3 percent for the floor, in 32 of 33 buildings. The count is A1-A3 material at screening level. It is not a seismic-safety claim.</desc>
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -56,7 +56,7 @@
       <text class="sandnote" x="56.0" y="202.0">The count reads stored marks. It does not calculate.</text>
       <text class="sandnote" x="56.0" y="244.0">Not a life-cycle total. Not a seismic-safety claim.</text>
       <text class="sandnote" x="56.0" y="286.0">Diagrid, ribs, and ShellForm are not lessons yet.</text>
-      <text class="sandnote" x="56.0" y="328.0">Ten paths are named. No module of theirs is open.</text>
+      <text class="sandnote" x="56.0" y="328.0">Nine paths are named. No module of theirs is open.</text>
     <text class="note" x="800.0" y="150.0">01  node --test</text><text class="label" x="800.0" y="174.0">rooms, homepage, boards</text>
       <text class="note" x="800.0" y="228.0">02  make_readme_boards.py</text><text class="label" x="800.0" y="252.0">redraws these three boards</text>
       <text class="note" x="800.0" y="306.0">03  python -m http.server</text><text class="label" x="800.0" y="330.0">Academy at the printed address</text>

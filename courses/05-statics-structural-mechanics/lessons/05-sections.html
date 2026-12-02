@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 05. The Method of Sections</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="05">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
+<li><a href="05-sections.html" data-id="05" title="The Method of Sections" aria-current="page">05</a></li>
+<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
+<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
+<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
+<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
+<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
+<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
+<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 05</p>
+      <h1>The Method of Sections</h1>
+      <p class="stand">One cut through the chord and one rafter returns the same 4.5 kN tension.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Cut a truss so that the free body contains the member you want.</li><li>Recover an internal force from equilibrium of that piece.</li><li>Check the section result against the joint result.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 04. You need the whole-body reactions before the cut.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A section is a cut that exposes the internal forces you want, and leaves a free body you can still balance. In a truss the cut exposes axial forces. If the cut crosses three members whose lines are not all concurrent, you can often find one of them with a single moment equation, because the other two pass through the moment centre and disappear.</p><p>The method does not know more physics than the method of joints. It is the same equilibrium on a larger piece. Use it when you want one member in the middle of a long truss and do not want to walk joint by joint. On this three-bar truss it is a check, not a new answer.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Cut the classroom truss on a line that crosses AB and AC, and keep joint A. The known external force on that piece is <code>A_y = 6 kN</code> upward. <code>A_x = 0</code>.</p>
+<pre class='eq'>6 + F_AC * (4/5) = 0
+F_AC = -7.5 kN
+F_AB + F_AC * (3/5) = 0
+F_AB = 4.5 kN</pre>
+<p>The first equation is vertical equilibrium of the left piece, with <code>F_AC</code> positive in tension. Tension in AC would pull A up and to the right, which cannot balance an upward reaction, so <code>F_AC</code> comes out negative. The second equation is horizontal equilibrium. It is the same pair lesson 04 found at the joints. Agreement is the verification.</p>
+<p>A cut that crosses four unknown members does not give you those members from three equations. Choose the cut. A section through a region with no members is not a structural cut. It is a blank.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>In a larger truss the section is how you audit one output of a solver without rebuilding every joint. You still need the reactions, and you still need the cut to match the members the solver claims to have. If the program's member is bending and your cut assumes a two-force bar, the numbers are not comparable.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Use the right-hand piece as a second free body. <code>B_y = 6 kN</code>. The same 3-4-5 components give <code>F_BC = -7.5 kN</code> and the same chord, because the chord force on the right piece is equal and opposite to the chord force on the left piece. If your two pieces need different chord forces, one free body has an extra load or a sign error.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/truss_joints.py">truss_joints.py</a> is the joint result you are checking. The section arithmetic is the derivation on this page. A script that only reprints 4.5 has not shown the cut.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/sections.html">The section laboratory</a> draws the cut. Name the two members it crosses before you read the forces.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Take moments about C for the left piece and show that the rafter force drops out, leaving the chord.</li><li>Explain why the chord forces on the two pieces are equal and opposite.</li><li>A proposed cut crosses both rafters and the chord. Say how many unknowns that exposes and why you would not start there.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="chord_kN" data-tol="0.01" data-digits="1">
+        <label>Chord force from the section, tension positive, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="truss_ay_kN" data-tol="0.01" data-digits="0">
+        <label>Vertical reaction used on the left piece, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="same">
+        <fieldset>
+          <legend>The section result and the joint result should</legend>
+          <label><input type="radio" name="answer" value="same" data-why="Yes. A mismatch is a sign error or a different free body, not a deeper truth."> match, because both are equilibrium of the same truss.</label><label><input type="radio" name="answer" value="differ" data-why="The method does not add physics."> differ, because a section is a more accurate method.</label><label><input type="radio" name="answer" value="stress" data-why="No area has been introduced."> be reported as stress.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Cutting through more unknowns than you have equations.</li><li>Forgetting to put the support reaction on the piece you kept.</li><li>Treating the two chord arrows on the two pieces as two different magnitudes.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can choose a free body that contains the unknown and not three extras.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can choose a free body that contains the unknown and not three extras.</p>
+        <p><strong>Prerequisites.</strong> Joint equilibrium and a reaction.</p>
+        <p><strong>Model answer.</strong> The left piece, with A_y = 6 kN, gives 7.5 kN compression in the rafter and 4.5 kN tension in the chord. That matches the joints.</p>
+        <p><strong>Mathematical justification.</strong> Vertical: 6 + F_AC * 0.8 = 0. Horizontal: F_AB = -F_AC * 0.6 = 4.5 kN.</p>
+        <p><strong>Common weak answer.</strong> Repeating the joint solution and calling it a section without naming the cut.</p>
+        <p><strong>Challenging follow-up.</strong> Which force disappears if you take moments about A, and why is that a poor moment centre for finding the chord?</p>
+        <p><strong>Expected defence.</strong> Both the reaction and the chord pass through A or have no moment about A if the chord line goes through A. The rafter may remain. The student should pick C, or another point on the rafter line, if the chord is the target.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A section is equilibrium of one piece. On this truss it returns 4.5 kN tension in the chord and 7.5 kN compression in the rafter, the same forces as the joints.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 06 cuts a beam, where the cut carries shear and moment rather than a single axial force.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="04-joints.html">Lesson 04</a> <a href="06-beams.html">Lesson 06</a></p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

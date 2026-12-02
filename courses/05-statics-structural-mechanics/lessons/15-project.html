@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 15. Integrated Determinate-Structure Project</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="15">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
+<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
+<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
+<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
+<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
+<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
+<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
+<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
+<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project" aria-current="page">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 15</p>
+      <h1>Integrated Determinate-Structure Project</h1>
+      <p class="stand">One beam and one truss, from the free-body diagram to a stress and a displacement, with the limits written down.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Carry one beam and one truss from the free-body diagram to stress and displacement.</li><li>Show a zero residual and say what it does not prove.</li><li>State the limitations in a form an examiner can challenge.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>The whole course. Course 04's project discipline: a derivation, a residual, and a refusal to over-claim.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The project is not a new formula. It is the sequence an examiner can interrupt. You name the system, draw it, write the equilibrium, evaluate the internal force, and only then divide by a section property or integrate a deflection. At each step you can say what would make the step illegal.</p><p>The beam and the truss are still teaching models. Completing the list does not make them a building, a code check, or a finite-element verification. A zero residual verifies the equations you typed.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Do these steps in order. <a href="../project/determinate_study.py">determinate_study.py</a> prints them and raises if a locked value moves.</p>
+<pre class='eq'>1. Beam reactions 8 kN and 4 kN.
+2. Shear 8 kN then -4 kN. Moment peak 16 kN m.
+3. Top fibre 48 MPa compression on the teaching rectangle.
+4. Deflection 6.4 mm downward under the load.
+5. Truss rafter 7.5 kN compression, chord 4.5 kN tension.
+6. Axial bar, separate member: 80 MPa and 0.8 mm.
+7. Residuals of beam equilibrium: 0 and 0.
+8. Double the beam load. Reactions double. Say where linearity would fail.</pre>
+<p>Step 8 is still inside linear equilibrium. Linearity fails, for this course's purposes, when the geometry change feeds back into the equilibrium (large displacement), when the material leaves Hooke's law, or when a compressed member buckles. You are not asked to compute those limits. You are asked not to claim them.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A later stiffness course should reproduce steps 1 to 5 before it is trusted on a mesh. If it cannot recover 8 kN, 4 kN, 16 kN m, and 6.4 mm on this beam, the mesh is not the first place to look. The element sign convention and the support list are. The truss forces are the same kind of gate for a bar element.</p><p>The oral defence can ask any lesson viva, plus the questions on <a href="../oral.html">the oral page</a>. Lesson 15 is assessed by that derivation and defence, not by the browser mark.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Double the point load to 24 kN. By linearity of equilibrium, the reactions become 16 kN and 8 kN, the peak moment becomes 32 kN m, and the elastic deflection becomes 12.8 mm if E and I stay in the linear law. The Python project checks the doubled reactions. It does not check 12.8 mm against a laboratory.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../project/README.md">The project brief</a> and <a href="../project/determinate_study.py">determinate_study.py</a> are the sequence. <a href="../exercises/numpy_equilibrium.py">numpy_equilibrium.py</a> is allowed only after the hand reactions. A library solve is not the derivation.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/deflection.html">The deflection laboratory</a> and <a href="../labs/joints.html">the joint laboratory</a> are the two pictures you should be able to narrate without the readout.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Write the limitation paragraph in your own words, at least the hypotheses of bending stress and of deflection.</li><li>Explain why a zero force residual does not validate the rectangle.</li><li>State one number from this course you must not compare with a portfolio paper.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="bending_stress_MPa" data-tol="0.05" data-digits="0">
+        <label>Peak top-fibre compressive stress, in megapascals.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="rafter_compression_kN" data-tol="0.01" data-digits="1">
+        <label>Rafter compression, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="residual">
+        <fieldset>
+          <legend>A zero equilibrium residual means</legend>
+          <label><input type="radio" name="answer" value="residual" data-why="Yes. Verification of the arithmetic is not validation of the idealisation."> the typed equilibrium equations balance. It does not validate the model.</label><label><input type="radio" name="answer" value="safe" data-why="No resistance has been computed."> the members are safe.</label><label><input type="radio" name="answer" value="fea" data-why="An unrun program cannot match anything."> the result matches a finite-element program you have not run.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Submitting the peak displacement with no free-body diagram.</li><li>Treating the browser mark as the assessment.</li><li>Importing a fixed-end moment into the determinate beam.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can carry one system from a drawing to a limitation.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can carry one system from a drawing to a limitation.</p>
+        <p><strong>Prerequisites.</strong> The course calculations and the meaning of a residual.</p>
+        <p><strong>Model answer.</strong> The beam reactions are 8 kN and 4 kN, the peak moment is 16 kN m, the top stress is 48 MPa compression, and the deflection is 6.4 mm downward. The rafters are at 7.5 kN compression. A zero residual checks the equations. It does not check a building, a code, or a portfolio model.</p>
+        <p><strong>Mathematical justification.</strong> Moment about A: 6 * 4 - 12 * 2 = 0. Stress: 16000 * 0.1 / (1/30000) = 48 MPa. Truss: 2 * 7.5 * 0.8 = 12.</p>
+        <p><strong>Common weak answer.</strong> A single screenshot of a diagram with no equations.</p>
+        <p><strong>Challenging follow-up.</strong> Which step fails first if the point load is large enough that the displaced shape changes the moment arms?</p>
+        <p><strong>Expected defence.</strong> Equilibrium on the undeformed geometry fails first in the story of this course. The stress formula and the small-slope deflection were already conditional on that geometry. The student should not jump to a material model they have not been given.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The project closes the determinate beam and the determinate truss: 8 kN and 4 kN, 16 kN m, 48 MPa, 6.4 mm, 7.5 kN compression. The residual checks the arithmetic. The limitations are part of the answer.</p>
+      <h2 id="next">Next</h2>
+      <p>Finite element methods are pathway 05 on the Academy homepage. They are not open. Pathway 04 is this course.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="14-determinacy.html">Lesson 14</a></p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

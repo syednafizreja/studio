@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 08. Frames and Multi-Member Systems</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="08">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
+<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
+<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
+<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
+<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems" aria-current="page">08</a></li>
+<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
+<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
+<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
+<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 08</p>
+      <h1>Frames and Multi-Member Systems</h1>
+      <p class="stand">The tie carries 20 kN in tension. The boom carries 16 kN in compression. The lower pin has no vertical reaction.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Tell a frame joint from a truss joint.</li><li>Solve the classroom bracket by joint equilibrium.</li><li>Report which member is in tension and which is in compression.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 02 and 04. A frame member is not automatically a two-force member.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A frame is an assembly of members that can carry more than axial force. At a rigid joint, members share a rotation and the joint can pass a moment. At a pin, the moment is zero. The classroom bracket is the simple case: every member is pinned at both ends and loaded only at the joints, so each member is still a two-force member even though the object is not a triangulated truss.</p><p>If you moved the 12 kN load to the middle of the boom, the boom would carry shear and moment as well as axial force. The tie, still pinned at its ends and otherwise unloaded, would remain a two-force member. The free body would change. Do not keep 20 kN and 16 kN after that move.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Geometry: boom AB is 2 m horizontal. Pin C is 1.5 m directly above A. The tie CB is 2.5 m, a 3-4-5 triangle scaled by one half. <code>sin theta = 1.5/2.5 = 0.6</code> and <code>cos theta = 0.8</code>, with theta from the boom up to the tie.</p>
+<pre class='eq'>T * 0.6 - 12 = 0
+T = 20 kN
+F_boom = -T * 0.8 = -16 kN</pre>
+<p><code>T</code> is the tie force, positive in tension. Vertical equilibrium at B gives 20 kN tension. The boom force is negative, 16 kN compression. Whole-body equilibrium then gives the wall: <code>A_x = 16 kN</code> to the right, <code>A_y = 0</code>, <code>C_x = 16 kN</code> to the left, and <code>C_y = 12 kN</code> upward.</p>
+<p>Moment about A of the whole bracket: the tie's horizontal reaction at C, 16 kN toward the wall, has a lever arm of 1.5 m and balances <code>12 * 2 = 24 kN m</code>. That check fails if you forget that C is above A and give C no horizontal component.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Frame programs classify joints as moment-resisting or released. The classification changes the unknowns before any stiffness is assembled. Calling this bracket a portal frame would add moment reactions the pins do not have. The numbers 20 kN and 16 kN belong only to the pinned bracket.</p><p>No cross-section is given, so there is still no stress. The tie tension is not a cable design. A cable could not carry the boom's compression, which is another reason the two members are not interchangeable.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Isolate pin B. The load is 12 kN down. The tie, in tension, pulls B toward C, which is up and to the left: vertical component <code>20 * 0.6 = 12 kN</code> up. The boom, in compression, pushes B away from A, which is to the right, 16 kN. Horizontal: <code>20 * 0.8 = 16</code>. Vertical closes. Pin A sees the boom push it to the left, so the wall pushes A to the right with 16 kN and does not need a vertical force.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/frame_bracket.py">frame_bracket.py</a> prints the tie, the boom, and the wall components, and checks that the wall forces balance the 12 kN.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/frame.html">The bracket laboratory</a> draws the two members and the signs. Trace the 12 kN into the tie before you read 20 kN.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Move the load, in words, to mid-boom. State which member stops being a two-force member.</li><li>Replace the tie by a strut that can carry compression, and say whether the equilibrium numbers change if the geometry is unchanged.</li><li>Explain why A_y is zero without saying that the pin 'does nothing'.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="tie_kN" data-tol="0.01" data-digits="0">
+        <label>Tie force, tension positive, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="boom_compression_kN" data-tol="0.01" data-digits="0">
+        <label>Boom compression, as a positive number of kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="two">
+        <fieldset>
+          <legend>On this bracket, with the load at B, each member is</legend>
+          <label><input type="radio" name="answer" value="two" data-why="Yes. Pins at both ends and load only at the joints."> a two-force member.</label><label><input type="radio" name="answer" value="beam" data-why="The load is at the joint, not between the ends."> a beam with a midspan moment.</label><label><input type="radio" name="answer" value="fixed" data-why="The wall joints are pins. There is no member end moment."> fixed to the wall, so each carries a moment.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Assuming every frame member has bending, including an unloaded pinned tie.</li><li>Forgetting the horizontal reaction at the upper pin.</li><li>Reporting 20 kN as a stress.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can justify the two-force idealisation and then leave it when the load moves.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can justify the two-force idealisation and then leave it when the load moves.</p>
+        <p><strong>Prerequisites.</strong> Joint equilibrium and a 3-4-5 triangle.</p>
+        <p><strong>Model answer.</strong> The tie is at 20 kN tension and the boom at 16 kN compression. A_y is zero because the tie's vertical component already balances the 12 kN at the wall pin C.</p>
+        <p><strong>Mathematical justification.</strong> T = 12 / 0.6 = 20 kN. Boom compression is 20 * 0.8 = 16 kN. Moment about A: 16 kN * 1.5 m = 24 kN m = 12 kN * 2 m.</p>
+        <p><strong>Common weak answer.</strong> Calling the bracket a truss and stopping, without the wall reactions.</p>
+        <p><strong>Challenging follow-up.</strong> The rise becomes 2 m and the boom stays 2 m. Which trigonometric values change, and can you keep 20 kN?</p>
+        <p><strong>Expected defence.</strong> The tie length becomes sqrt(8) m, so sin and cos both become 1/sqrt(2). The tension becomes 12 / sin theta, which is no longer 20 kN. The student must recompute.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The pinned bracket is two two-force members: 20 kN tension in the tie and 16 kN compression in the boom. A load between the pins would put bending in the boom and retire those two numbers.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 09 gives an axial member an area and a modulus, and turns a force into stress and extension.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="07-diagrams.html">Lesson 07</a> <a href="09-axial.html">Lesson 09</a></p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

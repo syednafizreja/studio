@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. Plane Trusses and the Method of Joints</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints" aria-current="page">04</a></li>
+<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
+<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
+<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
+<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
+<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
+<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
+<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
+<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>Plane Trusses and the Method of Joints</h1>
+      <p class="stand">Each rafter carries 7.5 kN in compression. The bottom chord carries 4.5 kN in tension.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Explain why a truss member with pins at both ends is a two-force member.</li><li>Resolve a joint into components with a stated tension-positive sign.</li><li>Find the rafter and chord forces in the classroom truss.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 00 to 02. A truss joint is the particle equilibrium from Course 01, with a tension sign added.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A truss member in this course is straight, pinned at both ends, and loaded only at the joints. The only force such a member can carry is axial. Draw it as an arrow along the member. If the arrow pulls the joint, the member is in tension. If you assumed tension and the solved force is negative, the member is in compression and the arrow you drew was the wrong way.</p><p>The method of joints cuts the whole truss into particles, one joint at a time. A particle in the plane has two equations. A joint with three unknown member forces is not the place to start. Start where a joint has one known load and only two unknowns.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The classroom truss spans 6 m and rises 4 m. Each rafter is a 3-4-5 member, 5 m long. <code>sin theta = 4/5</code> and <code>cos theta = 3/5</code>, with theta measured from the horizontal chord.</p>
+<pre class='eq'>A_y = B_y = 6 kN
+-2 F (4/5) - 12 = 0
+F = -7.5 kN
+F_AB = 4.5 kN</pre>
+<p><code>F</code> is the force in one rafter, positive in tension. The vertical equation at the apex assumes both rafters equal by symmetry. The negative sign means 7.5 kN compression. At joint A, the horizontal component of that compression is balanced by tension in the chord: <code>7.5 * 3/5 = 4.5 kN</code>.</p>
+<p>The assumptions are the method. If a member is continuous through a joint, or if a load sits between joints, it is not a two-force member and these arrows are the wrong free body. Buckling of the compressed rafter is not checked by the joint equation. The equation only says what force the joint needs.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A truss stiffness program assembles the same joint equilibrium, with the axial stiffness supplying the extra relation that an indeterminate truss would need. This truss does not need that relation. Computing it with a matrix is allowed only after the joint answer is known, and the matrix must reproduce 7.5 kN and 4.5 kN.</p><p>Member force is not stress. Stress needs an area, which this lesson does not have. Do not divide 7.5 kN by a guessed area.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Joint C, vertical, tension positive, upward positive. Each tension arrow pulls the apex down the rafter, so both vertical components are negative: <code>-F (4/5)</code> twice. <code>-1.6 F = 12</code>, so <code>F = -7.5 kN</code>. Horizontal components cancel. Joint A then gives the chord. The whole-body reactions are 6 kN and 6 kN, already used and not recomputed as if they were member forces.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/truss_joints.py">truss_joints.py</a> prints the signed forces. Negative means compression. The file will not accept a story in which the chord is compressed without a new geometry.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/joints.html">The joint laboratory</a> draws the truss and the signs. Point at joint C and name the two unknowns before you read the labels.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Start at joint B instead of joint C and show that you recover the same chord force.</li><li>Explain why a negative answer is information, not a failure of the arithmetic.</li><li>A load is hung from the middle of the bottom chord. Say which hypothesis of this lesson has been broken.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="rafter_compression_kN" data-tol="0.01" data-digits="1">
+        <label>Compression in one rafter, as a positive number of kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="chord_kN" data-tol="0.01" data-digits="1">
+        <label>Bottom chord force, tension positive, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="compression">
+        <fieldset>
+          <legend>The rafter force is negative under a tension-positive sign. The member is</legend>
+          <label><input type="radio" name="answer" value="compression" data-why="Yes. The negative sign reverses the assumed tension arrow."> in compression.</label><label><input type="radio" name="answer" value="tension" data-why="The load direction is not the member sign."> in tension, because the load pulls down.</label><label><input type="radio" name="answer" value="zero" data-why="Symmetry makes the forces equal. It does not make them zero."> unloaded, because the two rafters are symmetric.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Treating compression as a positive tension because the magnitude looks cleaner.</li><li>Starting at a joint with three unknown members.</li><li>Reporting a member force as a stress.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether tension-positive is an assumption that a negative root can overturn.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether tension-positive is an assumption that a negative root can overturn.</p>
+        <p><strong>Prerequisites.</strong> Components and particle equilibrium.</p>
+        <p><strong>Model answer.</strong> Each rafter carries 7.5 kN compression and the chord carries 4.5 kN tension. The 3-4-5 geometry gives sin theta = 0.8. Two equal rafters share the 12 kN.</p>
+        <p><strong>Mathematical justification.</strong> Vertical equilibrium at the apex: 2 * 7.5 * 0.8 = 12. The horizontal component 7.5 * 0.6 = 4.5 is the chord tension.</p>
+        <p><strong>Common weak answer.</strong> Saying both rafters are in tension because they 'hold the joint up'.</p>
+        <p><strong>Challenging follow-up.</strong> The apex load doubles. Which forces double, and what does not get checked by that scaling?</p>
+        <p><strong>Expected defence.</strong> Every member force and both reactions double, because joint equilibrium is linear. Buckling of the rafter does not scale that way, and this lesson never checked it.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Pin-ended truss bars carry axial force only. On this truss the rafters are at 7.5 kN compression and the chord is at 4.5 kN tension. A negative tension-positive result means compression.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 05 cuts the truss once and recovers the same chord without visiting every joint.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="03-distributed.html">Lesson 03</a> <a href="05-sections.html">Lesson 05</a></p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 06. Shear and Bending Moment</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="06">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
+<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
+<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment" aria-current="page">06</a></li>
+<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
+<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
+<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
+<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
+<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
+<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 06</p>
+      <h1>Shear and Bending Moment</h1>
+      <p class="stand">Just left of the 12 kN load the shear is 8 kN. Just right of it the shear is -4 kN. The moment at the load is 16 kN m.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Define shear and bending moment on a stated sign convention.</li><li>Relate dV/dx and dM/dx to the load.</li><li>Evaluate V and M on the classroom point-load beam.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 02 for the reactions, and the derivative relation from Course 03. The sign convention is new and has to be kept.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Shear and bending moment are the internal forces you expose when you cut a beam. They are not extra external loads. Shear is the tangential force between the two faces of the cut. Bending moment is the moment the two faces exert on each other. Without a sign convention, 'the shear is 8' does not say which way the left face is being pushed.</p><p>On a beam that sags, the top fibres shorten and the bottom fibres lengthen. This course calls that moment positive. The companion shear is positive when it acts upward on the left face of a cut. With those two choices, the moment's slope equals the shear.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Reactions: <code>A_y = 8 kN</code> upward, <code>B_y = 4 kN</code> upward, load <code>P = 12 kN</code> downward at <code>a = 2 m</code>.</p>
+<pre class='eq'>V(x) = 8 kN          for 0 &lt; x &lt; 2
+V(x) = 8 - 12 = -4   for 2 &lt; x &lt; 6
+M(x) = 8 x           for 0 &lt;= x &lt;= 2
+M(x) = 24 - 4 x      for 2 &lt;= x &lt;= 6</pre>
+<p><code>V</code> is in kilonewtons and <code>M</code> is in kilonewton-metres. <code>M(2) = 16</code>. <code>M(0) = M(6) = 0</code>, as the simple supports require. At the point load, <code>V</code> jumps by <code>-12 kN</code> if you walk left to right, which is the downward load. <code>M</code> does not jump, because a point force has no moment arm at the cut where it acts.</p>
+<p>Differentiate the moment. Left of the load, <code>dM/dx = 8 = V</code>. Right of the load, <code>dM/dx = -4 = V</code>. Where there is a uniform downward intensity <code>w</code>, <code>dV/dx = -w</code>. There is no distributed load on this beam, so <code>V</code> is constant between the arrows and changes only at them. These differential relations assume the sign convention just stated. A textbook that takes sagging as negative will flip both formulas together.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A beam element in a later finite-element course reports shear and moment at its ends in some element convention. You cannot compare that printout with 8 kN and 16 kN m until you have translated the sign. The translation is part of the verification, not a footnote.</p><p>The values here are equilibrium results. They do not yet say whether the beam is strong enough. Strength needs a cross-section and a material, which begin in lesson 09.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>At <code>x = 4 m</code>, <code>M = 24 - 16 = 8 kN m</code> and <code>V = -4 kN</code>. The shear area from <code>x = 2</code> to <code>x = 4</code> is <code>-4 * 2 = -8 kN m</code>, and the moment falls from 16 to 8. Change in moment equals area of shear, on this sign convention. That check catches a diagram that has the right end values and the wrong slope.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/shear_moment.py">shear_moment.py</a> prints 8, -4, and 16. <a href="../exercises/shear_sign_bug.py">shear_sign_bug.py</a> flips the left-hand sign on purpose. Its jump is not 12 kN. <a href="../solutions/shear_sign_fixed.py">The repair</a> restores the convention. Find the sign yourself before you open the repair.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/shear-moment.html">The shear and moment laboratory</a> draws both diagrams. You can also read a station on this page.</p>
+      <form data-tool="section">
+        <label>Station x, in metres, from 0 to 6.
+          <input name="x" value="2" inputmode="decimal">
+        </label>
+        <button type="submit">Read the section</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Evaluate M at 1 m and at 5 m and say which is larger, before you look at a diagram.</li><li>Show that the jump in shear equals the point load only if the left-face sign is the one stated here.</li><li>Explain why M is continuous at the load and V is not.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="shear_left_kN" data-tol="0.01" data-digits="0">
+        <label>Shear just left of the load, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="moment_peak_kNm" data-tol="0.01" data-digits="0">
+        <label>Bending moment at the load, in kilonewton-metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="sagging">
+        <fieldset>
+          <legend>Positive bending moment in this course means</legend>
+          <label><input type="radio" name="answer" value="sagging" data-why="Yes. Sagging is positive, and positive shear is upward on the left face."> compression on the top fibres.</label><label><input type="radio" name="answer" value="hogging" data-why="That is the opposite sign."> tension on the top fibres.</label><label><input type="radio" name="answer" value="axial" data-why="Axial force is a different internal component."> axial tension.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using the left reaction as the shear on the right of the load.</li><li>Letting the moment jump at a point force.</li><li>Mixing this sign convention with a formula from a book that uses the other one.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether V and M are defined on a cut, with a sign, and linked by dM/dx = V.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether V and M are defined on a cut, with a sign, and linked by dM/dx = V.</p>
+        <p><strong>Prerequisites.</strong> The beam reactions and a derivative.</p>
+        <p><strong>Model answer.</strong> Left of the load, V = 8 kN and M = 8x. Right of the load, V = -4 kN and M = 24 - 4x. The peak moment is 16 kN m. Positive moment compresses the top.</p>
+        <p><strong>Mathematical justification.</strong> dM/dx on the right piece is -4, which equals V. The jump V_left - V_right = 12 kN equals the downward load.</p>
+        <p><strong>Common weak answer.</strong> Saying the shear is 12 kN everywhere because the load is 12 kN.</p>
+        <p><strong>Challenging follow-up.</strong> At what station is V zero on this particular beam, and why is that not the peak moment?</p>
+        <p><strong>Expected defence.</strong> V is never zero on the open intervals. It jumps from +8 to -4 at the load, which is where M peaks. A zero crossing of V would be the peak only when V changes continuously, as it does under a uniform load.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>On the stated sign convention the classroom beam has shear 8 kN then -4 kN, and a sagging moment of 16 kN m under the load. The slope of the moment is the shear.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 07 draws those functions and uses the area relation as a check.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="05-sections.html">Lesson 05</a> <a href="07-diagrams.html">Lesson 07</a></p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

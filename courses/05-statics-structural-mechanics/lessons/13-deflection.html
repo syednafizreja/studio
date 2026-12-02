@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 13. Deflection of Determinate Beams</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="13">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
+<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
+<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
+<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
+<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
+<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
+<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
+<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams" aria-current="page">13</a></li>
+<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 13</p>
+      <h1>Deflection of Determinate Beams</h1>
+      <p class="stand">Under the 12 kN load the beam moves 6.4 mm downward. At 4 m it moves 5.6 mm downward.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Integrate EI v'' = -M with v positive downward.</li><li>Meet the support conditions and the 6.4 mm hand value.</li><li>Name the small-slope hypothesis.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 06 for M(x), lesson 10 for I, and integration from Course 03. E is the same 200 GPa used for the axial bar.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Equilibrium found the moment without saying how much the beam bends. Deflection needs the material and the section. A stiff beam and a flexible beam can carry the same 16 kN m and move by different amounts. The movement is part of whether the model is still in its small-slope world.</p><p>The displacement you are about to compute is elastic, immediate, and due to bending only. Shear deflection, creep, and support settlement are omitted. On this long rectangle the bending term is the one the lesson can derive in closed form. Omitting shear deflection is a choice, and it is less fair for a deep beam.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Sign convention: <code>v</code> is positive downward, in metres. <code>M</code> is positive for sagging, in newton-metres. With those two choices the curvature relation that sags the beam downward is</p>
+<pre class='eq'>EI d^2 v / dx^2 = -M
+v(0) = v(L) = 0
+v(2 m) = 6.4 mm</pre>
+<p><code>E = 200 GPa</code> and <code>I = 1/30000 m^4</code>, both constant. Integrating <code>-M</code> twice and enforcing zero displacement at both supports, plus continuity of slope and displacement at the point load, gives the elastic curve. The standard closed form for a point load on a simple span,</p>
+<pre class='eq'>v(a) = P a^2 b^2 / (3 E I L)</pre>
+<p>with <code>a = 2 m</code> and <code>b = 4 m</code>, is the same number: <code>12000 * 4 * 16 / (3 * 2e11 * (1/30000) * 6) = 0.0064 m</code>. At 4 m the integrated curve gives 5.6 mm. Both supports give zero, which is the boundary condition and not a result to be proud of. It is the condition you imposed.</p>
+<p>The integration assumes small slopes, so that the curvature is the second derivative and not the exact arc expression. It assumes plane sections and elastic behaviour. It does not assume that 6.4 mm is small enough for a particular use. A deflection limit is a separate requirement. This course states none.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A solver's displacement is this integral, done numerically, plus whatever shear and axial terms the element contains. Matching 6.4 mm is a verification of those terms only when the element is Euler-Bernoulli, the load is the same, and the supports are the same. A Timoshenko element will not match exactly, and the difference is not automatically a bug.</p><p>The curve is not a time history. Nothing here vibrates. Course 04's spring chain is a different stiffness and a different displacement, in metres of a different magnitude. Do not compare 0.2 m with 6.4 mm.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Unit check of the closed form: numerator <code>12000 * 4 * 16 = 768000 N m^4</code>. Denominator <code>3 * 2e11 * (1/30000) * 6 = 1.2e8 N m^3</code>. Ratio <code>0.0064 m</code>. If the output is 6.4 m, the millimetre conversion was applied twice or not at all in the wrong direction. The end conditions <code>v(0) = v(6) = 0</code> are the audit of the constants of integration.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/deflection.py">deflection.py</a> prints 6.4 mm and 5.6 mm and checks the supports. <a href="../exercises/plot_beam.py">plot_beam.py</a> draws the curve magnified. The magnification is graphical. It is not a larger displacement.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/deflection.html">The deflection laboratory</a> draws the elastic curve. Read a station here as well.</p>
+      <form data-tool="section">
+        <label>Station x, in metres, from 0 to 6.
+          <input name="x" value="2" inputmode="decimal">
+        </label>
+        <button type="submit">Read the section</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Double E and state the new displacement under the load.</li><li>Explain why v(0) = 0 is not evidence that the integration was correct.</li><li>Name one effect this 6.4 mm excludes.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="deflection_at_load_mm" data-tol="0.05" data-digits="1">
+        <label>Downward displacement under the load, in millimetres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="deflection_at_4m_mm" data-tol="0.05" data-digits="1">
+        <label>Downward displacement at 4 m, in millimetres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="ode">
+        <fieldset>
+          <legend>With v positive downward and M positive for sagging, this course uses</legend>
+          <label><input type="radio" name="answer" value="ode" data-why="Yes. That choice is what makes v come out positive downward for a sagging moment."> EI v'' = -M.</label><label><input type="radio" name="answer" value="plus" data-why="That pair produces an upward displacement. It is a different convention."> EI v'' = M, with the same two positive directions.</label><label><input type="radio" name="answer" value="force" data-why="Curvature is a second derivative, not the displacement itself."> EI v = M, with no derivatives.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Quoting a midspan formula for a load that is not at midspan.</li><li>Comparing the result with Course 04's spring displacement.</li><li>Treating a magnified sketch as a measured camber.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can connect the differential equation, the boundary conditions, and the 6.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can connect the differential equation, the boundary conditions, and the 6.4 mm.</p>
+        <p><strong>Prerequisites.</strong> Integration and the bending moment.</p>
+        <p><strong>Model answer.</strong> EI v'' = -M, v(0) = v(6) = 0, and continuity at the load, give 6.4 mm downward under the 12 kN and 5.6 mm at 4 m. E and I are constant. Slopes are assumed small.</p>
+        <p><strong>Mathematical justification.</strong> P a^2 b^2 / (3 E I L) with a = 2 and b = 4 equals 0.0064 m. The same value comes from the integrated polynomials.</p>
+        <p><strong>Common weak answer.</strong> Remembering 6.4 mm with no equation.</p>
+        <p><strong>Challenging follow-up.</strong> The load moves to midspan. Does 6.4 mm remain, and what closed form would you use instead?</p>
+        <p><strong>Expected defence.</strong> No. At midspan a = b = 3 m and the central deflection is P L^3 / (48 E I), which is a different number. The student should recompute rather than scale 6.4 by a guess.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The classroom beam deflects 6.4 mm downward under the load and 5.6 mm at 4 m. The equation is EI v'' = -M with v positive down. Small slope, bending deformation only, no deflection limit claimed.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 14 asks which structures equilibrium cannot finish, and which counts are mechanisms.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="12-shear-stress.html">Lesson 12</a> <a href="14-determinacy.html">Lesson 14</a></p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

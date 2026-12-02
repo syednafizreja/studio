@@ -1,0 +1,130 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 01. Supports and Boundary Conditions</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="01">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions" aria-current="page">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
+<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
+<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
+<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
+<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
+<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
+<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
+<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
+<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 01</p>
+      <h1>Supports and Boundary Conditions</h1>
+      <p class="stand">A roller on a horizontal surface exerts one force. A pin exerts two. A fixed support exerts two forces and a moment.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>State the reaction components of a roller, a pin, and a fixed support in the plane.</li><li>Draw those reactions on a free-body diagram.</li><li>Explain why a count of restraints is not yet a proof of stability.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 00, and the idea from Course 01 that a force has components. No design code.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A support is a promise about displacement. A roller on a horizontal surface promises that the point will not move vertically, and it leaves horizontal movement free. The force it can exert is the one that enforces the promise: a vertical force. It cannot exert a horizontal force, because nothing in the idealisation stops the roller from rolling.</p><p>A pin promises that the point will not move horizontally or vertically, and it leaves rotation free. Two force components, and no moment. A fixed support promises that the point will not move and will not rotate. Two forces and one moment. An internal hinge is the opposite kind of promise: it forces the bending moment on both sides to be zero, and it releases the rotation.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>In the plane, each restrained translation or rotation can contribute one unknown reaction, if the support is ideal and rigid.</p>
+<pre class='eq'>roller, horizontal surface:  V
+pin:                         H, V
+fixed:                       H, V, M
+internal hinge:              M = 0 is known</pre>
+<p><code>H</code> is horizontal force, <code>V</code> is vertical force, and <code>M</code> is moment. The symbols are unknowns until equilibrium, or a later compatibility statement, finds them. Units are kilonewtons and kilonewton-metres in the lessons. The Python file keeps newtons and newton-metres.</p>
+<p>The classroom beam uses a pin at the left and a roller at the right. That is three unknowns, <code>A_x</code>, <code>A_y</code>, and <code>B_y</code>. With no horizontal load, <code>A_x = 0</code>. The two vertical reactions remain, and lesson 02 finds them. If both supports were rollers on a horizontal surface, no horizontal restraint would exist. The beam could translate sideways. The vertical count might look acceptable and the structure would still be unstable.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Boundary conditions in a solver are these same promises written as numbers: a displacement set to zero, or a rotation set to zero. A wrong restraint is not a small numerical error. It is a different structure. Course 04 fixed the left node of a spring chain for the same reason: without that restraint the chain can float and the matrix is singular.</p><p>The pictures are plane supports. A real bearing can lift, a real pin can friction, and a real fixed base can rotate a little. Those effects are outside this model. Say so when you use the idealisation.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Free-body diagram of the classroom beam: at A draw <code>A_x</code> and <code>A_y</code>. At B draw <code>B_y</code> only. Draw the 12 kN downward at 2 m. Do not draw a moment at A or at B. Simple supports do not provide one. The later arithmetic gives <code>A_y = 8 kN</code> and <code>B_y = 4 kN</code>. Those numbers are not yet the point of this lesson. The point is that the diagram knew which arrows were allowed.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/reactions.py">reactions.py</a> prints 8 and 4 after the moment balance. The support types are the reason the horizontal reaction can be omitted from that pair.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/supports.html">The support laboratory</a> and <a href="../labs/fbd.html">the free-body laboratory</a> use the same beam. Compare the arrows with the list above before you accept a number.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>A roller sits on a surface inclined at a known angle. State the direction of its reaction without calculating a magnitude.</li><li>Replace the right-hand roller by a second pin. Say which new unknown appears, and whether equilibrium alone can find it.</li><li>Explain why an internal hinge does not 'add a reaction' and instead adds a known zero moment.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="reaction_left_kN" data-tol="0.01" data-digits="0">
+        <label>Upward pin reaction on the classroom beam, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="reaction_right_kN" data-tol="0.01" data-digits="0">
+        <label>Upward roller reaction on the classroom beam, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="one">
+        <fieldset>
+          <legend>A roller on a horizontal surface, in this course, can exert which set?</legend>
+          <label><input type="radio" name="answer" value="one" data-why="Yes. The surface is horizontal, so the reaction is normal to it."> One force, vertical.</label><label><input type="radio" name="answer" value="two" data-why="That is a pin."> A horizontal force and a vertical force.</label><label><input type="radio" name="answer" value="moment" data-why="A roller does not restrain rotation, and it does not provide a moment."> A vertical force and a moment.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Giving a roller a horizontal reaction because the beam is horizontal.</li><li>Drawing a moment at a pin.</li><li>Counting restraints and skipping the direction of each restraint.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether a reaction component is tied to a restrained displacement.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether a reaction component is tied to a restrained displacement.</p>
+        <p><strong>Prerequisites.</strong> Lesson 00 and a free-body diagram.</p>
+        <p><strong>Model answer.</strong> A horizontal roller restrains vertical displacement only, so its unknown is a vertical force. A pin restrains both translations and adds no moment because rotation is free. A fixed support restrains both translations and the rotation, so it has a moment unknown.</p>
+        <p><strong>Mathematical justification.</strong> Each independent restraint introduces one unknown if the support is rigid. Releases do the opposite: an internal hinge sets M = 0.</p>
+        <p><strong>Common weak answer.</strong> Listing 'roller, pin, fixed' with no components.</p>
+        <p><strong>Challenging follow-up.</strong> The roller surface is vertical. What is the reaction direction, and what happens to the classroom beam if you swap only that direction and keep the 12 kN load?</p>
+        <p><strong>Expected defence.</strong> The reaction becomes horizontal. Vertical equilibrium then has only the pin. The beam as idealised cannot carry the vertical load. The student must refuse to keep 8 kN and 4 kN.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A support is a restraint. In this course a horizontal roller has one vertical reaction, a pin has two forces, and a fixed support has two forces and a moment. The classroom beam is a pin plus a roller.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 02 writes the equilibrium equations those reactions have to satisfy.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="00-loads.html">Lesson 00</a> <a href="02-equilibrium.html">Lesson 02</a></p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

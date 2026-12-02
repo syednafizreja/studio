@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 07. Shear and Moment Diagrams</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="07">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
+<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
+<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
+<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams" aria-current="page">07</a></li>
+<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
+<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
+<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
+<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
+<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 07</p>
+      <h1>Shear and Moment Diagrams</h1>
+      <p class="stand">The shear diagram is a step. The moment diagram is two straight lines meeting at 16 kN m.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Draw the shear and moment diagrams from the left support to the right.</li><li>Use the area of the shear diagram as the change in moment.</li><li>Locate the jump in shear at a point load.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 06. You are drawing the functions you can already evaluate.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A diagram is the function, not a decoration. The shear diagram tells you where the internal shear is largest and where it changes sign. The moment diagram tells you where the fibres are most stressed in bending, once a cross-section exists. A peak you cannot point to on the axis is a number without a place.</p><p>Between point loads, with no distributed load, shear is constant and moment is linear. Under a uniform load, shear is linear and moment is quadratic. The classroom point-load beam is the first of those. The uniform beam of lesson 03 is the second. Draw them as different pictures.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Plot <code>x</code> from 0 to 6 m. Plot positive shear upward on the page and positive moment upward on the page, and label both, so the page does not silently flip the convention.</p>
+<pre class='eq'>area of V from 0 to 2 = 8 * 2 = 16 = M(2) - M(0)
+area of V from 2 to 6 = -4 * 4 = -16 = M(6) - M(2)</pre>
+<p>The change in moment equals the area of the shear diagram. The moment returns to zero at the right support, which is a check on the whole area: <code>16 + (-16) = 0</code>. If your moment diagram ends at a nonzero value on a simple support, the area or a reaction is wrong.</p>
+<p>At <code>x = 4 m</code> the moment is 8 kN m, halfway down the right-hand straight line from 16 to 0. The shear there is still -4 kN. Do not draw the moment as a parabola on this beam. A parabola belongs to the uniform load, whose peak is 18 kN m at midspan and whose shear crosses zero there.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Diagrams are how you audit a solver's envelope. Ask for the station of the maximum moment, not only the maximum value. On this beam the station is the load point, 2 m from the left, not midspan. A plot that peaks at 3 m is the uniform beam, or a bug.</p><p>The diagram does not include self-weight. Adding self-weight would add a uniform load and curve the moment. Leaving it out is a modelling choice that must be stated if the real member is heavy relative to the 12 kN.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Read the right-hand shear off the diagram: from just after 2 m to the right support, the line sits at -4 kN. The right reaction is 4 kN upward. On the left-face sign convention, an upward reaction at the right end closes the jump from -4 kN back to zero beyond the beam. Walking off the right end without that jump leaves an unbalanced shear.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/shear_moment.py">shear_moment.py</a> prints the values the diagram has to pass through. <a href="../exercises/plot_beam.py">plot_beam.py</a> writes <a href="../samples/beam.svg">samples/beam.svg</a>. The figure is a teaching plot. It is not a survey of a beam in a building.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/shear-moment.html">The shear and moment laboratory</a> is the diagram with a station you can move. Use the area check before you trust the curve.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Sketch the uniform-load diagrams from lesson 03 on the same axes convention and mark the zero shear.</li><li>The point load moves to 4 m. Sketch the new shear steps and say where the moment peaks.</li><li>Explain how the total shear area protects you from an arithmetic slip in one reaction.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="shear_right_kN" data-tol="0.01" data-digits="0">
+        <label>Shear just right of the load, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="moment_at_4m_kNm" data-tol="0.01" data-digits="0">
+        <label>Moment at 4 m, in kilonewton-metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="jump">
+        <fieldset>
+          <legend>At the point load, the shear diagram</legend>
+          <label><input type="radio" name="answer" value="jump" data-why="Yes. The moment is continuous. The shear changes by 12 kN."> jumps by the load, and the moment diagram does not jump.</label><label><input type="radio" name="answer" value="both" data-why="A point force has no lever arm on the cut where it sits, so the moment stays continuous."> jumps in both shear and moment.</label><label><input type="radio" name="answer" value="flat" data-why="The reactions balance the whole body. The internal shear still changes at the load."> stays flat, because the reactions already balanced the load.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Drawing a parabola for a beam that has no distributed load.</li><li>Putting the peak moment at midspan by habit.</li><li>Forgetting the closing jump at the right-hand reaction.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the diagram is being used as a check, through areas, not as a picture copied from memory.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the diagram is being used as a check, through areas, not as a picture copied from memory.</p>
+        <p><strong>Prerequisites.</strong> Lesson 06 values.</p>
+        <p><strong>Model answer.</strong> Shear is +8 kN then -4 kN. Moment rises linearly to 16 kN m at 2 m and falls linearly to 0 at 6 m. The shear areas are +16 and -16 kN m.</p>
+        <p><strong>Mathematical justification.</strong> The integral of V from 0 to 2 equals M(2) - M(0). With M(0) = 0 that integral is the peak moment.</p>
+        <p><strong>Common weak answer.</strong> A smooth curve with no values on the axis.</p>
+        <p><strong>Challenging follow-up.</strong> How would the moment diagram show that you had swapped the reactions to 4 kN and 8 kN?</p>
+        <p><strong>Expected defence.</strong> The peak would sit at 4 m and the left-hand shear would be 4 kN. The right-hand area would not return the moment to zero if only one of those errors were made. The student should describe the failed area check.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The point-load diagrams are a shear step, 8 kN then -4 kN, and a piecewise-linear moment peaking at 16 kN m under the load. The area of shear is the change in moment.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 08 leaves the single beam and solves a bracket made of two members.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="06-beams.html">Lesson 06</a> <a href="08-frames.html">Lesson 08</a></p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

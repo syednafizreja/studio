@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 02. Free-Body Diagrams and Equilibrium</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="02">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium" aria-current="page">02</a></li>
+<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
+<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
+<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
+<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
+<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
+<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
+<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
+<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
+<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 02</p>
+      <h1>Free-Body Diagrams and Equilibrium</h1>
+      <p class="stand">The beam is at rest, so the forces sum to zero and the moments sum to zero. The reactions are 8 kN and 4 kN.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Draw a free-body diagram before writing equations.</li><li>Write the three planar equilibrium equations with a stated sign convention.</li><li>Reject a set of reactions that satisfies only one equation.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 01, and Course 04's two-equation beam. This lesson derives the diagram those equations came from.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A free-body diagram is the object, cut free, with every force that crosses the boundary drawn once. If the beam is not accelerating, those forces and moments balance. That is Newton's first law for a rigid body, written as sums you can audit.</p><p>One equation is one statement. Vertical equilibrium of the classroom beam says the reactions add to 12 kN. It does not say how that 12 kN is shared. Moment equilibrium says how. Course 04 made the same point with two lines. Here the lines are forces on a drawing.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Sign convention for the whole body: x to the right, y upward, moment anticlockwise positive. The 12 kN load is downward, so it enters <code>sum F_y</code> as negative.</p>
+<pre class='eq'>A_x = 0
+A_y + B_y - 12 = 0
+6 B_y - 12 * 2 = 0</pre>
+<p>The moment equation is about the left pin, so <code>A_x</code> and <code>A_y</code> have no lever arm. <code>B_y</code> is upward at 6 m, anticlockwise, positive. The load at 2 m is downward: its moment about A is clockwise, so it is written as <code>-12 * 2</code>. Hence <code>B_y = 4 kN</code> and <code>A_y = 8 kN</code>.</p>
+<p>Check by moments about B. The load is 4 m from B. <code>6 A_y - 12 * 4 = 0</code> gives <code>A_y = 8 kN</code>. Two moment statements that share the same free body must agree. If they do not, the diagram or the sign is wrong. A program that prints 6 kN and 6 kN has satisfied vertical equilibrium only.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Every later member force in this course is equilibrium of a smaller free body. A joint is a particle: two force equations, no moment, because the joint is idealised as a point. A beam segment has a moment equation because the cut carries a moment. Mixing those free bodies is a common way to get a tidy wrong number.</p><p>The residual printed by the Python file is the left-hand side of these equations after the reactions are substituted. Zero means the typed equations balance. It does not mean the beam exists, the load is correct, or the supports were built as drawn.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Substitute 8 and 4. Vertical: <code>8 + 4 - 12 = 0</code>. Moment about A: <code>6 * 4 - 24 = 0</code>. Moment about B: <code>6 * 8 - 48 = 0</code>. The same substitution with 6 and 6 gives a vertical residual of zero and a moment residual of <code>6 * 6 - 24 = 12 kN m</code>. One closed equation is not equilibrium.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/reactions.py">reactions.py</a> prints the pair and both residuals. <a href="../exercises/numpy_equilibrium.py">numpy_equilibrium.py</a> solves the same two rows after you have done them by hand. NumPy does not choose the sign convention.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/equilibrium.html">The equilibrium laboratory</a> shows the free body and the two residuals. Change nothing in the picture until you can point to the arrow that each term names.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Move the 12 kN load to midspan and solve again. Say what symmetry required before you divide.</li><li>Keep the load at 2 m and take moments about the load point. Show that the equation is dependent on the two you already used, not a new fact.</li><li>Explain which term would change if downward were taken as positive, and which reactions would not.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="reaction_left_kN" data-tol="0.01" data-digits="0">
+        <label>Left reaction, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="moment_residual_Nm" data-tol="0.01" data-digits="0">
+        <label>Moment residual about A, in newton-metres, after 8 kN and 4 kN are substituted.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="three">
+        <fieldset>
+          <legend>A single rigid body in the plane, with no extra release, gives you which set?</legend>
+          <label><input type="radio" name="answer" value="three" data-why="Yes. Two forces and one moment, in the plane."> Three equilibrium equations.</label><label><input type="radio" name="answer" value="two" data-why="A line still has two translations and a rotation in the plane."> Two equations, because a beam is a line.</label><label><input type="radio" name="answer" value="six" data-why="This course is planar. Six is the spatial count, and it is not available here."> Six equations, because later courses use space frames.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Writing equations before the free-body diagram.</li><li>Accepting reactions that satisfy only the vertical sum.</li><li>Changing the sign convention halfway through a moment equation.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether both equilibrium statements are required, and whether the signs belong to a stated convention.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether both equilibrium statements are required, and whether the signs belong to a stated convention.</p>
+        <p><strong>Prerequisites.</strong> A free-body diagram and a moment arm.</p>
+        <p><strong>Model answer.</strong> Vertical equilibrium gives A_y + B_y = 12. Moments about A give 6 B_y = 24, so B_y = 4 kN and A_y = 8 kN. Moments about B recover 8 kN. Upward is positive and anticlockwise is positive.</p>
+        <p><strong>Mathematical justification.</strong> The moment of an upward force at B about A is +6 B_y. The moment of a downward 12 kN at 2 m is -24 kN m. Setting the sum to zero is the second equation.</p>
+        <p><strong>Common weak answer.</strong> Quoting 8 and 4 from memory with no diagram.</p>
+        <p><strong>Challenging follow-up.</strong> The load moves to 4 m from A. Which reaction increases, and what is the new pair?</p>
+        <p><strong>Expected defence.</strong> The right reaction becomes 12 * 4 / 6 = 8 kN and the left becomes 4 kN. The student should recompute, not swap the old numbers by a guess.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Draw the body, then write three planar equations on one sign convention. For this beam the reactions are 8 kN and 4 kN. Satisfying one equation is not equilibrium.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 03 replaces a spread-out load by a single force and a line of action.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="01-supports.html">Lesson 01</a> <a href="03-distributed.html">Lesson 03</a></p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

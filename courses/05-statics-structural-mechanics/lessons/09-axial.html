@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 09. Axial Force, Stress, and Deformation</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="09">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
+<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
+<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
+<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
+<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
+<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation" aria-current="page">09</a></li>
+<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
+<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
+<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 09</p>
+      <h1>Axial Force, Stress, and Deformation</h1>
+      <p class="stand">A 40 kN tension on 500 mm squared is 80 MPa. Over 2 m, at 200 GPa, the bar extends 0.8 mm.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Compute axial stress and axial extension for a prismatic bar.</li><li>State the hypotheses of N L / (A E).</li><li>Keep a stress from being treated as an allowable value.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 02's prismatic bar, and a member force from lessons 04 or 08. This bar is a new member, not the bracket tie and not Course 02's T1 bar.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Force is not stress. Stress is force shared over area. A large force on a large area can be a mild stress. Extension is how much the bar changes length. Strain is that change divided by the original length, so two bars with the same extension and different lengths do not have the same strain.</p><p>The bar in this lesson is centric: the force acts through the centroid of the cross-section. A force offset from the centroid adds a moment, and the stress is no longer N/A. The formula will not warn you. You have to refuse it.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Let <code>N = 40 kN</code> tension, <code>A = 500 mm^2 = 500 * 10^-6 m^2</code>, <code>L = 2 m</code>, and <code>E = 200 GPa = 200 * 10^9 Pa</code>.</p>
+<pre class='eq'>sigma = N / A = 80 MPa
+epsilon = sigma / E = 0.0004
+delta = N L / (A E) = 0.8 mm</pre>
+<p><code>sigma</code> is normal stress, positive in tension. <code>epsilon</code> is normal strain. <code>delta</code> is the extension. Hooke's law <code>sigma = E epsilon</code> is the material statement, and it is limited to the linear range. <code>E</code> is a given classroom modulus for steel, not a measured coupon from a project.</p>
+<p>The derivation of <code>delta = N L / (A E)</code> needs constant <code>N</code>, constant <code>A</code>, constant <code>E</code>, small strain, centric load, and no temperature change. A bar that steps to a new area needs the formula on each piece, then a sum. A temperature change adds a term this lesson does not use.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Course 02 used a different bar: 2.4 m, 20 mm by 40 mm, 25 kN, 31.25 MPa, 0.375 mm. Do not mix those digits with 80 MPa. Both bars teach the same formula. They are not two measurements of one specimen.</p><p>80 MPa is a calculated stress. It is not an allowable stress, not a yield stress, and not a code check. This course does not introduce a failure theory. Comparing 80 with a number you remember from a catalogue is a different subject, and it needs the source of that number.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Units check: <code>40000 N / 0.0005 m^2 = 80 * 10^6 Pa</code>. Then <code>40000 * 2 / (0.0005 * 200 * 10^9) = 80000 / 10^8 = 0.0008 m = 0.8 mm</code>. If a program prints 0.8 m, it lost the millimetre conversion. If it prints 80 kN, it never divided by area.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/axial_bar.py">axial_bar.py</a> prints 80 MPa and 0.8 mm. Read the hypotheses in the derivation before you treat the printout as the bar.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/axial.html">The axial laboratory</a> shows the bar and the two results. The picture does not show a yield plateau. The model has none.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>The area doubles and the force stays 40 kN. State the new stress and the new extension.</li><li>The force is moved off the centroid by a stated distance. Say which formula on this page you must stop using, even before you know the moment.</li><li>Explain the difference between this bar and the Course 02 bar in one sentence that includes both stresses.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="bar_stress_MPa" data-tol="0.01" data-digits="0">
+        <label>Axial tensile stress, in megapascals.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="bar_extension_mm" data-tol="0.01" data-digits="1">
+        <label>Extension, in millimetres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="centric">
+        <fieldset>
+          <legend>N/A is the full normal stress when</legend>
+          <label><input type="radio" name="answer" value="centric" data-why="Yes. An offset force adds bending stress."> the force is centric, the bar is prismatic, and the material is not being asked about bending.</label><label><input type="radio" name="answer" value="any" data-why="Direction along the member is not enough. The line of action has to pass through the centroid."> the force is axial in the sense that it points along the member, wherever it sits on the cross-section.</label><label><input type="radio" name="answer" value="yield" data-why="This page has no yield stress."> the stress is below a yield stress you remember.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Reporting force and stress in the same unit.</li><li>Using Course 02's 0.375 mm on this bar.</li><li>Calling 80 MPa an allowable stress.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether N/A and N L/(A E) are tied to hypotheses the student can list.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether N/A and N L/(A E) are tied to hypotheses the student can list.</p>
+        <p><strong>Prerequisites.</strong> Course 02's bar formula and unit conversion.</p>
+        <p><strong>Model answer.</strong> The stress is 80 MPa and the extension is 0.8 mm. The force is centric, A and E and N are constant, strain is small, and there is no temperature term.</p>
+        <p><strong>Mathematical justification.</strong> sigma = 40000 / 5e-4 = 8e7 Pa. delta = N L / (A E) = 8e-4 m.</p>
+        <p><strong>Common weak answer.</strong> Quoting the formula with no area and no modulus.</p>
+        <p><strong>Challenging follow-up.</strong> E is halved. What happens to stress, strain, and extension?</p>
+        <p><strong>Expected defence.</strong> Stress is unchanged, because it does not contain E. Strain and extension double. A student who scales all three has confused equilibrium with the material law.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>For this prismatic centric bar, stress is 80 MPa and extension is 0.8 mm. The formula is not a code check, and it is not the Course 02 specimen.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 10 builds the section property that bending stress will need.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="08-frames.html">Lesson 08</a> <a href="10-centroids.html">Lesson 10</a></p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

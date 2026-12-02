@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 00. How Structures Carry Loads</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="00">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads" aria-current="page">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
+<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
+<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
+<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
+<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
+<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
+<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
+<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
+<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 00</p>
+      <h1>How Structures Carry Loads</h1>
+      <p class="stand">A 12 kN apex load reaches two supports as 6 kN and 6 kN. The path is the truss, not the air under it.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Name a load path from an applied load to a support.</li><li>Separate an external force from an internal force.</li><li>Tell a determinate count from a stable geometry.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 01 on forces and a cable joint, Course 04 on two equations for two reactions, and the habit of naming a system before a calculation. You do not need a design code.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A structure carries a load by giving it a path to the ground. In the classroom truss the path is short: the apex pushes on two rafters, the rafters push on the supports, and the bottom chord keeps the supports from spreading. If you remove the chord and leave the rafters as two bars that can fold, the path disappears even though the load has not changed.</p><p>Idealisation is the decision to replace that object by a smaller one you can draw. The classroom truss becomes three pin-ended bars, one pin support, and one roller. The bars have no bending in this model. That is a choice, and it is wrong for a member that is welded into a frame. Naming the choice is part of the answer.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>External forces are applied by something outside the free body: the 12 kN load, and the support reactions. Internal forces are what one part exerts on another across a cut. In a truss bar the internal force is axial. In a beam it will be axial force, shear, and bending moment. You cannot see an internal force until you imagine the cut.</p>
+<pre class='eq'>b + r = 2 j
+3 + 3 = 2 * 3</pre>
+<p>Here <code>b</code> is the number of bars, <code>r</code> is the number of reaction components, and <code>j</code> is the number of joints. The classroom truss meets the count. A plane truss joint has two equilibrium equations, so <code>2j</code> is the number of equations. Meeting the count means the equations may have a unique solution. It does not by itself prove that the bars form a triangle rather than a mechanism.</p>
+<p>A simply supported beam, one body in the plane, has another count. A pin and a roller supply three reaction components and the body has three equilibrium equations. That beam is statically determinate. A beam fixed at both ends has more reaction components than equations. It is statically indeterminate: equilibrium alone cannot find the reactions. This course stops at that sentence and does not invent the extra condition.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Load path, idealisation, and determinacy are the questions you answer before opening a solver. A program that returns a force has already accepted a model. If the model omitted a release, or treated a bending member as a truss bar, the force can be arithmetically tidy and physically the wrong object.</p><p>The running examples in this course are the 6 m beam, the 6 m king-post truss of height 4 m, the wall bracket, and one prismatic bar. They are teaching models. They are not a building, not a frame analysis of a real bay, and not a finite-element mesh.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Whole truss: the 12 kN load is at midspan, so symmetry gives <code>A_y = B_y = 6 kN</code> upward. There is no horizontal load, so <code>A_x = 0</code>. The count <code>b + r - 2j = 0</code>. The geometry is a triangle, so the count and the shape agree: the truss is determinate and stable in the plane, provided the roller surface is horizontal and the pin can take the horizontal chord force.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/truss_joints.py">truss_joints.py</a> prints the reactions and the member forces. Read the free-body diagram before you run it. The file does not decide that a real roof was modelled correctly.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/supports.html">The support laboratory</a> draws a roller, a pin, and a fixed support. Use it to name which components the truss supports are allowed to exert. The page computes in JavaScript. It does not run Python.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Trace the 12 kN from the apex to the ground in one sentence that names the members.</li><li>Change the truss in your mind by removing the bottom chord. Say whether the count is still balanced, and whether the shape can stand.</li><li>A fixed-fixed beam has six planar reaction components and three equilibrium equations. State the degree of static indeterminacy and refuse to quote a reaction.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="truss_ay_kN" data-tol="0.01" data-digits="0">
+        <label>Upward reaction at A, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="truss_count_balance" data-tol="0.01" data-digits="0">
+        <label>Value of b + r - 2j for the classroom truss.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="count">
+        <fieldset>
+          <legend>The classroom truss has 3 members, 3 reaction components, and 3 joints. Which reading is fair?</legend>
+          <label><input type="radio" name="answer" value="count" data-why="Yes. A balanced count is necessary for a plane truss and is not a substitute for looking at the geometry."> The count b + r = 2j is satisfied. Geometry still has to be checked before you call it stable.</label><label><input type="radio" name="answer" value="code" data-why="A count of bars and reactions is not a code check."> The count proves the truss meets a design code.</label><label><input type="radio" name="answer" value="indet" data-why="The load magnitude does not change the count of unknowns."> The truss is indeterminate because the apex load is 12 kN.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling a member force an external load.</li><li>Treating a balanced count as a proof that the geometry cannot fold.</li><li>Quoting a reaction for an indeterminate beam because a program once printed one.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can separate the load path from the arithmetic.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can separate the load path from the arithmetic.</p>
+        <p><strong>Prerequisites.</strong> A free-body diagram and the meaning of a reaction.</p>
+        <p><strong>Model answer.</strong> The apex load is carried by the two rafters into the pin and the roller. The bottom chord does not carry the vertical load at the apex; it resists the horizontal components of the rafters. The reactions are 6 kN and 6 kN because the load is at midspan.</p>
+        <p><strong>Mathematical justification.</strong> Sum of vertical forces: A_y + B_y - 12 = 0. Moment about A: B_y * 6 - 12 * 3 = 0, so B_y = 6 kN and A_y = 6 kN.</p>
+        <p><strong>Common weak answer.</strong> Saying the supports 'take the load' without naming which member arrives at which support.</p>
+        <p><strong>Challenging follow-up.</strong> What changes in the load path if the roller is on a vertical wall instead of a horizontal surface?</p>
+        <p><strong>Expected defence.</strong> The reaction at the roller would be horizontal, normal to that wall. The vertical equation would then have only A_y, and the truss as drawn would not be the same model. The student should redraw the reactions before reusing 6 kN.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A structure is a chosen load path. External forces act on the free body. Internal forces appear when you cut. The classroom truss is determinate because three bars and three reactions match six joint equations, and the triangle does not fold.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 01 names the supports that made those reactions legal.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="01-supports.html">Lesson 01</a></p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

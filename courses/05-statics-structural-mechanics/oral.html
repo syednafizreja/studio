@@ -1,0 +1,134 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oral examination</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide" data-lesson="index">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="lessons/00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="lessons/01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="lessons/02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="lessons/03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
+<li><a href="lessons/04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
+<li><a href="lessons/05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
+<li><a href="lessons/06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
+<li><a href="lessons/07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
+<li><a href="lessons/08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
+<li><a href="lessons/09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
+<li><a href="lessons/10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
+<li><a href="lessons/11-bending.html" data-id="11" title="Bending Stress">11</a></li>
+<li><a href="lessons/12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
+<li><a href="lessons/13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
+<li><a href="lessons/14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
+<li><a href="lessons/15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 05</p>
+      <h1>Oral examination</h1>
+      <p class="stand">Eight questions. A strong answer names the free body and the limit.</p>
+      <p class="callout">This page does not run Python. It does not award a mark. Progress stored under academy-course-05 is a local note, not a certificate.</p>
+      <details>
+        <summary>Why does the simply supported beam need a moment equation as well as a force equation?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether one equilibrium statement is being mistaken for the whole balance.</p>
+        <p><strong>Prerequisites.</strong> Two reactions and a load that is not symmetric.</p>
+        <p><strong>Model answer.</strong> Vertical equilibrium only says the reactions add to 12 kN. Moments about A give 6 times the right reaction equal to 24 kN m, so the right reaction is 4 kN and the left is 8 kN. A pair of 6 kN reactions meets the force equation and misses the moment.</p>
+        <p><strong>Mathematical justification.</strong> The moment of the right reaction about A is 6 B_y. The moment of the 12 kN load about A is 24 kN m clockwise. Setting the sum to zero is the second equation.</p>
+        <p><strong>Common weak answer.</strong> Quoting 8 and 4 with no diagram.</p>
+        <p><strong>Challenging follow-up.</strong> How would you detect that a program had returned 6 and 6?</p>
+        <p><strong>Expected defence.</strong> The moment residual about A would be 12 kN m rather than zero. The student should compute that residual rather than say the program is trusted.</p>
+      </details>
+      <details>
+        <summary>What does a negative member force mean?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the sign convention is part of the result.</p>
+        <p><strong>Prerequisites.</strong> The tension-positive joint equation.</p>
+        <p><strong>Model answer.</strong> The arrow was drawn as tension. A negative root means the member pushes on the joint, which is compression. On the classroom truss each rafter is -7.5 kN, so 7.5 kN compression.</p>
+        <p><strong>Mathematical justification.</strong> Vertical equilibrium at the apex: two components of 7.5 times 4/5 add to 12 kN.</p>
+        <p><strong>Common weak answer.</strong> Saying negative means the calculation failed.</p>
+        <p><strong>Challenging follow-up.</strong> Could you redraw the arrows as compression from the start, and what would the positive root then mean?</p>
+        <p><strong>Expected defence.</strong> Yes. The algebra changes sign with the arrow. A positive root would then mean compression. The student must not mix the two drawings in one equation.</p>
+      </details>
+      <details>
+        <summary>Why is shear discontinuous at the point load while the moment is not?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether internal forces are being read off a cut.</p>
+        <p><strong>Prerequisites.</strong> The sign convention of lesson 06.</p>
+        <p><strong>Model answer.</strong> A point force has a line of action through the cut when the cut is at the load, so it changes the force balance and not the moment balance. Shear jumps by 12 kN. Moment stays at 16 kN m.</p>
+        <p><strong>Mathematical justification.</strong> V_left - V_right = 8 - (-4) = 12 kN, equal to the downward load. M is 8x on the left and 24 - 4x on the right, and both give 16 at x = 2.</p>
+        <p><strong>Common weak answer.</strong> Saying both diagrams jump because the load is sudden.</p>
+        <p><strong>Challenging follow-up.</strong> What would make the moment jump?</p>
+        <p><strong>Expected defence.</strong> A point couple applied at the cut. The student should not invent one on this beam.</p>
+      </details>
+      <details>
+        <summary>Why is 48 MPa not an allowable stress?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether a calculated stress is being kept separate from a resistance.</p>
+        <p><strong>Prerequisites.</strong> The bending formula and its hypotheses.</p>
+        <p><strong>Model answer.</strong> 48 MPa is M c / I on the teaching rectangle at 16 kN m. No code clause, no partial factor, and no yield stress has been introduced. Calling it allowable adds a source the page does not have.</p>
+        <p><strong>Mathematical justification.</strong> 16000 * 0.1 / (1/30000) = 48 MPa, with the top in compression for sagging.</p>
+        <p><strong>Common weak answer.</strong> Saying it is safe because it is a small number.</p>
+        <p><strong>Challenging follow-up.</strong> What extra statement would you need before any comparison with a resistance?</p>
+        <p><strong>Expected defence.</strong> A stated resistance, its source, and the confirmation that the section and the limit state match. The student should not supply a remembered allowable.</p>
+      </details>
+      <details>
+        <summary>What does a zero residual prove?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether verification is being separated from validation.</p>
+        <p><strong>Prerequisites.</strong> The beam equilibrium equations.</p>
+        <p><strong>Model answer.</strong> It proves the typed sums of force and moment are zero. It does not prove the load, the supports, the section, or the material. It is not a laboratory measurement.</p>
+        <p><strong>Mathematical justification.</strong> 8 + 4 - 12 = 0 and 6 * 4 - 12 * 2 = 0. Both are arithmetic identities of the solution.</p>
+        <p><strong>Common weak answer.</strong> Saying the structure is correct because the residual printed zero.</p>
+        <p><strong>Challenging follow-up.</strong> Give an example of a wrong model that can still have a zero residual.</p>
+        <p><strong>Expected defence.</strong> A beam with the load at midspan, solved as 6 kN and 6 kN, has a zero residual for that different problem. A fixed-fixed beam given the simple-span reactions does not. The student should pick a wrong-but-balanced idealisation.</p>
+      </details>
+      <details>
+        <summary>Why can equilibrium not finish a fixed-fixed beam?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student stops when the count runs out.</p>
+        <p><strong>Prerequisites.</strong> The reaction count.</p>
+        <p><strong>Model answer.</strong> There are more unknown reactions than independent equilibrium equations. The missing statements are compatibility conditions, which need stiffness. This course does not invent the end moments.</p>
+        <p><strong>Mathematical justification.</strong> Bending only: four unknowns and two equations, degree 2. Full planar count: degree 3. The simple span remains degree 0.</p>
+        <p><strong>Common weak answer.</strong> Using a fixed-end formula from memory as if it had been derived here.</p>
+        <p><strong>Challenging follow-up.</strong> What would you add, in words, if a later course asked you to continue?</p>
+        <p><strong>Expected defence.</strong> A stiffness relation between end displacements and end forces, with the displacements required by the supports. The student should not pretend that relation was proved in this course.</p>
+      </details>
+      <details>
+        <summary>Why does the deflection use EI v'' = -M?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the sign convention is doing real work.</p>
+        <p><strong>Prerequisites.</strong> Positive v downward and positive sagging moment.</p>
+        <p><strong>Model answer.</strong> Those two positive directions make a sagging moment produce downward displacement only if the second derivative carries a minus sign. The result is 6.4 mm downward under the load. The other sign would camber the beam upward.</p>
+        <p><strong>Mathematical justification.</strong> The closed form P a^2 b^2 / (3 E I L) equals 0.0064 m, and the integrated polynomial matches it, with v(0) = v(6) = 0.</p>
+        <p><strong>Common weak answer.</strong> Saying the minus sign is traditional and not checking the direction.</p>
+        <p><strong>Challenging follow-up.</strong> Which hypothesis fails first if the computed displacement becomes large compared with the span?</p>
+        <p><strong>Expected defence.</strong> The small-slope identification of curvature with v''. Equilibrium on the undeformed shape would also be in question. The student should name the hypothesis rather than scale the load.</p>
+      </details>
+      <details>
+        <summary>What is the difference between the truss bar and the beam?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether idealisation is a choice the student can defend.</p>
+        <p><strong>Prerequisites.</strong> Two-force members and internal shear and moment.</p>
+        <p><strong>Model answer.</strong> The truss bar is pin-ended and loaded at the joints, so it carries axial force only. The beam is a body that can carry shear and bending moment. Using truss forces on a member that is continuous through a joint is the wrong free body.</p>
+        <p><strong>Mathematical justification.</strong> The rafter result uses only joint equilibrium. The beam result uses V and M on a cut, with dM/dx = V.</p>
+        <p><strong>Common weak answer.</strong> Calling every straight member a truss bar.</p>
+        <p><strong>Challenging follow-up.</strong> The 12 kN load moves to the middle of a truss chord. What do you stop claiming?</p>
+        <p><strong>Expected defence.</strong> You stop claiming that the chord is a two-force member. It now carries shear and moment between the joints. The student should redraw it as a beam.</p>
+      </details>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/course.js"></script>
+</body>
+</html>

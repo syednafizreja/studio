@@ -45,3 +45,15 @@ Course 04 lives under `courses/04-linear-algebra-numerical-methods/` and is the 
 The shared calculation is `python/linalg.py`, with a JavaScript twin in `js/linalg.js`. The page calculates in JavaScript. Python runs on the learner's machine. The pages say they do not run Python. The pictures are SVG. Three.js is not used, because a matrix and a one-dimensional chain are not a spatial scene.
 
 The classroom model is two or three axial springs of 100 N/m, a fixed left node, and 10 N at the free end. The two-spring displacements are 0.1 m and 0.2 m, the support is -10 N, and the stored energy is 1 J. A simply supported beam of span 6 m with 12 kN placed 2 m from the left has reactions 8 kN and 4 kN. These are teaching numbers. They are not a building, not a frame, and not a reproduction of the diaphragm, shell, rib, diagrid, NiTi, or pavement studies. Tolerances live in `tests/test_linalg.py`. A passing test does not validate the physical model. SciPy is introduced only after elimination, LU, and the hand eigenpairs.
+
+## 2026-12-02 — Course 05 teaches determinate statics, not a building
+
+Course 05 lives under `courses/05-statics-structural-mechanics/` and is the fifth taught course. It opens pathway 04. Pathways 03 and 05 to 12 stay planned. Studio and Courses 01 to 04 stay where they were. Progress is `academy-course-05` in this browser. It is not a certificate and it is not `studio-arrows-cleared`.
+
+The shared calculation is `python/statics.py`, with a JavaScript twin in `js/statics.js`. The page calculates in JavaScript. Python runs on the learner's machine. The pages say they do not run Python. The pictures are SVG. Three.js is not used.
+
+The classroom beam is the Course 04 span: 6 m, 12 kN downward at 2 m, reactions 8 kN and 4 kN. Shear is 8 kN then -4 kN. The sagging moment peaks at 16 kN m. Positive moment compresses the top. Positive shear is upward on the left face. With downward displacement positive, the curvature used here is EI v'' = -M. The rectangle is 50 mm by 200 mm, so I is 1/30000 m^4, the outer bending stress is 48 MPa, the peak shear stress is 1.2 MPa, and the displacement under the load is 6.4 mm. E is 200 GPa.
+
+The truss spans 6 m, rises 4 m, and carries 12 kN at the apex. The rafters are at 7.5 kN compression and the chord at 4.5 kN tension, tension positive. The bracket tie is at 20 kN tension and the boom at 16 kN compression. The separate axial bar is 40 kN, 500 mm^2, 2 m, 80 MPa, and 0.8 mm. It is not Course 02's bar.
+
+A fixed-fixed beam is left unsolved: degree 2 in bending if axial behaviour is set aside, degree 3 in the full planar count. These are teaching numbers. They are not a code check and not a reproduction of the diaphragm, shell, rib, diagrid, NiTi, or pavement studies. Tolerances live in `tests/test_statics.py`. A passing test does not validate the physical model. NumPy is introduced only after the hand reactions.

@@ -6,11 +6,11 @@ Computational Engineering Academy. Studio is the laboratory that is open: forty 
 
 The count reads the ShellBench base case, stored in [`src/rooms.js`](src/rooms.js). It does not calculate a building. The boundary is A1-A3 material per square metre of floor, at screening level, on one code-checked slab per building. It is not a life-cycle total, and it is not a seismic-safety claim.
 
-The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <https://syednafizreja.github.io/studio/studio.html#/push>. [Course 01, Engineering Mathematics and Computational Foundations](https://syednafizreja.github.io/studio/courses/01-engineering-foundations/), [Course 02, Python for Engineering and Scientific Computing](https://syednafizreja.github.io/studio/courses/02-python-engineering/), [Course 03, Engineering Mathematics I](https://syednafizreja.github.io/studio/courses/03-calculus-differential-equations/), and [Course 04, Linear Algebra and Numerical Methods for Engineers](https://syednafizreja.github.io/studio/courses/04-linear-algebra-numerical-methods/), are open. The other ten paths are planned.
+The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <https://syednafizreja.github.io/studio/studio.html#/push>. [Course 01, Engineering Mathematics and Computational Foundations](https://syednafizreja.github.io/studio/courses/01-engineering-foundations/), [Course 02, Python for Engineering and Scientific Computing](https://syednafizreja.github.io/studio/courses/02-python-engineering/), [Course 03, Engineering Mathematics I](https://syednafizreja.github.io/studio/courses/03-calculus-differential-equations/), [Course 04, Linear Algebra and Numerical Methods for Engineers](https://syednafizreja.github.io/studio/courses/04-linear-algebra-numerical-methods/), and [Course 05, Engineering Statics and Structural Mechanics I](https://syednafizreja.github.io/studio/courses/05-statics-structural-mechanics/), are open. The other nine paths are planned.
 
 ## The open work
 
-![Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Four taught courses are open. Two of twelve paths are open.](assets/pieces.svg)
+![Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Five taught courses are open. Three of twelve paths are open.](assets/pieces.svg)
 
 | Piece | What is open |
 |---|---|
@@ -20,7 +20,8 @@ The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <h
 | Course 02 | Python for engineering calculations, tests, and a reproducible bar study. |
 | Course 03 | Calculus, differential equations, and one pedagogical spring-mass oscillator. |
 | Course 04 | Vectors, matrices, elimination, conditioning, and one pedagogical spring chain. |
-| Paths | Two of twelve. Ten are named, and none is in development. |
+| Course 05 | Determinate statics: a beam, a truss, stress, and deflection. Teaching models, not a building. |
+| Paths | Three of twelve. Nine are named, and none is in development. |
 
 Drag the cyan tip. Drag empty space to look around. Try. A miss draws what is left, in sand, and keeps the lesson back. The next room stays shut until this one is done. Progress stays in this browser.
 
@@ -34,11 +35,11 @@ Drag the cyan tip. Drag empty space to look around. Try. A miss draws what is le
 
 **Count.** How to read one published result. These rooms do not yet teach the diagrid study, the ribs study, or ShellForm.
 
-The homepage names the other ten paths, the tool families, and the source studies. A name in that list is not a course, and it is not a claim that a learner has mastered the tool. The source count is [ShellBench](https://github.com/syednafizreja/ShellBench).
+The homepage names the other nine paths, the tool families, and the source studies. A name in that list is not a course, and it is not a claim that a learner has mastered the tool. The source count is [ShellBench](https://github.com/syednafizreja/ShellBench).
 
 ## Limits
 
-![Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. Ten paths have no open module.](assets/limits.svg)
+![Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. Nine paths have no open module.](assets/limits.svg)
 
 Clearing a room is a record in this browser. It is not a grade, a certificate, or research-grade practice. The Academy does not offer admission to a degree, and it does not offer publication.
 
@@ -65,6 +66,7 @@ courses/01-engineering-foundations/   the first taught course
 courses/02-python-engineering/        the second taught course
 courses/03-calculus-differential-equations/   calculus and differential equations
 courses/04-linear-algebra-numerical-methods/   linear algebra and numerical methods
+courses/05-statics-structural-mechanics/      statics and structural mechanics I
 src/                balance.js, rooms.js, stage.js, app.js, style.css
 test/               node --test
 scripts/make_readme_boards.py         the three boards on this page
