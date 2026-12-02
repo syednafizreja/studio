@@ -1,0 +1,126 @@
+/* Learning record. Same tokens as the Academy. Sand is a miss or a limit. */
+
+.learn-panel,
+.learn-map,
+.learn-dashboard,
+.learn-reviews,
+.studio-map {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.learn-panel {
+  margin: 1.25rem 0;
+}
+
+.studio-map {
+  flex: none;
+  border-top: 1px solid var(--rule);
+  padding: 1.25rem 1rem 2.5rem;
+}
+
+.learn-lines {
+  padding-left: 1.15rem;
+}
+
+.learn-rooms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.4rem, 1fr));
+  gap: 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.learn-room,
+.studio-room {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.35rem 0.1rem;
+  border: 1px solid var(--rule);
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-decoration: none;
+}
+
+.learn-room[data-state="mastery"],
+.studio-room[aria-current="true"] {
+  border-color: var(--accent);
+}
+
+.studio-room:disabled {
+  color: var(--sand);
+  border-style: dashed;
+}
+
+.learn-status[data-state="planned"],
+.learn-status[data-state="partial"],
+.learn-feedback[data-feedback="incorrect"],
+.learn-feedback[data-feedback="partial"],
+.learn-feedback[data-feedback="hint"],
+.learn-feedback[data-feedback="step"],
+.learn-feedback[data-feedback="worked"] {
+  color: var(--sand);
+}
+
+.learn-status[data-state="in-progress"] {
+  color: var(--accent);
+}
+
+.learn-check input:not([type="radio"]) {
+  display: block;
+  width: min(100%, 16rem);
+  max-width: 100%;
+  margin-top: 0.35rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--stage);
+  border: 1px solid var(--rule-strong);
+  padding: 0.4rem 0.5rem;
+}
+
+.learn-options {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.learn-option {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.learn-feedback-title {
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+.learn-panel a:focus-visible,
+.learn-panel button:focus-visible,
+.learn-panel input:focus-visible,
+.learn-panel summary:focus-visible,
+.learn-map a:focus-visible,
+.learn-map button:focus-visible,
+.learn-dashboard a:focus-visible,
+.learn-reviews a:focus-visible,
+.learn-reviews button:focus-visible,
+.learn-reviews input:focus-visible,
+.learn-reviews summary:focus-visible,
+.studio-map a:focus-visible,
+.studio-map button:focus-visible,
+.studio-map summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn-panel,
+  .learn-map,
+  .learn-dashboard,
+  .learn-reviews,
+  .studio-map {
+    animation: none;
+    transition: none;
+  }
+}

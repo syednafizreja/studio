@@ -24,6 +24,7 @@ import {
   vectorMagnitude,
   workedTie,
 } from "./barbench.js";
+import { bootLearning } from "../../../src/learn/course-boot.js";
 
 const STORAGE_KEY = "academy-course-02";
 
@@ -264,6 +265,7 @@ export function boot() {
   wireTools();
   lockNumbers();
   wireComplete(record);
+  void bootLearning();
 }
 
 if (typeof document !== "undefined") boot();

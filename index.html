@@ -24,6 +24,7 @@
   </script>
   <link rel="stylesheet" href="src/style.css">
   <link rel="stylesheet" href="src/home.css">
+  <link rel="stylesheet" href="src/learn/learn.css">
 </head>
 <body class="home" id="top">
   <a class="skip" href="#start">Skip to Start learning</a>
@@ -36,6 +37,7 @@
     <a class="go header-start js-start" href="studio.html#/push">Start learning</a>
     <nav id="site-nav" aria-label="Academy">
       <a class="nav-link" href="#top">Home</a>
+      <a class="nav-link" href="#your-learning">Your learning</a>
       <a class="nav-link" href="#paths">Learning paths</a>
       <a class="nav-link" href="#laboratories">Laboratories</a>
       <a class="nav-link" href="#projects">Projects</a>
@@ -152,6 +154,17 @@
           </li>
         </ol>
         <p class="stand">Studio is the first step, as a picture you can move. Five taught courses are open: foundations, scientific Python, calculus with differential equations, linear algebra with numerical methods, and statics with structural mechanics. Meshes, materials, and a research defence are planned. They are not courses on this site.</p>
+      </div>
+    </section>
+
+    <section class="band" id="your-learning" aria-labelledby="your-learning-heading">
+      <div class="sheet">
+        <p class="kicker">In this browser</p>
+        <h2 id="your-learning-heading">Your learning</h2>
+        <p class="measure">Progress stays in this browser. It is not a grade and not a certificate. Clearing the site data in this browser removes it.</p>
+        <div id="learn-dashboard"></div>
+        <div id="learn-reviews"></div>
+        <div id="learn-map"></div>
       </div>
     </section>
 
@@ -613,6 +626,7 @@
         <p>Syed Nafiz Reja Hasib. Cite <a href="CITATION.cff">CITATION.cff</a>, Studio version 0.5.0.</p>
       </div>
       <nav aria-label="Footer">
+        <a href="#your-learning">Your learning</a>
         <a href="#paths">Learning paths</a>
         <a href="#laboratories">Laboratories</a>
         <a href="#projects">Projects</a>
@@ -635,6 +649,7 @@
       </div>
     </div>
   </footer>
+  <script type="module" src="src/learn/home.js"></script>
   <script>
     (function () {
       var order = window.studioRoomOrder;

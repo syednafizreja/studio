@@ -10,6 +10,7 @@ import {
   norm2,
   snapshot,
 } from "./linalg.js";
+import { bootLearning } from "../../../src/learn/course-boot.js";
 
 const STORAGE_KEY = "academy-course-04";
 
@@ -185,6 +186,7 @@ export function boot() {
   wireChecks();
   wireTools();
   wireComplete(record);
+  void bootLearning();
 }
 
 if (typeof document !== "undefined") boot();

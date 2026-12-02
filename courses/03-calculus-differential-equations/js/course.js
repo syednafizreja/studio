@@ -14,6 +14,7 @@ import {
   snapshot,
   springWork,
 } from "./maths.js";
+import { bootLearning } from "../../../src/learn/course-boot.js";
 
 const STORAGE_KEY = "academy-course-03";
 
@@ -232,6 +233,7 @@ export function boot() {
   wireTools();
   lockNumbers();
   wireComplete(record);
+  void bootLearning();
 }
 
 if (typeof document !== "undefined") boot();

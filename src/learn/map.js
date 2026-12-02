@@ -1,0 +1,253 @@
+/* MIT. Copyright 2026 Syed Nafiz Reja Hasib.
+   Published map. Planned entries have no href. */
+
+const lesson = (id, file, title) => ({ id, file, title, publication: "available" });
+
+export const COURSES = Object.freeze([
+  {
+    id: "01",
+    folder: "01-engineering-foundations",
+    title: "Engineering Mathematics and Computational Foundations",
+    short: "Course 01",
+    publication: "available",
+    recommends: [],
+    lessons: [
+      lesson("00", "00-entering.html", "Entering computational engineering"),
+      lesson("01", "01-quantities.html", "Quantities, units and measurement"),
+      lesson("02", "02-coordinates.html", "Coordinates and vectors"),
+      lesson("03", "03-components.html", "Vector components and trigonometry"),
+      lesson("04", "04-equilibrium.html", "Vector addition and engineering equilibrium"),
+      lesson("05", "05-python.html", "Python from absolute zero"),
+      lesson("06", "06-first-program.html", "Your first engineering calculation in Python"),
+      lesson("07", "07-verification.html", "Verification and engineering judgement"),
+      lesson("08", "08-mini-project.html", "Mini project and oral defence"),
+    ],
+  },
+  {
+    id: "02",
+    folder: "02-python-engineering",
+    title: "Python for Engineering and Scientific Computing",
+    short: "Course 02",
+    publication: "available",
+    recommends: ["01"],
+    lessons: [
+      lesson("00", "00-environment.html", "The engineering computing environment"),
+      lesson("01", "01-variables.html", "Variables, types and expressions"),
+      lesson("02", "02-decisions.html", "Decisions and repetition"),
+      lesson("03", "03-functions.html", "Functions and modular programming"),
+      lesson("04", "04-structures.html", "Engineering data structures"),
+      lesson("05", "05-errors.html", "Errors, debugging and defensive programming"),
+      lesson("06", "06-files.html", "Files, engineering data and reproducibility"),
+      lesson("07", "07-numpy.html", "NumPy foundations"),
+      lesson("08", "08-matplotlib.html", "Scientific visualisation with Matplotlib"),
+      lesson("09", "09-scipy.html", "SciPy and numerical computation"),
+      lesson("10", "10-pandas.html", "pandas and engineering datasets"),
+      lesson("11", "11-testing.html", "Automated testing and verification"),
+      lesson("12", "12-git.html", "Git, research projects and reproducibility"),
+      lesson("13", "13-project.html", "Integrated scientific computing project"),
+    ],
+  },
+  {
+    id: "03",
+    folder: "03-calculus-differential-equations",
+    title: "Engineering Mathematics I: Calculus and differential equations",
+    short: "Course 03",
+    publication: "available",
+    recommends: ["01", "02"],
+    lessons: [
+      lesson("00", "00-modelling.html", "Mathematical modelling and functions"),
+      lesson("01", "01-algebra.html", "Algebraic foundations"),
+      lesson("02", "02-limits.html", "Limits and continuity"),
+      lesson("03", "03-derivatives.html", "Derivatives from first principles"),
+      lesson("04", "04-rules.html", "Differentiation rules"),
+      lesson("05", "05-applications.html", "Applications of derivatives"),
+      lesson("06", "06-integration.html", "Integration from first principles"),
+      lesson("07", "07-integral-applications.html", "Engineering applications of integration"),
+      lesson("08", "08-harmonic.html", "Trigonometric and exponential functions"),
+      lesson("09", "09-multivariable.html", "Multivariable functions"),
+      lesson("10", "10-multiple-integrals.html", "Multiple integration"),
+      lesson("11", "11-first-order.html", "First-order differential equations"),
+      lesson("12", "12-second-order.html", "Second-order differential equations"),
+      lesson("13", "13-vibrations.html", "Vibrations and dynamics foundations"),
+      lesson("14", "14-numerical.html", "Numerical solutions of differential equations"),
+      lesson("15", "15-project.html", "Integrated oscillator project"),
+    ],
+  },
+  {
+    id: "04",
+    folder: "04-linear-algebra-numerical-methods",
+    title: "Linear Algebra and Numerical Methods for Engineers",
+    short: "Course 04",
+    publication: "available",
+    recommends: ["01", "02", "03"],
+    lessons: [
+      lesson("00", "00-systems.html", "From equations to systems"),
+      lesson("01", "01-vectors.html", "Vectors and matrices"),
+      lesson("02", "02-operations.html", "Matrix operations"),
+      lesson("03", "03-meaning.html", "Linear systems"),
+      lesson("04", "04-elimination.html", "Gaussian elimination"),
+      lesson("05", "05-factor.html", "Pivoting and LU"),
+      lesson("06", "06-rank.html", "Rank and invertibility"),
+      lesson("07", "07-conditioning.html", "Conditioning"),
+      lesson("08", "08-least-squares.html", "Least squares"),
+      lesson("09", "09-decompositions.html", "QR and SVD"),
+      lesson("10", "10-eigenvalues.html", "Eigenvalues"),
+      lesson("11", "11-modes.html", "Modal analysis"),
+      lesson("12", "12-sparse.html", "Sparse assembly"),
+      lesson("13", "13-iterative.html", "Iterative solvers"),
+      lesson("14", "14-quadrature.html", "Quadrature"),
+      lesson("15", "15-project.html", "Stiffness project"),
+    ],
+  },
+  {
+    id: "05",
+    folder: "05-statics-structural-mechanics",
+    title: "Engineering Statics and Structural Mechanics I",
+    short: "Course 05",
+    publication: "available",
+    home: "linked",
+    recommends: ["01", "02", "03", "04"],
+    lessons: [
+      lesson("00", "00-loads.html", "How Structures Carry Loads"),
+      lesson("01", "01-supports.html", "Supports and Boundary Conditions"),
+      lesson("02", "02-equilibrium.html", "Free-Body Diagrams and Equilibrium"),
+      lesson("03", "03-truss.html", "Truss Mechanics"),
+      lesson("04", "04-sections.html", "Method of Sections and Zero-Force Members"),
+      lesson("05", "05-beams.html", "Beam Equilibrium and Internal Forces"),
+      lesson("06", "06-diagrams.html", "Shear Force and Bending Moment Diagrams"),
+      lesson("07", "07-axial.html", "Axial Stress and Strain"),
+      lesson("08", "08-torsion.html", "Shear Stress and Torsion"),
+      lesson("09", "09-bending.html", "Section Properties and Bending Stress"),
+      lesson("10", "10-deflection.html", "Beam Deflection and Elastic Curves"),
+      lesson("11", "11-energy.html", "Energy Methods and Virtual Work"),
+      lesson("12", "12-combined.html", "Combined Stress and Structural Behaviour"),
+      lesson("13", "13-frames.html", "Determinate Frames and Structural Stability"),
+      lesson("14", "14-computation.html", "Computational Structural Mechanics Foundations"),
+      lesson("15", "15-project.html", "Integrated Structural Mechanics Project"),
+    ],
+  },
+]);
+
+export const PATHWAYS = Object.freeze([
+  { id: "01", title: "Engineering and mathematical foundations", publication: "available", href: "courses/01-engineering-foundations/index.html" },
+  { id: "02", title: "Programming and scientific computing", publication: "available", href: "courses/02-python-engineering/index.html" },
+  { id: "03", title: "Computational geometry and parametric design", publication: "planned" },
+  { id: "04", title: "Structural mechanics and numerical methods", publication: "partial", href: "courses/05-statics-structural-mechanics/index.html", home: "linked" },
+  { id: "05", title: "Finite element methods", publication: "planned" },
+  { id: "06", title: "Computational materials", publication: "planned" },
+  { id: "07", title: "Seismic engineering", publication: "planned" },
+  { id: "08", title: "Optimisation and uncertainty", publication: "planned" },
+  { id: "09", title: "Sustainable engineering and carbon assessment", publication: "planned" },
+  { id: "10", title: "Research software and reproducibility", publication: "planned" },
+  { id: "11", title: "Scientific research and publication", publication: "planned" },
+  { id: "12", title: "Advanced research specialisations", publication: "planned" },
+]);
+
+export const LABS = Object.freeze([
+  { courseId: "01", title: "Vector laboratory", href: "courses/01-engineering-foundations/labs/vectors.html", publication: "available" },
+  { courseId: "02", title: "Arrays", href: "courses/02-python-engineering/labs/arrays.html", publication: "available" },
+  { courseId: "02", title: "Functions", href: "courses/02-python-engineering/labs/functions.html", publication: "available" },
+  { courseId: "02", title: "Loops", href: "courses/02-python-engineering/labs/loops.html", publication: "available" },
+  { courseId: "02", title: "Matrices", href: "courses/02-python-engineering/labs/matrices.html", publication: "available" },
+  { courseId: "02", title: "Plots", href: "courses/02-python-engineering/labs/plots.html", publication: "available" },
+  { courseId: "02", title: "Roots", href: "courses/02-python-engineering/labs/roots.html", publication: "available" },
+  { courseId: "02", title: "Sweep", href: "courses/02-python-engineering/labs/sweep.html", publication: "available" },
+  { courseId: "02", title: "Tolerance", href: "courses/02-python-engineering/labs/tolerance.html", publication: "available" },
+  { courseId: "03", title: "Functions", href: "courses/03-calculus-differential-equations/labs/functions.html", publication: "available" },
+  { courseId: "03", title: "Tangent", href: "courses/03-calculus-differential-equations/labs/tangent.html", publication: "available" },
+  { courseId: "03", title: "Numerical differentiation", href: "courses/03-calculus-differential-equations/labs/numdiff.html", publication: "available" },
+  { courseId: "03", title: "Riemann sums", href: "courses/03-calculus-differential-equations/labs/riemann.html", publication: "available" },
+  { courseId: "03", title: "Gradient", href: "courses/03-calculus-differential-equations/labs/gradient.html", publication: "available" },
+  { courseId: "03", title: "First-order equation", href: "courses/03-calculus-differential-equations/labs/first-order.html", publication: "available" },
+  { courseId: "03", title: "Oscillator", href: "courses/03-calculus-differential-equations/labs/oscillator.html", publication: "available" },
+  { courseId: "03", title: "Resonance", href: "courses/03-calculus-differential-equations/labs/resonance.html", publication: "available" },
+  { courseId: "03", title: "Integrators", href: "courses/03-calculus-differential-equations/labs/integrators.html", publication: "available" },
+  { courseId: "03", title: "Time step", href: "courses/03-calculus-differential-equations/labs/timestep.html", publication: "available" },
+  { courseId: "04", title: "Assembly", href: "courses/04-linear-algebra-numerical-methods/labs/assembly.html", publication: "available" },
+  { courseId: "04", title: "Conditioning", href: "courses/04-linear-algebra-numerical-methods/labs/conditioning.html", publication: "available" },
+  { courseId: "04", title: "Eigenvalues", href: "courses/04-linear-algebra-numerical-methods/labs/eigen.html", publication: "available" },
+  { courseId: "04", title: "Elimination", href: "courses/04-linear-algebra-numerical-methods/labs/elimination.html", publication: "available" },
+  { courseId: "04", title: "Iterative solvers", href: "courses/04-linear-algebra-numerical-methods/labs/iterative.html", publication: "available" },
+  { courseId: "04", title: "Least squares", href: "courses/04-linear-algebra-numerical-methods/labs/least-squares.html", publication: "available" },
+  { courseId: "04", title: "Modes", href: "courses/04-linear-algebra-numerical-methods/labs/modal.html", publication: "available" },
+  { courseId: "04", title: "Multiplication", href: "courses/04-linear-algebra-numerical-methods/labs/multiply.html", publication: "available" },
+  { courseId: "04", title: "Pivoting", href: "courses/04-linear-algebra-numerical-methods/labs/pivoting.html", publication: "available" },
+  { courseId: "04", title: "QR", href: "courses/04-linear-algebra-numerical-methods/labs/qr.html", publication: "available" },
+  { courseId: "04", title: "Quadrature", href: "courses/04-linear-algebra-numerical-methods/labs/quadrature.html", publication: "available" },
+  { courseId: "04", title: "SVD", href: "courses/04-linear-algebra-numerical-methods/labs/svd.html", publication: "available" },
+  { courseId: "05", title: "Axial bar", href: "courses/05-statics-structural-mechanics/labs/axial.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Bending", href: "courses/05-statics-structural-mechanics/labs/bending.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Deflection", href: "courses/05-statics-structural-mechanics/labs/deflection.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Distributed load", href: "courses/05-statics-structural-mechanics/labs/distributed.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Equilibrium", href: "courses/05-statics-structural-mechanics/labs/equilibrium.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Free-body diagram", href: "courses/05-statics-structural-mechanics/labs/fbd.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Frame", href: "courses/05-statics-structural-mechanics/labs/frame.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Joints", href: "courses/05-statics-structural-mechanics/labs/joints.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Section", href: "courses/05-statics-structural-mechanics/labs/section.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Sections", href: "courses/05-statics-structural-mechanics/labs/sections.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Shear and moment", href: "courses/05-statics-structural-mechanics/labs/shear-moment.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Supports", href: "courses/05-statics-structural-mechanics/labs/supports.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Torsion", href: "courses/05-statics-structural-mechanics/labs/torsion.html", publication: "available", home: "linked" },
+  { courseId: "05", title: "Buckling", href: "courses/05-statics-structural-mechanics/labs/buckling.html", publication: "available", home: "linked" },
+]);
+
+export const RESEARCH = Object.freeze([
+  { title: "Diaphragm nonlinear seismic verification", publication: "planned" },
+  { title: "ShellBench whole-building embodied carbon", publication: "planned" },
+  { title: "ShellForm form-finding and shell stability", publication: "planned" },
+  { title: "Ribs versus optimised thickness", publication: "planned" },
+  { title: "Diagrid seismic optimisation", publication: "planned" },
+  { title: "NiTi constitutive modelling", publication: "planned" },
+  { title: "Pavement mechanics and carbon assessment", publication: "planned" },
+]);
+
+export function courseById(id) {
+  return COURSES.find((course) => course.id === id) || null;
+}
+
+export function courseFromPath(pathname) {
+  const path = String(pathname).replace(/\\/g, "/");
+  return COURSES.find((course) => path.includes(`/${course.folder}/`)) || null;
+}
+
+export function lessonById(course, id) {
+  return course?.lessons.find((item) => item.id === id) || null;
+}
+
+export function previousLesson(course, lessonId) {
+  const index = course.lessons.findIndex((item) => item.id === lessonId);
+  if (index <= 0) return null;
+  return course.lessons[index - 1];
+}
+
+export function courseHref(course) {
+  return `courses/${course.folder}/index.html`;
+}
+
+export function lessonHref(course, item) {
+  return `courses/${course.folder}/lessons/${item.file}`;
+}
+
+export function siteRootFromPath(pathname) {
+  const path = String(pathname).replace(/\\/g, "/");
+  if (path.includes("/lessons/") || path.includes("/labs/")) return "../../../";
+  if (path.includes("/courses/")) return "../../";
+  return "";
+}
+
+export function listedCourses(linkCourse05) {
+  return COURSES.filter((course) => course.publication === "available" && (course.home !== "linked" || linkCourse05));
+}
+
+export function listedPathways(linkCourse05) {
+  return PATHWAYS.map((item) => {
+    if (item.id === "04" && !linkCourse05) {
+      return { id: item.id, title: item.title, publication: "planned" };
+    }
+    return item;
+  });
+}
+
+export function listedLabs(linkCourse05) {
+  return LABS.filter((item) => item.home !== "linked" || linkCourse05);
+}

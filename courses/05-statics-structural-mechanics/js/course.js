@@ -9,6 +9,8 @@ import {
   shearPointN,
   snapshot,
 } from "./statics.js";
+import { bootLearning } from "../../../src/learn/course-boot.js";
+
 const STORAGE_KEY = "academy-course-05";
 
 function expectedValue(source) {
@@ -183,6 +185,7 @@ export function boot() {
   wireChecks();
   wireTools();
   wireComplete(record);
+  void bootLearning();
 }
 
 if (typeof document !== "undefined") boot();
