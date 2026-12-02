@@ -79,7 +79,7 @@ test("downloads and lesson links resolve", () => {
 
 test("labs disclaim Python and the studio page does not load this course", () => {
   const labs = readdirSync(path.join(course, "labs")).filter((name) => name.endsWith(".html"));
-  assert.equal(labs.length, 12);
+  assert.equal(labs.length, 14);
   for (const name of labs) {
     const html = read(path.join(course, "labs", name));
     assert.match(html, /does not run Python/);
@@ -92,6 +92,8 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   assert.match(home, /courses\/05-statics-structural-mechanics\/index\.html/);
   assert.match(home, /courses\/04-linear-algebra-numerical-methods\/index\.html/);
   assert.match(home, /It is not open/);
+  assert.match(home, /data-state="partial"/);
+  assert.match(home, /Partly open/);
   assert.equal(home.includes('data-state="development"'), false);
 });
 
@@ -111,6 +113,14 @@ test("the classroom snapshot matches the JavaScript twin", () => {
   assert.ok(Math.abs(js.deflection_at_load_mm - 6.4) < 1e-9);
   assert.ok(Math.abs(js.deflection_at_4m_mm - 5.6) < 1e-9);
   assert.equal(js.force_residual_N, 0);
+  assert.equal(js.bar_energy_J, 16);
+  assert.equal(js.zero_force_kN, 0);
+  assert.equal(js.collinear_third_kN, 0);
+  assert.ok(Math.abs(js.contraflexure_m - 3) < 1e-9);
+  assert.ok(Math.abs(js.cantilever_tip_mm - 4.8) < 1e-9);
+  assert.ok(Math.abs(js.truss_apex_mm - 0.57) < 1e-9);
+  assert.ok(Math.abs(js.shaft_shear_MPa - 15.915494309189533) < 1e-9);
+  assert.ok(Math.abs(js.euler_free_kN * 4 - js.euler_pinned_kN) < 1e-9);
   const ran = spawnSync("python", ["-I", path.join(course, "python", "check_course.py")], { encoding: "utf8" });
   assert.equal(ran.status, 0, ran.stderr);
   const py = JSON.parse(ran.stdout);
@@ -130,6 +140,9 @@ test("course Python files run", { timeout: 180000 }, () => {
     "exercises/axial_bar.py",
     "exercises/bending_stress.py",
     "exercises/deflection.py",
+    "exercises/torsion.py",
+    "exercises/euler_column.py",
+    "exercises/energy_bar.py",
     "exercises/shear_sign_bug.py",
     "exercises/plot_beam.py",
     "solutions/shear_sign_fixed.py",
@@ -139,6 +152,8 @@ test("course Python files run", { timeout: 180000 }, () => {
     const ran = spawnSync("python", ["-I", path.join(course, relative)], { encoding: "utf8" });
     assert.equal(ran.status, 0, `${relative}\n${ran.stdout}\n${ran.stderr}`);
   }
+  const scipy = spawnSync("python", [path.join(course, "exercises/elastic_curve_scipy.py")], { encoding: "utf8", cwd: course });
+  assert.equal(scipy.status, 0, `${scipy.stdout}\n${scipy.stderr}`);
   const numpy = spawnSync("python", [path.join(course, "exercises/numpy_equilibrium.py")], { encoding: "utf8", cwd: course });
   assert.equal(numpy.status, 0, `${numpy.stdout}\n${numpy.stderr}`);
   const pytest = spawnSync("python", ["-m", "pytest"], { encoding: "utf8", cwd: course });

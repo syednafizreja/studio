@@ -35,8 +35,13 @@ def main():
     require("bar_mm", bar["extension_m"] * 1000.0, 0.8)
     doubled_left, doubled_right = st.beam_reactions(24_000.0)
     require("doubled_R_A_kN", doubled_left / 1000.0, 16.0)
+    require("bar_energy_J", st.bar_strain_energy_j(), 16.0)
+    require("apex_mm", st.truss_apex_down_m() * 1000.0, 0.57)
+    require("cantilever_tip_mm", st.cantilever_tip_down_m() * 1000.0, 4.8)
+    require("slenderness", st.slenderness_ratio(), 400.0)
     print("Linearity doubled the reactions because the equations are linear.")
-    print("Limits: small slope, elastic, prismatic, plane pins, no buckling, not a code check, not a building.")
+    print("The Euler load is a separate column. It is not a check that the beam or the boom is safe.")
+    print("Limits: small slope, elastic, prismatic, plane pins, ideal Euler hypotheses stated beside that load, not a code check, not a building.")
 
 
 if __name__ == "__main__":

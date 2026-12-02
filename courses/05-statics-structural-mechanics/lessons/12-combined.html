@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 12. Combined Stress and Structural Behaviour</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="12">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-truss.html" data-id="03" title="Truss Mechanics">03</a></li>
+<li><a href="04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces">05</a></li>
+<li><a href="06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="07-axial.html" data-id="07" title="Axial Stress and Strain">07</a></li>
+<li><a href="08-torsion.html" data-id="08" title="Shear Stress and Torsion">08</a></li>
+<li><a href="09-bending.html" data-id="09" title="Section Properties and Bending Stress">09</a></li>
+<li><a href="10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves">10</a></li>
+<li><a href="11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour" aria-current="page">12</a></li>
+<li><a href="13-frames.html" data-id="13" title="Determinate Frames and Structural Stability">13</a></li>
+<li><a href="14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Structural Mechanics Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 12</p>
+      <h1>Combined Stress and Structural Behaviour</h1>
+      
+      <p class="stand">An extra 20 kN of tension moves the outer stresses from 48 MPa to -46 MPa and 50 MPa.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Superpose centric axial stress and bending stress on one section.</li><li>Read an introductory principal stress where shear and normal stress act together.</li><li>Keep calculated stress apart from material strength.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Axial stress, bending stress, and the rectangular shear stress of 1.2 MPa.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A centric tensile force pulls every fibre the same way. A sagging moment compresses the top and stretches the bottom. On one cross-section those two patterns add, fibre by fibre, while the material remains linear and the displacements remain small. The fibre that was unstressed in pure bending is no longer the fibre at zero stress.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>With tension positive and y positive upward from the centroid, sigma = N / A + (-M y / I). The second term is the bending stress already used. Superposition needs the same hypotheses as the two pieces: centric N, Euler-Bernoulli bending, linear elasticity, and no torsion on this cut. It does not need a design code.</p>
+      <p>The classroom beam has no axial force. The combined case adds a separate centric tension of 20 kN on the same 50 mm by 200 mm rectangle at the 16 kN m sagging moment. N/A = 2 MPa. The bending part is still 48 MPa compression on top and 48 MPa tension on the bottom. The totals are -46 MPa on top and 50 MPa on the bottom. Set sigma = 0 to find the shifted neutral axis: y = (N/A) I / M = 4.17 mm above the centroid. The neutral axis is the line of zero bending-plus-axial stress. It is not automatically the centroid once an axial force exists.</p>
+      <p>At the centroid the bending stress is zero, the axial stress is 2 MPa, and the transverse shear stress on this rectangle is 1.2 MPa. For a state with one normal stress and one shear stress, the in-plane principal values are sigma/2 plus or minus the square root of (sigma/2)^2 + tau^2. They are about 2.56 MPa and -0.56 MPa. This is an introduction to principal stress. It is not a general Mohr circle, not a three-dimensional failure theory, and not a yield check. This course states no yield stress and no allowable stress. A calculated stress is not a material strength.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The numbers come from <code>combined_stress_pa</code> and <code>principal_stress_pa</code>. Do not add the bar's 80 MPa, the shaft's 15.92 MPa, and these fibre stresses. Three members are not one point. A passing residual on the beam equilibrium still says nothing about whether -46 MPa is acceptable.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Top fibre: 20e3 / 0.01 - 48 = -46 MPa. Bottom fibre: 2 + 48 = 50 MPa. Centroid principal pair: half of 2 MPa is 1 MPa, and the radius is the square root of 1 + 1.44, so the principals are 1 plus or minus that radius.</p>
+      <h2 id="python">Python</h2>
+      <p>The hand arithmetic above is the whole program. <a href="../python/statics.py">statics.py</a> exposes the same functions. No new script is required before the project.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/bending.html">The bending laboratory</a> shows the pure-bending diagram. Read this lesson's axial shift against that diagram: the zero crosses the centroid only when N = 0.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Recompute the top stress if the 20 kN is compression instead of tension.</li><li>Explain why the neutral axis moved.</li><li>Say why 2.56 MPa is not a yield stress.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="combined_top_MPa" data-tol="0.05" data-digits="0">
+        <label>Combined stress at the top fibre, in megapascals, tension positive.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="combined_bottom_MPa" data-tol="0.05" data-digits="0">
+        <label>Combined stress at the bottom fibre, in megapascals.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="principal_max_MPa" data-tol="0.01" data-digits="2">
+        <label>Larger principal stress at the centroid, in megapascals.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="shifts">
+        <fieldset><legend>The neutral axis of this combined case</legend><label><input type="radio" name="answer" value="shifts" data-why="Yes. Zero stress is 4.17 mm above the centroid."> leaves the centroid because of the axial force.</label><label><input type="radio" name="answer" value="stays" data-why="That is true only when the axial force is zero."> stays at the centroid for any axial force.</label><label><input type="radio" name="answer" value="strength" data-why="No strength is defined in the calculation."> is the stress at which the material fails.</label></fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Adding 80 MPa from the bar to 48 MPa from the beam.</li><li>Calling the principal stress a capacity.</li><li>Using the combined case as if the simply supported beam carried 20 kN axially. It does not. The 20 kN is a separate teaching load.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is a calculated stress not yet a decision about failure?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student separates mechanics from a strength criterion this course does not supply.</p>
+        <p><strong>Prerequisites.</strong> Superposition and the meaning of an allowable stress.</p>
+        <p><strong>Model answer.</strong> The fibre stresses -46 MPa and 50 MPa, and the principal values near 2.56 MPa and -0.56 MPa, are consequences of equilibrium and a linear section model. Failure or yielding would compare a chosen stress measure with a material limit. No such limit is given. A zero force residual does not supply one.</p>
+        <p><strong>Mathematical justification.</strong> sigma = N/A - M y/I with the course sign for y and M. The principal formula is the two-dimensional expression for one normal stress and one shear stress.</p>
+        <p><strong>Common weak answer.</strong> Saying the member fails because 50 is larger than 48.</p>
+        <p><strong>Challenging follow-up.</strong> If the axial tension is removed, where is the neutral axis, and what are the outer stresses?</p>
+        <p><strong>Expected defence.</strong> The neutral axis returns to the centroid. The outer stresses return to 48 MPa compression on top and 48 MPa tension on the bottom.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2><p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>On the rectangle, 20 kN of centric tension plus 16 kN m of sagging moment gives -46 MPa on top and 50 MPa on the bottom. The centroid's introductory principal stresses are about 2.56 MPa and -0.56 MPa. None of these is a strength.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 13 returns to a frame, then introduces ideal Euler buckling as a stability limit that equilibrium of the straight member does not see.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+
+      <p class="pager"><a href="11-energy.html">Lesson 11</a> <a href="13-frames.html">Lesson 13</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

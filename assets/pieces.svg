@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img">
-  <title>Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Five taught courses are open. Three of twelve paths are open.</title>
-  <desc>Engineering Mathematics and Computational Foundations, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, and Engineering Statics and Structural Mechanics I are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Nine paths are planned. No pathway is in development.</desc>
+  <title>Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Five taught courses are open. Two of twelve paths are open to begin, and one path is partly open.</title>
+  <desc>Engineering Mathematics and Computational Foundations, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, and Engineering Statics and Structural Mechanics I are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Pathway 04 is partly open. Nine paths are planned. No pathway is in development.</desc>
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M24 0 H0 V24" fill="none" stroke="#121a26" stroke-width="1"/>
@@ -93,12 +93,12 @@
       <rect width="278" height="448" rx="18" fill="#0c121b" stroke="#243246"/>
       <text class="index" x="18.0" y="36.0">04</text>
       <text class="title" x="18.0" y="72.0">Paths</text>
-      <text class="stat" x="18.0" y="118.0">3 of 12</text>
-      <text class="note" x="18.0" y="146.0">open today</text>
+      <text class="stat" x="18.0" y="118.0">2 of 12</text>
+      <text class="note" x="18.0" y="146.0">open to begin</text>
       <circle cx="28" cy="224" r="4" fill="#9fd8dc"/>
-      <circle cx="48" cy="224" r="4" fill="#7f93a3"/>
+      <circle cx="48" cy="224" r="4" fill="#9fd8dc"/>
       <circle cx="68" cy="224" r="4" fill="#7f93a3"/>
-      <circle cx="88" cy="224" r="4" fill="#7f93a3"/>
+      <circle cx="88" cy="224" r="4" fill="#d2c0a0"/>
       <circle cx="108" cy="224" r="4" fill="#7f93a3"/>
       <circle cx="128" cy="224" r="4" fill="#7f93a3"/>
       <circle cx="148" cy="224" r="4" fill="#7f93a3"/>
@@ -108,8 +108,8 @@
       <circle cx="228" cy="224" r="4" fill="#7f93a3"/>
       <circle cx="248" cy="224" r="4" fill="#7f93a3"/>
       <circle class="bead mover" r="3" cy="224"><animate attributeName="cx" values="28;28;248;248;28" keyTimes="0;0.35;0.5;0.85;1" dur="8s" repeatCount="indefinite"/></circle>
-      <text class="note" x="18.0" y="328.0">nine paths planned</text>
-      <text class="note" x="18.0" y="356.0">none in development</text>
+      <text class="note" x="18.0" y="328.0">one path partly open</text>
+      <text class="note" x="18.0" y="356.0">nine paths planned</text>
       <text class="sandnote" x="18.0" y="384.0">a name is not a course</text>
     </g>
   </g>

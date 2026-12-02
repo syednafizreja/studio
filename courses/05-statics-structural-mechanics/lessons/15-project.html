@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lesson 15. Integrated Determinate-Structure Project</title>
+  <title>Lesson 15. Integrated Structural Mechanics Project</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
@@ -20,24 +20,24 @@
     <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
 <li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
 <li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
-<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
-<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
-<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
-<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
-<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
-<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
-<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
-<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
-<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
-<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
-<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
-<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
-<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project" aria-current="page">15</a></li></ol></nav>
+<li><a href="03-truss.html" data-id="03" title="Truss Mechanics">03</a></li>
+<li><a href="04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces">05</a></li>
+<li><a href="06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="07-axial.html" data-id="07" title="Axial Stress and Strain">07</a></li>
+<li><a href="08-torsion.html" data-id="08" title="Shear Stress and Torsion">08</a></li>
+<li><a href="09-bending.html" data-id="09" title="Section Properties and Bending Stress">09</a></li>
+<li><a href="10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves">10</a></li>
+<li><a href="11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour">12</a></li>
+<li><a href="13-frames.html" data-id="13" title="Determinate Frames and Structural Stability">13</a></li>
+<li><a href="14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Structural Mechanics Project" aria-current="page">15</a></li></ol></nav>
   </header>
   <main id="main">
     <article class="sheet">
       <p class="kicker">Lesson 15</p>
-      <h1>Integrated Determinate-Structure Project</h1>
+      <h1>Integrated Structural Mechanics Project</h1>
       <p class="stand">One beam and one truss, from the free-body diagram to a stress and a displacement, with the limits written down.</p>
       <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
       <ul class="lesson-jump">
@@ -56,15 +56,24 @@
       <p>The project is not a new formula. It is the sequence an examiner can interrupt. You name the system, draw it, write the equilibrium, evaluate the internal force, and only then divide by a section property or integrate a deflection. At each step you can say what would make the step illegal.</p><p>The beam and the truss are still teaching models. Completing the list does not make them a building, a code check, or a finite-element verification. A zero residual verifies the equations you typed.</p>
       <h2 id="technical">Mathematical derivation</h2>
       <p>Do these steps in order. <a href="../project/determinate_study.py">determinate_study.py</a> prints them and raises if a locked value moves.</p>
-<pre class='eq'>1. Beam reactions 8 kN and 4 kN.
-2. Shear 8 kN then -4 kN. Moment peak 16 kN m.
-3. Top fibre 48 MPa compression on the teaching rectangle.
-4. Deflection 6.4 mm downward under the load.
-5. Truss rafter 7.5 kN compression, chord 4.5 kN tension.
-6. Axial bar, separate member: 80 MPa and 0.8 mm.
-7. Residuals of beam equilibrium: 0 and 0.
-8. Double the beam load. Reactions double. Say where linearity would fail.</pre>
-<p>Step 8 is still inside linear equilibrium. Linearity fails, for this course's purposes, when the geometry change feeds back into the equilibrium (large displacement), when the material leaves Hooke's law, or when a compressed member buckles. You are not asked to compute those limits. You are asked not to claim them.</p>
+<ol>
+<li>Define the geometry: beam span 6 m, load at 2 m, truss span 6 m and rise 4 m.</li>
+<li>Identify the load path: the beam delivers the point load to the pin and the roller; the truss delivers the apex load through the rafters into the joints.</li>
+<li>Draw the free-body diagram of each body you cut, including the support reactions you are about to find.</li>
+<li>Calculate the reactions: 8 kN and 4 kN on the beam, 6 kN at each truss support.</li>
+<li>Determine the member forces: rafters 7.5 kN compression, chord 4.5 kN tension. The bracket, if you add it, has a 20 kN tie and a 16 kN boom.</li>
+<li>Calculate beam shear and bending moment: 8 kN then -4 kN, peak sagging moment 16 kN m.</li>
+<li>Calculate axial and bending stresses: the separate bar is 80 MPa; the rectangle at 16 kN m is 48 MPa at the outer fibre. Do not add those two stresses together. They are different members.</li>
+<li>Estimate deformation: 6.4 mm downward under the beam load by Euler-Bernoulli theory, and 0.8 mm of bar extension by delta = P L / (A E).</li>
+<li>Implement the calculations in <a href="../project/determinate_study.py">determinate_study.py</a>.</li>
+<li>Compare every printed value with the hand calculation before you accept the script.</li>
+<li>Test equilibrium and units. The force residual and the moment residual are both zero. A newton times a metre is not a kilonewton.</li>
+<li>Discuss the assumptions: small slope, linear elasticity, prismatic members, pins, no buckling in the beam solution, ideal truss assumptions.</li>
+<li>Present the geometry, the free-body diagrams, the numbers, and the limits on one page.</li>
+<li>Defend the work orally. A zero residual is part of the defence and is not a claim of safety.</li>
+</ol>
+<p>Doubling the beam load doubles the reactions because the equilibrium equations are linear. Linearity fails, for this course's purposes, when the displaced shape changes the moment arms, when the material leaves Hooke's law, or when a compressed member reaches an ideal Euler load you have actually computed for that member. You are asked not to claim those limits for the beam.</p>
+<p>This teaching structure is not a diaphragm, shell, rib, diagrid, NiTi, or pavement study. None of those projects is reproduced here.</p>
       <h2 id="engineering">Engineering and computational application</h2>
       <p>A later stiffness course should reproduce steps 1 to 5 before it is trusted on a mesh. If it cannot recover 8 kN, 4 kN, 16 kN m, and 6.4 mm on this beam, the mesh is not the first place to look. The element sign convention and the support list are. The truss forces are the same kind of gate for a bar element.</p><p>The oral defence can ask any lesson viva, plus the questions on <a href="../oral.html">the oral page</a>. Lesson 15 is assessed by that derivation and defence, not by the browser mark.</p>
       <h2 id="worked">Worked example</h2>
@@ -114,10 +123,10 @@
       <h2 id="summary">Summary</h2>
       <p>The project closes the determinate beam and the determinate truss: 8 kN and 4 kN, 16 kN m, 48 MPa, 6.4 mm, 7.5 kN compression. The residual checks the arithmetic. The limitations are part of the answer.</p>
       <h2 id="next">Next</h2>
-      <p>Finite element methods are pathway 05 on the Academy homepage. They are not open. Pathway 04 is this course.</p>
+      <p>Pathway 04 is partly open. Finite element methods stay on pathway 05 and are not open.</p>
       <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
       <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
-      <p class="pager"><a href="14-determinacy.html">Lesson 14</a></p>
+      <p class="pager"><a href="14-computation.html">Lesson 14</a></p>
 
     </article>
   </main>

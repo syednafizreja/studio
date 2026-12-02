@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lesson 11. Bending Stress</title>
+  <title>Lesson 09. Section Properties and Bending Stress</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../../src/style.css">
   <link rel="stylesheet" href="../css/course.css">
 </head>
-<body class="course" data-lesson="11">
+<body class="course" data-lesson="09">
   <a class="skip" href="#main">Skip to the content</a>
   <header class="course-head">
     <a class="mark" href="../../../index.html">Academy</a>
@@ -20,24 +20,24 @@
     <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
 <li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
 <li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
-<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
-<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
-<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
-<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
-<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
-<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
-<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
-<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
-<li><a href="11-bending.html" data-id="11" title="Bending Stress" aria-current="page">11</a></li>
-<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
-<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
-<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
-<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+<li><a href="03-truss.html" data-id="03" title="Truss Mechanics">03</a></li>
+<li><a href="04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces">05</a></li>
+<li><a href="06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="07-axial.html" data-id="07" title="Axial Stress and Strain">07</a></li>
+<li><a href="08-torsion.html" data-id="08" title="Shear Stress and Torsion">08</a></li>
+<li><a href="09-bending.html" data-id="09" title="Section Properties and Bending Stress" aria-current="page">09</a></li>
+<li><a href="10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves">10</a></li>
+<li><a href="11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour">12</a></li>
+<li><a href="13-frames.html" data-id="13" title="Determinate Frames and Structural Stability">13</a></li>
+<li><a href="14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Structural Mechanics Project">15</a></li></ol></nav>
   </header>
   <main id="main">
     <article class="sheet">
-      <p class="kicker">Lesson 11</p>
-      <h1>Bending Stress</h1>
+      <p class="kicker">Lesson 09</p>
+      <h1>Section Properties and Bending Stress</h1>
       <p class="stand">At the 16 kN m sagging moment, the top fibre is at 48 MPa in compression and the bottom fibre is at 48 MPa in tension.</p>
       <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
       <ul class="lesson-jump">
@@ -61,7 +61,7 @@ M = 16 kN m = 16000 N m
 y_top = 0.10 m
 sigma_top = -48 MPa</pre>
 <p>The minus sign is compression when <code>M</code> and <code>y</code> are both positive. At the bottom, <code>y = -0.10 m</code>, so <code>sigma = +48 MPa</code>, tension. The magnitude is <code>M c / I</code> with <code>c = h/2</code>. Substitute <code>I = 1/30000</code>: <code>16000 * 0.10 * 30000 = 48 * 10^6 Pa</code>.</p>
-<p>The formula assumes pure bending or, in practice here, that the axial force is zero and the shear stress is considered separately. It assumes constant <code>I</code>, a centroidal axis, linear elastic material, and plane sections. It does not include the axial 80 MPa from lesson 09, because that was a different member. Adding 48 and 80 would invent a combined section this course does not have.</p>
+<p>The formula assumes pure bending or, in practice here, that the axial force is zero and the shear stress is considered separately. It assumes constant <code>I</code>, a centroidal axis, linear elastic material, and plane sections. It does not include the axial 80 MPa from lesson 07, because that was a different member. Adding 48 and 80 would invent a combined section this course does not have.</p>
       <h2 id="engineering">Engineering and computational application</h2>
       <p>A finite-element beam prints a moment, and the stress recovery is this formula or a fibre integral that reduces to it when the strain is linear. If you recover stress from the wrong <code>I</code>, the moment can still satisfy equilibrium. Equilibrium and stress are different checks. Lesson 02's zero residual does not imply 48 MPa.</p><p>48 MPa is not an allowable bending stress. No partial factor and no code clause is used on this page. The author would have to confirm any later comparison with a published resistance.</p>
       <h2 id="worked">Worked example</h2>
@@ -70,6 +70,17 @@ sigma_top = -48 MPa</pre>
       <p><a href="../exercises/bending_stress.py">bending_stress.py</a> prints the top compression and the bottom tension. A zero at the centroid is part of the printout.</p>
       <h2 id="experiment">Interactive experiment</h2>
       <p><a href="../labs/bending.html">The bending laboratory</a> draws the stress diagram through the depth. The sand line is compression. The cyan line is tension. The neutral axis is the crossing.</p>
+      
+      <h2 id="centroid">Centroid, second moment, and section modulus</h2>
+      <p>The centroid is the balance point of the area. For the 50 mm by 200 mm rectangle it lies at mid-depth. The first moment of area about any axis through the centroid is zero. That is why, in pure bending of a homogeneous linear beam, the neutral axis passes through the centroid. Q of the area on one side of that axis is 0.00025 m^3, which the shear formula uses later. It is not zero: zero is the first moment of the whole area about the centroid.</p>
+      <p>The second moment of area about the centroidal axis parallel to the width is I = b h^3 / 12 = 1/30000 m^4. The parallel-axis theorem, I = I_own + A d^2, moves that value to a parallel axis a distance d away. It does not move the value to a rotated axis. A circular cross-section of diameter d has I = pi d^4 / 64 about a diameter. The elastic section modulus is S = I / c, with c the distance from the centroid to the fibre you are checking. For the rectangle c = 0.1 m and S = 1/3000 m^3. Then sigma = M / S has the same magnitude as M y / I at the outer fibre. The sign still has to be attached by the bending convention: positive sagging moment compresses the top.</p>
+<form class="check" data-check="numeric" data-source="section_modulus_m3" data-tol="1e-9" data-digits="6">
+        <label>Elastic section modulus of the rectangle, in metres cubed.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
       <h2 id="practice">Practice</h2>
       <ol><li>The moment falls to 8 kN m. State the top-fibre stress without re-deriving I.</li><li>Explain why the neutral axis would move if an axial force were added, and why this page does not move it.</li><li>Give one observation that would tell you plane sections had stopped being a fair model.</li></ol>
       <h2 id="verification">Verification check</h2>
@@ -111,10 +122,10 @@ sigma_top = -48 MPa</pre>
       <h2 id="summary">Summary</h2>
       <p>At 16 kN m the teaching rectangle is at 48 MPa compression on top and 48 MPa tension on the bottom. The neutral axis is at the centroid. The number is not an allowable stress.</p>
       <h2 id="next">Next</h2>
-      <p>Lesson 12 asks what the shear, which the bending formula set aside, does to the same rectangle.</p>
+      <p>Lesson 10 integrates the moment into a slope and a displacement.</p>
       <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
       <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
-      <p class="pager"><a href="10-centroids.html">Lesson 10</a> <a href="12-shear-stress.html">Lesson 12</a></p>
+      <p class="pager"><a href="08-torsion.html">Lesson 08</a> <a href="10-deflection.html">Lesson 10</a></p>
 
     </article>
   </main>

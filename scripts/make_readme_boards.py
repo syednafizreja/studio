@@ -195,9 +195,12 @@ def load() -> dict[str, str]:
     if "No pathway is in development" not in block_html:
         raise SystemExit("the development sentence changed")
     open_paths = len(re.findall(r'data-state="now"', block_html))
+    partial_paths = len(re.findall(r'data-state="partial"', block_html))
     planned_paths = len(re.findall(r'data-state="planned"', block_html))
-    if open_paths != 3 or planned_paths != 9:
-        raise SystemExit(f"path counts changed: {open_paths} open, {planned_paths} planned")
+    if open_paths != 2 or partial_paths != 1 or planned_paths != 9:
+        raise SystemExit(
+            f"path counts changed: {open_paths} open, {partial_paths} partial, {planned_paths} planned"
+        )
 
     course = COURSE.read_text(encoding="utf-8")
     if f"<h1>{COURSE_TITLE}</h1>" not in course:
@@ -392,7 +395,7 @@ def path_dots() -> str:
     parts = []
     for i in range(12):
         x = 28 + i * 20
-        fill = HOT if i == 0 else STEEL
+        fill = HOT if i < 2 else SAND if i == 3 else STEEL
         parts.append(f'<circle cx="{x}" cy="224" r="4" fill="{fill}"/>')
     parts.append(
         '<circle class="bead mover" r="3" cy="224">'
@@ -475,12 +478,12 @@ def pieces(facts: dict[str, str]) -> str:
                 3,
                 "04",
                 "Paths",
-                "3 of 12",
-                "open today",
+                "2 of 12",
+                "open to begin",
                 path_dots(),
                 [
+                    ("note", "one path partly open"),
                     ("note", "nine paths planned"),
-                    ("note", "none in development"),
                     ("sandnote", "a name is not a course"),
                 ],
             ),
@@ -494,8 +497,8 @@ def pieces(facts: dict[str, str]) -> str:
         "</circle>"
     )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">
-  <title>Four pieces. Forty rooms in five chapters. The whole-building median is {facts["building"]} percent and the floor median is {facts["floor"]} percent. Five taught courses are open. Three of twelve paths are open.</title>
-  <desc>{COURSE_TITLE}, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, and Engineering Statics and Structural Mechanics I are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Nine paths are planned. No pathway is in development.</desc>
+  <title>Four pieces. Forty rooms in five chapters. The whole-building median is {facts["building"]} percent and the floor median is {facts["floor"]} percent. Five taught courses are open. Two of twelve paths are open to begin, and one path is partly open.</title>
+  <desc>{COURSE_TITLE}, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, and Engineering Statics and Structural Mechanics I are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Pathway 04 is partly open. Nine paths are planned. No pathway is in development.</desc>
   {defs(width, height)}
   <style>{style()}</style>
   {chrome(width, height)}
@@ -591,7 +594,7 @@ def main() -> None:
         "prefers-reduced-motion",
         COURSE_TITLE,
         "ShellBench",
-        "3 of 12",
+        "2 of 12",
         "not a finite-element analysis",
     )
     missing = [item for item in required if item not in joined]

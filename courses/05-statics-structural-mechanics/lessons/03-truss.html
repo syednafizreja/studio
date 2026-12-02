@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lesson 04. Plane Trusses and the Method of Joints</title>
+  <title>Lesson 03. Truss Mechanics</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../../src/style.css">
   <link rel="stylesheet" href="../css/course.css">
 </head>
-<body class="course" data-lesson="04">
+<body class="course" data-lesson="03">
   <a class="skip" href="#main">Skip to the content</a>
   <header class="course-head">
     <a class="mark" href="../../../index.html">Academy</a>
@@ -20,24 +20,24 @@
     <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
 <li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
 <li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
-<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
-<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints" aria-current="page">04</a></li>
-<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
-<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
-<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
-<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
-<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
-<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
-<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
-<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
-<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
-<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
-<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+<li><a href="03-truss.html" data-id="03" title="Truss Mechanics" aria-current="page">03</a></li>
+<li><a href="04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces">05</a></li>
+<li><a href="06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="07-axial.html" data-id="07" title="Axial Stress and Strain">07</a></li>
+<li><a href="08-torsion.html" data-id="08" title="Shear Stress and Torsion">08</a></li>
+<li><a href="09-bending.html" data-id="09" title="Section Properties and Bending Stress">09</a></li>
+<li><a href="10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves">10</a></li>
+<li><a href="11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour">12</a></li>
+<li><a href="13-frames.html" data-id="13" title="Determinate Frames and Structural Stability">13</a></li>
+<li><a href="14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Structural Mechanics Project">15</a></li></ol></nav>
   </header>
   <main id="main">
     <article class="sheet">
-      <p class="kicker">Lesson 04</p>
-      <h1>Plane Trusses and the Method of Joints</h1>
+      <p class="kicker">Lesson 03</p>
+      <h1>Truss Mechanics</h1>
       <p class="stand">Each rafter carries 7.5 kN in compression. The bottom chord carries 4.5 kN in tension.</p>
       <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
       <ul class="lesson-jump">
@@ -111,10 +111,10 @@ F_AB = 4.5 kN</pre>
       <h2 id="summary">Summary</h2>
       <p>Pin-ended truss bars carry axial force only. On this truss the rafters are at 7.5 kN compression and the chord is at 4.5 kN tension. A negative tension-positive result means compression.</p>
       <h2 id="next">Next</h2>
-      <p>Lesson 05 cuts the truss once and recovers the same chord without visiting every joint.</p>
+      <p>Lesson 04 cuts the truss once and names the members that must carry nothing.</p>
       <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
       <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
-      <p class="pager"><a href="03-distributed.html">Lesson 03</a> <a href="05-sections.html">Lesson 05</a></p>
+      <p class="pager"><a href="02-equilibrium.html">Lesson 02</a> <a href="04-sections.html">Lesson 04</a></p>
 
     </article>
   </main>

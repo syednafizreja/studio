@@ -99,6 +99,31 @@ def test_counts_are_not_solved_indeterminate_structures():
         st.axial_bar(area_m2=0.0)
 
 
+def test_later_mechanics_matches_the_hand_values():
+    assert st.lateral_strain() == pytest.approx(-0.00012, abs=ROUND)
+    assert st.thermal_extension_m() * 1000.0 == pytest.approx(0.96, abs=1e-9)
+    assert st.thermal_fixed_stress_pa() / 1e6 == pytest.approx(-96.0, abs=ROUND)
+    assert st.bar_strain_energy_j() == pytest.approx(16.0, abs=ROUND)
+    assert st.zero_force_pair_n() == (pytest.approx(0.0, abs=ROUND), pytest.approx(0.0, abs=ROUND))
+    assert st.collinear_third_n(4_500.0) == pytest.approx(0.0, abs=ROUND)
+    assert st.contraflexure_m() == pytest.approx(3.0, abs=1e-9)
+    assert st.pair_moment_n_m(0.0) == pytest.approx(0.0, abs=1e-6)
+    assert st.pair_moment_n_m(6.0) == pytest.approx(0.0, abs=1e-6)
+    assert st.pair_moment_n_m(3.0) == pytest.approx(0.0, abs=1e-6)
+    assert st.cantilever_tip_down_m() * 1000.0 == pytest.approx(4.8, abs=1e-9)
+    assert st.deflection_up_m(2.0) == pytest.approx(-st.deflection_down_m(2.0), abs=ROUND)
+    assert st.slenderness_ratio() == pytest.approx(400.0, abs=1e-9)
+    assert st.euler_load_n(effective_factor=2.0) * 4.0 == pytest.approx(st.euler_load_n(), abs=1e-6)
+    top = st.combined_stress_pa(st.DEPTH_M / 2.0) / 1e6
+    bottom = st.combined_stress_pa(-st.DEPTH_M / 2.0) / 1e6
+    assert top == pytest.approx(-46.0, abs=1e-6)
+    assert bottom == pytest.approx(50.0, abs=1e-6)
+    assert 16_000.0 / st.section_modulus_m3() / 1e6 == pytest.approx(48.0, abs=1e-6)
+    assert st.truss_apex_down_m() * 1000.0 == pytest.approx(0.57, abs=1e-9)
+    with pytest.raises(ValueError):
+        st.zero_force_pair_n(0.0)
+
+
 def test_numpy_equilibrium_matches_the_hand_reactions():
     numpy = pytest.importorskip("numpy")
     matrix = numpy.array([[1.0, 1.0], [0.0, 6.0]])

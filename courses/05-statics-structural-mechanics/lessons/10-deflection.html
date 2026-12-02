@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lesson 13. Deflection of Determinate Beams</title>
+  <title>Lesson 10. Beam Deflection and Elastic Curves</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../../src/style.css">
   <link rel="stylesheet" href="../css/course.css">
 </head>
-<body class="course" data-lesson="13">
+<body class="course" data-lesson="10">
   <a class="skip" href="#main">Skip to the content</a>
   <header class="course-head">
     <a class="mark" href="../../../index.html">Academy</a>
@@ -20,24 +20,24 @@
     <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
 <li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
 <li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
-<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
-<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
-<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
-<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
-<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
-<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
-<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
-<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
-<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
-<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
-<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams" aria-current="page">13</a></li>
-<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
-<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+<li><a href="03-truss.html" data-id="03" title="Truss Mechanics">03</a></li>
+<li><a href="04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces">05</a></li>
+<li><a href="06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="07-axial.html" data-id="07" title="Axial Stress and Strain">07</a></li>
+<li><a href="08-torsion.html" data-id="08" title="Shear Stress and Torsion">08</a></li>
+<li><a href="09-bending.html" data-id="09" title="Section Properties and Bending Stress">09</a></li>
+<li><a href="10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves" aria-current="page">10</a></li>
+<li><a href="11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour">12</a></li>
+<li><a href="13-frames.html" data-id="13" title="Determinate Frames and Structural Stability">13</a></li>
+<li><a href="14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Structural Mechanics Project">15</a></li></ol></nav>
   </header>
   <main id="main">
     <article class="sheet">
-      <p class="kicker">Lesson 13</p>
-      <h1>Deflection of Determinate Beams</h1>
+      <p class="kicker">Lesson 10</p>
+      <h1>Beam Deflection and Elastic Curves</h1>
       <p class="stand">Under the 12 kN load the beam moves 6.4 mm downward. At 4 m it moves 5.6 mm downward.</p>
       <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
       <ul class="lesson-jump">
@@ -51,7 +51,7 @@
       <h2 id="objectives">Learning objectives</h2>
       <ul><li>Integrate EI v'' = -M with v positive downward.</li><li>Meet the support conditions and the 6.4 mm hand value.</li><li>Name the small-slope hypothesis.</li></ul>
       <h2 id="previous">Required previous knowledge</h2>
-      <p>Lesson 06 for M(x), lesson 10 for I, and integration from Course 03. E is the same 200 GPa used for the axial bar.</p>
+      <p>Lesson 06 for M(x), lesson 09 for I, and integration from Course 03. E is the same 200 GPa used for the axial bar.</p>
       <h2 id="intuition">Intuition</h2>
       <p>Equilibrium found the moment without saying how much the beam bends. Deflection needs the material and the section. A stiff beam and a flexible beam can carry the same 16 kN m and move by different amounts. The movement is part of whether the model is still in its small-slope world.</p><p>The displacement you are about to compute is elastic, immediate, and due to bending only. Shear deflection, creep, and support settlement are omitted. On this long rectangle the bending term is the one the lesson can derive in closed form. Omitting shear deflection is a choice, and it is less fair for a deep beam.</p>
       <h2 id="technical">Mathematical derivation</h2>
@@ -76,6 +76,30 @@ v(2 m) = 6.4 mm</pre>
           <input name="x" value="2" inputmode="decimal">
         </label>
         <button type="submit">Read the section</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      
+      <h2 id="convention">Two statements of the same curve</h2>
+      <p>Euler-Bernoulli beam theory assumes that plane sections remain plane and perpendicular to the deformed axis, slopes are small, the material is linear elastic, EI is constant, and shear deformation is neglected. Under those assumptions the curvature is proportional to the bending moment.</p>
+      <p>Sign statement A. v is positive downward and M is positive when it compresses the top (sagging). Then EI v'' = -M. Integrating twice, with v(0) = 0 and v(L) = 0, gives 6.4 mm downward under the 12 kN load and 5.6 mm downward at 4 m. The pins do not set the slope to zero. The constants of integration are fixed by those two displacement conditions together with continuity of slope and displacement at the load.</p>
+      <p>Sign statement B. v is positive upward and M is still positive when sagging. Then EI v'' = M. The upward displacement under the load is -6.4 mm. It is the same physical motion. Write one statement, name both positive directions, and do not mix them inside one integration.</p>
+      <p>A cantilever shows the boundary conditions in a simpler way. Fix the rectangle at x = 0 and place 12 kN downward at a free end x = 2 m. Then v(0) = 0 and v'(0) = 0. The tip displacement downward is P L^3 / (3 E I) = 4.8 mm. The fixed end supplies the moment that the simple support does not.</p>
+      <p>Shear-deformable beam theories, including Timoshenko's, keep a shear angle so that a plane section does not have to stay perpendicular to the axis. They matter when the beam is deep relative to its span, or when a soft core carries the shear. This course does not solve that extra unknown. The 6.4 mm and 4.8 mm figures are Euler-Bernoulli results. They are not a correction for shear deformation, and they are not a measured deflection.</p>
+<form class="check" data-check="numeric" data-source="deflection_up_at_load_mm" data-tol="0.05" data-digits="1">
+        <label>Upward displacement under the load, in millimetres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="cantilever_tip_mm" data-tol="0.01" data-digits="1">
+        <label>Cantilever tip displacement downward, in millimetres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="up">
+        <fieldset><legend>Which statement matches v positive upward and sagging moment positive?</legend><label><input type="radio" name="answer" value="up" data-why="Yes. Both signs were stated, and the upward number is negative."> EI v'' = M, and the load point moves -6.4 mm upward.</label><label><input type="radio" name="answer" value="down" data-why="That pairing belongs to v positive downward."> EI v'' = -M, and the load point moves upward.</label><label><input type="radio" name="answer" value="either" data-why="The equation changes when the positive direction of v changes."> Either equation, because the letters do not care about direction.</label></fieldset>
+        <button type="submit">Check</button>
         <p class="check-result" role="status"></p>
       </form>
       <h2 id="practice">Practice</h2>
@@ -119,10 +143,10 @@ v(2 m) = 6.4 mm</pre>
       <h2 id="summary">Summary</h2>
       <p>The classroom beam deflects 6.4 mm downward under the load and 5.6 mm at 4 m. The equation is EI v'' = -M with v positive down. Small slope, bending deformation only, no deflection limit claimed.</p>
       <h2 id="next">Next</h2>
-      <p>Lesson 14 asks which structures equilibrium cannot finish, and which counts are mechanisms.</p>
+      <p>Lesson 11 recovers a displacement from internal energy.</p>
       <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
       <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
-      <p class="pager"><a href="12-shear-stress.html">Lesson 12</a> <a href="14-determinacy.html">Lesson 14</a></p>
+      <p class="pager"><a href="09-bending.html">Lesson 09</a> <a href="11-energy.html">Lesson 11</a></p>
 
     </article>
   </main>

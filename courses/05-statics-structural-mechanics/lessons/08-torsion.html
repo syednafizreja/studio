@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 08. Shear Stress and Torsion</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="08">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-truss.html" data-id="03" title="Truss Mechanics">03</a></li>
+<li><a href="04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces">05</a></li>
+<li><a href="06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="07-axial.html" data-id="07" title="Axial Stress and Strain">07</a></li>
+<li><a href="08-torsion.html" data-id="08" title="Shear Stress and Torsion" aria-current="page">08</a></li>
+<li><a href="09-bending.html" data-id="09" title="Section Properties and Bending Stress">09</a></li>
+<li><a href="10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves">10</a></li>
+<li><a href="11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour">12</a></li>
+<li><a href="13-frames.html" data-id="13" title="Determinate Frames and Structural Stability">13</a></li>
+<li><a href="14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Structural Mechanics Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 08</p>
+      <h1>Shear Stress and Torsion</h1>
+      
+      <p class="stand">Transverse shear peaks inside a rectangle. Torsion of a circular shaft peaks at the surface.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Distinguish average shear, rectangular shear stress, and circular torsion.</li><li>Derive tau = T r / J and theta = T L / (G J), and state where each stops applying.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 05 to 07: internal shear, axial stress, and Hooke's law. The rectangle and E = 200 GPa are already fixed.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Shear stress tries to slide neighbouring layers. On the classroom beam the shear force is largest near the supports and the bending stress is largest at midspan of the moment diagram, so the two peaks are not at the same place and not on the same face. Torsion is a different shear: a torque about the member axis twists a shaft. A circular shaft resists that twist with a stress that grows with radius. The centre carries none of it.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Average shear stress is tau_avg = V / A. It is an average over the cut. It does not say that the stress is uniform. For a rectangular cross-section the Jourawski formula tau = V Q / (I b) gives a parabola, zero at the top and bottom and 1.5 V / A at the centroid. With V = 8 kN on the 50 mm by 200 mm rectangle that peak is 1.2 MPa. The formula assumes the shear stress on the cut is parallel to V and roughly uniform across the width. It is the transverse shear of a beam, not the torsion of a shaft.</p>
+      <p>For a circular shaft the polar second moment is J = pi d^4 / 32. The shear stress at radius r due to a torque T about the axis is tau = T r / J. It is zero on the axis and largest at the surface. The angle of twist, in radians, is theta = T L / (G J), with G = E / (2 (1 + nu)) for a homogeneous isotropic linear solid. This lesson uses nu = 0.30, so G = E / 2.6. Saint-Venant's picture assumes a prismatic circular shaft, a torque about its axis, linear elasticity, and a small angle. Plane sections rotate and remain plane. A rectangle warps. An I section, a keyway, or a non-circular tube is outside this formula. Do not add the 1.2 MPa beam shear to the shaft stress. They belong to different members.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The same functions drive the torsion laboratory and <a href="../exercises/torsion.py">torsion.py</a>. A change in diameter changes J with the fourth power, so a small error in diameter dominates the stress. The page reports the stress the formula gives. It does not compare it with an allowable shear stress, because none is stated.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Take d = 40 mm, so r = 20 mm, T = 200 N m, and L = 1 m. J = pi (0.04)^4 / 32. Surface stress tau = T r / J = 15.92 MPa. With E = 200 GPa and nu = 0.30, theta = T L / (G J) = 0.0103 rad. At r = 0 the torsion stress is zero. Halfway out, r is half the surface radius, so tau is half of 15.92 MPa, because the circular formula is linear in r.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/torsion.py">torsion.py</a> prints the surface stress and the twist. The standard library is enough. SciPy is not used here.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/torsion.html">The torsion explorer</a> changes the torque and recomputes tau and theta from the same functions. The picture is a circle, because a 3D shaft would hide the linear radius law.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Halve the diameter in the formula and say what happens to J before you recompute tau.</li><li>Explain why the rectangle formula 1.5 V/A must not be used for this shaft.</li><li>State one Saint-Venant assumption that fails for a rectangular bar in torsion.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="shear_stress_MPa" data-tol="0.01" data-digits="1">
+        <label>Peak rectangular shear stress, in megapascals.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="shaft_shear_MPa" data-tol="0.01" data-digits="2">
+        <label>Surface torsion stress, in megapascals.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="shaft_twist_rad" data-tol="0.0001" data-digits="4">
+        <label>Angle of twist, in radians.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="circle">
+        <fieldset><legend>The torsion formula tau = T r / J in this lesson applies to</legend><label><input type="radio" name="answer" value="circle" data-why="Yes. Circular, prismatic, elastic, torque about the axis."> a circular shaft.</label><label><input type="radio" name="answer" value="any" data-why="A rectangle warps. The polar formula is not the beam shear formula."> any cross-section, including the 50 mm by 200 mm rectangle.</label><label><input type="radio" name="answer" value="beam" data-why="That 1.2 MPa is V Q / (I b) on the beam."> the transverse shear of the classroom beam.</label></fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using J = pi d^4 / 64, which is I, not the polar moment.</li><li>Reporting a degree measure from a formula that returns radians.</li><li>Adding beam shear stress to shaft shear stress.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is tau = T r / J limited to a circular shaft?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether Saint-Venant's assumptions are part of the answer.</p>
+        <p><strong>Prerequisites.</strong> Polar second moment and the difference between transverse shear and torsion.</p>
+        <p><strong>Model answer.</strong> The formula needs a circular section so that plane sections can rotate and stay plane. The stress is linear in r and zero at the centre. A rectangle needs a different torsion theory because it warps. The 15.92 MPa result is the surface of the 40 mm shaft at 200 N m, not an allowable stress.</p>
+        <p><strong>Mathematical justification.</strong> J = pi d^4 / 32 and tau = T r / J. G = E / (2(1+nu)) then gives theta = T L / (G J).</p>
+        <p><strong>Common weak answer.</strong> Quoting 15.92 MPa with no section and no radius.</p>
+        <p><strong>Challenging follow-up.</strong> What happens to the surface stress if the torque is doubled and the diameter is unchanged?</p>
+        <p><strong>Expected defence.</strong> The stress doubles, because tau is linear in T while J is unchanged. The student should also say the formula remains inside its elastic, small-angle hypotheses only while that is still true.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2><p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Transverse shear on the rectangle peaks at 1.2 MPa on the centroid. Torsion on the 40 mm shaft peaks at 15.92 MPa on the surface and twists the shaft by 0.0103 rad. The two numbers are not added.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 09 gathers the section properties that bending stress uses, including the section modulus.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+
+      <p class="pager"><a href="07-axial.html">Lesson 07</a> <a href="09-bending.html">Lesson 09</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

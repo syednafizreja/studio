@@ -20,25 +20,25 @@
     <nav aria-label="Lessons"><ol class="path"><li><a href="lessons/00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
 <li><a href="lessons/01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
 <li><a href="lessons/02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
-<li><a href="lessons/03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
-<li><a href="lessons/04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
-<li><a href="lessons/05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
-<li><a href="lessons/06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
-<li><a href="lessons/07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
-<li><a href="lessons/08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
-<li><a href="lessons/09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
-<li><a href="lessons/10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
-<li><a href="lessons/11-bending.html" data-id="11" title="Bending Stress">11</a></li>
-<li><a href="lessons/12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
-<li><a href="lessons/13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
-<li><a href="lessons/14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
-<li><a href="lessons/15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+<li><a href="lessons/03-truss.html" data-id="03" title="Truss Mechanics">03</a></li>
+<li><a href="lessons/04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="lessons/05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces">05</a></li>
+<li><a href="lessons/06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="lessons/07-axial.html" data-id="07" title="Axial Stress and Strain">07</a></li>
+<li><a href="lessons/08-torsion.html" data-id="08" title="Shear Stress and Torsion">08</a></li>
+<li><a href="lessons/09-bending.html" data-id="09" title="Section Properties and Bending Stress">09</a></li>
+<li><a href="lessons/10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves">10</a></li>
+<li><a href="lessons/11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="lessons/12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour">12</a></li>
+<li><a href="lessons/13-frames.html" data-id="13" title="Determinate Frames and Structural Stability">13</a></li>
+<li><a href="lessons/14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations">14</a></li>
+<li><a href="lessons/15-project.html" data-id="15" title="Integrated Structural Mechanics Project">15</a></li></ol></nav>
   </header>
   <main id="main">
     <article class="sheet">
       <p class="kicker">Course 05</p>
       <h1>Oral examination</h1>
-      <p class="stand">Eight questions. A strong answer names the free body and the limit.</p>
+      <p class="stand">Twenty questions. A strong answer names the free body and the limit.</p>
       <p class="callout">This page does not run Python. It does not award a mark. Progress stored under academy-course-05 is a local note, not a certificate.</p>
       <details>
         <summary>Why does the simply supported beam need a moment equation as well as a force equation?</summary>
@@ -101,10 +101,10 @@
         <p><strong>Expected defence.</strong> A stiffness relation between end displacements and end forces, with the displacements required by the supports. The student should not pretend that relation was proved in this course.</p>
       </details>
       <details>
-        <summary>Why does the deflection use EI v'' = -M?</summary>
+        <summary>Why does one statement of the elastic curve use EI v'' = -M and another use EI v'' = M?</summary>
         <p><strong>Examiner's intention.</strong> To see whether the sign convention is doing real work.</p>
-        <p><strong>Prerequisites.</strong> Positive v downward and positive sagging moment.</p>
-        <p><strong>Model answer.</strong> Those two positive directions make a sagging moment produce downward displacement only if the second derivative carries a minus sign. The result is 6.4 mm downward under the load. The other sign would camber the beam upward.</p>
+        <p><strong>Prerequisites.</strong> A stated positive direction for displacement and for sagging moment.</p>
+        <p><strong>Model answer.</strong> With v positive downward and sagging moment positive, EI v'' = -M, and the beam moves 6.4 mm downward under the load. With v positive upward and the same sagging moment positive, EI v'' = M, and the upward displacement under the load is -6.4 mm. The two statements describe one curve. Flipping only one sign cambers the beam the wrong way.</p>
         <p><strong>Mathematical justification.</strong> The closed form P a^2 b^2 / (3 E I L) equals 0.0064 m, and the integrated polynomial matches it, with v(0) = v(6) = 0.</p>
         <p><strong>Common weak answer.</strong> Saying the minus sign is traditional and not checking the direction.</p>
         <p><strong>Challenging follow-up.</strong> Which hypothesis fails first if the computed displacement becomes large compared with the span?</p>
@@ -119,6 +119,126 @@
         <p><strong>Common weak answer.</strong> Calling every straight member a truss bar.</p>
         <p><strong>Challenging follow-up.</strong> The 12 kN load moves to the middle of a truss chord. What do you stop claiming?</p>
         <p><strong>Expected defence.</strong> You stop claiming that the chord is a two-force member. It now carries shear and moment between the joints. The student should redraw it as a beam.</p>
+      </details>
+      <details>
+        <summary>Why is a pin support different from a roller?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether a support symbol is being read as a set of unknowns.</p>
+        <p><strong>Prerequisites.</strong> Lesson 01, and a free-body diagram of the classroom beam.</p>
+        <p><strong>Model answer.</strong> A pin on a plane can supply two force components and no moment. A roller can supply one force, normal to its surface, and no moment. On this beam the left pin supplies A_x and A_y, and the right roller supplies B_y. With no horizontal load, A_x is zero. Two rollers on a horizontal surface would leave the beam free to slide.</p>
+        <p><strong>Mathematical justification.</strong> Three unknowns meet the three planar equations. Removing the horizontal restraint leaves the horizontal equation with no unknown that can balance a sideways load.</p>
+        <p><strong>Common weak answer.</strong> Saying a pin is stronger than a roller, with no count of unknowns.</p>
+        <p><strong>Challenging follow-up.</strong> The right support becomes a pin as well. What do you stop calculating from equilibrium alone?</p>
+        <p><strong>Expected defence.</strong> The horizontal reactions are no longer unique. Any equal and opposite pair meets horizontal equilibrium. The student should stop and ask for a stiffness statement rather than invent a split.</p>
+      </details>
+      <details>
+        <summary>Why are three independent equilibrium equations available for a planar rigid body?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the count of equations is tied to the motion of a rigid body.</p>
+        <p><strong>Prerequisites.</strong> Force components and a moment about a point.</p>
+        <p><strong>Model answer.</strong> A rigid body in a plane can translate in two directions and rotate once. Equilibrium sets the sum of forces in two directions and the sum of moments about one point to zero. A second moment equation is a consequence of those three when they already hold. It is not a fourth independent fact.</p>
+        <p><strong>Mathematical justification.</strong> If the force sums are zero, the moment about B equals the moment about A. Writing both moment equations and both force equations double-counts the same balance.</p>
+        <p><strong>Common weak answer.</strong> Saying there are three equations because a textbook lists three.</p>
+        <p><strong>Challenging follow-up.</strong> How many independent equations does the same rigid body have in space?</p>
+        <p><strong>Expected defence.</strong> Six: three force components and three moment components. The student should not use that count on the planar beam.</p>
+      </details>
+      <details>
+        <summary>Why is a two-force member loaded along its axis?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether axial force is derived from equilibrium rather than assumed as a label.</p>
+        <p><strong>Prerequisites.</strong> Equilibrium of one member, and the joint idealisation of a truss.</p>
+        <p><strong>Model answer.</strong> Forces act only at the two pins, and nothing is applied between them. Equilibrium then requires the two forces to be equal, opposite, and collinear. The only line through both pins is the member axis, so the force is axial. A load between the pins, or a moment at an end, removes that conclusion.</p>
+        <p><strong>Mathematical justification.</strong> Take moments about one pin. A force at the other pin has no moment only if its line passes through the first pin. The remaining force equation then makes the two forces equal and opposite.</p>
+        <p><strong>Common weak answer.</strong> Saying truss members are axial because they look like bars.</p>
+        <p><strong>Challenging follow-up.</strong> The 12 kN load is hung from the middle of a rafter. What changes?</p>
+        <p><strong>Expected defence.</strong> That rafter is no longer a two-force member. It carries shear and moment. The joint method on that member, used as if the force were still axial, is the wrong free body.</p>
+      </details>
+      <details>
+        <summary>What does a shear force diagram represent?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the diagram is being read as an internal force, not as a picture of the load.</p>
+        <p><strong>Prerequisites.</strong> A cut through the beam and the left-face sign convention.</p>
+        <p><strong>Model answer.</strong> It plots the internal shear on a cut against position along the beam. On this course, positive shear is upward on the left face. On the classroom beam the diagram is +8 kN to the left of the load and -4 kN to the right. The diagram is not the external 12 kN drawn along the span.</p>
+        <p><strong>Mathematical justification.</strong> On a left-hand cut before 2 m, upward 8 kN is the shear. After 2 m the left piece includes the 12 kN downward load, so the shear is 8 - 12 = -4 kN.</p>
+        <p><strong>Common weak answer.</strong> Saying the diagram is the load, plotted upside down.</p>
+        <p><strong>Challenging follow-up.</strong> Where is the shear zero on the uniform beam, and what does that station mean for the moment?</p>
+        <p><strong>Expected defence.</strong> At midspan. With dM/dx = V, a zero of shear is a stationary point of the moment. Here it is the peak, 18 kN m.</p>
+      </details>
+      <details>
+        <summary>What is the relationship between load, shear and moment?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the diagrams are connected by derivatives, not drawn as three separate sketches.</p>
+        <p><strong>Prerequisites.</strong> The sign convention of lessons 05 and 06.</p>
+        <p><strong>Model answer.</strong> With sagging moment positive and downward intensity w positive, dV/dx = -w and dM/dx = V. Where there is no distributed load, shear is constant and moment is linear. A downward point load makes the shear jump down by that load. The moment does not jump unless a couple is applied.</p>
+        <p><strong>Mathematical justification.</strong> On the point-load beam, V is 8 then -4, and the jump is 12 kN. M(x) = 8x for x at most 2, and M(x) = 24 - 4x after that. Differentiating recovers V. On the uniform beam, V = 12 - 4x and M = 12x - 2x^2, so dV/dx = -4 kN/m and dM/dx = V.</p>
+        <p><strong>Common weak answer.</strong> Saying the moment is the area of the load, with no sign and no cut.</p>
+        <p><strong>Challenging follow-up.</strong> The shear area from 0 to 2 m is 16 kN m. What must the moment at 2 m be, if the moment at 0 is zero?</p>
+        <p><strong>Expected defence.</strong> 16 kN m. The change in moment equals the area of the shear diagram between the stations, on this sign convention. The student should use that as a check, not as a new load.</p>
+      </details>
+      <details>
+        <summary>Why is bending stress linear under Euler-Bernoulli assumptions?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the straight-line stress diagram is traced to a kinematic assumption.</p>
+        <p><strong>Prerequisites.</strong> Strain, Hooke's law, and the bending formula.</p>
+        <p><strong>Model answer.</strong> Plane sections are assumed to remain plane and normal to the deformed axis, so the bending strain varies linearly with y. In a linear elastic material, stress is E times strain, so stress is linear in y. With y measured upward from the centroid and sagging moment positive, sigma = -M y / I.</p>
+        <p><strong>Mathematical justification.</strong> At y = 0.1 m, M = 16000 N m, and I = b h^3 / 12 for the 50 mm by 200 mm rectangle, the magnitude is 48 MPa. The top is compression for sagging.</p>
+        <p><strong>Common weak answer.</strong> Saying the stress is linear because the section is a rectangle.</p>
+        <p><strong>Challenging follow-up.</strong> Which part of that argument fails first if the material yields at the outer fibre?</p>
+        <p><strong>Expected defence.</strong> Stress is no longer E times strain once the material leaves the linear range. The strain may still be nearly linear. The student should not keep sigma = -M y / I into that region, and should not quote a yield stress this course does not state.</p>
+      </details>
+      <details>
+        <summary>When is Euler-Bernoulli theory insufficient?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the small-slope beam theory is being kept inside its hypotheses.</p>
+        <p><strong>Prerequisites.</strong> The elastic-curve equation and the distinction from a shear-deformable beam.</p>
+        <p><strong>Model answer.</strong> It is insufficient when shear deformation is a noticeable part of the displacement, as in a short deep beam, when the slope is not small, or when the material is not linear elastic. A shear-deformable theory keeps an independent shear angle. This course names that limit and does not compute the angle. The 6.4 mm result uses Euler-Bernoulli theory, constant EI, and a small slope.</p>
+        <p><strong>Mathematical justification.</strong> The equation used here replaces curvature by v''. That replacement is the small-slope step. The closed form P a^2 b^2 / (3 E I L) is the same theory.</p>
+        <p><strong>Common weak answer.</strong> Saying the theory fails only when a computer is unavailable.</p>
+        <p><strong>Challenging follow-up.</strong> The span becomes 0.6 m and the depth stays 0.2 m. What do you stop trusting?</p>
+        <p><strong>Expected defence.</strong> The neglect of shear deformation. The student should say the 6.4 mm formula is for the original 6 m beam, not for a deep stub, and should not invent a Timoshenko number.</p>
+      </details>
+      <details>
+        <summary>What is the physical meaning of the neutral axis?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the neutral axis is being kept as a line of zero bending strain.</p>
+        <p><strong>Prerequisites.</strong> The bending stress formula and the centroid.</p>
+        <p><strong>Model answer.</strong> It is the line in the cross-section where the bending strain, and so the bending stress, is zero. With no axial force it passes through the centroid. It is not a support, and it is not a line of zero shear.</p>
+        <p><strong>Mathematical justification.</strong> sigma = -M y / I is zero at y = 0. With an added tension N, the stress is N/A - M y / I, so the zero moves to y = (N/A) I / M. For 20 kN and 16 kN m on this rectangle that shift is a few millimetres above the centroid. At the centroid the normal stress is then 2 MPa, not zero.</p>
+        <p><strong>Common weak answer.</strong> Saying the neutral axis is the middle of the drawing, whatever the axial force.</p>
+        <p><strong>Challenging follow-up.</strong> Pure tension, and no moment. Where is the neutral axis?</p>
+        <p><strong>Expected defence.</strong> There is none inside the section. The stress N/A does not change sign. The student should not draw a zero line through the centroid for that case.</p>
+      </details>
+      <details>
+        <summary>Why does a large second moment of area improve bending stiffness?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether I is connected to curvature, not only to a larger number in a table.</p>
+        <p><strong>Prerequisites.</strong> I = integral of y^2 dA, and the moment-curvature relation.</p>
+        <p><strong>Model answer.</strong> The curvature has magnitude M / (EI). A larger I gives a smaller curvature for the same moment and the same E, so the beam rotates and deflects less. For a rectangle, I = b h^3 / 12, so depth is the strong dimension. Stiffness here means EI. It is not a code capacity.</p>
+        <p><strong>Mathematical justification.</strong> The tip of the teaching cantilever is P L^3 / (3 EI). Doubling I halves that tip displacement if P, L, and E stay fixed. The same I sits in sigma = M y / I, so the stress falls if y does not grow as fast as I.</p>
+        <p><strong>Common weak answer.</strong> Saying a larger area is always stiffer in bending.</p>
+        <p><strong>Challenging follow-up.</strong> Two rectangles have the same area. One is 50 mm by 200 mm and the other is 200 mm by 50 mm. Which is stiffer in bending about the horizontal centroidal axis, and why?</p>
+        <p><strong>Expected defence.</strong> The deeper one, because I scales with the cube of the depth measured from that axis. The student should name the axis rather than say the bigger-looking bar.</p>
+      </details>
+      <details>
+        <summary>Why is a zero force equilibrium residual not sufficient evidence of safety?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether a passed arithmetic check is being kept apart from strength and stability.</p>
+        <p><strong>Prerequisites.</strong> The residual of the classroom beam, and the statement that 48 MPa is not an allowable stress.</p>
+        <p><strong>Model answer.</strong> A zero residual means the equilibrium equations that were written sum to zero within the tolerance. It says nothing about yield, fracture, buckling, or whether the idealisation was the right one. The boom can satisfy joint equilibrium at 16 kN compression and still be a buckling question. This course does not close that question with the residual.</p>
+        <p><strong>Mathematical justification.</strong> 8 + 4 - 12 = 0 and 6 times 4 minus 12 times 2 = 0. Both are identities of that solution. Neither identity contains A, I, E, or a resistance.</p>
+        <p><strong>Common weak answer.</strong> Saying the member is safe because the program printed zero.</p>
+        <p><strong>Challenging follow-up.</strong> Name a different balanced solution that is still the wrong structure.</p>
+        <p><strong>Expected defence.</strong> Reactions of 6 kN and 6 kN balance a 12 kN load at midspan, not the load at 2 m. The residual of that other problem is zero. The student should compare the moment at 2 m, which would be 12 kN m rather than 16 kN m, before trusting the printout.</p>
+      </details>
+      <details>
+        <summary>What causes Euler buckling?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether buckling is being distinguished from crushing and from ordinary bending.</p>
+        <p><strong>Prerequisites.</strong> The ideal Euler load and the effective-length factor.</p>
+        <p><strong>Model answer.</strong> A straight compressed member can be in equilibrium and still be unstable. Above the Euler load, a slightly bent shape can also be an equilibrium, because the load times the lateral displacement feeds a moment, and that moment feeds the curvature. The teaching result is Pcr = pi^2 EI / (KL)^2 for an ideal elastic column. It is not a material crush and not a design strength. The column in the lesson is a 20 mm circle of length 2 m, not the rectangle beam and not the 16 kN boom.</p>
+        <p><strong>Mathematical justification.</strong> For K = 1 the load is about 3.876 kN. For K = 2 it is one quarter of that, because the effective length is doubled and the load scales with 1/(KL)^2. The slenderness KL/r for the pinned case is 400.</p>
+        <p><strong>Common weak answer.</strong> Saying buckling happens when the compressive stress reaches 48 MPa.</p>
+        <p><strong>Challenging follow-up.</strong> The ends become fixed against rotation in the ideal model. What happens to the critical load, and what do you still refuse to claim?</p>
+        <p><strong>Expected defence.</strong> K becomes 0.5 and the ideal load rises by a factor of four relative to the pinned case. The student should still refuse a code capacity, a check on the boom, and any claim about imperfections this derivation leaves out.</p>
+      </details>
+      <details>
+        <summary>How would you verify the accuracy of a computational beam calculation?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether a program is checked against a hand free-body diagram, not against its own residual alone.</p>
+        <p><strong>Prerequisites.</strong> The hand beam, the shared Python functions, and the statement that a zero residual is not safety.</p>
+        <p><strong>Model answer.</strong> Use the same span, load, supports, and sign convention as the hand solution. Require reactions 8 kN and 4 kN, shear 8 kN then -4 kN, moment 16 kN m at 2 m and zero at both ends, and 6.4 mm downward under the load when EI and the downward convention match the lesson. Move the load and recompute both the hand values and the program. A zero residual checks the arithmetic. Agreement with the hand result checks the implementation. Neither statement says a real beam is safe.</p>
+        <p><strong>Mathematical justification.</strong> The reactions solve [[1, 1], [0, 6]] [R] = [12, 24]. Doubling the load vector doubles the reactions only while equilibrium stays on the undeformed geometry and the material stays linear. The deflection check is P a^2 b^2 / (3 E I L) = 0.0064 m.</p>
+        <p><strong>Common weak answer.</strong> Saying the calculation is accurate because it ran, or because the residual printed zero.</p>
+        <p><strong>Challenging follow-up.</strong> The program reports 6.4 mm upward while its own comment says displacement is positive downward. What do you do?</p>
+        <p><strong>Expected defence.</strong> Treat the sign as a failed check. Either the convention or the printed direction is wrong. The student should not average the two, and should not accept the magnitude until the direction matches the stated positive sense.</p>
       </details>
     </article>
   </main>

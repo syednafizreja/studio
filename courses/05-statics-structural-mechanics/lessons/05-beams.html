@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lesson 06. Shear and Bending Moment</title>
+  <title>Lesson 05. Beam Equilibrium and Internal Forces</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../../src/style.css">
   <link rel="stylesheet" href="../css/course.css">
 </head>
-<body class="course" data-lesson="06">
+<body class="course" data-lesson="05">
   <a class="skip" href="#main">Skip to the content</a>
   <header class="course-head">
     <a class="mark" href="../../../index.html">Academy</a>
@@ -20,24 +20,24 @@
     <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
 <li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
 <li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
-<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
-<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
-<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
-<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment" aria-current="page">06</a></li>
-<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
-<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
-<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
-<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
-<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
-<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
-<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
-<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
-<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+<li><a href="03-truss.html" data-id="03" title="Truss Mechanics">03</a></li>
+<li><a href="04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces" aria-current="page">05</a></li>
+<li><a href="06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="07-axial.html" data-id="07" title="Axial Stress and Strain">07</a></li>
+<li><a href="08-torsion.html" data-id="08" title="Shear Stress and Torsion">08</a></li>
+<li><a href="09-bending.html" data-id="09" title="Section Properties and Bending Stress">09</a></li>
+<li><a href="10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves">10</a></li>
+<li><a href="11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour">12</a></li>
+<li><a href="13-frames.html" data-id="13" title="Determinate Frames and Structural Stability">13</a></li>
+<li><a href="14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Structural Mechanics Project">15</a></li></ol></nav>
   </header>
   <main id="main">
     <article class="sheet">
-      <p class="kicker">Lesson 06</p>
-      <h1>Shear and Bending Moment</h1>
+      <p class="kicker">Lesson 05</p>
+      <h1>Beam Equilibrium and Internal Forces</h1>
       <p class="stand">Just left of the 12 kN load the shear is 8 kN. Just right of it the shear is -4 kN. The moment at the load is 16 kN m.</p>
       <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
       <ul class="lesson-jump">
@@ -63,7 +63,7 @@ M(x) = 24 - 4 x      for 2 &lt;= x &lt;= 6</pre>
 <p><code>V</code> is in kilonewtons and <code>M</code> is in kilonewton-metres. <code>M(2) = 16</code>. <code>M(0) = M(6) = 0</code>, as the simple supports require. At the point load, <code>V</code> jumps by <code>-12 kN</code> if you walk left to right, which is the downward load. <code>M</code> does not jump, because a point force has no moment arm at the cut where it acts.</p>
 <p>Differentiate the moment. Left of the load, <code>dM/dx = 8 = V</code>. Right of the load, <code>dM/dx = -4 = V</code>. Where there is a uniform downward intensity <code>w</code>, <code>dV/dx = -w</code>. There is no distributed load on this beam, so <code>V</code> is constant between the arrows and changes only at them. These differential relations assume the sign convention just stated. A textbook that takes sagging as negative will flip both formulas together.</p>
       <h2 id="engineering">Engineering and computational application</h2>
-      <p>A beam element in a later finite-element course reports shear and moment at its ends in some element convention. You cannot compare that printout with 8 kN and 16 kN m until you have translated the sign. The translation is part of the verification, not a footnote.</p><p>The values here are equilibrium results. They do not yet say whether the beam is strong enough. Strength needs a cross-section and a material, which begin in lesson 09.</p>
+      <p>A beam element in a later finite-element course reports shear and moment at its ends in some element convention. You cannot compare that printout with 8 kN and 16 kN m until you have translated the sign. The translation is part of the verification, not a footnote.</p><p>The values here are equilibrium results. They do not yet say whether the beam is strong enough. Strength needs a material, which begins in lesson 07, and a cross-section, which begins in lesson 09.</p>
       <h2 id="worked">Worked example</h2>
       <p>At <code>x = 4 m</code>, <code>M = 24 - 16 = 8 kN m</code> and <code>V = -4 kN</code>. The shear area from <code>x = 2</code> to <code>x = 4</code> is <code>-4 * 2 = -8 kN m</code>, and the moment falls from 16 to 8. Change in moment equals area of shear, on this sign convention. That check catches a diagram that has the right end values and the wrong slope.</p>
       <h2 id="python">Python</h2>
@@ -118,10 +118,10 @@ M(x) = 24 - 4 x      for 2 &lt;= x &lt;= 6</pre>
       <h2 id="summary">Summary</h2>
       <p>On the stated sign convention the classroom beam has shear 8 kN then -4 kN, and a sagging moment of 16 kN m under the load. The slope of the moment is the shear.</p>
       <h2 id="next">Next</h2>
-      <p>Lesson 07 draws those functions and uses the area relation as a check.</p>
+      <p>Lesson 06 draws the shear and the moment and relates them to the load.</p>
       <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
       <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
-      <p class="pager"><a href="05-sections.html">Lesson 05</a> <a href="07-diagrams.html">Lesson 07</a></p>
+      <p class="pager"><a href="04-sections.html">Lesson 04</a> <a href="06-diagrams.html">Lesson 06</a></p>
 
     </article>
   </main>

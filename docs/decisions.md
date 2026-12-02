@@ -57,3 +57,9 @@ The classroom beam is the Course 04 span: 6 m, 12 kN downward at 2 m, reactions 
 The truss spans 6 m, rises 4 m, and carries 12 kN at the apex. The rafters are at 7.5 kN compression and the chord at 4.5 kN tension, tension positive. The bracket tie is at 20 kN tension and the boom at 16 kN compression. The separate axial bar is 40 kN, 500 mm^2, 2 m, 80 MPa, and 0.8 mm. It is not Course 02's bar.
 
 A fixed-fixed beam is left unsolved: degree 2 in bending if axial behaviour is set aside, degree 3 in the full planar count. These are teaching numbers. They are not a code check and not a reproduction of the diaphragm, shell, rib, diagrid, NiTi, or pavement studies. Tolerances live in `tests/test_statics.py`. A passing test does not validate the physical model. NumPy is introduced only after the hand reactions.
+
+## 2026-12-02 - Course 05 covers the statics syllabus, and pathway 04 stays partly open
+
+Course 05 now includes torsion of a circular shaft, Poisson and temperature as separate axial effects, section modulus, both statements of the elastic curve, a cantilever tip, strain energy and a truss virtual-work displacement, combined axial and bending stress, ideal Euler buckling, zero-force members, a contraflexure beam, and a small equilibrium matrix. These are teaching calculations. They are not a code check and not a finite-element formulation.
+
+Pathway 04 on the homepage is partly open. Course 05 is the open statics module. Course 04 remains an open mathematics course and does not finish that path. Pathways 01 and 02 stay open to begin. Pathways 03 and 05 to 12 stay planned. A zero equilibrium residual is arithmetic. It is not evidence that a member is safe. SciPy is used only to integrate the known curvature and compare it with the closed-form 6.4 mm. The lesson engine was not edited.

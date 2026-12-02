@@ -20,19 +20,19 @@
     <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
 <li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
 <li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium" aria-current="page">02</a></li>
-<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
-<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
-<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
-<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
-<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
-<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
-<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
-<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
-<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
-<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
-<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
-<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
-<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+<li><a href="03-truss.html" data-id="03" title="Truss Mechanics">03</a></li>
+<li><a href="04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces">05</a></li>
+<li><a href="06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="07-axial.html" data-id="07" title="Axial Stress and Strain">07</a></li>
+<li><a href="08-torsion.html" data-id="08" title="Shear Stress and Torsion">08</a></li>
+<li><a href="09-bending.html" data-id="09" title="Section Properties and Bending Stress">09</a></li>
+<li><a href="10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves">10</a></li>
+<li><a href="11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour">12</a></li>
+<li><a href="13-frames.html" data-id="13" title="Determinate Frames and Structural Stability">13</a></li>
+<li><a href="14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Structural Mechanics Project">15</a></li></ol></nav>
   </header>
   <main id="main">
     <article class="sheet">
@@ -69,6 +69,12 @@ A_y + B_y - 12 = 0
       <p><a href="../exercises/reactions.py">reactions.py</a> prints the pair and both residuals. <a href="../exercises/numpy_equilibrium.py">numpy_equilibrium.py</a> solves the same two rows after you have done them by hand. NumPy does not choose the sign convention.</p>
       <h2 id="experiment">Interactive experiment</h2>
       <p><a href="../labs/equilibrium.html">The equilibrium laboratory</a> shows the free body and the two residuals. Change nothing in the picture until you can point to the arrow that each term names.</p>
+      
+      <h2 id="distributed">Distributed load, resultant, and couple</h2>
+      <p>A distributed load is a force spread along a length. Its intensity w is force per length. For a uniform downward intensity the resultant is the single force W = w L, and the line of action passes through the centre of the loaded length. That replacement is legal for the equilibrium of the whole body. It is not legal if you still need the shear or the moment inside the loaded length: those diagrams need the intensity, not only the resultant.</p>
+      <p>On the separate classroom beam, w = 4 kN/m downward and L = 6 m. The resultant is 24 kN downward at midspan. Symmetry then gives two upward reactions of 12 kN. With x measured from the left pin, V(x) = 12 - 4x in kilonewtons when upward shear on the left face is positive, and M(x) = 12x - 2x^2 in kilonewton-metres when sagging is positive. At midspan the shear is zero and the sagging moment is 18 kN m, which is also w L^2 / 8. The units are kilonewtons and metres. The load must be uniform, the beam simply supported, and the intensity measured downward as a positive number in this formula. A different sign convention changes the minus in front of 4x.</p>
+      <p>A couple is two equal and opposite forces separated by a moment arm. The resultant force is zero. The moment is the same about every point, so a couple may be drawn anywhere on a rigid body when only equilibrium of that body is required. An applied moment on a free-body diagram is a couple. It enters sum of moments and it does not enter sum of forces.</p>
+
       <h2 id="practice">Practice</h2>
       <ol><li>Move the 12 kN load to midspan and solve again. Say what symmetry required before you divide.</li><li>Keep the load at 2 m and take moments about the load point. Show that the equation is dependent on the two you already used, not a new fact.</li><li>Explain which term would change if downward were taken as positive, and which reactions would not.</li></ol>
       <h2 id="verification">Verification check</h2>
@@ -110,10 +116,10 @@ A_y + B_y - 12 = 0
       <h2 id="summary">Summary</h2>
       <p>Draw the body, then write three planar equations on one sign convention. For this beam the reactions are 8 kN and 4 kN. Satisfying one equation is not equilibrium.</p>
       <h2 id="next">Next</h2>
-      <p>Lesson 03 replaces a spread-out load by a single force and a line of action.</p>
+      <p>Lesson 03 treats a truss, where each member is a two-force member.</p>
       <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
       <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
-      <p class="pager"><a href="01-supports.html">Lesson 01</a> <a href="03-distributed.html">Lesson 03</a></p>
+      <p class="pager"><a href="01-supports.html">Lesson 01</a> <a href="03-truss.html">Lesson 03</a></p>
 
     </article>
   </main>

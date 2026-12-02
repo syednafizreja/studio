@@ -34,7 +34,7 @@ python -m pip install -r requirements.txt
 
 `.venv` is a local install. Do not commit it.
 
-`python/statics.py` uses only the standard library. NumPy and pytest are required for `numpy_equilibrium.py` and `python -m pytest`. `plot_beam.py` uses only the standard library.
+`python/statics.py` uses only the standard library. NumPy and pytest are required for `numpy_equilibrium.py` and `python -m pytest`. SciPy is required for `elastic_curve_scipy.py`, and only there. `plot_beam.py`, `torsion.py`, `euler_column.py`, and `energy_bar.py` use only the standard library.
 
 ## Order
 

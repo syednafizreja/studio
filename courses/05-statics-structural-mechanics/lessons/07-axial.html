@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lesson 09. Axial Force, Stress, and Deformation</title>
+  <title>Lesson 07. Axial Stress and Strain</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../../src/style.css">
   <link rel="stylesheet" href="../css/course.css">
 </head>
-<body class="course" data-lesson="09">
+<body class="course" data-lesson="07">
   <a class="skip" href="#main">Skip to the content</a>
   <header class="course-head">
     <a class="mark" href="../../../index.html">Academy</a>
@@ -20,24 +20,24 @@
     <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
 <li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
 <li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
-<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
-<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
-<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
-<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
-<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
-<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
-<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation" aria-current="page">09</a></li>
-<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
-<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
-<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
-<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
-<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
-<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+<li><a href="03-truss.html" data-id="03" title="Truss Mechanics">03</a></li>
+<li><a href="04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces">05</a></li>
+<li><a href="06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="07-axial.html" data-id="07" title="Axial Stress and Strain" aria-current="page">07</a></li>
+<li><a href="08-torsion.html" data-id="08" title="Shear Stress and Torsion">08</a></li>
+<li><a href="09-bending.html" data-id="09" title="Section Properties and Bending Stress">09</a></li>
+<li><a href="10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves">10</a></li>
+<li><a href="11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour">12</a></li>
+<li><a href="13-frames.html" data-id="13" title="Determinate Frames and Structural Stability">13</a></li>
+<li><a href="14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Structural Mechanics Project">15</a></li></ol></nav>
   </header>
   <main id="main">
     <article class="sheet">
-      <p class="kicker">Lesson 09</p>
-      <h1>Axial Force, Stress, and Deformation</h1>
+      <p class="kicker">Lesson 07</p>
+      <h1>Axial Stress and Strain</h1>
       <p class="stand">A 40 kN tension on 500 mm squared is 80 MPa. Over 2 m, at 200 GPa, the bar extends 0.8 mm.</p>
       <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
       <ul class="lesson-jump">
@@ -69,6 +69,31 @@ delta = N L / (A E) = 0.8 mm</pre>
       <p><a href="../exercises/axial_bar.py">axial_bar.py</a> prints 80 MPa and 0.8 mm. Read the hypotheses in the derivation before you treat the printout as the bar.</p>
       <h2 id="experiment">Interactive experiment</h2>
       <p><a href="../labs/axial.html">The axial laboratory</a> shows the bar and the two results. The picture does not show a yield plateau. The model has none.</p>
+      
+      <h2 id="hooke">Hooke, Poisson, and temperature</h2>
+      <p>Normal strain on the bar is epsilon = delta / L. For this bar delta = 0.8 mm and L = 2 m, so epsilon = 0.0004. The definition assumes the extension is uniform along the length. A neck, a hole, or a load applied on one face violates that average.</p>
+      <p>Hooke's law in one dimension is sigma = E epsilon. It assumes linear elasticity, a uniaxial stress state, and loading from an unstressed start. E = 200 GPa is the teaching modulus. It is not a coupon result from a particular bar. Combined with sigma = P/A it gives delta = P L / (A E), which is how the 0.8 mm was obtained. Each of those four formulae fails when its own assumption fails: P/A needs a centric axial force and a prismatic area; delta/L needs a uniform extension; sigma = E epsilon needs linear elasticity; delta = P L / (A E) needs all of those together, plus constant temperature.</p>
+      <p>Poisson's ratio nu is the factor in epsilon_lateral = -nu epsilon_axial for an isotropic linear solid. This lesson uses nu = 0.30 as a stated teaching value, not as a measured certificate. The lateral strain is -0.00012. The minus sign means a stretched bar gets thinner.</p>
+      <p>A uniform temperature change, with the bar free to expand, changes the length by alpha Delta T L and does not by itself produce stress. The teaching coefficient is alpha = 12e-6 per kelvin. For Delta T = 40 K and L = 2 m the free change is 0.96 mm. Do not add 0.96 mm to the mechanical 0.8 mm unless you have said that both the force and the temperature act and that the ends are free. If the same temperature rise is fully prevented, the mechanical strain that cancels the thermal strain produces stress sigma = -E alpha Delta T = -96 MPa, compression. That is a different support condition. It is an introduction, not a restrained-structure analysis.</p>
+<form class="check" data-check="numeric" data-source="lateral_strain" data-tol="1e-9" data-digits="5">
+        <label>Lateral strain of the axial bar.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="thermal_extension_mm" data-tol="0.001" data-digits="2">
+        <label>Free thermal extension, in millimetres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="thermal_fixed_stress_MPa" data-tol="0.01" data-digits="0">
+        <label>Fully restrained thermal stress, in megapascals, tension positive.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
       <h2 id="practice">Practice</h2>
       <ol><li>The area doubles and the force stays 40 kN. State the new stress and the new extension.</li><li>The force is moved off the centroid by a stated distance. Say which formula on this page you must stop using, even before you know the moment.</li><li>Explain the difference between this bar and the Course 02 bar in one sentence that includes both stresses.</li></ol>
       <h2 id="verification">Verification check</h2>
@@ -110,10 +135,10 @@ delta = N L / (A E) = 0.8 mm</pre>
       <h2 id="summary">Summary</h2>
       <p>For this prismatic centric bar, stress is 80 MPa and extension is 0.8 mm. The formula is not a code check, and it is not the Course 02 specimen.</p>
       <h2 id="next">Next</h2>
-      <p>Lesson 10 builds the section property that bending stress will need.</p>
+      <p>Lesson 08 distinguishes transverse shear from the torsion of a circular shaft.</p>
       <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
       <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
-      <p class="pager"><a href="08-frames.html">Lesson 08</a> <a href="10-centroids.html">Lesson 10</a></p>
+      <p class="pager"><a href="06-diagrams.html">Lesson 06</a> <a href="08-torsion.html">Lesson 08</a></p>
 
     </article>
   </main>

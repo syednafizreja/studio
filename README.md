@@ -6,11 +6,11 @@ Computational Engineering Academy. Studio is the laboratory that is open: forty 
 
 The count reads the ShellBench base case, stored in [`src/rooms.js`](src/rooms.js). It does not calculate a building. The boundary is A1-A3 material per square metre of floor, at screening level, on one code-checked slab per building. It is not a life-cycle total, and it is not a seismic-safety claim.
 
-The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <https://syednafizreja.github.io/studio/studio.html#/push>. [Course 01, Engineering Mathematics and Computational Foundations](https://syednafizreja.github.io/studio/courses/01-engineering-foundations/), [Course 02, Python for Engineering and Scientific Computing](https://syednafizreja.github.io/studio/courses/02-python-engineering/), [Course 03, Engineering Mathematics I](https://syednafizreja.github.io/studio/courses/03-calculus-differential-equations/), [Course 04, Linear Algebra and Numerical Methods for Engineers](https://syednafizreja.github.io/studio/courses/04-linear-algebra-numerical-methods/), and [Course 05, Engineering Statics and Structural Mechanics I](https://syednafizreja.github.io/studio/courses/05-statics-structural-mechanics/), are open. The other nine paths are planned.
+The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <https://syednafizreja.github.io/studio/studio.html#/push>. [Course 01, Engineering Mathematics and Computational Foundations](https://syednafizreja.github.io/studio/courses/01-engineering-foundations/), [Course 02, Python for Engineering and Scientific Computing](https://syednafizreja.github.io/studio/courses/02-python-engineering/), [Course 03, Engineering Mathematics I](https://syednafizreja.github.io/studio/courses/03-calculus-differential-equations/), [Course 04, Linear Algebra and Numerical Methods for Engineers](https://syednafizreja.github.io/studio/courses/04-linear-algebra-numerical-methods/), and [Course 05, Engineering Statics and Structural Mechanics I](https://syednafizreja.github.io/studio/courses/05-statics-structural-mechanics/), are open. Pathways 01 and 02 can be begun in full. Pathway 04 is partly open: Course 05 is the statics course, and the finite-element part of that path is not open. Course 04 is an open mathematics course and does not finish pathway 04. The other nine paths are planned.
 
 ## The open work
 
-![Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Five taught courses are open. Three of twelve paths are open.](assets/pieces.svg)
+![Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Five taught courses are open. Two of twelve paths are open to begin, and one path is partly open.](assets/pieces.svg)
 
 | Piece | What is open |
 |---|---|
@@ -21,7 +21,7 @@ The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <h
 | Course 03 | Calculus, differential equations, and one pedagogical spring-mass oscillator. |
 | Course 04 | Vectors, matrices, elimination, conditioning, and one pedagogical spring chain. |
 | Course 05 | Determinate statics: a beam, a truss, stress, and deflection. Teaching models, not a building. |
-| Paths | Three of twelve. Nine are named, and none is in development. |
+| Paths | Two of twelve are open to begin. One path is partly open. Nine are named, and none is in development. |
 
 Drag the cyan tip. Drag empty space to look around. Try. A miss draws what is left, in sand, and keeps the lesson back. The next room stays shut until this one is done. Progress stays in this browser.
 

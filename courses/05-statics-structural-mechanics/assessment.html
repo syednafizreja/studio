@@ -20,19 +20,19 @@
     <nav aria-label="Lessons"><ol class="path"><li><a href="lessons/00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
 <li><a href="lessons/01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
 <li><a href="lessons/02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
-<li><a href="lessons/03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
-<li><a href="lessons/04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
-<li><a href="lessons/05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
-<li><a href="lessons/06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
-<li><a href="lessons/07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
-<li><a href="lessons/08-frames.html" data-id="08" title="Frames and Multi-Member Systems">08</a></li>
-<li><a href="lessons/09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
-<li><a href="lessons/10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
-<li><a href="lessons/11-bending.html" data-id="11" title="Bending Stress">11</a></li>
-<li><a href="lessons/12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
-<li><a href="lessons/13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
-<li><a href="lessons/14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
-<li><a href="lessons/15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+<li><a href="lessons/03-truss.html" data-id="03" title="Truss Mechanics">03</a></li>
+<li><a href="lessons/04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="lessons/05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces">05</a></li>
+<li><a href="lessons/06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="lessons/07-axial.html" data-id="07" title="Axial Stress and Strain">07</a></li>
+<li><a href="lessons/08-torsion.html" data-id="08" title="Shear Stress and Torsion">08</a></li>
+<li><a href="lessons/09-bending.html" data-id="09" title="Section Properties and Bending Stress">09</a></li>
+<li><a href="lessons/10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves">10</a></li>
+<li><a href="lessons/11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="lessons/12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour">12</a></li>
+<li><a href="lessons/13-frames.html" data-id="13" title="Determinate Frames and Structural Stability">13</a></li>
+<li><a href="lessons/14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations">14</a></li>
+<li><a href="lessons/15-project.html" data-id="15" title="Integrated Structural Mechanics Project">15</a></li></ol></nav>
   </header>
   <main id="main">
     <article class="sheet">
@@ -42,15 +42,26 @@
       <p class="callout">This page does not run Python. It does not award a certificate, a grade, or a proficiency. Progress stored under academy-course-05 is a local note.</p>
       <h2>Mathematical derivation</h2>
       <p>Derive the beam reactions, one truss joint, the shear-moment relation, and the bending stress before you use a solver. The derivation names every symbol, the sign convention, and the unit. A rearranged formula with no line of equilibrium is not a derivation.</p>
+      <h2>Free-body diagrams</h2>
+      <p>A diagram is part of the answer. Isolate the body, draw every external force and moment, and name the support that is allowed to supply each unknown. A pin and a roller are different drawings. A number with no free body does not show the reasoning.</p>
       <h2>Hand calculation</h2>
-      <p>Required hand results, which the programs must meet:</p>
+      <p>Required hand results, which the programs must meet. Each result needs the equilibrium line that produced it:</p>
       <ul>
         <li>Beam reactions 8 kN and 4 kN. Peak moment 16 kN m. Shear 8 kN then -4 kN.</li>
-        <li>Uniform beam reactions 12 kN and peak moment 18 kN m.</li>
-        <li>Truss rafters 7.5 kN compression and chord 4.5 kN tension.</li>
-        <li>Bracket tie 20 kN tension and boom 16 kN compression.</li>
-        <li>Axial bar 80 MPa and 0.8 mm. Bending stress 48 MPa. Shear stress 1.2 MPa. Deflection 6.4 mm.</li>
+        <li>Uniform beam reactions 12 kN and peak moment 18 kN m. Shear is 12 - 4x kilonewtons when x is in metres.</li>
+        <li>The paired 10 kN loads change the moment sign. The moment is zero at the ends and again at 3 m.</li>
+        <li>Truss rafters 7.5 kN compression and chord 4.5 kN tension. An unloaded joint of two non-collinear members carries nothing.</li>
+        <li>Bracket tie 20 kN tension and boom 16 kN compression. That compression is not a buckling check.</li>
+        <li>Axial bar 80 MPa and 0.8 mm. Stored energy 16 J. The thermal extension is a separate 0.96 mm and is not added to 0.8 mm.</li>
+        <li>Bending stress about 48 MPa. Rectangular shear stress 1.2 MPa. Downward deflection 6.4 mm. The upward statement of the same curve is -6.4 mm.</li>
+        <li>The circular shaft at 200 N m has a shear stress of about 15.92 MPa and a twist of about 0.0103 rad. Do not add that shear to the beam shear.</li>
+        <li>The separate 20 mm column, 2 m long, has an ideal pin-ended Euler load of about 3.876 kN. The fixed-free load is one quarter of that. The slenderness KL/r is 400. This is not a check on the boom.</li>
+        <li>With 20 kN tension and 16 kN m on the rectangle, the top stress is about -46 MPa and the bottom about 50 MPa. Those are not allowable stresses.</li>
       </ul>
+      <h2>Truss calculations</h2>
+      <p>Joint equilibrium and one method-of-sections cut must agree on the chord and the rafter. State tension positive. A count of members and joints that comes out even is recorded. It is not a proof that the truss is stable.</p>
+      <h2>Beam diagrams</h2>
+      <p>Sketch shear and moment for the point-load beam and for the uniform beam on the same sign convention. Mark the jump, the peak, and the zero of shear. Relate them by dV/dx = -w and dM/dx = V, with w the downward intensity.</p>
       <h2>Python implementation</h2>
       <p>The files in <a href="exercises/RUN.md">exercises/RUN.md</a> must run on your machine. You should be able to explain one function you did not write, line by line, and to move the point load without breaking the residual check. Copying a printout is not the implementation.</p>
       <h2>Debugging</h2>
@@ -58,7 +69,7 @@
       <h2>Interactive laboratory checks</h2>
       <p>Each laboratory must be read, not only opened. Move the station on the shear diagram and say which number moved. The readout is computed. If it disagrees with your hand step, recompute the hand step first.</p>
       <h2>Numerical verification tests</h2>
-      <p><a href="tests/test_statics.py">tests/test_statics.py</a> states the tolerance and why it is a programming gate. Passing pytest shows that the functions meet the hand values, including a zero residual. It does not show that the beam is a valid model of a structure.</p>
+      <p><a href="tests/test_statics.py">tests/test_statics.py</a> states the tolerance and why it is a programming gate. Passing pytest shows that the functions meet the hand values, including a zero residual. A zero residual is arithmetic. It is not evidence that a member is safe, and it is not a validation of the model.</p>
       <h2>Integrated project</h2>
       <p>Lesson 15 and <a href="project/README.md">the project brief</a> list the sequence. A submission that shows only the 6.4 mm displacement is incomplete. Equilibrium, the truss forces, the stress, and the written limitations are part of the result.</p>
       <h2>Oral defence rubric</h2>

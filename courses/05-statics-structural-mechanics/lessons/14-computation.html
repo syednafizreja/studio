@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 14. Computational Structural Mechanics Foundations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="14">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 05</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
+<li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
+<li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
+<li><a href="03-truss.html" data-id="03" title="Truss Mechanics">03</a></li>
+<li><a href="04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces">05</a></li>
+<li><a href="06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="07-axial.html" data-id="07" title="Axial Stress and Strain">07</a></li>
+<li><a href="08-torsion.html" data-id="08" title="Shear Stress and Torsion">08</a></li>
+<li><a href="09-bending.html" data-id="09" title="Section Properties and Bending Stress">09</a></li>
+<li><a href="10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves">10</a></li>
+<li><a href="11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour">12</a></li>
+<li><a href="13-frames.html" data-id="13" title="Determinate Frames and Structural Stability">13</a></li>
+<li><a href="14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations" aria-current="page">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Structural Mechanics Project">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 14</p>
+      <h1>Computational Structural Mechanics Foundations</h1>
+      
+      <p class="stand">The same 8 kN and 4 kN, written as a matrix and solved only after the hand result.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Represent a determinate beam and a truss as data.</li><li>Assemble equilibrium, solve it, and test the residual.</li><li>Refuse to treat that residual as safety, and refuse to call the matrix a finite element.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 02 and 04 for Python, arrays, and linear solves. Lessons 02, 03, and 05 for the equations.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A computer does not know what a pin is until you tell it which displacement is prevented and which reaction is unknown. The useful habit is to write the drawing as data, write the equilibrium you would have written by hand, and demand that the program reproduce the hand numbers before you trust it on a larger model.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The classroom beam has two unknown upward reactions. Vertical force and moment about the left pin are</p>
+      <pre class="eq">R_A + R_B = 12
+6 R_B = 24</pre>
+      <p>In kilonewtons and metres, with the 12 kN load downward at 2 m. As a matrix this is A r = b with rows [1, 1] and [0, 6], and b = [12, 24]. The solution is r = [8, 4]. That is the hand result. <a href="../exercises/numpy_equilibrium.py">numpy_equilibrium.py</a> calls a solver only after those two equations are written. The residual A r - b is numerical roundoff around zero. A zero residual means the equations you typed are satisfied. It does not mean the beam is safe, the section is strong, or the supports were the right idealisation.</p>
+      <p>A truss member can be stored as two node names, a length, and an unknown tension-positive force. Joint equilibrium at A and C, already done by hand, must return the same rafter compression of 7.5 kN and the same chord tension of 4.5 kN. If a program returns the opposite sign, the first place to look is the tension-positive convention, not the solver. This lesson does not build a stiffness matrix, a shape function, or a mesh. Those belong to a later finite-element course. Pathway 05 is not open.</p>
+      <p>The unit of a test in <a href="../tests/test_statics.py">test_statics.py</a> is 1e-9 on identities that are exact in ordinary arithmetic. That tolerance is a programming check. It is not a structural tolerance and not a construction tolerance. Compare newtons with newtons. A moment printed in kilonewton-metres will not match a residual stored in newton-metres until you convert.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Hand calculation, then the script, then the test. The order is the method. SciPy's quadrature of the elastic curve, in <a href="../exercises/elastic_curve_scipy.py">elastic_curve_scipy.py</a>, is allowed only as a check on the closed-form 6.4 mm. It integrates curvature. It does not replace the free-body diagram.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Write the matrix, multiply A by [8, 4], and obtain [12, 24]. Then let NumPy solve it. The two routes match. Doubling the load vector to [24, 48] doubles the reactions to [16, 8], which is the linearity check in the project script.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/numpy_equilibrium.py">numpy_equilibrium.py</a> solves the 2 by 2 system. <a href="../project/determinate_study.py">determinate_study.py</a> checks the wider set. <a href="../exercises/elastic_curve_scipy.py">elastic_curve_scipy.py</a> needs SciPy and is the only file that does.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/equilibrium.html">The structural equilibrium checker</a> shows the residual of the beam. Move nothing until you can point at the term that would make the residual nonzero.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Change one sign in the moment row and show that the solve no longer returns 4 kN.</li><li>Explain the difference between a programming tolerance and a safe stress.</li><li>Name one object this lesson deliberately does not build.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="reaction_left_kN" data-tol="0.01" data-digits="0">
+        <label>Left reaction from the equilibrium matrix, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="force_residual_N" data-tol="0.01" data-digits="0">
+        <label>Force residual, in newtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="typed">
+        <fieldset><legend>A zero residual means</legend><label><input type="radio" name="answer" value="typed" data-why="Yes. The typed equations balance. Safety is a further question."> the equations you typed are satisfied.</label><label><input type="radio" name="answer" value="safe" data-why="No strength model has been solved."> the structure is safe.</label><label><input type="radio" name="answer" value="fea" data-why="This matrix is equilibrium of a rigid beam, not a mesh."> a finite-element model has been validated.</label></fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Solving before writing the two hand equations.</li><li>Calling the 2 by 2 matrix a finite element.</li><li>Treating 1e-9 as a statement about construction accuracy.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>How would you verify a computational beam calculation?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student has a hand gate in front of the solver.</p>
+        <p><strong>Prerequisites.</strong> Reactions, a residual, units, and the difference between equilibrium and safety.</p>
+        <p><strong>Model answer.</strong> Recompute 8 kN and 4 kN by moments. Ask the program for the same pair and for a residual at roundoff. Check units, the sign of shear, and one internal station such as M = 16 kN m. Then say what was not checked: strength, buckling, and any real support that is not a textbook pin or roller.</p>
+        <p><strong>Mathematical justification.</strong> The matrix rows are vertical force and moment about A. The solution of A r = b is the hand solution when b matches the free-body diagram.</p>
+        <p><strong>Common weak answer.</strong> Saying the solver converged, with no hand number beside it.</p>
+        <p><strong>Challenging follow-up.</strong> The residual is zero and the deflection has the wrong sign. Where do you look?</p>
+        <p><strong>Expected defence.</strong> At the curvature statement, EI v'' = M or EI v'' = -M, and at which direction was called positive. The equilibrium residual does not police that sign.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2><p>A later finite-element residual is many equilibrium statements written together. Diaphragm, shell, rib, and diagrid models use that idea on a much larger system. This lesson does not reproduce those studies, and a passing check is not a validation of them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Members, supports, and loads can be data. The beam matrix returns 8 kN and 4 kN. The residual checks the arithmetic. It is not a finite element and it is not a safety proof.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 15 asks you to carry the beam and the truss through that full sequence, including the oral defence.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+
+      <p class="pager"><a href="13-frames.html">Lesson 13</a> <a href="15-project.html">Lesson 15</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

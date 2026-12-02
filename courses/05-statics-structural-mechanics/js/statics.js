@@ -19,24 +19,40 @@ export const BAR_A_M2 = 500.0e-6;
 export const BAR_N_N = 40000.0;
 export const WIDTH_M = 0.05;
 export const DEPTH_M = 0.2;
+export const NU = 0.3;
+export const ALPHA_PER_K = 12.0e-6;
+export const DELTA_T_K = 40.0;
+export const SHAFT_D_M = 0.04;
+export const SHAFT_L_M = 1.0;
+export const SHAFT_T_NM = 200.0;
+export const COLUMN_D_M = 0.02;
+export const COLUMN_L_M = 2.0;
+export const CANTILEVER_L_M = 2.0;
+export const CANTILEVER_P_N = 12000.0;
+export const COMBINED_AXIAL_N = 20000.0;
+export const TRUSS_AREA_M2 = 500.0e-6;
+export const PAIR_DOWN_N = 10000.0;
+export const PAIR_UP_N = 10000.0;
+export const PAIR_DOWN_M = 2.0;
+export const PAIR_UP_M = 4.0;
 
 export const LESSONS = [
   ["00", "How Structures Carry Loads"],
   ["01", "Supports and Boundary Conditions"],
   ["02", "Free-Body Diagrams and Equilibrium"],
-  ["03", "Resultants, Couples, and Distributed Loads"],
-  ["04", "Plane Trusses and the Method of Joints"],
-  ["05", "The Method of Sections"],
-  ["06", "Shear and Bending Moment"],
-  ["07", "Shear and Moment Diagrams"],
-  ["08", "Frames and Multi-Member Systems"],
-  ["09", "Axial Force, Stress, and Deformation"],
-  ["10", "Centroids and Second Moments of Area"],
-  ["11", "Bending Stress"],
-  ["12", "Transverse Shear Stress"],
-  ["13", "Deflection of Determinate Beams"],
-  ["14", "Stability, Determinacy, and Model Limits"],
-  ["15", "Integrated Determinate-Structure Project"],
+  ["03", "Truss Mechanics"],
+  ["04", "Method of Sections and Zero-Force Members"],
+  ["05", "Beam Equilibrium and Internal Forces"],
+  ["06", "Shear Force and Bending Moment Diagrams"],
+  ["07", "Axial Stress and Strain"],
+  ["08", "Shear Stress and Torsion"],
+  ["09", "Section Properties and Bending Stress"],
+  ["10", "Beam Deflection and Elastic Curves"],
+  ["11", "Energy Methods and Virtual Work"],
+  ["12", "Combined Stress and Structural Behaviour"],
+  ["13", "Determinate Frames and Structural Stability"],
+  ["14", "Computational Structural Mechanics Foundations"],
+  ["15", "Integrated Structural Mechanics Project"],
 ];
 
 export function beamReactions(loadN = BEAM_P_N, spanM = BEAM_L_M, placeM = BEAM_A_M) {
@@ -149,6 +165,137 @@ export function deflectionDownM(xM, loadN = BEAM_P_N, spanM = BEAM_L_M, placeM =
   return elastic / flexural;
 }
 
+export function shearModulusPa(modulusPa = E_PA, nu = NU) {
+  if (nu <= -1 || nu >= 0.5) throw new Error("This isotropic formula needs Poisson's ratio between -1 and 1/2.");
+  return modulusPa / (2 * (1 + nu));
+}
+
+export function circularSecondMomentM4(diameterM) {
+  if (diameterM <= 0) throw new Error("The diameter must be positive.");
+  return Math.PI * diameterM ** 4 / 64;
+}
+
+export function polarSecondMomentM4(diameterM) {
+  if (diameterM <= 0) throw new Error("The diameter must be positive.");
+  return Math.PI * diameterM ** 4 / 32;
+}
+
+export function torsionShearPa(torqueNm = SHAFT_T_NM, diameterM = SHAFT_D_M) {
+  if (torqueNm < 0) throw new Error("State the torque as a positive magnitude.");
+  return torqueNm * (diameterM / 2) / polarSecondMomentM4(diameterM);
+}
+
+export function twistRad(torqueNm = SHAFT_T_NM, lengthM = SHAFT_L_M, diameterM = SHAFT_D_M, modulusPa = E_PA, nu = NU) {
+  if (lengthM <= 0) throw new Error("The length must be positive.");
+  return torqueNm * lengthM / (shearModulusPa(modulusPa, nu) * polarSecondMomentM4(diameterM));
+}
+
+export function eulerLoadN(lengthM = COLUMN_L_M, diameterM = COLUMN_D_M, modulusPa = E_PA, effectiveFactor = 1) {
+  if (lengthM <= 0 || effectiveFactor <= 0) throw new Error("Length and the effective-length factor must be positive.");
+  const kl = effectiveFactor * lengthM;
+  return Math.PI ** 2 * modulusPa * circularSecondMomentM4(diameterM) / (kl * kl);
+}
+
+export function slendernessRatio(lengthM = COLUMN_L_M, diameterM = COLUMN_D_M, effectiveFactor = 1) {
+  const area = Math.PI * diameterM ** 2 / 4;
+  const radius = Math.sqrt(circularSecondMomentM4(diameterM) / area);
+  return effectiveFactor * lengthM / radius;
+}
+
+export function lateralStrain(nu = NU) {
+  return -nu * axialBar().strain;
+}
+
+export function thermalExtensionM(deltaTk = DELTA_T_K, lengthM = BAR_L_M, alphaPerK = ALPHA_PER_K) {
+  return alphaPerK * deltaTk * lengthM;
+}
+
+export function thermalFixedStressPa(deltaTk = DELTA_T_K, modulusPa = E_PA, alphaPerK = ALPHA_PER_K) {
+  return -modulusPa * alphaPerK * deltaTk;
+}
+
+export function cantileverTipDownM(loadN = CANTILEVER_P_N, lengthM = CANTILEVER_L_M, modulusPa = E_PA) {
+  if (lengthM <= 0) throw new Error("The length must be positive.");
+  return loadN * lengthM ** 3 / (3 * modulusPa * secondMomentM4());
+}
+
+export function deflectionUpM(xM, loadN = BEAM_P_N, spanM = BEAM_L_M, placeM = BEAM_A_M, modulusPa = E_PA) {
+  return -deflectionDownM(xM, loadN, spanM, placeM, modulusPa);
+}
+
+export function pairReactions(spanM = BEAM_L_M) {
+  if (spanM <= 0) throw new Error("The span must be positive.");
+  const right = (PAIR_DOWN_N * PAIR_DOWN_M - PAIR_UP_N * PAIR_UP_M) / spanM;
+  const left = PAIR_DOWN_N - PAIR_UP_N - right;
+  return [left, right];
+}
+
+export function pairMomentNm(xM, spanM = BEAM_L_M) {
+  if (xM < 0 || xM > spanM) throw new Error("x is outside the span.");
+  const [left] = pairReactions(spanM);
+  let moment = left * xM;
+  if (xM > PAIR_DOWN_M) moment -= PAIR_DOWN_N * (xM - PAIR_DOWN_M);
+  if (xM > PAIR_UP_M) moment += PAIR_UP_N * (xM - PAIR_UP_M);
+  return moment;
+}
+
+export function contraflexureM() {
+  const [left] = pairReactions();
+  const denominator = PAIR_DOWN_N - left;
+  if (denominator === 0) throw new Error("The moment does not cross zero between the loads.");
+  const root = PAIR_DOWN_N * PAIR_DOWN_M / denominator;
+  if (root <= PAIR_DOWN_M || root >= PAIR_UP_M) throw new Error("The root is not between the two loads.");
+  return root;
+}
+
+export function zeroForcePairN(angleRad = Math.PI / 2) {
+  const sine = Math.sin(angleRad);
+  const cosine = Math.cos(angleRad);
+  if (Math.abs(sine) < 1e-12) throw new Error("Collinear members do not determine two forces from this joint alone.");
+  const second = 0 / sine;
+  const first = -cosine * second;
+  return [first, second];
+}
+
+export function collinearThirdN(chordN) {
+  const third = 0;
+  const residualX = chordN - chordN + third * 0;
+  const residualY = third;
+  if (Math.abs(residualX) > 1e-12 || Math.abs(residualY) > 1e-12) throw new Error("The unloaded joint is not in equilibrium.");
+  return third;
+}
+
+export function sectionModulusM3(widthM = WIDTH_M, depthM = DEPTH_M) {
+  return secondMomentM4(widthM, depthM) / (depthM / 2);
+}
+
+export function combinedStressPa(yM, axialN = COMBINED_AXIAL_N, momentNm = momentPointNm(BEAM_A_M)) {
+  return axialN / sectionAreaM2() + bendingStressPa(momentNm, yM);
+}
+
+export function principalStressPa(normalPa, shearPa) {
+  const half = normalPa / 2;
+  const radius = Math.sqrt(half * half + shearPa * shearPa);
+  return [half + radius, half - radius];
+}
+
+export function barStrainEnergyJ(forceN = BAR_N_N, areaM2 = BAR_A_M2, lengthM = BAR_L_M, modulusPa = E_PA) {
+  const bar = axialBar(forceN, areaM2, lengthM, modulusPa);
+  const fromForce = forceN ** 2 * lengthM / (2 * areaM2 * modulusPa);
+  const fromWork = 0.5 * forceN * bar.extensionM;
+  if (Math.abs(fromForce - fromWork) > 1e-9) throw new Error("The two strain-energy expressions disagree.");
+  return fromWork;
+}
+
+export function trussApexDownM(areaM2 = TRUSS_AREA_M2, modulusPa = E_PA) {
+  if (areaM2 <= 0) throw new Error("The area must be positive.");
+  const forces = truss();
+  const nRafter = forces.rafterN / TRUSS_P_N;
+  const nChord = forces.chordN / TRUSS_P_N;
+  const stiffness = areaM2 * modulusPa;
+  return (2 * forces.rafterN * nRafter * forces.lengthM + forces.chordN * nChord * TRUSS_SPAN_M) / stiffness;
+}
+
 export function equilibriumResidualBeam() {
   const [left, right] = beamReactions();
   return [left + right - BEAM_P_N, right * BEAM_L_M - BEAM_P_N * BEAM_A_M];
@@ -201,6 +348,28 @@ export function snapshot() {
     beam_indeterminacy_planar: 3,
     roller_beam_shortfall: 1,
     area_m2: sectionAreaM2(),
+    lateral_strain: lateralStrain(),
+    thermal_extension_mm: thermalExtensionM() * 1000,
+    thermal_fixed_stress_MPa: thermalFixedStressPa() / 1.0e6,
+    shaft_shear_MPa: torsionShearPa() / 1.0e6,
+    shaft_twist_rad: twistRad(),
+    polar_m4: polarSecondMomentM4(SHAFT_D_M),
+    euler_pinned_kN: eulerLoadN() / 1000,
+    euler_free_kN: eulerLoadN(COLUMN_L_M, COLUMN_D_M, E_PA, 2) / 1000,
+    slenderness_ratio: slendernessRatio(),
+    cantilever_tip_mm: cantileverTipDownM() * 1000,
+    deflection_up_at_load_mm: deflectionUpM(BEAM_A_M) * 1000,
+    contraflexure_m: contraflexureM(),
+    pair_left_kN: pairReactions()[0] / 1000,
+    zero_force_kN: zeroForcePairN()[1] / 1000,
+    collinear_third_kN: collinearThirdN(truss().chordN) / 1000,
+    section_modulus_m3: sectionModulusM3(),
+    combined_top_MPa: combinedStressPa(DEPTH_M / 2) / 1.0e6,
+    combined_bottom_MPa: combinedStressPa(-DEPTH_M / 2) / 1.0e6,
+    principal_max_MPa: principalStressPa(COMBINED_AXIAL_N / sectionAreaM2(), shearStressRectanglePa(shearPointN(1)))[0] / 1.0e6,
+    principal_min_MPa: principalStressPa(COMBINED_AXIAL_N / sectionAreaM2(), shearStressRectanglePa(shearPointN(1)))[1] / 1.0e6,
+    bar_energy_J: barStrainEnergyJ(),
+    truss_apex_mm: trussApexDownM() * 1000,
   };
 }
 

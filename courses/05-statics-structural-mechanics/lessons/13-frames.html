@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lesson 08. Frames and Multi-Member Systems</title>
+  <title>Lesson 13. Determinate Frames and Structural Stability</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../../src/style.css">
   <link rel="stylesheet" href="../css/course.css">
 </head>
-<body class="course" data-lesson="08">
+<body class="course" data-lesson="13">
   <a class="skip" href="#main">Skip to the content</a>
   <header class="course-head">
     <a class="mark" href="../../../index.html">Academy</a>
@@ -20,24 +20,24 @@
     <nav aria-label="Lessons"><ol class="path"><li><a href="00-loads.html" data-id="00" title="How Structures Carry Loads">00</a></li>
 <li><a href="01-supports.html" data-id="01" title="Supports and Boundary Conditions">01</a></li>
 <li><a href="02-equilibrium.html" data-id="02" title="Free-Body Diagrams and Equilibrium">02</a></li>
-<li><a href="03-distributed.html" data-id="03" title="Resultants, Couples, and Distributed Loads">03</a></li>
-<li><a href="04-joints.html" data-id="04" title="Plane Trusses and the Method of Joints">04</a></li>
-<li><a href="05-sections.html" data-id="05" title="The Method of Sections">05</a></li>
-<li><a href="06-beams.html" data-id="06" title="Shear and Bending Moment">06</a></li>
-<li><a href="07-diagrams.html" data-id="07" title="Shear and Moment Diagrams">07</a></li>
-<li><a href="08-frames.html" data-id="08" title="Frames and Multi-Member Systems" aria-current="page">08</a></li>
-<li><a href="09-axial.html" data-id="09" title="Axial Force, Stress, and Deformation">09</a></li>
-<li><a href="10-centroids.html" data-id="10" title="Centroids and Second Moments of Area">10</a></li>
-<li><a href="11-bending.html" data-id="11" title="Bending Stress">11</a></li>
-<li><a href="12-shear-stress.html" data-id="12" title="Transverse Shear Stress">12</a></li>
-<li><a href="13-deflection.html" data-id="13" title="Deflection of Determinate Beams">13</a></li>
-<li><a href="14-determinacy.html" data-id="14" title="Stability, Determinacy, and Model Limits">14</a></li>
-<li><a href="15-project.html" data-id="15" title="Integrated Determinate-Structure Project">15</a></li></ol></nav>
+<li><a href="03-truss.html" data-id="03" title="Truss Mechanics">03</a></li>
+<li><a href="04-sections.html" data-id="04" title="Method of Sections and Zero-Force Members">04</a></li>
+<li><a href="05-beams.html" data-id="05" title="Beam Equilibrium and Internal Forces">05</a></li>
+<li><a href="06-diagrams.html" data-id="06" title="Shear Force and Bending Moment Diagrams">06</a></li>
+<li><a href="07-axial.html" data-id="07" title="Axial Stress and Strain">07</a></li>
+<li><a href="08-torsion.html" data-id="08" title="Shear Stress and Torsion">08</a></li>
+<li><a href="09-bending.html" data-id="09" title="Section Properties and Bending Stress">09</a></li>
+<li><a href="10-deflection.html" data-id="10" title="Beam Deflection and Elastic Curves">10</a></li>
+<li><a href="11-energy.html" data-id="11" title="Energy Methods and Virtual Work">11</a></li>
+<li><a href="12-combined.html" data-id="12" title="Combined Stress and Structural Behaviour">12</a></li>
+<li><a href="13-frames.html" data-id="13" title="Determinate Frames and Structural Stability" aria-current="page">13</a></li>
+<li><a href="14-computation.html" data-id="14" title="Computational Structural Mechanics Foundations">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Structural Mechanics Project">15</a></li></ol></nav>
   </header>
   <main id="main">
     <article class="sheet">
-      <p class="kicker">Lesson 08</p>
-      <h1>Frames and Multi-Member Systems</h1>
+      <p class="kicker">Lesson 13</p>
+      <h1>Determinate Frames and Structural Stability</h1>
       <p class="stand">The tie carries 20 kN in tension. The boom carries 16 kN in compression. The lower pin has no vertical reaction.</p>
       <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/statics.py</code>. A mark stored under <code>academy-course-05</code> is not a certificate.</p>
       <ul class="lesson-jump">
@@ -69,6 +69,28 @@ F_boom = -T * 0.8 = -16 kN</pre>
       <p><a href="../exercises/frame_bracket.py">frame_bracket.py</a> prints the tie, the boom, and the wall components, and checks that the wall forces balance the 12 kN.</p>
       <h2 id="experiment">Interactive experiment</h2>
       <p><a href="../labs/frame.html">The bracket laboratory</a> draws the two members and the signs. Trace the 12 kN into the tie before you read 20 kN.</p>
+      
+      <h2 id="euler">Ideal Euler buckling</h2>
+      <p>A compressed member can leave its straight position sideways while the stress is still inside the elastic range. Euler's ideal column is perfectly straight, the load is concentric, the material remains linear elastic, and shear deformation is ignored. The critical load is P_cr = pi^2 E I / (K L)^2. K is the effective-length factor. It is 1 when both ends are pins, 2 when one end is fixed and the other is free, and 1/2 for the ideal case of both ends fixed against rotation and sidesway. K is a statement about the boundary conditions. It is not a property of the steel.</p>
+      <p>The teaching column is circular, 20 mm in diameter and 2 m long, with E = 200 GPa. For pin-pin ends, K L / r = 400 and P_cr = 3.876 kN. For fixed-free ends the same column carries one quarter of that load, 0.969 kN, because K = 2 doubles the effective length and the load depends on its square. These are ideal loads. They are not allowable loads, and they are not a check on the 16 kN boom. The boom was solved as a two-force member. Buckling was not part of that equilibrium. A stocky rectangle can yield before this elastic formula is the relevant limit. This column is slender, which is why the lesson uses it, and the formula still stops being valid if the stress reaches the end of the linear range. No yield stress is stated in this course.</p>
+      <p>Geometric stability of a frame is a separate question from buckling. A mechanism can move without any load, because the supports or the internal releases leave a degree of freedom. Buckling is a second equilibrium position of a member that was already stable at small load. Counting bars and reactions can expose a mechanism. It does not compute P_cr.</p>
+<form class="check" data-check="numeric" data-source="euler_pinned_kN" data-tol="0.001" data-digits="3">
+        <label>Pin-ended Euler load, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="euler_free_kN" data-tol="0.001" data-digits="3">
+        <label>Fixed-free Euler load, in kilonewtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="ideal">
+        <fieldset><legend>What does the ideal Euler load claim?</legend><label><input type="radio" name="answer" value="ideal" data-why="Yes. The hypotheses are straight, concentric, elastic, and a stated K."> An ideal elastic critical load for a stated end condition.</label><label><input type="radio" name="answer" value="safe" data-why="No resistance check has been made."> The boom at 16 kN compression is safe.</label><label><input type="radio" name="answer" value="yield" data-why="No yield stress is given."> The stress at which the steel yields.</label></fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
       <h2 id="practice">Practice</h2>
       <ol><li>Move the load, in words, to mid-boom. State which member stops being a two-force member.</li><li>Replace the tie by a strut that can carry compression, and say whether the equilibrium numbers change if the geometry is unchanged.</li><li>Explain why A_y is zero without saying that the pin 'does nothing'.</li></ol>
       <h2 id="verification">Verification check</h2>
@@ -110,10 +132,10 @@ F_boom = -T * 0.8 = -16 kN</pre>
       <h2 id="summary">Summary</h2>
       <p>The pinned bracket is two two-force members: 20 kN tension in the tie and 16 kN compression in the boom. A load between the pins would put bending in the boom and retire those two numbers.</p>
       <h2 id="next">Next</h2>
-      <p>Lesson 09 gives an axial member an area and a modulus, and turns a force into stress and extension.</p>
+      <p>Lesson 14 writes the same equilibrium as a small matrix and checks it.</p>
       <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
       <p>That mark stays in this browser under the key <code>academy-course-05</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
-      <p class="pager"><a href="07-diagrams.html">Lesson 07</a> <a href="09-axial.html">Lesson 09</a></p>
+      <p class="pager"><a href="12-combined.html">Lesson 12</a> <a href="14-computation.html">Lesson 14</a></p>
 
     </article>
   </main>

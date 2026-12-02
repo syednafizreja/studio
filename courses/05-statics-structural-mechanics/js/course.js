@@ -9,7 +9,6 @@ import {
   shearPointN,
   snapshot,
 } from "./statics.js";
-
 const STORAGE_KEY = "academy-course-05";
 
 function expectedValue(source) {

@@ -258,6 +258,8 @@ body.home .status { margin: 0.15rem 0 0; }
 
 body.home .status[data-state="now"] { color: var(--ink); }
 
+body.home .status[data-state="partial"] { color: var(--sand); }
+
 body.home .status[data-state="planned"] { color: var(--muted); }
 
 body.home .index p,

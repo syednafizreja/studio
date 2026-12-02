@@ -4,13 +4,19 @@
 
 import {
   BEAM_L_M,
+  beamReactions,
+  cantileverTipDownM,
   deflectionDownM,
+  eulerLoadN,
   formatNumber,
   momentPointNm,
   momentUdlNm,
   shearPointN,
   shearUdlN,
+  slendernessRatio,
   snapshot,
+  torsionShearPa,
+  twistRad,
 } from "./statics.js";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -108,21 +114,20 @@ function drawFbd(svg) {
 function drawEquilibrium(svg) {
   drawBeam(svg, true);
   const values = snapshot();
-  say(`Sum of vertical forces: ${formatNumber(values.reaction_left_kN, 0)} + ${formatNumber(values.reaction_right_kN, 0)} - 12 = ${formatNumber(values.force_residual_N / 1000, 0)} kN. Moment about A: 6 * 4 - 12 * 2 = ${formatNumber(values.moment_residual_Nm / 1000, 0)} kN m.`);
+  say(`Sum of vertical forces: ${formatNumber(values.reaction_left_kN, 0)} + ${formatNumber(values.reaction_right_kN, 0)} - 12 = ${formatNumber(values.force_residual_N / 1000, 0)} kN. Moment about A: 6 * 4 - 12 * 2 = ${formatNumber(values.moment_residual_Nm / 1000, 0)} kN m. A zero residual checks these equations. It is not evidence that a member is safe.`);
 }
 
 function drawDistributed(svg) {
-  const y = 140;
+  const place = Math.min(5.5, Math.max(0.5, readNumber("#place", 2)));
+  const [left, right] = beamReactions(12000, 6, place);
+  const y = 150;
   line(svg, 80, y, 560, y, INK, 4);
-  for (let i = 0; i < 13; i += 1) {
-    const x = 90 + i * 36;
-    line(svg, x, 70, x, y - 6, SAND, 1.5);
-  }
-  line(svg, 90, 70, 522, 70, SAND, 1.5);
-  text(svg, 230, 56, "4 kN/m downward", SAND, 14);
-  text(svg, 40, 210, "12 kN", CYAN, 14);
-  text(svg, 520, 210, "12 kN", CYAN, 14);
-  say("Resultant of the uniform load is 4 kN/m times 6 m = 24 kN, acting at midspan. Each reaction is 12 kN. Peak sagging moment is 18 kN m.");
+  const xLoad = 80 + (place / 6) * 480;
+  line(svg, xLoad, 70, xLoad, y - 8, SAND, 2);
+  text(svg, xLoad - 24, 58, "12 kN", SAND, 14);
+  text(svg, 40, 210, `${formatNumber(left / 1000, 2)} kN`, CYAN, 14);
+  text(svg, 500, 210, `${formatNumber(right / 1000, 2)} kN`, CYAN, 14);
+  say(`Point load at ${formatNumber(place, 2)} m. Left reaction ${formatNumber(left / 1000, 2)} kN. Right reaction ${formatNumber(right / 1000, 2)} kN. Separate uniform case: 4 kN/m times 6 m is 24 kN at midspan, so each reaction is 12 kN and the peak sagging moment is 18 kN m.`);
 }
 
 function drawTruss(svg, cut) {
@@ -251,7 +256,38 @@ const DRAW = {
   section: drawSection,
   bending: drawBending,
   deflection: drawDeflection,
+  torsion: drawTorsion,
+  buckling: drawBuckling,
 };
+
+function drawTorsion(svg) {
+  const torque = Math.min(400, Math.max(20, readNumber("#torque", 200)));
+  const shear = torsionShearPa(torque) / 1e6;
+  const twist = twistRad(torque);
+  svg.append(el("circle", { cx: 220, cy: 140, r: 70, fill: "none", stroke: INK, "stroke-width": 8 }));
+  svg.append(el("circle", { cx: 220, cy: 140, r: 3, fill: CYAN }));
+  line(svg, 220, 140, 290, 140, SAND, 2);
+  text(svg, 320, 80, `T = ${formatNumber(torque, 0)} N m`, INK, 16);
+  text(svg, 320, 120, `tau = ${formatNumber(shear, 2)} MPa`, CYAN, 16);
+  text(svg, 320, 160, `theta = ${formatNumber(twist, 4)} rad`, SAND, 16);
+  text(svg, 40, 250, "Circular shaft, 40 mm diameter, 1 m long. Surface stress. G = E / (2(1+0.30)).", GREY, 13);
+  say(`Torque ${formatNumber(torque, 0)} N m. Surface shear stress ${formatNumber(shear, 2)} MPa from T r / J. Twist ${formatNumber(twist, 4)} rad from T L / (G J). The centre is unstressed in torsion. This is not the beam's 1.2 MPa transverse shear.`);
+}
+
+function drawBuckling(svg) {
+  const length = Math.min(4, Math.max(1, readNumber("#length", 2)));
+  const pinned = eulerLoadN(length) / 1000;
+  const free = eulerLoadN(length, 0.02, 200e9, 2) / 1000;
+  const ratio = slendernessRatio(length);
+  line(svg, 180, 40, 180, 240, INK, 4);
+  line(svg, 150, 40, 210, 40, CYAN, 2);
+  line(svg, 150, 240, 210, 240, CYAN, 2);
+  text(svg, 240, 80, `L = ${formatNumber(length, 2)} m`, INK, 16);
+  text(svg, 240, 120, `Pcr pin-pin ${formatNumber(pinned, 3)} kN`, CYAN, 16);
+  text(svg, 240, 160, `Pcr fixed-free ${formatNumber(free, 3)} kN`, SAND, 16);
+  text(svg, 240, 200, `KL/r = ${formatNumber(ratio, 1)}`, GREY, 16);
+  say(`Ideal Euler load for a 20 mm circular column. Pin-pin K = 1 gives ${formatNumber(pinned, 3)} kN. Fixed-free K = 2 gives ${formatNumber(free, 3)} kN, one quarter of the pinned load at the same length. Slenderness ${formatNumber(ratio, 1)}. This is not a design load. Doubling the length divides the load by four.`);
+}
 
 function paint() {
   const name = document.body.dataset.lab;
