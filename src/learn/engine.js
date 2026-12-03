@@ -13,6 +13,7 @@ export const LEGACY_COURSE_KEYS = Object.freeze({
   "06": "academy-course-06",
   "07": "academy-course-07",
   "08": "academy-course-08",
+  "09": "academy-course-09",
 });
 
 export const STUDIO_KEY = "studio-arrows-cleared";

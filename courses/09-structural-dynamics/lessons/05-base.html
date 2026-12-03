@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 05. Base excitation and earthquake loading</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="05">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 09</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-why.html" data-id="00" title="Why structures vibrate">00</a></li>
+<li><a href="01-equation.html" data-id="01" title="Deriving the equation of motion">01</a></li>
+<li><a href="02-undamped.html" data-id="02" title="Undamped free vibration">02</a></li>
+<li><a href="03-damped.html" data-id="03" title="Damped free vibration">03</a></li>
+<li><a href="04-resonance.html" data-id="04" title="Harmonic forced vibration and resonance">04</a></li>
+<li><a href="05-base.html" data-id="05" title="Base excitation and earthquake loading" aria-current="page">05</a></li>
+<li><a href="06-spectra.html" data-id="06" title="Response spectra from first principles">06</a></li>
+<li><a href="07-records.html" data-id="07" title="Ground-motion records and seismic input">07</a></li>
+<li><a href="08-mdof.html" data-id="08" title="Multi-degree-of-freedom systems">08</a></li>
+<li><a href="09-modes.html" data-id="09" title="Modal analysis and natural modes">09</a></li>
+<li><a href="10-participation.html" data-id="10" title="Modal participation and modal superposition">10</a></li>
+<li><a href="11-combination.html" data-id="11" title="SRSS and CQC modal combination">11</a></li>
+<li><a href="12-damping-models.html" data-id="12" title="Damping models in structural analysis">12</a></li>
+<li><a href="13-newmark.html" data-id="13" title="Numerical integration of dynamic equations">13</a></li>
+<li><a href="14-hysteresis.html" data-id="14" title="Nonlinear dynamic response and hysteresis">14</a></li>
+<li><a href="15-opensees-sdof.html" data-id="15" title="An SDOF model in OpenSeesPy">15</a></li>
+<li><a href="16-opensees-mdof.html" data-id="16" title="MDOF frames and modal analysis in OpenSeesPy">16</a></li>
+<li><a href="17-history.html" data-id="17" title="Ground-motion response-history analysis">17</a></li>
+<li><a href="18-diaphragm.html" data-id="18" title="Diaphragm behaviour and modelling assumptions">18</a></li>
+<li><a href="19-uncertainty.html" data-id="19" title="Nonlinear interpretation and research uncertainty">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated research-style project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 05</p>
+      <h1>Base excitation and earthquake loading</h1>
+      <p class="stand">In an earthquake the ground accelerates. The force in the relative equation is minus mass times that ground acceleration, and it is not a static load of the same number.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSeesPy. A mark stored under <code>academy-course-09</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Define absolute displacement, ground displacement, and relative displacement.</li><li>Derive m u_ddot + c u_dot + k u = -m u_g_ddot.</li><li>Explain why a recorded acceleration is the usual input.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 01 is the force equation. Lesson 04 is harmonic forcing. No ground motion has been used yet.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>If the ground moves slowly and the mass follows it, the spring barely stretches. The absolute motion can be large while the relative displacement, which stresses the spring, is small.</p>
+<p>If the ground jerks, the mass is late because of inertia. The spring stretch is the relative displacement. Damage follows the stretch, the storey drift, not the absolute wandering of the whole site.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Let u_g(t) be the ground displacement in a fixed frame, positive in the same direction as the structural coordinate. Let u_absolute be the displacement of the mass in that frame. The relative displacement is u = u_absolute - u_g. The spring and the damper see u and u_dot, because both ends of a rigid base move with the ground.</p><p>The absolute acceleration is u_g_ddot + u_ddot. Newton on the mass, with no other applied force, is m (u_g_ddot + u_ddot) = -c u_dot - k u. Rearrangement gives the relative equation</p><pre class="eq">m u_ddot + c u_dot + k u = -m u_g_ddot</pre><p>The right-hand side has the unit of force. It is an inertial loading expressed in the relative coordinate. It is not a static force you may replace by its peak and then divide by k, except as a rough bound that ignores dynamics.</p><p>Instruments usually record acceleration. Velocity and displacement of the ground come from integration and need a baseline. The relative equation needs u_g_ddot directly, which is why an accelerogram is the natural input. The structural outputs you plot may still be relative displacement and absolute acceleration. They are different quantities.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A harmonic ground acceleration u_g_ddot = A cos(omega_n t) with A = 1 m/s^2 is a teaching check, not a record. At zeta = 0.05 the pseudo-acceleration of that case is A / (2 zeta) = 10 m/s^2. The true peak absolute acceleration is A times sqrt(1 + 1/(4 zeta^2)), which is sqrt(101), about 10.05 m/s^2. They are close and they are not equal.</p>
+<p>The half-sine pulse of amplitude 0.5 m/s^2 and duration 0.2 s is the debug pulse from Course 08. It is not a recorded earthquake. The laboratory integrates the relative equation under that pulse.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>m = 1000 kg and a ground acceleration of 1 m/s^2 gives an instantaneous right-hand side of -1000 N. The static displacement under a constant 1000 N force would be 0.001 m. A ground acceleration that varies at the natural frequency produces a much larger relative displacement, as Lesson 04 would predict for a harmonic force of amplitude 1000 N. The constant-force answer is only the r = 0 limit.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/base_excitation.py">base_excitation.py</a> prints the harmonic-base pseudo-acceleration and the absolute-acceleration peak, and checks that they differ.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/base.html">Open the base-excitation laboratory</a> computes the same relations in JavaScript. It does not run Python and it does not run OpenSeesPy. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Define u, u_g, and u_absolute in one sentence each.</li><li>Write the right-hand side when u_g_ddot = 0.5 m/s^2 and m = 1000 kg.</li><li>Explain why integrating a relative displacement does not recover the ground motion.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="harmonic_base_psa_m_per_s2" data-tol="1e-6" data-digits="4">
+        <label>For harmonic base acceleration of amplitude 1 m/s^2 at omega_n and zeta 0.05, what is the pseudo-acceleration in m/s^2?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="inertial">
+        <fieldset>
+          <legend>The right-hand side -m u_g_ddot is which of these?</legend>
+          <label><input type="radio" name="answer" value="inertial" data-why="It appears because Newton was written on the absolute acceleration."> An inertial loading in the relative equation</label><label><input type="radio" name="answer" value="static" data-why="A static force would not carry the ground acceleration."> An ordinary static force equal to the weight</label><label><input type="radio" name="answer" value="damper" data-why="The damper is the c u_dot term."> The damping force</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Plotting relative displacement and calling it the ground displacement.</li><li>Replacing -m u_g_ddot by its peak and dividing by k, then calling the result a dynamic analysis.</li><li>Changing the sign of u_g_ddot without saying which way the ground axis points.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Free undamped motion</summary>
+        <p><strong>Examiner's intention.</strong> Whether initial conditions are part of the solution.</p>
+        <p><strong>Prerequisites.</strong> The harmonic solution of a second-order equation.</p>
+        <p><strong>Technically sound model answer.</strong> With no force and no damping, u = A cos(omega_n t) + B sin(omega_n t). A is the initial displacement. B is the initial velocity divided by omega_n. The motion repeats every T_n = 2 pi / omega_n. It does not decay.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> For u(0) = 0.01 m and a zero initial velocity, u = 0.01 cos(omega_n t). At half a period the displacement is -0.01 m.</p>
+        <p><strong>Common weak answer.</strong> Quoting omega_n = sqrt(k/m) and then ignoring the initial velocity.</p>
+        <p><strong>Challenging follow-up.</strong> What is the displacement at a quarter period for that release from rest?</p>
+        <p><strong>Expected defence.</strong> Zero. The mass is at the origin and the speed is -omega_n times 0.01.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Response-history studies integrate this equation, or its matrix form, under a ground acceleration. The classroom pulse is not those records. Provenance is Lesson 07.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Relative displacement stretches the structure. Absolute acceleration enters Newton. The earthquake input in the relative equation is -m times ground acceleration. A harmonic check shows pseudo-acceleration and true absolute acceleration can differ.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 06 builds a response spectrum by repeating that solution over many periods.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-09</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="06-spectra.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

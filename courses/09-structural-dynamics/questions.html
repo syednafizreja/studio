@@ -1,0 +1,452 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course 09 oral questions</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head"><a class="mark" href="index.html">Course 09</a></header>
+  <main id="main">
+    <article class="sheet">
+      <h1>Oral question bank</h1>
+      <p class="stand">Forty-two questions for a defence of a small dynamic model. They are not a certificate.</p>
+      <p>This page does not run Python. Each question states the examiner's intention, the prerequisites, a technically sound model answer, the mathematical or software explanation, a common weak answer, a follow-up, and the expected defence. The classroom numbers are the ones in <code>python/check_course.py</code>.</p>
+    <article class="question">
+      <h2>Question 1. Static load and a changing load</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can say when equilibrium of forces is not the whole problem.</p>
+      <p><strong>Prerequisites.</strong> Newton's second law and a free-body diagram.</p>
+      <p><strong>Technically sound model answer.</strong> If the load changes slowly, the acceleration is negligible and the spring force balances the load. If the load changes quickly, the mass has acceleration, so the spring, the damper, and the inertia must be in equilibrium together. A static analysis omits the inertia.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The dynamic statement is m u_ddot = F(t) - c u_dot - k u. Setting the acceleration to zero recovers statics.</p>
+      <p><strong>Common weak answer.</strong> Saying that dynamics is statics with a factor, without naming inertia.</p>
+      <p><strong>Challenging follow-up.</strong> How large must the acceleration be before you refuse a static model?</p>
+      <p><strong>Expected defence.</strong> Compare the inertia force m u_ddot with the static force at the frequency of interest, and say which displacement, relative or absolute, you mean.</p>
+    </article>
+    <article class="question">
+      <h2>Question 2. What mass adds</h2>
+      <p><strong>Examiner's intention.</strong> Whether mass is treated as a physical property rather than as a solver setting.</p>
+      <p><strong>Prerequisites.</strong> Units of force and acceleration.</p>
+      <p><strong>Technically sound model answer.</strong> Mass is the property that relates a net force to an acceleration. Stiffness relates a displacement to a force. A structure with stiffness and no mass has no period. A structure with mass and no stiffness has a rigid-body motion.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> omega_n = sqrt(k/m). Doubling the mass multiplies the period by sqrt(2) if k is unchanged.</p>
+      <p><strong>Common weak answer.</strong> Calling mass the weight, or entering weight where the solver expects mass.</p>
+      <p><strong>Challenging follow-up.</strong> In newtons and metres, what do you enter for a 1000 kg floor?</p>
+      <p><strong>Expected defence.</strong> 1000 kg, not 9810 N. Weight is a force. The solver's mass term multiplies acceleration.</p>
+    </article>
+    <article class="question">
+      <h2>Question 3. Derive the oscillator equation</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can derive, not recite, the scalar equation.</p>
+      <p><strong>Prerequisites.</strong> Newton's second law and a linear spring and damper.</p>
+      <p><strong>Technically sound model answer.</strong> Take displacement u positive to the right, and the applied force F positive to the right. The spring force on the mass is -k u and the damper force is -c u_dot. Newton then says m u_ddot = F - c u_dot - k u, which is m u_ddot + c u_dot + k u = F.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Each term has the unit newton: kg times m/s^2, (N s/m) times m/s, and (N/m) times m.</p>
+      <p><strong>Common weak answer.</strong> Writing the spring force as +k u while claiming the same sign convention.</p>
+      <p><strong>Challenging follow-up.</strong> Where is the fixed end of the spring in that sentence?</p>
+      <p><strong>Expected defence.</strong> The other end is fixed. u is the displacement of the mass from the unstretched position. A moving support is a later lesson.</p>
+    </article>
+    <article class="question">
+      <h2>Question 4. D'Alembert</h2>
+      <p><strong>Examiner's intention.</strong> Whether an alternative drawing is confused with a different equation.</p>
+      <p><strong>Prerequisites.</strong> The Newton derivation.</p>
+      <p><strong>Technically sound model answer.</strong> D'Alembert's drawing adds an inertia force -m u_ddot to the free body and then requires the forces, including that inertia force, to sum to zero. It produces the same equation. It does not remove the need for a sign convention.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Sum of forces including -m u_ddot is zero, so F - c u_dot - k u - m u_ddot = 0.</p>
+      <p><strong>Common weak answer.</strong> Claiming that D'Alembert proves the system is static.</p>
+      <p><strong>Challenging follow-up.</strong> Is the inertia force a contact force?</p>
+      <p><strong>Expected defence.</strong> No. It is the term moved across the equation so that a static drawing can be used. The motion is still dynamic.</p>
+    </article>
+    <article class="question">
+      <h2>Question 5. Units</h2>
+      <p><strong>Examiner's intention.</strong> Whether a mixed-unit model would be noticed.</p>
+      <p><strong>Prerequisites.</strong> The newton as a kilogram metre per second squared.</p>
+      <p><strong>Technically sound model answer.</strong> In this course the oscillator uses kilograms, metres, and seconds. Then k is in newtons per metre and c is in newton seconds per metre. A centimetre displacement fed to a metre stiffness is wrong by a factor of 100.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The classroom spring is 1e6 N/m and the mass is 1000 kg, so omega_n is sqrt(1000) rad/s.</p>
+      <p><strong>Common weak answer.</strong> Reporting a period in seconds and a frequency in hertz as if they were the same number.</p>
+      <p><strong>Challenging follow-up.</strong> What is the cyclic frequency if the period is T?</p>
+      <p><strong>Expected defence.</strong> 1/T hertz, and omega is 2 pi over T.</p>
+    </article>
+    <article class="question">
+      <h2>Question 6. Free undamped motion</h2>
+      <p><strong>Examiner's intention.</strong> Whether initial conditions are part of the solution.</p>
+      <p><strong>Prerequisites.</strong> The harmonic solution of a second-order equation.</p>
+      <p><strong>Technically sound model answer.</strong> With no force and no damping, u = A cos(omega_n t) + B sin(omega_n t). A is the initial displacement. B is the initial velocity divided by omega_n. The motion repeats every T_n = 2 pi / omega_n. It does not decay.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> For u(0) = 0.01 m and a zero initial velocity, u = 0.01 cos(omega_n t). At half a period the displacement is -0.01 m.</p>
+      <p><strong>Common weak answer.</strong> Quoting omega_n = sqrt(k/m) and then ignoring the initial velocity.</p>
+      <p><strong>Challenging follow-up.</strong> What is the displacement at a quarter period for that release from rest?</p>
+      <p><strong>Expected defence.</strong> Zero. The mass is at the origin and the speed is -omega_n times 0.01.</p>
+    </article>
+    <article class="question">
+      <h2>Question 7. Energy in free undamped motion</h2>
+      <p><strong>Examiner's intention.</strong> Whether energy is used as a check.</p>
+      <p><strong>Prerequisites.</strong> Kinetic energy and elastic energy.</p>
+      <p><strong>Technically sound model answer.</strong> The sum of one half m v squared and one half k u squared is constant when there is no damper and no applied force. At release from rest the energy is all elastic. At the zero crossing it is all kinetic. If a numerical method changes that sum on this problem, the change is algorithmic.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The classroom release stores 0.5 * 1e6 * 0.01 squared = 50 J.</p>
+      <p><strong>Common weak answer.</strong> Claiming that Newmark average acceleration conserves that energy exactly on every problem.</p>
+      <p><strong>Challenging follow-up.</strong> Does a damper keep the same energy?</p>
+      <p><strong>Expected defence.</strong> No. A viscous damper removes mechanical energy. The decay of the peaks is that removal.</p>
+    </article>
+    <article class="question">
+      <h2>Question 8. Critical damping</h2>
+      <p><strong>Examiner's intention.</strong> Whether the three regimes are distinguished.</p>
+      <p><strong>Prerequisites.</strong> The characteristic equation of the linear oscillator.</p>
+      <p><strong>Technically sound model answer.</strong> Critical damping is c_cr = 2 sqrt(k m), or zeta = 1. Below it, the motion oscillates inside a decaying envelope. At it, the motion returns without oscillating, with a factor (A + B t) exp(-omega t). Above it, the motion is a sum of two real decaying exponentials.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> zeta = c / c_cr. The classroom 5 percent damper has c = 0.05 * 2 * sqrt(1e6 * 1000).</p>
+      <p><strong>Common weak answer.</strong> Calling every decaying plot overdamped.</p>
+      <p><strong>Challenging follow-up.</strong> Why is the damped frequency smaller than omega_n?</p>
+      <p><strong>Expected defence.</strong> omega_d = omega_n sqrt(1 - zeta squared), so any positive damping below critical lengthens the period.</p>
+    </article>
+    <article class="question">
+      <h2>Question 9. Logarithmic decrement</h2>
+      <p><strong>Examiner's intention.</strong> Whether a measured decay can be turned into a damping ratio.</p>
+      <p><strong>Prerequisites.</strong> The underdamped solution.</p>
+      <p><strong>Technically sound model answer.</strong> The ratio of two peaks one cycle apart is exp(2 pi zeta / sqrt(1 - zeta squared)). The natural log of that ratio is the logarithmic decrement. For small zeta it is approximately 2 pi zeta. The approximation is not the definition.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> delta = 2 pi zeta / sqrt(1 - zeta squared).</p>
+      <p><strong>Common weak answer.</strong> Using the approximation at zeta = 0.5 and calling it exact.</p>
+      <p><strong>Challenging follow-up.</strong> Which peaks do you use if the record is noisy?</p>
+      <p><strong>Expected defence.</strong> Peaks of the same sign, one or more full damped cycles apart, and you say how the noise limits the ratio.</p>
+    </article>
+    <article class="question">
+      <h2>Question 10. A nominal five percent</h2>
+      <p><strong>Examiner's intention.</strong> Whether a usual number is being treated as a measurement.</p>
+      <p><strong>Prerequisites.</strong> The definition of zeta.</p>
+      <p><strong>Technically sound model answer.</strong> Five percent is a common modelling assumption for some elastic structural modes. It is not evidence that this structure, this mode, or this yielded state dissipates five percent of critical viscous damping. The input and the realised damping are different objects.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Rayleigh damping can be set to 0.05 at two frequencies and will differ elsewhere.</p>
+      <p><strong>Common weak answer.</strong> Saying the model has five percent damping in every mode because the form asked for five percent.</p>
+      <p><strong>Challenging follow-up.</strong> What would change the realised damping in a nonlinear run?</p>
+      <p><strong>Expected defence.</strong> A stiffness-proportional term follows the stiffness the integrator is using. Yielding changes that stiffness. The mass-proportional term does not know that.</p>
+    </article>
+    <article class="question">
+      <h2>Question 11. Resonance</h2>
+      <p><strong>Examiner's intention.</strong> Whether resonance is a frequency relation, not a synonym for a large number.</p>
+      <p><strong>Prerequisites.</strong> The steady solution of a forced oscillator.</p>
+      <p><strong>Technically sound model answer.</strong> Resonance, in this linear viscous model, is the peak of the steady amplitude as the driving frequency varies. For modest damping it lies near omega_n. The steady amplitude is (F0/k) divided by sqrt((1-r squared) squared + (2 zeta r) squared), with r = Omega / omega_n.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> At r = 1 the amplitude is (F0/k) / (2 zeta). For 1000 N, k = 1e6 N/m and zeta = 0.05, that is 0.01 m, ten times the static 0.001 m.</p>
+      <p><strong>Common weak answer.</strong> Saying the displacement is infinite whenever the frequency matches, while a damper is present.</p>
+      <p><strong>Challenging follow-up.</strong> What is the phase lag at r = 1?</p>
+      <p><strong>Expected defence.</strong> pi/2. The displacement peaks when the force is passing through zero.</p>
+    </article>
+    <article class="question">
+      <h2>Question 12. Transient and steady state</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate splits the solution.</p>
+      <p><strong>Prerequisites.</strong> Homogeneous and particular solutions.</p>
+      <p><strong>Technically sound model answer.</strong> The particular solution is the steady oscillation at the driving frequency. The homogeneous solution is free vibration at the damped frequency, and the damper removes it. A plot that starts from rest shows both. Quoting only the steady amplitude misstates the early peaks.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The total underdamped solution in the course fixes the two free constants so that displacement and velocity start at zero.</p>
+      <p><strong>Common weak answer.</strong> Matching a numerical curve to the steady formula at the first peak and calling a mismatch a bug.</p>
+      <p><strong>Challenging follow-up.</strong> When is the transient gone for practical purposes?</p>
+      <p><strong>Expected defence.</strong> After several damped periods, and you should say how many and what residual you tolerated.</p>
+    </article>
+    <article class="question">
+      <h2>Question 13. Base excitation</h2>
+      <p><strong>Examiner's intention.</strong> Whether absolute and relative motion are kept apart.</p>
+      <p><strong>Prerequisites.</strong> A support that moves.</p>
+      <p><strong>Technically sound model answer.</strong> Let u_abs = u + u_g, with u the displacement of the mass relative to the support. Substituting into Newton's law for a spring and damper that depend on the relative motion gives m u_ddot + c u_dot + k u = -m u_g_ddot. The earthquake enters as a ground acceleration, not as a force you chose in newtons.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The effective force is -m u_g_ddot. Its unit is the newton. Its history is the ground acceleration scaled by mass.</p>
+      <p><strong>Common weak answer.</strong> Applying the ground acceleration, in m/s^2, as if it were a force in newtons.</p>
+      <p><strong>Challenging follow-up.</strong> Which displacement does a storey drift use?</p>
+      <p><strong>Expected defence.</strong> A relative displacement between floors, not the absolute displacement of one floor.</p>
+    </article>
+    <article class="question">
+      <h2>Question 14. Why the earthquake is not a static force</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate refuses a casual static replacement.</p>
+      <p><strong>Prerequisites.</strong> The base-excitation equation.</p>
+      <p><strong>Technically sound model answer.</strong> A static force has no frequency content. The ground acceleration drives every oscillator at the frequencies present in the record. Two structures with the same mass and different periods reach different peaks. Replacing the record by its peak acceleration times mass is a static guess, not the solution of the equation.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The same record produces a spectrum: one peak for each period and damping.</p>
+      <p><strong>Common weak answer.</strong> Scaling a record to a peak ground acceleration and calling the model spectrum-compatible.</p>
+      <p><strong>Challenging follow-up.</strong> What extra comparison would spectrum compatibility need?</p>
+      <p><strong>Expected defence.</strong> The response spectrum of the scaled record set against the target spectrum over a stated period band, not a single peak.</p>
+    </article>
+    <article class="question">
+      <h2>Question 15. Building a response spectrum</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can say what is held fixed and what is varied.</p>
+      <p><strong>Prerequisites.</strong> One SDOF integration.</p>
+      <p><strong>Technically sound model answer.</strong> Hold one acceleration history and one damping ratio. For each chosen period, integrate the relative equation from rest and store the peak relative displacement. That peak is the spectral displacement. Repeat. The spectrum is that list of peaks. It is not a Fourier transform of the record.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> S_d(T, zeta) = max |u(t)| for the oscillator of period T.</p>
+      <p><strong>Common weak answer.</strong> Calling the spectrum a property of the structure alone.</p>
+      <p><strong>Challenging follow-up.</strong> What must you state beside a plotted spectrum?</p>
+      <p><strong>Expected defence.</strong> The record, the damping, the units, and whether a peak is displacement, pseudo-acceleration, or absolute acceleration.</p>
+    </article>
+    <article class="question">
+      <h2>Question 16. Pseudo-acceleration</h2>
+      <p><strong>Examiner's intention.</strong> Whether three accelerations are being collapsed into one word.</p>
+      <p><strong>Prerequisites.</strong> Spectral displacement and the oscillator frequency.</p>
+      <p><strong>Technically sound model answer.</strong> Pseudo-acceleration is omega_n squared times spectral displacement. Pseudo-velocity is omega_n times spectral displacement. The peak absolute acceleration of the mass is a different maximum, taken from u_g_ddot + u_ddot. At resonance of a unit harmonic ground acceleration with zeta = 0.05, pseudo-acceleration is 10 m/s^2 and the absolute peak is sqrt(101) m/s^2.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> PSA = omega_n squared S_d. The absolute peak is not defined by that product.</p>
+      <p><strong>Common weak answer.</strong> Reading a pseudo-acceleration spectrum as the acceleration a sensor would report, without saying so.</p>
+      <p><strong>Challenging follow-up.</strong> When are they close, and when must you not assume it?</p>
+      <p><strong>Expected defence.</strong> They can be close for some elastic spectra. The course keeps both definitions and does not treat closeness on one record as an identity.</p>
+    </article>
+    <article class="question">
+      <h2>Question 17. A synthetic series</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate will invent an event.</p>
+      <p><strong>Prerequisites.</strong> The provenance table.</p>
+      <p><strong>Technically sound model answer.</strong> The committed series is a modulated sine, mean removed, then scaled to a peak of 1 m/s^2. It has no event, no station, and no instrument. The half-sine of 0.5 m/s^2 and 0.2 s is a second teaching pulse. Neither is El Centro or any other named record.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The processing steps and the SHA-256 are in data/PROVENANCE.md.</p>
+      <p><strong>Common weak answer.</strong> Giving the synthetic file a historical earthquake name so the plot looks familiar.</p>
+      <p><strong>Challenging follow-up.</strong> What would you need before a file could be called a record in this course?</p>
+      <p><strong>Expected defence.</strong> A source, a component, units, a time step, the processing, and a licence that allows the copy you are holding.</p>
+    </article>
+    <article class="question">
+      <h2>Question 18. Sampling and baseline</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can read a time series before integrating it.</p>
+      <p><strong>Prerequisites.</strong> A uniform time step.</p>
+      <p><strong>Technically sound model answer.</strong> The synthetic file uses 0.01 s, 1001 samples, and 10 s. The mean after processing is numerical dust around zero, because the mean was removed before the peak was scaled. A recorded file can have a drift in the baseline. Integrating a drifting acceleration invents a velocity.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Duration of a uniform series is (N - 1) times dt, not N times dt.</p>
+      <p><strong>Common weak answer.</strong> Trusting a peak that sits on a single sample without stating the time step.</p>
+      <p><strong>Challenging follow-up.</strong> What does a filter change?</p>
+      <p><strong>Expected defence.</strong> The frequency content, and therefore the spectrum. If you did not filter, say so. This course did not apply a band-pass.</p>
+    </article>
+    <article class="question">
+      <h2>Question 19. Shear-building assembly</h2>
+      <p><strong>Examiner's intention.</strong> Whether the global matrix is derived from storey springs.</p>
+      <p><strong>Prerequisites.</strong> Static equilibrium of two masses.</p>
+      <p><strong>Technically sound model answer.</strong> A storey spring k connects the lower mass to a fixed base and another k connects the two masses. Equilibrium of the two masses gives K = [[2k, -k], [-k, k]] and M = diag(m, m). The equation is M u_ddot + C u_dot + K u = F.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> With m = 1000 kg, k = 1e6 N/m, and F = [1000, 1000] N, the static displacements are 0.002 m and 0.003 m.</p>
+      <p><strong>Common weak answer.</strong> Using a diagonal stiffness because the mass is diagonal.</p>
+      <p><strong>Challenging follow-up.</strong> What changes if the upper spring is removed?</p>
+      <p><strong>Expected defence.</strong> The two equations uncouple, and the upper mass has no stiffness.</p>
+    </article>
+    <article class="question">
+      <h2>Question 20. The vibration eigenproblem</h2>
+      <p><strong>Examiner's intention.</strong> Whether Course 04's eigenvalue is recognised in mechanical variables.</p>
+      <p><strong>Prerequisites.</strong> A generalised matrix eigenproblem.</p>
+      <p><strong>Technically sound model answer.</strong> Free undamped vibration u = phi sin(omega t + phase) substituted into M u_ddot + K u = 0 gives (K - omega squared M) phi = 0. omega squared is the eigenvalue. phi is the mode shape. The sign of phi is arbitrary. A static stiffness eigenvalue is a different problem.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> For the two-storey building the frequencies are sqrt(k/m) times the square roots of (3 minus or plus sqrt(5)) / 2.</p>
+      <p><strong>Common weak answer.</strong> Reporting the eigenvalue as a frequency in hertz.</p>
+      <p><strong>Challenging follow-up.</strong> What does OpenSees return from eigen on this problem?</p>
+      <p><strong>Expected defence.</strong> omega squared, in the units of the model. The period is 2 pi divided by the square root.</p>
+    </article>
+    <article class="question">
+      <h2>Question 21. Orthogonality</h2>
+      <p><strong>Examiner's intention.</strong> Whether a mode is understood as more than a picture.</p>
+      <p><strong>Prerequisites.</strong> A symmetric mass and stiffness.</p>
+      <p><strong>Technically sound model answer.</strong> Distinct modes of this undamped model satisfy phi_i transpose M phi_j = 0 and phi_i transpose K phi_j = 0 when i is not j. That is why a modal coordinate does not excite the other modal equations in the linear undamped, or classically damped, case.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The classroom shapes [1, (1+sqrt(5))/2] and [1, (1-sqrt(5))/2] have a mass-weighted product of numerical zero.</p>
+      <p><strong>Common weak answer.</strong> Checking orthogonality without the mass matrix when M is not a multiple of the identity, or declaring a picture orthogonal by eye.</p>
+      <p><strong>Challenging follow-up.</strong> What if two frequencies are equal?</p>
+      <p><strong>Expected defence.</strong> You can still choose a mass-orthogonal basis inside that subspace, but a numerical solver may return any rotation of it.</p>
+    </article>
+    <article class="question">
+      <h2>Question 22. Participation and effective mass</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can say how much of the mass a mode moves.</p>
+      <p><strong>Prerequisites.</strong> The modal expansion u = Phi q.</p>
+      <p><strong>Technically sound model answer.</strong> For a rigid base motion the participation factor of a mode is Gamma = (phi transpose M ones) / (phi transpose M phi). The effective mass is Gamma squared times the modal mass, which is (phi transpose M ones) squared over (phi transpose M phi). The effective masses of a complete shear-building basis sum to the total mass.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The two classroom effective masses sum to 2000 kg.</p>
+      <p><strong>Common weak answer.</strong> Adding participation factors until they equal 1 and calling that a mass check.</p>
+      <p><strong>Challenging follow-up.</strong> When is a missing higher mode acceptable?</p>
+      <p><strong>Expected defence.</strong> When the response you care about, not merely the mass sum, changes by less than a tolerance you state. Base shear and a local force can care about different modes.</p>
+    </article>
+    <article class="question">
+      <h2>Question 23. Modal truncation on the static example</h2>
+      <p><strong>Examiner's intention.</strong> Whether truncation error is shown on a known answer.</p>
+      <p><strong>Prerequisites.</strong> The 2 mm and 3 mm static solution.</p>
+      <p><strong>Technically sound model answer.</strong> The static roof displacement is 3 mm. Modal superposition with both modes recovers it. The first mode alone does not. The missing part is the second-mode contribution. A rule that keeps modes until some mass percentage is reached still has to be checked against the response quantity.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The roof values are in the snapshot as roof_static_m, roof_modal_m, and roof_mode1_m.</p>
+      <p><strong>Common weak answer.</strong> Stopping at one mode because the first period looks like the building period.</p>
+      <p><strong>Challenging follow-up.</strong> Does the static modal sum justify SRSS?</p>
+      <p><strong>Expected defence.</strong> No. The static sum keeps signs. SRSS combines unsigned peaks from a spectrum.</p>
+    </article>
+    <article class="question">
+      <h2>Question 24. SRSS</h2>
+      <p><strong>Examiner's intention.</strong> Whether the formula and its occasion are both known.</p>
+      <p><strong>Prerequisites.</strong> A set of modal peaks.</p>
+      <p><strong>Technically sound model answer.</strong> The square root of the sum of squares combines modal peaks when you do not keep their signs and you treat the peaks as uncorrelated. For peaks 0.012 m and 0.004 m it is sqrt(0.012 squared + 0.004 squared). It is smaller than the absolute sum. It is the wrong tool for two modes that peak together.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> SRSS = sqrt(sum r_i squared).</p>
+      <p><strong>Common weak answer.</strong> Using SRSS on the signed static modal contributions and expecting the static answer.</p>
+      <p><strong>Challenging follow-up.</strong> What does SRSS do to a pair of equal peaks?</p>
+      <p><strong>Expected defence.</strong> It returns the peak times sqrt(2), not twice the peak.</p>
+    </article>
+    <article class="question">
+      <h2>Question 25. CQC</h2>
+      <p><strong>Examiner's intention.</strong> Whether closely spaced modes are recognised.</p>
+      <p><strong>Prerequisites.</strong> The SRSS formula and a correlation coefficient.</p>
+      <p><strong>Technically sound model answer.</strong> The complete quadratic combination weights each pair of modal peaks by a correlation that depends on the frequency ratio and the damping. Equal damping gives rho = 8 zeta squared (1+beta) beta to the 3/2, divided by (1 - beta squared) squared + 4 zeta squared beta (1+beta) squared. At beta = 1, rho = 1. For frequencies 10 and 10.5 rad/s at 5 percent, rho is about 0.81 and CQC exceeds SRSS.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The combination is the square root of sum_i sum_j rho_ij r_i r_j.</p>
+      <p><strong>Common weak answer.</strong> Saying CQC is always more conservative, without computing rho.</p>
+      <p><strong>Challenging follow-up.</strong> May you CQC a set of nonlinear storey drifts from different records?</p>
+      <p><strong>Expected defence.</strong> No. CQC combines linear modal peaks of one response. Record-to-record peaks are a different statistical question.</p>
+    </article>
+    <article class="question">
+      <h2>Question 26. Rayleigh coefficients</h2>
+      <p><strong>Examiner's intention.</strong> Whether the two-frequency formula is derived, not memorised as a ritual.</p>
+      <p><strong>Prerequisites.</strong> zeta(omega) = alpha / (2 omega) + beta omega / 2.</p>
+      <p><strong>Technically sound model answer.</strong> Ask for the same zeta at omega_i and omega_j. Solving the two equations gives alpha = 2 zeta omega_i omega_j / (omega_i + omega_j) and beta = 2 zeta / (omega_i + omega_j). The damping ratio at other frequencies is not zeta. Between the anchors it dips.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> On the classroom shear frequencies the geometric-mean frequency is not at 5 percent when the anchors are.</p>
+      <p><strong>Common weak answer.</strong> Picking two frequencies and then claiming every mode is at 5 percent.</p>
+      <p><strong>Challenging follow-up.</strong> Which stiffness does beta multiply after yield?</p>
+      <p><strong>Expected defence.</strong> Whichever stiffness the solver was told: initial, current, or committed. Those three are not the same once the spring has yielded.</p>
+    </article>
+    <article class="question">
+      <h2>Question 27. Newmark average acceleration</h2>
+      <p><strong>Examiner's intention.</strong> Whether the parameters and the stability claim are bounded.</p>
+      <p><strong>Prerequisites.</strong> A time step and a Taylor update.</p>
+      <p><strong>Technically sound model answer.</strong> Newmark updates displacement and velocity with parameters gamma and beta. Average acceleration uses gamma = 1/2 and beta = 1/4. On a linear oscillator that choice is unconditionally stable and has no numerical damping. It still has period error, which falls as the step is refined on the classroom step force. The exact half-period displacement under 1000 N is 0.002 m.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The update used in the course is the predictor form written in integrate.py and dynamics.js.</p>
+      <p><strong>Common weak answer.</strong> Claiming that unconditional stability means the nonlinear analysis cannot fail.</p>
+      <p><strong>Challenging follow-up.</strong> What fails in a nonlinear step even with these parameters?</p>
+      <p><strong>Expected defence.</strong> The equilibrium iteration. Stability of the linear algorithm does not balance a yielded spring.</p>
+    </article>
+    <article class="question">
+      <h2>Question 28. Central difference</h2>
+      <p><strong>Examiner's intention.</strong> Whether an explicit method's limit is stated.</p>
+      <p><strong>Prerequisites.</strong> The undamped central-difference stencil.</p>
+      <p><strong>Technically sound model answer.</strong> The undamped explicit method is stable only for a time step below 2 / omega_n, which is T_n / pi. A step of T/40 on the classroom oscillator stays at the 0.01 m release. A step above the limit grows without a physical energy source. That growth is algorithmic.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The limit is a property of the highest frequency the model can represent, not of the ground motion.</p>
+      <p><strong>Common weak answer.</strong> Using a step that resolves the ground motion and ignoring a stiff mode.</p>
+      <p><strong>Challenging follow-up.</strong> Does average-acceleration Newmark have this limit?</p>
+      <p><strong>Expected defence.</strong> Not for the linear oscillator. Accuracy still limits the step, and nonlinear convergence is separate.</p>
+    </article>
+    <article class="question">
+      <h2>Question 29. Hysteresis</h2>
+      <p><strong>Examiner's intention.</strong> Whether a loop is read as history, not as a cloud of points.</p>
+      <p><strong>Prerequisites.</strong> An elastic unload.</p>
+      <p><strong>Technically sound model answer.</strong> An elastic-perfectly plastic spring is linear until the yield force. Beyond yield the force stays at yield while the displacement grows. Unloading follows the elastic stiffness. From 0.02 m the zero-force crossing is at 0.015 m. That offset is the residual displacement. A different path to the same peak displacement can leave a different residual.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Residual = peak - (yield force) / k, once the peak is beyond yield and hardening is zero.</p>
+      <p><strong>Common weak answer.</strong> Drawing one backbone and calling it the earthquake history.</p>
+      <p><strong>Challenging follow-up.</strong> Why is this not a sequence of unrelated linear static problems?</p>
+      <p><strong>Expected defence.</strong> The stiffness of the next step depends on the plastic state left by the previous step, and inertia couples the steps in time.</p>
+    </article>
+    <article class="question">
+      <h2>Question 30. A refused plastic solution</h2>
+      <p><strong>Examiner's intention.</strong> Whether a non-convergence is reported honestly.</p>
+      <p><strong>Prerequisites.</strong> Equilibrium of a spring with a finite yield force.</p>
+      <p><strong>Technically sound model answer.</strong> A demand of 8000 N cannot be balanced by a spring that yields at 5000 N. The residual is 3000 N. The correct report is that equilibrium was refused. Substituting the elastic displacement 0.008 m would hide the failure.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The check is static_plastic_check. The displacement field is empty on purpose.</p>
+      <p><strong>Common weak answer.</strong> Relaxing the tolerance until a number appears.</p>
+      <p><strong>Challenging follow-up.</strong> What do you archive from a failed dynamic step?</p>
+      <p><strong>Expected defence.</strong> The residual, the iteration count, the time, and the statement that no displacement from that step is a result.</p>
+    </article>
+    <article class="question">
+      <h2>Question 31. OpenSees SDOF</h2>
+      <p><strong>Examiner's intention.</strong> Whether the script and the independent integrator are the same idealisation.</p>
+      <p><strong>Prerequisites.</strong> A truss stiffness EA/L.</p>
+      <p><strong>Technically sound model answer.</strong> The checked oscillator is a truss of length 1 m and area 1 m squared whose modulus equals 1e6 N/m, with 1000 kg at the free node. Twenty average-acceleration steps under 1000 N are compared with the exact 0.002 m. If OpenSeesPy does not import, the exercise says so. It does not borrow the analytical number and relabel it.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> eigen with -fullGenLapack is used because one free degree of freedom is a poor task for the default solver, as Course 08 already found.</p>
+      <p><strong>Common weak answer.</strong> Comparing a frame element with joint rotation to this truss and calling a mismatch a bug.</p>
+      <p><strong>Challenging follow-up.</strong> What would a mismatch that exceeds the tolerance mean?</p>
+      <p><strong>Expected defence.</strong> The load, the algorithm, the time step, the mass, or the stiffness is not actually the same. Find which one. Do not average the two answers.</p>
+    </article>
+    <article class="question">
+      <h2>Question 32. Shear building and a frame</h2>
+      <p><strong>Examiner's intention.</strong> Whether two OpenSees models are allowed to differ.</p>
+      <p><strong>Prerequisites.</strong> A shear building and a beam-column.</p>
+      <p><strong>Technically sound model answer.</strong> Two truss elements stacked in one dimension reproduce the shear-building frequencies. A one-bay elasticBeamColumn frame with Linear transformation and free joint rotation is a different stiffness. Its period is not required to match the sine formula. Forcing them together would hide the idealisation.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The shear frequencies have the closed form used in mdof.py. The frame reports its own eigen values.</p>
+      <p><strong>Common weak answer.</strong> Adding a huge beam stiffness and still calling the model a pure shear building without checking the rotation.</p>
+      <p><strong>Challenging follow-up.</strong> Which comparison is legitimate?</p>
+      <p><strong>Expected defence.</strong> Truss stack against the 2 by 2 eigenproblem. Frame against a frame hand model, if you build one. Not truss against beam.</p>
+    </article>
+    <article class="question">
+      <h2>Question 33. Response-history output</h2>
+      <p><strong>Examiner's intention.</strong> Whether a finished run is distinguished from a credible one.</p>
+      <p><strong>Prerequisites.</strong> The integrator status and the units.</p>
+      <p><strong>Technically sound model answer.</strong> A completed analysis has a status of zero, a time step, and a history in named units. Credibility still needs the idealisation, the damping, the input, and a check against an independent solution or a coarser and a finer step. One finished oscillator is not a seismic assessment.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The course compares the educational Newmark history with OpenSees on the same truss idealisation.</p>
+      <p><strong>Common weak answer.</strong> Calling a converged displacement a design drift.</p>
+      <p><strong>Challenging follow-up.</strong> What is base shear in the oscillator?</p>
+      <p><strong>Expected defence.</strong> The spring force. In a building it is the sum of the storey shears, and you say which storey and which direction.</p>
+    </article>
+    <article class="question">
+      <h2>Question 34. Diaphragm stiffness</h2>
+      <p><strong>Examiner's intention.</strong> Whether a rigid floor is recognised as a constraint.</p>
+      <p><strong>Prerequisites.</strong> Two springs and a coupling spring.</p>
+      <p><strong>Technically sound model answer.</strong> Frames of 1e6 and 2.5e5 N/m, each carrying 1000 N, displace 1.12 mm and 3.52 mm when the coupling spring is 5e4 N/m. A rigid diaphragm forces one displacement, 1.60 mm. The soft frame moves less once it can share load, and the stiff frame moves more. Making the model rigid because it is easier changes both numbers.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The determinant of the flexible matrix is 1.05e6 * 3e5 - (5e4) squared.</p>
+      <p><strong>Common weak answer.</strong> Saying the rigid model is conservative for every quantity.</p>
+      <p><strong>Challenging follow-up.</strong> Which quantity grew, and which fell?</p>
+      <p><strong>Expected defence.</strong> The soft-frame displacement fell relative to the uncoupled 4 mm. The stiff-frame displacement rose relative to the uncoupled 1 mm. Name the quantity before you say conservative.</p>
+    </article>
+    <article class="question">
+      <h2>Question 35. The diaphragm study</h2>
+      <p><strong>Examiner's intention.</strong> Whether the classroom spring is separated from the research matrix.</p>
+      <p><strong>Prerequisites.</strong> The public repository diaphragm-rom-seismic.</p>
+      <p><strong>Technically sound model answer.</strong> That study compares continuum diaphragms, reduced models, and nonlinear wall-frame histories. Its matrix has 605 analyses. This course does not run them, does not update their converged count, and does not treat a two-spring hand solution as one of those analyses. A CQC error indicator in that repository is a source method, not this lesson's numerical example.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The classroom arithmetic is 1.12 mm, 3.52 mm, and 1.60 mm.</p>
+      <p><strong>Common weak answer.</strong> Quoting a drift from the study as if this page had computed it.</p>
+      <p><strong>Challenging follow-up.</strong> What idealisations does the source keep side by side?</p>
+      <p><strong>Expected defence.</strong> A shell or continuum cell, a reduced beam or strut, and a wall-frame time history. They are not one mesh.</p>
+    </article>
+    <article class="question">
+      <h2>Question 36. Record-to-record variability</h2>
+      <p><strong>Examiner's intention.</strong> Whether one history is being asked to carry a statistical claim.</p>
+      <p><strong>Prerequisites.</strong> A spectrum and a suite.</p>
+      <p><strong>Technically sound model answer.</strong> One record produces one history. A suite produces a set of peaks. A statement about a median or a dispersion needs the suite, the selection rule, and the scaling rule. The synthetic series in this course is one series. It cannot support a fragility or a code check.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The course computes one spectrum of one synthetic series.</p>
+      <p><strong>Common weak answer.</strong> Averaging two teaching pulses and calling the average an expected earthquake.</p>
+      <p><strong>Challenging follow-up.</strong> What would you add before a statistical sentence?</p>
+      <p><strong>Expected defence.</strong> More than one record, a stated intensity measure, and a rule for the runs that do not converge. Failed runs stay in the account.</p>
+    </article>
+    <article class="question">
+      <h2>Question 37. Verification and validation</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can keep the evidence ladder in order.</p>
+      <p><strong>Prerequisites.</strong> A closed form and a laboratory measurement.</p>
+      <p><strong>Technically sound model answer.</strong> A derivation shows the equation. A code check shows the program follows that equation. A time-step study shows the discrete solution approaches the continuous one. Validation compares the model with a physical experiment or a recorded structural response that was not used to tune the same model. This course does the first three on the oscillator. It does not do the fourth.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The Newmark error falls from 4 steps to 80 steps on the step force. That is verification.</p>
+      <p><strong>Common weak answer.</strong> Calling a match between two programs validation, when both implement the same equation.</p>
+      <p><strong>Challenging follow-up.</strong> What would count as validation here?</p>
+      <p><strong>Expected defence.</strong> A measured displacement of a physical oscillator, or a structural record, compared with a prediction that did not use that measurement to set the stiffness.</p>
+    </article>
+    <article class="question">
+      <h2>Question 38. NiTi and the fuse</h2>
+      <p><strong>Examiner's intention.</strong> Whether two hysteresis stories are being merged.</p>
+      <p><strong>Prerequisites.</strong> A bilinear spring and a flag-shaped material.</p>
+      <p><strong>Technically sound model answer.</strong> The classroom spring yields and keeps a residual displacement. Superelastic NiTi can recover strain by a phase change, and the one-dimensional return map in the diagrid repository tracks a martensite fraction, a free energy, and a dissipation check. The canopy analysis uses an OpenSees SelfCentering material. The return map is not called by that time history.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> solver_opensees.py does not import the return-map update. The metadata stamp in the optimiser is not the structural step.</p>
+      <p><strong>Common weak answer.</strong> Fitting the bilinear yield force to a NiTi plateau and calling the models the same.</p>
+      <p><strong>Challenging follow-up.</strong> What does thermodynamic consistency add that a loop drawing does not?</p>
+      <p><strong>Expected defence.</strong> A free-energy balance and a dissipation that cannot be negative. A plotted loop can still hide an energy source.</p>
+    </article>
+    <article class="question">
+      <h2>Question 39. The diagrid pulse</h2>
+      <p><strong>Examiner's intention.</strong> Whether a project input is described as it is.</p>
+      <p><strong>Prerequisites.</strong> The diagrid repository's ground-motion module.</p>
+      <p><strong>Technically sound model answer.</strong> The canopy study drives its nonlinear model with a synthetic acceleration defined in that repository. It is not a recorded earthquake. Peak and residual drift in that study are outputs of that model and its fuse. This course does not rerun the Latin hypercube, the Gaussian process, or the NSGA-II search.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> A surrogate can propose. The nonlinear model remains the check. That sentence is the limit of what this course claims.</p>
+      <p><strong>Common weak answer.</strong> Calling the synthetic canopy pulse El Centro, or calling the classroom half-sine the canopy pulse.</p>
+      <p><strong>Challenging follow-up.</strong> What is still missing before an optimisation result is a design?</p>
+      <p><strong>Expected defence.</strong> The constraints you actually enforced, the runs that failed, and a check of the chosen point on the expensive model.</p>
+    </article>
+    <article class="question">
+      <h2>Question 40. Shell vibration and shell buckling</h2>
+      <p><strong>Examiner's intention.</strong> Whether two eigenproblems are being named correctly.</p>
+      <p><strong>Prerequisites.</strong> Course 08's linear buckling factor and this course's vibration eigenvalue.</p>
+      <p><strong>Technically sound model answer.</strong> Free vibration asks (K - omega squared M) phi = 0. Linear buckling asks a stiffness plus a load factor times a geometric stiffness to be singular. A natural period does not certify a shell against buckling, and a buckling factor does not give a seismic drift. ShellBench's carbon count is not a seismic-safety claim.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The three-storey shear frequencies use omega_j = 2 sqrt(k/m) sin((2j-1) pi / (4n+2)). That formula is not a shell.</p>
+      <p><strong>Common weak answer.</strong> Using a vibration mode shape as a buckling mode without the geometric stiffness.</p>
+      <p><strong>Challenging follow-up.</strong> What does this course refuse to claim about ShellForm and the ribs study?</p>
+      <p><strong>Expected defence.</strong> It does not rerun them and it does not treat an educational shear building as a shell stability result.</p>
+    </article>
+    <article class="question">
+      <h2>Question 41. Code compliance</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate will over-claim the course.</p>
+      <p><strong>Prerequisites.</strong> The evidence in the project report.</p>
+      <p><strong>Technically sound model answer.</strong> Nothing in Course 09 checks a design code. There is no behaviour factor, no code spectrum, no importance class, and no detailing rule. A period, a drift, and a base shear from the teaching model are mechanical results. They become a compliance statement only after a cited clause is applied to a stated structure, and this course does not do that.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The synthetic peak was scaled to 1 m/s^2 for the file, not to a code ordinate.</p>
+      <p><strong>Common weak answer.</strong> Adding a code name to the plot title.</p>
+      <p><strong>Challenging follow-up.</strong> What sentence do you keep in the conclusion?</p>
+      <p><strong>Expected defence.</strong> These are teaching results for a named idealisation. They are not a seismic design check and not a validated assessment.</p>
+    </article>
+    <article class="question">
+      <h2>Question 42. Defend the project</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can hold the whole chain in one answer.</p>
+      <p><strong>Prerequisites.</strong> The eighteen steps of the project lesson.</p>
+      <p><strong>Technically sound model answer.</strong> State the oscillator or the shear building, the equation, the units, the hand period or the 2 mm and 3 mm check, the independent integrator, the OpenSees model if it ran, the excitation and its provenance, the peak and the residual, the time-step comparison, the assumption you varied, and the runs you refuse to call results. Then say what the study is not.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> A refused plastic demand stays a residual of 3000 N with no displacement. A finished Newmark step quotes its error against 0.002 m.</p>
+      <p><strong>Common weak answer.</strong> A single screenshot of a displaced shape.</p>
+      <p><strong>Challenging follow-up.</strong> What would you do in the next week of research, and what would you not automate?</p>
+      <p><strong>Expected defence.</strong> Add one recorded motion you are allowed to use, and keep the failed analyses in the table. You would not launch a large nonlinear campaign from this teaching script.</p>
+    </article>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+</body>
+</html>

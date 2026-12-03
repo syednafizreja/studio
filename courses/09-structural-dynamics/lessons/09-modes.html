@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 09. Modal analysis and natural modes</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="09">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 09</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-why.html" data-id="00" title="Why structures vibrate">00</a></li>
+<li><a href="01-equation.html" data-id="01" title="Deriving the equation of motion">01</a></li>
+<li><a href="02-undamped.html" data-id="02" title="Undamped free vibration">02</a></li>
+<li><a href="03-damped.html" data-id="03" title="Damped free vibration">03</a></li>
+<li><a href="04-resonance.html" data-id="04" title="Harmonic forced vibration and resonance">04</a></li>
+<li><a href="05-base.html" data-id="05" title="Base excitation and earthquake loading">05</a></li>
+<li><a href="06-spectra.html" data-id="06" title="Response spectra from first principles">06</a></li>
+<li><a href="07-records.html" data-id="07" title="Ground-motion records and seismic input">07</a></li>
+<li><a href="08-mdof.html" data-id="08" title="Multi-degree-of-freedom systems">08</a></li>
+<li><a href="09-modes.html" data-id="09" title="Modal analysis and natural modes" aria-current="page">09</a></li>
+<li><a href="10-participation.html" data-id="10" title="Modal participation and modal superposition">10</a></li>
+<li><a href="11-combination.html" data-id="11" title="SRSS and CQC modal combination">11</a></li>
+<li><a href="12-damping-models.html" data-id="12" title="Damping models in structural analysis">12</a></li>
+<li><a href="13-newmark.html" data-id="13" title="Numerical integration of dynamic equations">13</a></li>
+<li><a href="14-hysteresis.html" data-id="14" title="Nonlinear dynamic response and hysteresis">14</a></li>
+<li><a href="15-opensees-sdof.html" data-id="15" title="An SDOF model in OpenSeesPy">15</a></li>
+<li><a href="16-opensees-mdof.html" data-id="16" title="MDOF frames and modal analysis in OpenSeesPy">16</a></li>
+<li><a href="17-history.html" data-id="17" title="Ground-motion response-history analysis">17</a></li>
+<li><a href="18-diaphragm.html" data-id="18" title="Diaphragm behaviour and modelling assumptions">18</a></li>
+<li><a href="19-uncertainty.html" data-id="19" title="Nonlinear interpretation and research uncertainty">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated research-style project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 09</p>
+      <h1>Modal analysis and natural modes</h1>
+      <p class="stand">A mode is a shape that oscillates at one frequency. The frequencies and shapes come from a generalised eigenproblem, the same linear algebra as Course 04, with K and M in the structural seats.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSeesPy. A mark stored under <code>academy-course-09</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Derive (K - omega squared M) phi = 0.</li><li>Compute the two frequencies and shapes of the shear building.</li><li>State modal orthogonality and the fact that a mode's sign is arbitrary.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 08 built K and M. Course 04 defined a generalised eigenvalue problem. Course 07 used a stiffness matrix. Buckling in Course 08 is a different eigenproblem and is not this one.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Pull both floors aside in just the right ratio and release them. If you chose a mode, they pass back through the origin together and keep that ratio. Any other shape is a mixture of the modes and looks more complicated.</p>
+<p>The lower frequency is usually a sway in which both floors move the same way. The higher frequency has a node: the floors move in opposite directions.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Free undamped motion is M u_ddot + K u = 0. Look for u = phi sin(omega t + phase), or the complex exponential of the same frequency. Then</p><pre class="eq">(K - omega^2 M) phi = 0</pre><p>A nontrivial phi exists when det(K - omega^2 M) = 0. That algebraic equation supplies the natural circular frequencies. Each frequency has a shape phi. The sign of phi is arbitrary because the equation is homogeneous. Scaling is arbitrary until you normalise.</p><p>Mass normalisation asks phi transpose M phi = 1. Stiffness normalisation then gives phi transpose K phi = omega squared. Orthogonality of two different modes of this symmetric pair is phi_i transpose M phi_j = 0 and phi_i transpose K phi_j = 0.</p><p>For the equal shear building the frequencies have the closed form omega squared = (k/m) (3 plus or minus sqrt(5)) / 2. The roof-to-floor ratios are (1 plus or minus sqrt(5)) / 2, with the larger ratio on the first mode when the floor component is 1.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Numerically, omega_1 is about 19.544 rad/s and omega_2 is about 51.167 rad/s. The orthogonality product phi_1 transpose M phi_2 is on the order of 1e-13 kg for the shapes used in the code, which is roundoff, not a coupling.</p>
+<p>A three-storey uniform shear building uses omega_j = 2 sqrt(k/m) sin((2j-1) pi / (4n+2)). The shape component at floor i is sin(i (2j-1) pi / (2n+1)). The laboratory can draw that shape. The sign is still arbitrary.</p>
+<p>numpy.linalg.eigh in current NumPy does not accept a second matrix. A generalised solve uses scipy.linalg.eigh(K, M). The teaching code uses the closed form so the browser does not need an eigensolver.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Floor component 1, first-mode roof component (1+sqrt(5))/2 which is about 1.618. Second mode, (1-sqrt(5))/2 which is about -0.618. Both floors move together in mode 1. They oppose each other in mode 2.</p>
+<p>Check omega_1 squared against (k/m)(3-sqrt(5))/2. k/m = 1000. The product should match the square of the reported frequency.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/modes.py">modes.py</a> prints both frequencies, both ratios, and the orthogonality product.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/modes.html">Open the mode-shape laboratory</a> computes the same relations in JavaScript. It does not run Python and it does not run OpenSeesPy. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute both values of omega squared from (3 plus or minus sqrt(5))/2 times k/m.</li><li>Explain why flipping the sign of a shape is the same mode.</li><li>Say how this eigenproblem differs from a buckling eigenproblem.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="omega_1_rad_s" data-tol="1e-4" data-digits="4">
+        <label>What is the first circular frequency of the two-storey shear building, in rad/s?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="zero">
+        <fieldset>
+          <legend>phi transpose M phi for two different modes of this undamped pair should be</legend>
+          <label><input type="radio" name="answer" value="zero" data-why="Distinct modes of a symmetric K and M are mass-orthogonal."> Zero, apart from roundoff</label><label><input type="radio" name="answer" value="mass" data-why="That is phi transpose M phi for one mode only if you chose that normalisation."> The total mass, always</label><label><input type="radio" name="answer" value="one" data-why="One is a choice of normalisation, not a requirement of the eigenproblem."> Exactly 1, before any normalisation</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Treating a buckling factor as a natural frequency. Buckling is (K + lambda K_g) phi = 0, not (K - omega squared M) phi = 0.</li><li>Comparing a frame eigenmode that includes joint rotation with this shear shape.</li><li>Forgetting that the solver may flip a sign between versions.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>A nominal five percent</summary>
+        <p><strong>Examiner's intention.</strong> Whether a usual number is being treated as a measurement.</p>
+        <p><strong>Prerequisites.</strong> The definition of zeta.</p>
+        <p><strong>Technically sound model answer.</strong> Five percent is a common modelling assumption for some elastic structural modes. It is not evidence that this structure, this mode, or this yielded state dissipates five percent of critical viscous damping. The input and the realised damping are different objects.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> Rayleigh damping can be set to 0.05 at two frequencies and will differ elsewhere.</p>
+        <p><strong>Common weak answer.</strong> Saying the model has five percent damping in every mode because the form asked for five percent.</p>
+        <p><strong>Challenging follow-up.</strong> What would change the realised damping in a nonlinear run?</p>
+        <p><strong>Expected defence.</strong> A stiffness-proportional term follows the stiffness the integrator is using. Yielding changes that stiffness. The mass-proportional term does not know that.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Shell vibration frequencies come from the same generalised eigenproblem on a shell mass and stiffness. Shell buckling is the geometric eigenproblem. This course does not analyse a shell.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Free vibration of an undamped multi-degree system is a generalised eigenproblem. Frequencies are physical. Mode signs and scales are not, until you normalise. Orthogonality is the property that lets modes be coordinates.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 10 uses those orthogonal shapes as coordinates and asks how much mass each mode moves.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-09</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="10-participation.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

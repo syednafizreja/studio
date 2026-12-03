@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Structural Dynamics and Earthquake Engineering</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide" data-lesson="index">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 09</a>
+    <p class="progress" id="progress">Progress stays in this browser. A mark is not a certificate.</p>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 09</p>
+      <h1>Structural Dynamics and Earthquake Engineering</h1>
+      <p class="stand">From a vibrating mass to nonlinear seismic analysis of structural systems.</p>
+      <p class="status" data-state="now">Available now</p>
+      <p>This course assumes Courses 01 to 08. It does not assume an earlier course in structural dynamics or earthquake engineering. The browser pages compute the teaching models in JavaScript. This page does not run Python or OpenSeesPy. A script runs only when you execute it.</p>
+      <p>Pathway 07 is partly open because this course is published. The pathway is not finished: there is no design-code check, no multi-record campaign, and no fibre-section building. Pathways 01 and 02 stay open to begin. Pathways 03, 04, and 05 stay partly open. Pathways 06, 08, 09, 10, 11, and 12 stay planned.</p>
+      <h2>How a lesson is organised</h2>
+      <p>Each lesson moves from a physical picture to a derivation with units, then to a numerical check. Tolerances are stated in <a href="tests/TOLERANCES.md">tests/TOLERANCES.md</a>. The evidence standard is <a href="verification/EVIDENCE.md">verification/EVIDENCE.md</a>. A passing check is not experimental validation and not a certificate. Positive displacement and positive force share a direction.</p>
+      <h2>Lessons</h2>
+      <ol>
+        <li><a href="lessons/00-why.html">00. Why structures vibrate</a></li>
+        <li><a href="lessons/01-equation.html">01. Deriving the equation of motion</a></li>
+        <li><a href="lessons/02-undamped.html">02. Undamped free vibration</a></li>
+        <li><a href="lessons/03-damped.html">03. Damped free vibration</a></li>
+        <li><a href="lessons/04-resonance.html">04. Harmonic forced vibration and resonance</a></li>
+        <li><a href="lessons/05-base.html">05. Base excitation and earthquake loading</a></li>
+        <li><a href="lessons/06-spectra.html">06. Response spectra from first principles</a></li>
+        <li><a href="lessons/07-records.html">07. Ground-motion records and seismic input</a></li>
+        <li><a href="lessons/08-mdof.html">08. Multi-degree-of-freedom systems</a></li>
+        <li><a href="lessons/09-modes.html">09. Modal analysis and natural modes</a></li>
+        <li><a href="lessons/10-participation.html">10. Modal participation and modal superposition</a></li>
+        <li><a href="lessons/11-combination.html">11. SRSS and CQC modal combination</a></li>
+        <li><a href="lessons/12-damping-models.html">12. Damping models in structural analysis</a></li>
+        <li><a href="lessons/13-newmark.html">13. Numerical integration of dynamic equations</a></li>
+        <li><a href="lessons/14-hysteresis.html">14. Nonlinear dynamic response and hysteresis</a></li>
+        <li><a href="lessons/15-opensees-sdof.html">15. An SDOF model in OpenSeesPy</a></li>
+        <li><a href="lessons/16-opensees-mdof.html">16. MDOF frames and modal analysis in OpenSeesPy</a></li>
+        <li><a href="lessons/17-history.html">17. Ground-motion response-history analysis</a></li>
+        <li><a href="lessons/18-diaphragm.html">18. Diaphragm behaviour and modelling assumptions</a></li>
+        <li><a href="lessons/19-uncertainty.html">19. Nonlinear interpretation and research uncertainty</a></li>
+        <li><a href="lessons/20-project.html">20. Integrated research-style project</a></li>
+      </ol>
+      <h2>Laboratories</h2>
+      <p>These pages are JavaScript. The page does not run Python or OpenSeesPy.</p>
+      <ul>
+        <li><a href="labs/free.html">SDOF free-vibration explorer</a></li>
+        <li><a href="labs/damping.html">Damping-ratio explorer</a></li>
+        <li><a href="labs/resonance.html">Harmonic resonance laboratory</a></li>
+        <li><a href="labs/base.html">Base-excitation explorer</a></li>
+        <li><a href="labs/spectrum.html">Response-spectrum generator</a></li>
+        <li><a href="labs/signal.html">Ground-motion signal inspector</a></li>
+        <li><a href="labs/twodof.html">Two-degree-of-freedom oscillator</a></li>
+        <li><a href="labs/modes.html">Mode-shape explorer</a></li>
+        <li><a href="labs/participation.html">Modal participation laboratory</a></li>
+        <li><a href="labs/combination.html">SRSS and CQC comparison</a></li>
+        <li><a href="labs/rayleigh.html">Rayleigh damping explorer</a></li>
+        <li><a href="labs/newmark.html">Newmark integration laboratory</a></li>
+        <li><a href="labs/hysteresis.html">Nonlinear hysteresis explorer</a></li>
+        <li><a href="labs/timestep.html">Time-step convergence laboratory</a></li>
+        <li><a href="labs/opensees.html">OpenSeesPy SDOF model explorer</a></li>
+        <li><a href="labs/diaphragm.html">Diaphragm idealisation comparison</a></li>
+      </ul>
+      <h2>Files you can run</h2>
+      <ul>
+        <li><a href="exercises/RUN.md">How to run the files</a></li>
+        <li><a href="ENVIRONMENT.md">Installation notes</a></li>
+        <li><a href="requirements.txt">Python requirements</a></li>
+        <li><a href="prerequisites.html">Prerequisite map</a></li>
+        <li><a href="data/PROVENANCE.md">Ground-motion provenance</a></li>
+        <li><a href="python/solvers/opensees_models.py">OpenSeesPy models</a></li>
+        <li><a href="solutions/hand_checks.py">Worked solution checks</a></li>
+        <li><a href="notebooks/checks.ipynb">Notebooks</a></li>
+        <li><a href="project/run_project.py">Project script</a></li>
+        <li><a href="questions.html">Oral questions</a></li>
+        <li><a href="oral.html">How the oral works</a></li>
+        <li><a href="assessment.html">Assessment</a></li>
+        <li><a href="applications.html">Research connections</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/course.js"></script>
+</body>
+</html>

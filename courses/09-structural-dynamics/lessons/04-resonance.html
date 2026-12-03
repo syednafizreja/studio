@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. Harmonic forced vibration and resonance</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 09</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-why.html" data-id="00" title="Why structures vibrate">00</a></li>
+<li><a href="01-equation.html" data-id="01" title="Deriving the equation of motion">01</a></li>
+<li><a href="02-undamped.html" data-id="02" title="Undamped free vibration">02</a></li>
+<li><a href="03-damped.html" data-id="03" title="Damped free vibration">03</a></li>
+<li><a href="04-resonance.html" data-id="04" title="Harmonic forced vibration and resonance" aria-current="page">04</a></li>
+<li><a href="05-base.html" data-id="05" title="Base excitation and earthquake loading">05</a></li>
+<li><a href="06-spectra.html" data-id="06" title="Response spectra from first principles">06</a></li>
+<li><a href="07-records.html" data-id="07" title="Ground-motion records and seismic input">07</a></li>
+<li><a href="08-mdof.html" data-id="08" title="Multi-degree-of-freedom systems">08</a></li>
+<li><a href="09-modes.html" data-id="09" title="Modal analysis and natural modes">09</a></li>
+<li><a href="10-participation.html" data-id="10" title="Modal participation and modal superposition">10</a></li>
+<li><a href="11-combination.html" data-id="11" title="SRSS and CQC modal combination">11</a></li>
+<li><a href="12-damping-models.html" data-id="12" title="Damping models in structural analysis">12</a></li>
+<li><a href="13-newmark.html" data-id="13" title="Numerical integration of dynamic equations">13</a></li>
+<li><a href="14-hysteresis.html" data-id="14" title="Nonlinear dynamic response and hysteresis">14</a></li>
+<li><a href="15-opensees-sdof.html" data-id="15" title="An SDOF model in OpenSeesPy">15</a></li>
+<li><a href="16-opensees-mdof.html" data-id="16" title="MDOF frames and modal analysis in OpenSeesPy">16</a></li>
+<li><a href="17-history.html" data-id="17" title="Ground-motion response-history analysis">17</a></li>
+<li><a href="18-diaphragm.html" data-id="18" title="Diaphragm behaviour and modelling assumptions">18</a></li>
+<li><a href="19-uncertainty.html" data-id="19" title="Nonlinear interpretation and research uncertainty">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated research-style project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>Harmonic forced vibration and resonance</h1>
+      <p class="stand">A harmonic force at the natural frequency is amplified. Damping, not the stiffness alone, sets the resonant amplitude.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSeesPy. A mark stored under <code>academy-course-09</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Separate the transient from the steady state.</li><li>Derive the steady amplitude and phase of a damped oscillator.</li><li>Explain resonance and read a frequency-response curve.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 02 and 03 give omega_n and zeta. Course 03 plotted a resonance curve for a different oscillator. The derivation below is self-contained.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Push a swing at the same point in every cycle and the swing grows until the pushes and the losses balance. Push at the wrong rhythm and the swing never becomes large. The rhythm that matches the swing is resonance.</p>
+<p>More damping means a lower peak at that rhythm. It does not move the undamped natural frequency. It does move the frequency of the highest steady amplitude, slightly, for a displacement response.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Let F(t) = F0 cos(omega t). Define the frequency ratio r = omega / omega_n. The general solution is the homogeneous solution from Lesson 03, which dies out if zeta is positive, plus a particular solution that continues. The continuing part is the steady state: u_p = D cos(omega t - phi).</p><p>Substitute the particular solution. The steady amplitude and phase are</p><pre class="eq">D = (F0/k) / sqrt((1 - r^2)^2 + (2 zeta r)^2)</pre><pre class="eq">tan phi = 2 zeta r / (1 - r^2)</pre><p>The static displacement is F0/k. The dynamic amplification is D divided by that static displacement. At r = 1, D = (F0/k) / (2 zeta) and phi = pi/2. The displacement then peaks when the force is zero, a quarter cycle later.</p><p>The transient depends on initial conditions and on cancelling the steady state at t = 0. A plot that starts from rest is not the steady curve until the transient has decayed. At zero damping the transient does not decay, and the resonant particular solution grows in time. The formula for D is then not a bounded amplitude.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Classroom force amplitude F0 = 1000 N. Static displacement = 0.001 m. At r = 1 and zeta = 0.05, D = 0.01 m and the amplification is 10. Phase is pi/2.</p>
+<p>At r = 0.5 the amplitude is smaller than the resonant value. The laboratory draws the total solution from rest in cyan and the steady state in sand so the transient is visible.</p>
+<p>A building has many frequencies. Resonance of one mode is a warning about that mode, not a statement that every mode is at r = 1.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>r = 1, zeta = 0.05, F0/k = 0.001 m. Denominator = 2 * 0.05 = 0.1. D = 0.01 m. If zeta were 0.02, D would be 0.025 m. The force did not change. The damping did.</p>
+<p>phi = pi/2 means the steady displacement is D cos(omega t - pi/2) = D sin(omega t) if F = F0 cos(omega t). State the force's phase before quoting a lag.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/harmonic.py">harmonic.py</a> prints the resonant amplitude, the phase, and the amplification.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/resonance.html">Open the resonance laboratory</a> computes the same relations in JavaScript. It does not run Python and it does not run OpenSeesPy. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute D at r = 1 for zeta = 0.05 and for zeta = 0.10.</li><li>Explain why the cyan and sand curves differ at early time.</li><li>Say what the amplitude formula does not give when zeta = 0 and r = 1.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="resonance_amp_m" data-tol="1e-8" data-digits="4">
+        <label>What is the steady resonant amplitude, in metres, at zeta = 0.05?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="halfpi">
+        <fieldset>
+          <legend>At r = 1 and zeta = 0.05, what is the steady phase lag of displacement behind a cosine force?</legend>
+          <label><input type="radio" name="answer" value="halfpi" data-why="The formula gives pi/2 when the stiffness and inertia terms cancel."> pi/2 radians</label><label><input type="radio" name="answer" value="zero" data-why="Zero lag is the static end of the curve, r near 0."> 0</label><label><input type="radio" name="answer" value="pi" data-why="pi is the high-frequency inertia-dominated lag."> pi radians for every r</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Reading the first peak of a from-rest plot as the steady amplitude.</li><li>Using the undamped resonant formula on a damped structure, or the reverse.</li><li>Calling amplification the displacement in metres.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Units</summary>
+        <p><strong>Examiner's intention.</strong> Whether a mixed-unit model would be noticed.</p>
+        <p><strong>Prerequisites.</strong> The newton as a kilogram metre per second squared.</p>
+        <p><strong>Technically sound model answer.</strong> In this course the oscillator uses kilograms, metres, and seconds. Then k is in newtons per metre and c is in newton seconds per metre. A centimetre displacement fed to a metre stiffness is wrong by a factor of 100.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> The classroom spring is 1e6 N/m and the mass is 1000 kg, so omega_n is sqrt(1000) rad/s.</p>
+        <p><strong>Common weak answer.</strong> Reporting a period in seconds and a frequency in hertz as if they were the same number.</p>
+        <p><strong>Challenging follow-up.</strong> What is the cyclic frequency if the period is T?</p>
+        <p><strong>Expected defence.</strong> 1/T hertz, and omega is 2 pi over T.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A design spectrum is not this harmonic curve. It summarises peaks under a ground motion. Resonance explains why a period near a strong part of that motion is costly. The spectrum itself is Lesson 06.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Steady state at frequency ratio r has a closed-form amplitude and phase. At r = 1 the amplitude is the static displacement divided by 2 zeta. Here that is 0.01 m, ten times the static value.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 05 replaces the applied force by a moving base. That is the earthquake problem.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-09</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="05-base.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

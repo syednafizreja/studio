@@ -6,11 +6,11 @@ Computational Engineering Academy. Studio is the laboratory that is open: forty 
 
 The count reads the ShellBench base case, stored in [`src/rooms.js`](src/rooms.js). It does not calculate a building. The boundary is A1-A3 material per square metre of floor, at screening level, on one code-checked slab per building. It is not a life-cycle total, and it is not a seismic-safety claim.
 
-The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <https://syednafizreja.github.io/studio/studio.html#/push>. [Course 01, Engineering Mathematics and Computational Foundations](https://syednafizreja.github.io/studio/courses/01-engineering-foundations/), [Course 02, Python for Engineering and Scientific Computing](https://syednafizreja.github.io/studio/courses/02-python-engineering/), [Course 03, Engineering Mathematics I](https://syednafizreja.github.io/studio/courses/03-calculus-differential-equations/), [Course 04, Linear Algebra and Numerical Methods for Engineers](https://syednafizreja.github.io/studio/courses/04-linear-algebra-numerical-methods/), [Course 05, Engineering Statics and Structural Mechanics I](https://syednafizreja.github.io/studio/courses/05-statics-structural-mechanics/), [Course 06, Computational Geometry and Parametric Modelling for Engineers](https://syednafizreja.github.io/studio/courses/06-computational-geometry/), [Course 07, Finite Element Methods from First Principles](https://syednafizreja.github.io/studio/courses/07-finite-element-methods/), and [Course 08, Computational Structural Simulation with CalculiX and OpenSeesPy](https://syednafizreja.github.io/studio/courses/08-structural-simulation/), are open. Pathways 01 and 02 can be begun in full. Pathway 03 is partly open: Course 06 is the geometry course, and force-density form-finding is not open. Pathway 04 is partly open: Course 05 is the statics course, and the remainder of that path is not open. Course 04 is an open mathematics course and does not finish pathway 04. Pathway 05 is partly open: Course 07 is a bar, a truss, a beam, and a plane-stress triangle. Course 08 adds elementary CalculiX and OpenSeesPy models. A shell design, a nonlinear shell proof, and seismic analysis are not open. The other seven paths are planned.
+The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <https://syednafizreja.github.io/studio/studio.html#/push>. [Course 01, Engineering Mathematics and Computational Foundations](https://syednafizreja.github.io/studio/courses/01-engineering-foundations/), [Course 02, Python for Engineering and Scientific Computing](https://syednafizreja.github.io/studio/courses/02-python-engineering/), [Course 03, Engineering Mathematics I](https://syednafizreja.github.io/studio/courses/03-calculus-differential-equations/), [Course 04, Linear Algebra and Numerical Methods for Engineers](https://syednafizreja.github.io/studio/courses/04-linear-algebra-numerical-methods/), [Course 05, Engineering Statics and Structural Mechanics I](https://syednafizreja.github.io/studio/courses/05-statics-structural-mechanics/), [Course 06, Computational Geometry and Parametric Modelling for Engineers](https://syednafizreja.github.io/studio/courses/06-computational-geometry/), [Course 07, Finite Element Methods from First Principles](https://syednafizreja.github.io/studio/courses/07-finite-element-methods/), [Course 08, Computational Structural Simulation with CalculiX and OpenSeesPy](https://syednafizreja.github.io/studio/courses/08-structural-simulation/), and [Course 09, Structural Dynamics and Earthquake Engineering](https://syednafizreja.github.io/studio/courses/09-structural-dynamics/), are open. Pathways 01 and 02 can be begun in full. Pathway 03 is partly open: Course 06 is the geometry course, and force-density form-finding is not open. Pathway 04 is partly open: Course 05 is the statics course, and the remainder of that path is not open. Course 04 is an open mathematics course and does not finish pathway 04. Pathway 05 is partly open: Course 07 is a bar, a truss, a beam, and a plane-stress triangle. Course 08 adds elementary CalculiX and OpenSeesPy models. A shell design and a nonlinear shell proof are not open. Pathway 07 is partly open: Course 09 is the dynamics course, and a design-code check is not open. The other six paths are planned.
 
 ## The open work
 
-![Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Eight taught courses are open. Two of twelve paths are open to begin, and three paths are partly open.](assets/pieces.svg)
+![Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Nine taught courses are open. Two of twelve paths are open to begin, and four paths are partly open.](assets/pieces.svg)
 
 | Piece | What is open |
 |---|---|
@@ -24,7 +24,8 @@ The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <h
 | Course 06 | Coordinates, parametric surfaces, a mesh, and one educational shell. Not ShellForm, and not a finite-element model. |
 | Course 07 | A bar, a truss, a beam, and a plane-stress triangle, from the strong form to a checked solver. Not a plate, a shell, or a design-code check. |
 | Course 08 | Elementary CalculiX and OpenSeesPy models, checked where the formulations match. Not a shell design, a nonlinear shell proof, or a ground-motion record. |
-| Paths | Two of twelve are open to begin. Three paths are partly open. Seven are named, and none is in development. |
+| Course 09 | Structural dynamics and a small earthquake model, from one mass to a checked OpenSeesPy oscillator. Not a design-code check, a recorded suite, or a validated assessment. |
+| Paths | Two of twelve are open to begin. Four paths are partly open. Six are named, and none is in development. |
 
 Drag the cyan tip. Drag empty space to look around. Try. A miss draws what is left, in sand, and keeps the lesson back. The next room stays shut until this one is done. Progress stays in this browser.
 
@@ -38,11 +39,11 @@ Drag the cyan tip. Drag empty space to look around. Try. A miss draws what is le
 
 **Count.** How to read one published result. These rooms do not yet teach the diagrid study, the ribs study, or ShellForm.
 
-The homepage names the other seven paths, the tool families, and the source studies. A name in that list is not a course, and it is not a claim that a learner has mastered the tool. The source count is [ShellBench](https://github.com/syednafizreja/ShellBench).
+The homepage names the other six paths, the tool families, and the source studies. A name in that list is not a course, and it is not a claim that a learner has mastered the tool. The source count is [ShellBench](https://github.com/syednafizreja/ShellBench).
 
 ## Limits
 
-![Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. Seven paths have no open module.](assets/limits.svg)
+![Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. Six paths have no open module.](assets/limits.svg)
 
 Clearing a room is a record in this browser. It is not a grade, a certificate, or research-grade practice. The Academy does not offer admission to a degree, and it does not offer publication.
 

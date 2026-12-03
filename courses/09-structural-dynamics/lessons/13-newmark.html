@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 13. Numerical integration of dynamic equations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="13">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 09</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-why.html" data-id="00" title="Why structures vibrate">00</a></li>
+<li><a href="01-equation.html" data-id="01" title="Deriving the equation of motion">01</a></li>
+<li><a href="02-undamped.html" data-id="02" title="Undamped free vibration">02</a></li>
+<li><a href="03-damped.html" data-id="03" title="Damped free vibration">03</a></li>
+<li><a href="04-resonance.html" data-id="04" title="Harmonic forced vibration and resonance">04</a></li>
+<li><a href="05-base.html" data-id="05" title="Base excitation and earthquake loading">05</a></li>
+<li><a href="06-spectra.html" data-id="06" title="Response spectra from first principles">06</a></li>
+<li><a href="07-records.html" data-id="07" title="Ground-motion records and seismic input">07</a></li>
+<li><a href="08-mdof.html" data-id="08" title="Multi-degree-of-freedom systems">08</a></li>
+<li><a href="09-modes.html" data-id="09" title="Modal analysis and natural modes">09</a></li>
+<li><a href="10-participation.html" data-id="10" title="Modal participation and modal superposition">10</a></li>
+<li><a href="11-combination.html" data-id="11" title="SRSS and CQC modal combination">11</a></li>
+<li><a href="12-damping-models.html" data-id="12" title="Damping models in structural analysis">12</a></li>
+<li><a href="13-newmark.html" data-id="13" title="Numerical integration of dynamic equations" aria-current="page">13</a></li>
+<li><a href="14-hysteresis.html" data-id="14" title="Nonlinear dynamic response and hysteresis">14</a></li>
+<li><a href="15-opensees-sdof.html" data-id="15" title="An SDOF model in OpenSeesPy">15</a></li>
+<li><a href="16-opensees-mdof.html" data-id="16" title="MDOF frames and modal analysis in OpenSeesPy">16</a></li>
+<li><a href="17-history.html" data-id="17" title="Ground-motion response-history analysis">17</a></li>
+<li><a href="18-diaphragm.html" data-id="18" title="Diaphragm behaviour and modelling assumptions">18</a></li>
+<li><a href="19-uncertainty.html" data-id="19" title="Nonlinear interpretation and research uncertainty">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated research-style project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 13</p>
+      <h1>Numerical integration of dynamic equations</h1>
+      <p class="stand">When the force is an arbitrary list of samples, or the stiffness changes, the differential equation is stepped in time. The step is part of the model.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSeesPy. A mark stored under <code>academy-course-09</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>State why a closed form is not the general tool.</li><li>Derive the average-acceleration Newmark step, with gamma = 1/2 and beta = 1/4.</li><li>Separate linear stability from nonlinear convergence, and name the central-difference limit.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 04 gave a closed form for a harmonic force. Lesson 05 gave a ground acceleration that is usually a list. Course 03 stepped a first-order equation. Newmark steps the second-order structural equation.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A closed form needs a force the mathematician can integrate. A recorded acceleration is a column of numbers. The integrator walks from one sample to the next, using the equation of motion as the rule for the step.</p>
+<p>A step that is too long can be stable and still wrong, or unstable and obviously wrong. Those are different failures. An unstable explicit step grows without bound. An implicit step can stay bounded while missing a yield event that sat between the samples.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Newmark's updates over a step dt relate the end values to the start values:</p><pre class="eq">u_1 = u_0 + dt v_0 + dt^2 ((1/2 - beta) a_0 + beta a_1)</pre><pre class="eq">v_1 = v_0 + dt ((1 - gamma) a_0 + gamma a_1)</pre><p>The average-acceleration member of the family uses gamma = 1/2 and beta = 1/4. The acceleration is assumed constant at the average of the two ends. For a linear spring the end acceleration is eliminated with the equation of motion, which produces a positive denominator m + c gamma dt + k beta dt^2. The educational code predicts the part that does not depend on a_1, then solves for a_1, then corrects u and v.</p><p>For a linear system, gamma = 1/2 and beta = 1/4 is unconditionally stable: the numerical solution stays bounded for any dt, although accuracy still depends on dt. That sentence is about linear problems. A nonlinear step can fail to converge. Stability of the linearisation is not a certificate that the Newton loop succeeded.</p><p>Undamped central difference is explicit. Its stability limit on this oscillator is dt < 2/omega_n. A step below the limit keeps the free-vibration peak near 0.01 m. A step above the limit grows. Average acceleration at a large step stays bounded and becomes inaccurate. Report which claim you are making.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Constant force 1000 N, rest initial conditions, no damping. The exact displacement is (F/k) (1 - cos(omega_n t)). At half a period, cos = -1, so u = 0.002 m. Twenty average-acceleration steps over that half period approach 0.002 m. Four steps are visibly worse. Eighty steps are closer. The errors fall for this smooth force. That fall is not a proof about a nonsmooth yield point.</p>
+<p>The laboratory draws the numerical curve and the closed form. The readout prints the error. Gamma and beta are fixed at 1/2 and 1/4.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>omega_n is about 31.623 rad/s, so 2/omega_n is about 0.0632 s. A central-difference step of T_n/40 is below that limit. A step of 1.5 times 2/omega_n is above it and the peak leaves the physical range. Do not average those two runs into one displacement.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/newmark.py">newmark.py</a> prints the exact half-period displacement, the 20-step Newmark result, and the central-difference limit.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/newmark.html">Open the Newmark laboratory</a> computes the same relations in JavaScript. It does not run Python and it does not run OpenSeesPy. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Evaluate (F/k) (1 - cos(omega T/2)) by hand.</li><li>State gamma and beta for average acceleration.</li><li>Give the central-difference stability limit in terms of omega_n, and say which problems it covers.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="exact_half_m" data-tol="1e-9" data-digits="4">
+        <label>What is the exact displacement at half a period under the constant 1000 N force, in metres?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="linear">
+        <fieldset>
+          <legend>Unconditional stability of average acceleration means</legend>
+          <label><input type="radio" name="answer" value="linear" data-why="The classical proof is for linear systems."> A linear problem stays bounded at any time step. Accuracy, and a nonlinear convergence test, are separate.</label><label><input type="radio" name="answer" value="always" data-why="A failed equilibrium iteration is still a failure."> Every nonlinear analysis converges for any time step.</label><label><input type="radio" name="answer" value="explicit" data-why="Central difference is the explicit method with a limit."> The central-difference step may be arbitrarily large.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Quoting linear unconditional stability as a nonlinear convergence proof.</li><li>Hiding an unstable explicit run by clipping the plot.</li><li>Comparing Newmark and a closed form that used a different force or a different damping.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Why the earthquake is not a static force</summary>
+        <p><strong>Examiner's intention.</strong> Whether the candidate refuses a casual static replacement.</p>
+        <p><strong>Prerequisites.</strong> The base-excitation equation.</p>
+        <p><strong>Technically sound model answer.</strong> A static force has no frequency content. The ground acceleration drives every oscillator at the frequencies present in the record. Two structures with the same mass and different periods reach different peaks. Replacing the record by its peak acceleration times mass is a static guess, not the solution of the equation.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> The same record produces a spectrum: one peak for each period and damping.</p>
+        <p><strong>Common weak answer.</strong> Scaling a record to a peak ground acceleration and calling the model spectrum-compatible.</p>
+        <p><strong>Challenging follow-up.</strong> What extra comparison would spectrum compatibility need?</p>
+        <p><strong>Expected defence.</strong> The response spectrum of the scaled record set against the target spectrum over a stated period band, not a single peak.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The response-history scripts in the research repositories use integrators of this family. A classroom step of a linear oscillator is not those analyses. A failed step there must stay failed.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Average acceleration uses gamma = 1/2 and beta = 1/4. On a linear oscillator it is unconditionally stable and still has a time-step error. Central difference needs dt < 2/omega_n. Nonlinear convergence is a further test.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 14 lets the spring yield, so the restoring force is no longer k u.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-09</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="14-hysteresis.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

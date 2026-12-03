@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 14. Nonlinear dynamic response and hysteresis</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="14">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 09</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-why.html" data-id="00" title="Why structures vibrate">00</a></li>
+<li><a href="01-equation.html" data-id="01" title="Deriving the equation of motion">01</a></li>
+<li><a href="02-undamped.html" data-id="02" title="Undamped free vibration">02</a></li>
+<li><a href="03-damped.html" data-id="03" title="Damped free vibration">03</a></li>
+<li><a href="04-resonance.html" data-id="04" title="Harmonic forced vibration and resonance">04</a></li>
+<li><a href="05-base.html" data-id="05" title="Base excitation and earthquake loading">05</a></li>
+<li><a href="06-spectra.html" data-id="06" title="Response spectra from first principles">06</a></li>
+<li><a href="07-records.html" data-id="07" title="Ground-motion records and seismic input">07</a></li>
+<li><a href="08-mdof.html" data-id="08" title="Multi-degree-of-freedom systems">08</a></li>
+<li><a href="09-modes.html" data-id="09" title="Modal analysis and natural modes">09</a></li>
+<li><a href="10-participation.html" data-id="10" title="Modal participation and modal superposition">10</a></li>
+<li><a href="11-combination.html" data-id="11" title="SRSS and CQC modal combination">11</a></li>
+<li><a href="12-damping-models.html" data-id="12" title="Damping models in structural analysis">12</a></li>
+<li><a href="13-newmark.html" data-id="13" title="Numerical integration of dynamic equations">13</a></li>
+<li><a href="14-hysteresis.html" data-id="14" title="Nonlinear dynamic response and hysteresis" aria-current="page">14</a></li>
+<li><a href="15-opensees-sdof.html" data-id="15" title="An SDOF model in OpenSeesPy">15</a></li>
+<li><a href="16-opensees-mdof.html" data-id="16" title="MDOF frames and modal analysis in OpenSeesPy">16</a></li>
+<li><a href="17-history.html" data-id="17" title="Ground-motion response-history analysis">17</a></li>
+<li><a href="18-diaphragm.html" data-id="18" title="Diaphragm behaviour and modelling assumptions">18</a></li>
+<li><a href="19-uncertainty.html" data-id="19" title="Nonlinear interpretation and research uncertainty">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated research-style project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 14</p>
+      <h1>Nonlinear dynamic response and hysteresis</h1>
+      <p class="stand">A yielded spring unloads on a different path from the one it followed while loading. The gap between those paths is dissipated energy. The peak force is limited.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSeesPy. A mark stored under <code>academy-course-09</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Describe a bilinear and an elastic-perfectly plastic hysteresis loop.</li><li>Compute a residual displacement after unload to zero force.</li><li>Explain why a nonlinear time history is not a sequence of unrelated linear static solves, and refuse a demand the spring cannot carry.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 01 used a linear spring. Course 08 introduced a bilinear uniaxial probe. The model here is that kind of spring, not a NiTi return map and not an OpenSees SelfCentering material.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Bend a paperclip. It springs back only part of the way. The distance it does not recover is the residual deformation. The force you felt on the way out and the force you felt on the way back were not the same at the same displacement. That loop is hysteresis.</p>
+<p>If the clip has a maximum force it will transmit, asking it for a larger static force has no equilibrium. Inventing a displacement for that force hides the failure.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>An elastic-perfectly plastic spring has stiffness k until the force reaches plus or minus Fy, and then the force stays at that yield value while plastic displacement grows. Unloading follows the elastic slope k. From a peak displacement u_peak beyond yield, the force at the peak is Fy, and the displacement at which the force returns to zero is</p><pre class="eq">u_residual = u_peak - Fy / k</pre><p>For kinematic hardening with ratio alpha, the post-yield slope is alpha k. The force can rise beyond Fy. The classroom hardening ratio 0.02, taken to 0.02 m, reaches 5300 N. That number comes from the return map in the educational code, the same bilinear idea as Course 08. It is not a NiTi model.</p><p>A dynamic step with yielding updates the tangent stiffness, or an equivalent internal force, and then requires equilibrium at the end of the step. If a Newton iteration cannot drive the residual below the tolerance, the step has not converged. Replacing the structure by a fresh linear spring with the original k, unrelated to the plastic strain, throws away the state. A nonlinear history is a path. The state at step n is the initial condition of step n+1.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Fy = 5000 N and k = 1e6 N/m, so the yield displacement is 0.005 m. From a peak of 0.02 m the residual at zero force is 0.015 m.</p>
+<p>A static demand of 8000 N on the elastic-perfectly plastic spring exceeds Fy. The unbalanced force is 3000 N. The educational check returns no displacement. It does not substitute Fy/k or the last trial.</p>
+<p>The laboratory draws the loop for an imposed displacement. Imposing the displacement is a constitutive test. It is not the same as a dynamic analysis in which the displacement is unknown.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Load from 0 to 0.02 m. The spring yields at 0.005 m and the force stays at 5000 N if alpha = 0. Unload parallel to the original slope: force falls by k times the recovered displacement. Zero force arrives after 0.005 m of recovery, at 0.015 m. A later reload follows that elastic line until the yield surface is reached again.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/hysteresis.py">hysteresis.py</a> prints the residual displacement, the hardened peak force, and the refused 8000 N case with a missing displacement.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/hysteresis.html">Open the hysteresis laboratory</a> computes the same relations in JavaScript. It does not run Python and it does not run OpenSeesPy. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute the residual from 0.02 m, Fy = 5000 N, and k = 1e6 N/m.</li><li>Explain the 3000 N residual and why the displacement cell is empty.</li><li>Say what a tangent stiffness is for, and what a failed iteration must not be replaced with.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="residual_plastic_m" data-tol="1e-9" data-digits="4">
+        <label>What residual displacement, in metres, remains after unload from 0.02 m to zero force?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="refuse">
+        <fieldset>
+          <legend>The elastic-perfectly plastic spring is asked to hold 8000 N. What is an honest result?</legend>
+          <label><input type="radio" name="answer" value="refuse" data-why="No displacement equilibrates a force above Fy."> Refuse the step. The unbalanced force is 3000 N. Do not invent a displacement.</label><label><input type="radio" name="answer" value="yielddisp" data-why="Fy/k is the onset of yield, not an equilibrium under 8000 N."> Report the yield displacement 0.005 m as if it balanced 8000 N.</label><label><input type="radio" name="answer" value="niti" data-why="This spring is not that model."> Switch silently to the NiTi return map.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Closing a hysteresis plot and calling the area a viscous damping ratio of 5 percent.</li><li>Resetting the spring to elastic at every time step.</li><li>Substituting a displacement when the residual force is still 3000 N.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Building a response spectrum</summary>
+        <p><strong>Examiner's intention.</strong> Whether the candidate can say what is held fixed and what is varied.</p>
+        <p><strong>Prerequisites.</strong> One SDOF integration.</p>
+        <p><strong>Technically sound model answer.</strong> Hold one acceleration history and one damping ratio. For each chosen period, integrate the relative equation from rest and store the peak relative displacement. That peak is the spectral displacement. Repeat. The spectrum is that list of peaks. It is not a Fourier transform of the record.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> S_d(T, zeta) = max |u(t)| for the oscillator of period T.</p>
+        <p><strong>Common weak answer.</strong> Calling the spectrum a property of the structure alone.</p>
+        <p><strong>Challenging follow-up.</strong> What must you state beside a plotted spectrum?</p>
+        <p><strong>Expected defence.</strong> The record, the damping, the units, and whether a peak is displacement, pseudo-acceleration, or absolute acceleration.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Project G studies a one-dimensional NiTi model with its own return map and its own thermodynamic statement. The diagrid fuse is an OpenSees SelfCentering material. Neither one is this bilinear spring. <a href="../applications.html">applications.html</a> keeps them apart.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Yield limits the force, unloading is elastic, and the unrecovered displacement is residual. Equilibrium can fail. A nonlinear history carries its plastic state from step to step.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 15 builds the linear oscillator in OpenSeesPy and compares it with the educational integrator on the same data.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-09</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="15-opensees-sdof.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

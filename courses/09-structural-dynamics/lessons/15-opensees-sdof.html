@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 15. An SDOF model in OpenSeesPy</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="15">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 09</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-why.html" data-id="00" title="Why structures vibrate">00</a></li>
+<li><a href="01-equation.html" data-id="01" title="Deriving the equation of motion">01</a></li>
+<li><a href="02-undamped.html" data-id="02" title="Undamped free vibration">02</a></li>
+<li><a href="03-damped.html" data-id="03" title="Damped free vibration">03</a></li>
+<li><a href="04-resonance.html" data-id="04" title="Harmonic forced vibration and resonance">04</a></li>
+<li><a href="05-base.html" data-id="05" title="Base excitation and earthquake loading">05</a></li>
+<li><a href="06-spectra.html" data-id="06" title="Response spectra from first principles">06</a></li>
+<li><a href="07-records.html" data-id="07" title="Ground-motion records and seismic input">07</a></li>
+<li><a href="08-mdof.html" data-id="08" title="Multi-degree-of-freedom systems">08</a></li>
+<li><a href="09-modes.html" data-id="09" title="Modal analysis and natural modes">09</a></li>
+<li><a href="10-participation.html" data-id="10" title="Modal participation and modal superposition">10</a></li>
+<li><a href="11-combination.html" data-id="11" title="SRSS and CQC modal combination">11</a></li>
+<li><a href="12-damping-models.html" data-id="12" title="Damping models in structural analysis">12</a></li>
+<li><a href="13-newmark.html" data-id="13" title="Numerical integration of dynamic equations">13</a></li>
+<li><a href="14-hysteresis.html" data-id="14" title="Nonlinear dynamic response and hysteresis">14</a></li>
+<li><a href="15-opensees-sdof.html" data-id="15" title="An SDOF model in OpenSeesPy" aria-current="page">15</a></li>
+<li><a href="16-opensees-mdof.html" data-id="16" title="MDOF frames and modal analysis in OpenSeesPy">16</a></li>
+<li><a href="17-history.html" data-id="17" title="Ground-motion response-history analysis">17</a></li>
+<li><a href="18-diaphragm.html" data-id="18" title="Diaphragm behaviour and modelling assumptions">18</a></li>
+<li><a href="19-uncertainty.html" data-id="19" title="Nonlinear interpretation and research uncertainty">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated research-style project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 15</p>
+      <h1>An SDOF model in OpenSeesPy</h1>
+      <p class="stand">OpenSeesPy can represent the classroom oscillator. The comparison is fair only when mass, stiffness, damping, load, time step, and initial conditions match.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSeesPy. A mark stored under <code>academy-course-09</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Build a one-degree model with a node, a restraint, a mass, and a uniaxial elastic material.</li><li>Select Newmark average acceleration and a uniform ground excitation when that is the problem.</li><li>Compare the solver with the educational integrator and explain a discrepancy instead of hiding it.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 08 built an OpenSees truss and called eigen with -fullGenLapack because one mode made the default solver refuse. Lesson 13 is the Newmark step you are asking OpenSees to take. This lesson does not repeat the Course 08 element catalogue.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The program does not know that you mean a mass on a spring until the input says so. A truss of length 1 m, area 1 m squared, and modulus equal to k has EA/L = k. A mass at the free node is m. Fixed at the other end, that truss is the scalar spring.</p>
+<p>If the import fails, the honest output is that the library is absent. A hand calculation can still stand. It must be labelled as the hand calculation.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The educational script builds a 1D model, two nodes, a fixed support, an elastic uniaxial material of stiffness k, a truss, and a lumped mass. The eigenvalue request is eigen -fullGenLapack with one mode. The square root of the returned eigenvalue is omega. The period is 2 pi / omega.</p><p>The transient check applies a constant force of 1000 N, uses Newmark with gamma = 1/2 and beta = 1/4, and takes 20 steps over half of the analytical period. The exact end displacement is 0.002 m. A nonzero analysis status is a failure. The script raises and does not invent a displacement.</p><p>A uniform excitation pattern, used when the input is a ground acceleration, applies the same acceleration to the supported direction. The mass then supplies the -m a_g term inside the solver. Putting the accelerogram on as a load without the mass factor double-counts or drops the Lesson 05 coefficient.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The browser laboratory does not run OpenSeesPy. It prints the analytical period and points at python/solvers/opensees_models.py. Run that module's functions where the package imports.</p>
+<p>Agreement on this truss verifies the linear oscillator idealisation. It does not verify a fibre section, a contact element, or a recorded ground motion. Damping, if added, must use the same c as the educational damper before the decays are compared.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>k = 1e6 N/m, m = 1000 kg. The truss period should match 2 pi / sqrt(1000), about 0.1987 s, within a tight relative tolerance. The 20-step constant-force displacement should sit near 0.002 m. If it matches the educational Newmark result and both differ slightly from 0.002 m, the shared error is the time step, not a disagreement between programs.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../python/solvers/opensees_models.py">opensees_models.py</a> defines sdof_frequency and sdof_step. <a href="../project/run_project.py">run_project.py</a> calls them when the import succeeds and says so when it does not.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/opensees.html">Open the OpenSeesPy SDOF laboratory</a> computes the same relations in JavaScript. It does not run Python and it does not run OpenSeesPy. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Write EA/L for the truss and show that it equals k.</li><li>State the eigen flag and why one mode needs it.</li><li>List the data that must match before you call two displacements a comparison.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="exact_half_m" data-tol="1e-9" data-digits="4">
+        <label>What exact half-period displacement, in metres, is the OpenSees constant-force check aiming at?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="absent">
+        <fieldset>
+          <legend>OpenSeesPy is not installed. What do you report?</legend>
+          <label><input type="radio" name="answer" value="absent" data-why="Absence is a fact. The analytical 0.002 m can be labelled as analytical."> The library did not run. No solver displacement is invented.</label><label><input type="radio" name="answer" value="copy" data-why="Copying the hand value into the solver column hides the missing run."> Print 0.002 m in the OpenSees column anyway.</label><label><input type="radio" name="answer" value="fail" data-why="A missing import is not a failed equilibrium iteration."> Report a convergence failure and a residual of zero.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Comparing a damped OpenSees run with an undamped closed form.</li><li>Using the default eigensolver, watching it refuse one mode, and replacing the frequency by hand.</li><li>Calling a truss match a validation of a building model.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Pseudo-acceleration</summary>
+        <p><strong>Examiner's intention.</strong> Whether three accelerations are being collapsed into one word.</p>
+        <p><strong>Prerequisites.</strong> Spectral displacement and the oscillator frequency.</p>
+        <p><strong>Technically sound model answer.</strong> Pseudo-acceleration is omega_n squared times spectral displacement. Pseudo-velocity is omega_n times spectral displacement. The peak absolute acceleration of the mass is a different maximum, taken from u_g_ddot + u_ddot. At resonance of a unit harmonic ground acceleration with zeta = 0.05, pseudo-acceleration is 10 m/s^2 and the absolute peak is sqrt(101) m/s^2.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> PSA = omega_n squared S_d. The absolute peak is not defined by that product.</p>
+        <p><strong>Common weak answer.</strong> Reading a pseudo-acceleration spectrum as the acceleration a sensor would report, without saying so.</p>
+        <p><strong>Challenging follow-up.</strong> When are they close, and when must you not assume it?</p>
+        <p><strong>Expected defence.</strong> They can be close for some elastic spectra. The course keeps both definitions and does not treat closeness on one record as an identity.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid and diaphragm repositories import OpenSeesPy for frames that this truss does not represent. Classroom agreement is code verification of a shared idealisation. It is not those studies.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A unit-length truss with modulus k and a lumped mass is the classroom oscillator. Newmark and the eigen solver are comparable with the educational code on that idealisation only. A missing library stays missing.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 16 adds a second storey and keeps the shear idealisation separate from a frame with joint rotation.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-09</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="16-opensees-mdof.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>
