@@ -60,7 +60,7 @@
 <p>If any one of those is wrong, the symptom is a warning, a singular matrix, or a test that never passes. The symptom is evidence. Replacing it with a nearby number destroys the evidence.</p>
 <h2 id="technical">Mathematical derivation</h2>
 <p>For the elastic checks the algorithm is Linear and the integrator is LoadControl of 1. One step should finish. Reactions are requested after the solve. The horizontal reactions of the portal sum to the negative of the 10 kN load.</p>
-<p>singular.inp has a truss, a load, and no support. On CalculiX 2.22 ccx_static the exit status was still 0. The .dat file was empty and the log said the scaled right-hand side became too small. The teaching assembler refuses the same pattern with no added spring. No displacement is invented from either outcome.</p>
+<p>singular.inp has a truss, a load, and no support. On CalculiX 2.22 ccx_static the exit status was still 0. The .dat file was empty and the log said the scaled right-hand side became too small. Ubuntu calculix-ccx 2.21 also returned status 0, without that phrase in stdout. The teaching assembler refuses the same pattern with no added spring. No displacement is invented from either outcome.</p>
 <pre class="eq">R = K u - F_applied</pre>
 <h2 id="engineering">Engineering and computational application</h2>
 <p>Common errors: wrong ndf, a transformation that was never created, a load on a fixed degree of freedom that you then forget, duplicate nodes, and a test tolerance so tight that roundoff fails a linear step. Each one has a place to look.</p>
@@ -96,8 +96,8 @@
         <summary>Whether failure is preserved.</summary>
         <p><strong>Examiner's intention.</strong> Whether failure is preserved.</p>
         <p><strong>Prerequisites.</strong> The reaction formula and the singular deck.</p>
-        <p><strong>Model answer.</strong> A successful static step has a status you checked and reactions that balance the load. A singular model stops. The log is the record. A spring is not added in silence.</p>
-        <p><strong>Mathematical justification.</strong> R = K u - F.</p>
+        <p><strong>Technically sound model answer.</strong> A successful static step has a status you checked and reactions that balance the load. A singular model stops. The log is the record. A spring is not added in silence.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> R = K u - F.</p>
         <p><strong>Common weak answer.</strong> Saying the solver is unstable.</p>
         <p><strong>Challenging follow-up.</strong> What is the difference between a handler and an algorithm?</p>
         <p><strong>Expected defence.</strong> The handler applies constraints. The algorithm iterates on the residual.</p>

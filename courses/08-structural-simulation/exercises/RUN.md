@@ -49,7 +49,7 @@ On the Windows bundle, if `ccx` is not the file name:
 ccx_static bar_truss
 ```
 
-Read `.dat` before any picture. `singular.inp` is unsupported on purpose. Do not add a spring. On CalculiX 2.22 `ccx_static` the process returned status 0, the `.dat` file was empty, and the log said the scaled right-hand side became too small.
+Read `.dat` before any picture. `singular.inp` is unsupported on purpose. Do not add a spring. On CalculiX 2.22 `ccx_static` the process returned status 0, the `.dat` file was empty, and the log said the scaled right-hand side became too small. Ubuntu `calculix-ccx` 2.21 also returned status 0, and its stdout did not contain that phrase. The check on every build is an empty displacement table.
 
 ## OpenSeesPy
 

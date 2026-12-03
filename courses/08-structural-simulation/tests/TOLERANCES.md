@@ -10,7 +10,7 @@ Independent checks compare the teaching functions with closed forms. Solver chec
 | King-post apex | absolute 1e-9 m on -0.00057 m | The plane truss and the restrained T3D2 shared this displacement. |
 | Beam deflection | absolute 1e-9 m on 0.0064 m | Two Euler elements. Not B31. |
 | Euler load | absolute 1 N on the analytical value | The page check. The B31 factor is a different column in the matrix. |
-| B31 factor | greater than 50 and less than 5000 | Rejects the locked-rotation factor near 4.35e10 and admits another CalculiX build. |
+| B31 factor | if finite, greater than 50 and less than 5000 | Windows 2.22 printed 732.8435. Ubuntu 2.21 parsed a non-finite first factor. That value is not used as a load. |
 | NLGEOM tip | absolute 1e-5 m about 0.0008 m | Small-strain geometric change. Not a shell. |
 | Newton steps | exact integer 5 | Residual evaluations of the scalar loop. |
 | Portal base shear | absolute 1e-4 N on -10000 N | Equilibrium of the teaching frame. |

@@ -107,3 +107,11 @@ The educational calculations are `python/academy_sim`, with a JavaScript twin in
 The two packages are not forced onto one formulation. The browser bar, truss, Euler beam, and portal use the teaching functions. CalculiX `T3D2`, `CPS3`, and `B31` are separate decks. `CPS3` is plane stress and is not `S4`. An eigenvalue factor is not a nonlinear buckling capacity. `Steel01` is not the NiTi return map. The transient is a teaching half-sine, not a ground-motion record.
 
 A Windows CalculiX 2.22 `ccx_static` run, built 4 August 2024, is recorded in `verification/MATRIX.md` as that run. The automated test does not lock the B31 factor or the shell displacement to that build. Ubuntu `calculix-ccx` is 2.17 on 22.04 and 2.21 on 24.04 and 26.04. The executable is `ccx`. The official Windows zip contains `ccx_static.exe` and `ccx_dynamic.exe`, not `ccx.exe`. A skip is not a solver pass. Verification is not experimental validation. No specimen was tested.
+
+## 2026-12-03 - Course 08 states a seven-part viva and a cross-build CalculiX check
+
+Workflow 47122693644 failed on d50956e. Ubuntu calculix-ccx 2.21 parsed a non-finite first factor for column_buckle.inp and did not print the Windows phrase for singular.inp. Both processes returned status 0. A finite factor must lie between 50 and 5000. A non-finite factor is not used as a load. The singular check is status 0 and an empty displacement table. The Windows phrase stays a record of the 2.22 run.
+
+Each viva note now states the examiner's intention, the prerequisites, a technically sound model answer, the mathematical or software explanation, a common weak answer, a follow-up, and the expected defence. applications.html separates the classroom models from the studies named on the Academy homepage. It does not rerun those repositories. Pathways 06 to 12 stay planned.
+
+A later local Windows run of CalculiX 2.22 ccx_static again printed the first factor 0.7328435E+03 and an empty singular.dat. OpenSeesPy 3.8.0.0 passed in the course virtual environment. node --test was 115 pass. That local pass is not the GitHub run.

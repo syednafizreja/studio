@@ -68,7 +68,7 @@
 <p>The reference load in column_buckle.inp is 1000 N of compression. Read the factor, multiply, and then compare with the analytical Euler load with the theory difference stated.</p>
 <h2 id="worked">Worked example</h2>
 <p>Weak I for 50 mm by 200 mm is 2.0833e-6 m to the fourth. Pcr is about 1.028e6 N. That is the analytical number the page check uses.</p>
-<p>On CalculiX 2.22, the Windows executable ccx_static built on 4 Aug 2024, the first printed factor of column_buckle.inp was 732.8435. Times the 1000 N reference, that estimate is 732.8 kN. The log contains a NaN warning and then the factor table. The Euler load is not that factor. Another CalculiX build can print a different factor. The page check stays the Euler load.</p>
+<p>On CalculiX 2.22, the Windows executable ccx_static built on 4 Aug 2024, the first printed factor of column_buckle.inp was 732.8435. Times the 1000 N reference, that estimate is 732.8 kN. The log contains a NaN warning and then the factor table. The Euler load is not that factor. Ubuntu calculix-ccx 2.21 on the GitHub test runner parsed a non-finite first factor for the same deck. That value is not a load. The page check stays the Euler load.</p>
 <p>A mode shape that is sideways is the one to read. A mode that is axial shortening or a restrained direction means the supports did not select the Euler problem you think you posed.</p>
 <h2 id="python">Python</h2>
 <p><a href="../exercises/euler_load.py">euler_load.py</a> prints Pcr. The deck is <a href="../calculix/column_buckle.inp">column_buckle.inp</a>.</p>
@@ -98,8 +98,8 @@
         <summary>Whether lambda is being read as a load, and whether the element matches Euler.</summary>
         <p><strong>Examiner's intention.</strong> Whether lambda is being read as a load, and whether the element matches Euler.</p>
         <p><strong>Prerequisites.</strong> The Euler formula and *BUCKLE.</p>
-        <p><strong>Model answer.</strong> Pcr is pi squared E I over L squared for this pin-ended column. The CalculiX factor multiplies the 1000 N preload on a B31 mesh. The two are compared with the theory gap visible. Neither one is a shell test.</p>
-        <p><strong>Mathematical justification.</strong> (K + lambda Kg) phi = 0.</p>
+        <p><strong>Technically sound model answer.</strong> Pcr is pi squared E I over L squared for this pin-ended column. The CalculiX factor multiplies the 1000 N preload on a B31 mesh. The two are compared with the theory gap visible. Neither one is a shell test.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> (K + lambda Kg) phi = 0.</p>
         <p><strong>Common weak answer.</strong> Saying the eigenvalue is the laboratory failure load.</p>
         <p><strong>Challenging follow-up.</strong> What does an imperfection do that this eigenvalue omits?</p>
         <p><strong>Expected defence.</strong> It selects a path and usually lowers the peak load in a nonlinear analysis. The linear factor does not include that path.</p>

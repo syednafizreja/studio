@@ -107,6 +107,34 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   const questions = read(path.join(course, "questions.html"));
   const asked = questions.match(/class="question"/g) || [];
   assert.ok(asked.length >= 30);
+  const labels = [
+    "Examiner's intention.",
+    "Prerequisites.",
+    "Technically sound model answer.",
+    "Relevant mathematical or software explanation.",
+    "Common weak answer.",
+    "Challenging follow-up.",
+    "Expected defence.",
+  ];
+  for (const label of labels) {
+    const found = questions.split(label).length - 1;
+    assert.ok(found >= 30, `${label} ${found}`);
+  }
+  assert.equal(questions.includes("Model answer."), false);
+  assert.equal(questions.includes("Mathematical justification."), false);
+  const applications = read(path.join(course, "applications.html"));
+  for (const name of ["Diaphragm", "ShellBench", "ShellForm", "Ribs", "Diagrid", "NiTi"]) {
+    assert.ok(applications.includes(name), name);
+  }
+  assert.match(applications, /does not rerun/);
+  assert.match(applications, /Classroom model/);
+  assert.match(applications, /Source implementation/);
+  assert.match(applications, /It is not open/);
+  assert.match(applications, /Pathways 06 to 12 stay planned/);
+  assert.match(applications, /not a claim that every CalculiX or OpenSeesPy capability has been mastered/);
+  const project = read(path.join(course, "lessons", "18-project.html"));
+  assert.match(project, /applications\.html/);
+  assert.match(project, /Technically sound model answer/);
 });
 
 test("the classroom snapshot matches the JavaScript twin", () => {

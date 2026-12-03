@@ -64,7 +64,7 @@
 <p>A run is ccx followed by the job name without .inp, in the directory that contains the deck. The solver writes .dat for printed tables, .frd for fields, and .sta for step status.</p>
 <h2 id="engineering">Engineering and computational application</h2>
 <p>Node lines, element connectivity, a material, a section, sets, loads, boundary cards, and a step are the minimum static model. Sets exist so a later card can name nodes without repeating them.</p>
-<p>Inspect the log. A missing section or an unknown element type is a failure to keep. The unsupported truss is kept as a failure record. On CalculiX 2.22 ccx_static the process returned status 0, the displacement table was empty, and the log said the scaled right-hand side became too small. That is not a displacement.</p>
+<p>Inspect the log. A missing section or an unknown element type is a failure to keep. The unsupported truss is kept as a failure record. On CalculiX 2.22 ccx_static the process returned status 0, the displacement table was empty, and the log said the scaled right-hand side became too small. Ubuntu calculix-ccx 2.21 also returned status 0, and its stdout did not contain that phrase. The check on every build is an empty displacement table. That is not a displacement.</p>
 <h2 id="worked">Worked example</h2>
 <p>calculix/bar_truss.inp is one T3D2 element from (0,0,0) to (2,0,0), area 0.0005 m squared, E = 200 GPa, nu = 0.3, tip load 40 kN in x. Nodes 1 is fixed in x, y, and z. Node 2 is fixed in y and z so the 3D truss cannot float sideways.</p>
 <p>The analytical tip displacement is still 0.0008 m. pytest compares the .dat displacement with that value when ccx runs. If ccx is absent the test says so and does not invent the line.</p>
@@ -96,8 +96,8 @@
         <summary>Whether the student can run a deck and read the log.</summary>
         <p><strong>Examiner's intention.</strong> Whether the student can run a deck and read the log.</p>
         <p><strong>Prerequisites.</strong> The bar deck and the closed form.</p>
-        <p><strong>Model answer.</strong> ccx reads the job stem, builds the T3D2 model, and prints displacements. The transverse restraints are part of that model. The axial check is 0.8 mm.</p>
-        <p><strong>Mathematical justification.</strong> The command is ccx and the job name, without the .inp suffix.</p>
+        <p><strong>Technically sound model answer.</strong> ccx reads the job stem, builds the T3D2 model, and prints displacements. The transverse restraints are part of that model. The axial check is 0.8 mm.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> The command is ccx and the job name, without the .inp suffix.</p>
         <p><strong>Common weak answer.</strong> Saying the installation worked because a window opened.</p>
         <p><strong>Challenging follow-up.</strong> What file holds the printed nodal table?</p>
         <p><strong>Expected defence.</strong> The .dat file from *NODE PRINT. The .frd file holds field output.</p>
