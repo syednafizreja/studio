@@ -8,7 +8,7 @@ import pytest
 from academy_dyn.combine import correlation, cqc, srss
 from academy_dyn.constants import FORCE_N, MASS_KG, STIFFNESS_N_PER_M, ZETA
 from academy_dyn.diaphragm import flexible, rigid
-from academy_dyn.ground import checksum, csv_text, synthetic_series
+from academy_dyn.ground import checksum, series_matches_csv, synthetic_series
 from academy_dyn.hysteresis import residual_displacement, zero_force_displacement
 from academy_dyn.integrate import central_difference_demo, newmark_step_history, timestep_errors
 from academy_dyn.mdof import orthogonality, participation, shear_frequencies, static_response, uniform_shear_frequencies
@@ -148,10 +148,10 @@ def test_synthetic_motion_is_not_a_record_and_matches_its_file():
     assert series["kind"] == "synthetic"
     assert series["pga_m_per_s2"] == pytest.approx(1.0)
     assert abs(series["mean_m_per_s2"]) < 1.0e-12
-    text = csv_text(series)
-    assert DATA.read_text(encoding="utf-8") == text
+    file_text = DATA.read_text(encoding="utf-8")
+    assert series_matches_csv(file_text, series)
     provenance = (ROOT / "data" / "PROVENANCE.md").read_text(encoding="utf-8")
-    assert checksum(text) in provenance
+    assert checksum(file_text) in provenance
     assert "not a recorded" in provenance
     values = snapshot()
     assert values["spectrum_psa_m_per_s2"] != pytest.approx(values["spectrum_sa_m_per_s2"])

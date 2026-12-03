@@ -95,6 +95,25 @@ def csv_text(series):
     return "\n".join(lines) + "\n"
 
 
+def series_matches_csv(file_text, series, tolerance=1.0e-9):
+    """The published file is the checksummed series. sine and exp can differ in the last digits."""
+    normalised = file_text.replace("\r\n", "\n")
+    if normalised == csv_text(series):
+        return True
+    rows = [line for line in normalised.strip().splitlines() if line]
+    if not rows or rows[0] != "time_s,acceleration_m_per_s2":
+        return False
+    times = series["time_s"]
+    acceleration = series["acceleration_m_per_s2"]
+    if len(rows) - 1 != len(times):
+        return False
+    for line, time, value in zip(rows[1:], times, acceleration):
+        left, right = line.split(",")
+        if abs(float(left) - time) > 1.0e-12 or abs(float(right) - value) > tolerance:
+            return False
+    return True
+
+
 def checksum(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 

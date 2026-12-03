@@ -4,7 +4,7 @@ Educational text in this file is CC BY 4.0, Syed Nafiz Reja Hasib.
 
 ## synthetic_modulated.csv
 
-This file is a synthetic acceleration. It is not a recorded earthquake.
+This file is a synthetic acceleration. It is not a recorded earthquake. Regenerating the expression can change the last digits, because sine and exp are not identical on every processor. The checksum identifies this file. A comparison accepts each acceleration within 1e-9 m/s^2 of the generator.
 
 | Item | Value |
 | --- | --- |
