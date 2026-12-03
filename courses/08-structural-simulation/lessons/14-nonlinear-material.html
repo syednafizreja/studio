@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 14. Materials and nonlinear structural response</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="14">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response" aria-current="page">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 14</p>
+      <h1>Materials and nonlinear structural response</h1>
+      <p class="stand">Yield, unload, and a residual strain are material facts. They are not automatically the frame's elements.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Define a bilinear uniaxial law with E, Fy, and b.</li><li>Compute a loading and unloading path.</li><li>Say what a nonlinear algorithm is checking.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lesson 10 and the yield strain from Lesson 03.</p>
+<h2 id="intuition">Intuition</h2>
+<p>Elastic unloading follows the original modulus. The stress at zero strain after a plastic excursion is not zero. That leftover is the residual stress for this strain-controlled path, or a residual strain if the stress is brought back to zero. The checked path returns to zero strain, so the leftover is a stress.</p>
+<p>Hysteresis is the loop formed when the path reverses. The area inside a loop is dissipated energy. One reversal is enough to see the rule.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>The parameters match OpenSees Steel01: Fy, E0, and b, where the post-yield slope is b E. Hardening is kinematic. For E = 200 GPa, Fy = 250 MPa, b = 0.02, and a strain of 0.002, the stress is 253 MPa. Unloading to zero strain reaches -147 MPa.</p>
+<p>This is not the NiTi return map used in a separate research model. Nothing in the portal script assigns Steel01 unless the steel_cycle() function is the one you called.</p>
+<pre class="eq">sigma = 253 MPa at epsilon = 0.002; sigma = -147 MPa at epsilon = 0 after that</pre>
+<p>A Newton algorithm on a nonlinear element repeats until the test passes. DisplacementControl is used on the unit truss so the strain path is the input. Failure to converge is kept, not replaced by the last iterate.</p>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>Material parameters need units. 250 MPa and 200 GPa are a pair. 250 and 200 without units are not a steel.</p>
+<p>The structural models in Lessons 13 and 16 stay elastic. The nonlinear material is a uniaxial probe. Saying the frame yielded because the probe yielded is a false sentence.</p>
+<h2 id="worked">Worked example</h2>
+<p>Strain path 0, 0.002, 0. Elastic prediction at 0.002 would be 400 MPa, which is past yield. The return lands at 253 MPa. The elastic unload over a strain of 0.002 drops the stress by 400 MPa, to -147 MPa, still inside the shifted yield surface.</p>
+<p>OpenSees Steel01 on a truss of area 1 and length 1 is the program check, when the library imports. The teaching function is the reference either way.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/hysteresis.py">hysteresis.py</a> prints both stresses. steel_cycle() is the OpenSees path.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/hysteresis.html">The hysteresis laboratory</a> draws the teaching path from the same function.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Compute the stress at strain 0.002 by hand.</li><li>State what b means.</li><li>Say where Steel01 is not used.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="bilinear_peak_pa" data-tol="1" data-digits="4">
+        <label>Stress at strain 0.002, in pascals.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="niti">
+        <fieldset>
+          <legend>Which sentence is acceptable?</legend>
+          <label><input type="radio" name="answer" value="niti" data-why="Name the function that ran."> The probe used Steel01 with the stated b. The portal stayed elastic. NiTi was not called.</label><label><input type="radio" name="answer" value="frame" data-why="The portal element is elasticBeamColumn."> The portal yielded because a bilinear example exists in the course.</label><label><input type="radio" name="answer" value="same" data-why="They are different constitutive models."> Steel01 is the NiTi model.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Reading b as a tangent modulus in pascals rather than a ratio.</li><li>Plotting a loop and calling it a cyclic test of a member.</li><li>Letting a failed Newton step keep its last stress.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether the material that was integrated is the material in the sentence.</summary>
+        <p><strong>Examiner's intention.</strong> Whether the material that was integrated is the material in the sentence.</p>
+        <p><strong>Prerequisites.</strong> The two stresses and the meaning of b.</p>
+        <p><strong>Model answer.</strong> The uniaxial kinematic law reaches 253 MPa and then -147 MPa. Steel01 is that law in OpenSees when steel_cycle runs. The frame models do not call it. NiTi is a different model and is not invoked.</p>
+        <p><strong>Mathematical justification.</strong> Et = b E = 0.02 times 200 GPa.</p>
+        <p><strong>Common weak answer.</strong> A loop with no parameters.</p>
+        <p><strong>Challenging follow-up.</strong> What changes if b is 0?</p>
+        <p><strong>Expected defence.</strong> The post-yield slope is flat. The stress stays at Fy until reversal. The 253 MPa result was for b = 0.02.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>Constitutive research has its own tests. This uniaxial probe is not that programme and does not calibrate it.</p>
+<h2 id="summary">Summary</h2>
+<p>Compute the bilinear path from E, Fy, and b. Keep it in the element that names it. Leave NiTi out of the sentence.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 15 treats a failed analysis as data.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="15-diagnostics.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

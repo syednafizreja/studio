@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 15. Static analysis and model diagnostics</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="15">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics" aria-current="page">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 15</p>
+      <h1>Static analysis and model diagnostics</h1>
+      <p class="stand">A failed analysis is a result. Read it. Do not delete it quietly.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Name the handler, numberer, system, test, algorithm, and integrator.</li><li>Recover reactions after a successful static step.</li><li>Diagnose a singular model and a failed iteration without inventing a displacement.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lessons 12 to 14.</p>
+<h2 id="intuition">Intuition</h2>
+<p>The constraint handler applies the supports. The numberer orders the equations. The system is the linear algebra package. The test says when to stop. The algorithm builds the next correction. The integrator chooses load control, displacement control, or a time step.</p>
+<p>If any one of those is wrong, the symptom is a warning, a singular matrix, or a test that never passes. The symptom is evidence. Replacing it with a nearby number destroys the evidence.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>For the elastic checks the algorithm is Linear and the integrator is LoadControl of 1. One step should finish. Reactions are requested after the solve. The horizontal reactions of the portal sum to the negative of the 10 kN load.</p>
+<p>singular.inp has a truss, a load, and no support. On CalculiX 2.22 ccx_static the exit status was still 0. The .dat file was empty and the log said the scaled right-hand side became too small. The teaching assembler refuses the same pattern with no added spring. No displacement is invented from either outcome.</p>
+<pre class="eq">R = K u - F_applied</pre>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>Common errors: wrong ndf, a transformation that was never created, a load on a fixed degree of freedom that you then forget, duplicate nodes, and a test tolerance so tight that roundoff fails a linear step. Each one has a place to look.</p>
+<p>Static increments cut a load factor. If the first increment fails, reduce it only after you know the model is supported. A smaller step does not add a missing support.</p>
+<h2 id="worked">Worked example</h2>
+<p>The bar reaction is -40000 N. That is Ku - F at the fixed degree of freedom. If your script prints a tip displacement and a reaction near zero, the support was applied to the wrong node.</p>
+<p>When OpenSees analyze returns a nonzero status, steel_cycle and the transient functions raise. They do not return the last trial displacement as if it were accepted.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/diagnostics.py">diagnostics.py</a> prints the portal base shear and refuses a singular teaching system. The singular deck is <a href="../calculix/singular.inp">singular.inp</a>.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/builder.html">The builder</a> shows the shear check. A singular truss is discussed in the lesson text rather than drawn as a fake displacement.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>List the seven analysis calls in order.</li><li>Compute the bar reaction from equilibrium alone.</li><li>Say what you archive when a run fails.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="frame_base_shear_n" data-tol="1e-4" data-digits="4">
+        <label>Sum of the portal's horizontal support forces on the frame, in newtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="fail">
+        <fieldset>
+          <legend>The singular deck writes no displacement table. What do you archive?</legend>
+          <label><input type="radio" name="answer" value="fail" data-why="The failure is the result."> The input and the log. No displacement.</label><label><input type="radio" name="answer" value="zero" data-why="Zero was not solved."> A zero displacement, marked successful.</label><label><input type="radio" name="answer" value="spring" data-why="The spring is a different model and must be labelled if you study it."> A rerun with a spring, unmarked.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Catching an exception and printing the expected analytical answer.</li><li>Reading reactions before the reaction command, then trusting zeros.</li><li>Tightening a mesh because a support was missing.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether failure is preserved.</summary>
+        <p><strong>Examiner's intention.</strong> Whether failure is preserved.</p>
+        <p><strong>Prerequisites.</strong> The reaction formula and the singular deck.</p>
+        <p><strong>Model answer.</strong> A successful static step has a status you checked and reactions that balance the load. A singular model stops. The log is the record. A spring is not added in silence.</p>
+        <p><strong>Mathematical justification.</strong> R = K u - F.</p>
+        <p><strong>Common weak answer.</strong> Saying the solver is unstable.</p>
+        <p><strong>Challenging follow-up.</strong> What is the difference between a handler and an algorithm?</p>
+        <p><strong>Expected defence.</strong> The handler applies constraints. The algorithm iterates on the residual.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>A research log that keeps only successful runs cannot explain a failure. Keep the failing deck.</p>
+<h2 id="summary">Summary</h2>
+<p>Name every analysis object. Check the status. Balance the reactions. Archive a failure without decorating it.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 16 adds mass and reads frequencies.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="16-modal.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

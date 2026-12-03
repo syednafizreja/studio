@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 18. Integrated computational simulation project</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="18">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project" aria-current="page">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 18</p>
+      <h1>Integrated computational simulation project</h1>
+      <p class="stand">Two models, two theories, two checks. Neither one is asked to impersonate the other.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>State an engineering question for a continuum model and for a frame model.</li><li>Leave a script that another person can run.</li><li>List the limitations in the same place as the numbers.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>The whole course, especially Lessons 06, 08, 13, and 16.</p>
+<h2 id="intuition">Intuition</h2>
+<p>An integrated project is not a larger mesh of the same confusion. It is two small models whose questions are clear. Part A is a CalculiX continuum patch, because CPS3 was checked against a uniform stress. Part B is an OpenSees or teaching Euler frame, because that element matches the beam theory.</p>
+<p>Forcing both programs to solve one shell would mix a continuum element and a frame element and then invite a false decimal comparison.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>Part A question: does the plane-stress patch recover 80 MPa and the axial extension of the bar? Geometry, thickness, modulus, supports, and the split 20 kN loads are in patch_cps3.inp. The governing statement is plane stress linear elasticity.</p>
+<p>Part B question: what is the portal drift, and do the base shears balance 10 kN? The governing statement is Euler-Bernoulli frame theory with small displacements. Modal work, if added, is the separate oscillator, not a mode of the portal, unless mass is added and the eigenproblem is actually solved.</p>
+<pre class="eq">Part A: sigma = P/A; Part B: sum of horizontal reactions + H = 0</pre>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>Each part needs the question, the idealisation, the equations, the geometry, the mesh or the members, the material, the supports, the loads, the solver settings, the results, the verification, the limitations, and the script path. project/README.md is that list.</p>
+<p>Limitations: no shell design, no geometric collapse, no recorded ground motion, no code check, no experiment. Verification is agreement with a closed form or with equilibrium. Validation against a laboratory specimen is not claimed.</p>
+<h2 id="worked">Worked example</h2>
+<p>Part A analytical stress is 80 MPa. Part B base shear on the frame is -10 kN and the teaching drift is the snapshot value. A solver result is added only by running the script. The project runner prints a clear absence message when ccx or OpenSeesPy is missing.</p>
+<p>Hand checks for the bar, the truss, the beam, the Euler load, and the oscillator sit in solutions/hand_checks.py. They do not depend on either solver.</p>
+<h2 id="python">Python</h2>
+<p><a href="../project/run_project.py">run_project.py</a> runs the educational checks and the solvers when they exist. Read <a href="../project/README.md">the project brief</a>.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/fields.html">The field laboratory</a> and <a href="../labs/builder.html">the builder</a> are the browser views of the two parts. They remain educational calculations.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Write the Part A question in one sentence.</li><li>Write the Part B equilibrium check.</li><li>List three things the project does not establish.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="bar_stress_pa" data-tol="1" data-digits="4">
+        <label>Part A analytical stress, in pascals.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="same">
+        <fieldset>
+          <legend>Why are the patch and the portal not one comparison table?</legend>
+          <label><input type="radio" name="answer" value="same" data-why="Decimals from different theories are not a verification."> A plane-stress continuum and an Euler frame are different idealisations.</label><label><input type="radio" name="answer" value="mesh" data-why="The portal is not a mesh of the patch."> The portal mesh is coarser.</label><label><input type="radio" name="answer" value="unit" data-why="Both can be stated in newtons and metres. The theories still differ."> The units differ.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>One table with a shell displacement and a frame drift and no theory column.</li><li>A project report that omits the scripts.</li><li>A claim of seismic validation.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether the two parts stay in their own theories.</summary>
+        <p><strong>Examiner's intention.</strong> Whether the two parts stay in their own theories.</p>
+        <p><strong>Prerequisites.</strong> The whole course.</p>
+        <p><strong>Model answer.</strong> Part A is the CPS3 patch against 80 MPa. Part B is the Euler portal against equilibrium and, when executed, elasticBeamColumn. The oscillator is a third, smaller check if it is run. None of these is a shell design or a code check.</p>
+        <p><strong>Mathematical justification.</strong> Each part names its equation before its number.</p>
+        <p><strong>Common weak answer.</strong> A single picture titled simulation.</p>
+        <p><strong>Challenging follow-up.</strong> What would you have to add before the word validation is fair?</p>
+        <p><strong>Expected defence.</strong> A measurement on a physical specimen, and a statement of what was and was not matched. This project does not have that measurement.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>Reproducibility is the script, the input, the version, and the tolerance. The checklist in the course folder is the list.</p>
+<h2 id="summary">Summary</h2>
+<p>Submit two models that do not pretend to be each other. Verify each one. Write down what remains unchecked.</p>
+<h2 id="next">Next</h2>
+<p>Use the question bank and the oral page. The mark button is not the assessment of this project.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p>This is the last lesson in the course.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

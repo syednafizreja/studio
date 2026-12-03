@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 11. CalculiX output and a result viewer</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="11">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer" aria-current="page">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 11</p>
+      <h1>CalculiX output and a result viewer</h1>
+      <p class="stand">The number in the table is the result. The colour is a picture of a number.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Name .inp, .dat, .frd, and .sta.</li><li>Read displacement, stress, and reaction from the printed file.</li><li>Use a viewer on a file this course actually writes, and say what that file is.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lesson 06 and a completed static run.</p>
+<h2 id="intuition">Intuition</h2>
+<p>.inp is the input. .dat is the printed table from *NODE PRINT and *EL PRINT. .frd is the field file CalculiX GraphiX is built to read. .sta is the step log: increments, iterations, and whether the step finished.</p>
+<p>A contour interpolates values onto colours. Two viewers can use different scales for the same file. The nodal number does not depend on the palette.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>Displacement in the bar table is the solved u. Reaction forces are the support components when RF is requested. Stress is the recovered element stress. The deformed view is the coordinates plus a scale times u. A scale is a display choice. It is not a new analysis.</p>
+<p>ParaView was not installed on the machine that wrote this course, so no ParaView session is claimed. CalculiX's own viewer is cgx. The file samples/bar_analytical.vtk is the analytical bar, written by python/post/write_vtk.py so a viewer can be practised. Its header says it is not a .frd conversion.</p>
+<pre class="eq">displayed coordinate = X + scale * u</pre>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>Export workflow that this course stands behind: run ccx, read .dat for the check, keep .frd for cgx, and open the analytical VTK only as a viewer exercise. A third-party .frd converter is not run here and is not required.</p>
+<p>If a contour and the .dat table disagree, believe the table and then find the scale, the component, or the set that the picture used.</p>
+<h2 id="worked">Worked example</h2>
+<p>For the bar, the tip line in the displacement table should be 0.0008 m in x and zeros in y and z, within solver tolerance. The fixed node should show a reaction of -40000 N in x. Stress should be 80 MPa axial.</p>
+<p>The VTK point data carries the same analytical tip. Opening it in a viewer and reading the scalar is the exercise. Painting it cyan does not add a digit of evidence.</p>
+<h2 id="python">Python</h2>
+<p><a href="../python/post/write_vtk.py">write_vtk.py</a> writes the analytical VTK. <a href="../exercises/read_table.py">read_table.py</a> parses a displacement table from text.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/fields.html">The field laboratory</a> shows the stress number beside a colour strip and asks for the number.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Match each extension to the file that wears it.</li><li>Read a displacement from a pasted .dat block with the course parser.</li><li>Say what a deformation scale of 100 means.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="bar_stress_pa" data-tol="1" data-digits="4">
+        <label>Which stress, in pascals, is the bar check?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="colour">
+        <fieldset>
+          <legend>A contour is red at the tip. What do you know?</legend>
+          <label><input type="radio" name="answer" value="colour" data-why="Colour is a legend, not a measurement."> Nothing, until the scale and the .dat number are read.</label><label><input type="radio" name="answer" value="fail" data-why="80 MPa is below the 250 MPa teaching yield."> The bar has yielded.</label><label><input type="radio" name="answer" value="exact" data-why="Smoothness is the interpolation."> The displacement is exact because the picture is smooth.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Trusting a rainbow scale with no numbers.</li><li>Calling the analytical VTK a CalculiX result.</li><li>Quoting a deformed screenshot as a displacement without the scale.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether a picture is being used as a measurement.</summary>
+        <p><strong>Examiner's intention.</strong> Whether a picture is being used as a measurement.</p>
+        <p><strong>Prerequisites.</strong> The four file extensions.</p>
+        <p><strong>Model answer.</strong> The .dat table holds the printed displacement, reaction, and stress. The .frd file is for the field viewer. The VTK in this course is analytical. ParaView was not part of the checked run.</p>
+        <p><strong>Mathematical justification.</strong> u_tip = 0.0008 m.</p>
+        <p><strong>Common weak answer.</strong> Saying the colours show it is fine.</p>
+        <p><strong>Challenging follow-up.</strong> What does .sta tell you that the picture does not?</p>
+        <p><strong>Expected defence.</strong> Whether the increments finished. A picture can be drawn from a failed step's last attempt.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>A paper figure needs a number, a unit, and a file. A contour without those is not a result.</p>
+<h2 id="summary">Summary</h2>
+<p>Read .dat for the value, .sta for the step, and .frd for the field. A colour confirms a pattern only after the number is known.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 12 changes program. OpenSeesPy builds the model in Python objects rather than in a deck.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="12-opensees.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

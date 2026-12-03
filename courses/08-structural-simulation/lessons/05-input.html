@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 05. CalculiX input files from first principles</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="05">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles" aria-current="page">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 05</p>
+      <h1>CalculiX input files from first principles</h1>
+      <p class="stand">A keyword is an instruction. The following lines are its data.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Read *NODE, *ELEMENT, *MATERIAL, *ELASTIC, *SOLID SECTION, *BOUNDARY, *CLOAD, *STEP, *STATIC, and the print cards on a real deck.</li><li>Separate a keyword this course has run from one that is only named.</li><li>Keep *SHELL SECTION and *BEAM SECTION for the elements that need them.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lesson 04 and calculix/bar_truss.inp.</p>
+<h2 id="intuition">Intuition</h2>
+<p>The deck is read from top to bottom. A set must exist before a card uses it. A step contains the procedure and the loads for that procedure.</p>
+<p>Comments start with **. The solver ignores them. A comment that contradicts the next keyword is how a deck lies to its author.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>*NODE takes an id and coordinates. *ELEMENT takes a type, an element set, an id, and the node ids. *MATERIAL names a material. *ELASTIC under it takes E and nu for an isotropic material. *DENSITY takes mass density. *SOLID SECTION assigns that material to an element set. For T3D2 the next line is the area. For CPS3 the next line is the thickness. That distinction is in the element sections of the user's manual and is respected by the two decks.</p>
+<p>*BOUNDARY takes a node or set, a first degree of freedom, a last, and a value. *CLOAD takes a node, a degree of freedom, and a force. *STEP opens a procedure. *STATIC asks for linear statics unless NLGEOM is set on the step. *NODE PRINT and *EL PRINT write tables to the .dat file. *END STEP closes the procedure.</p>
+<pre class="eq">*SOLID SECTION area for T3D2; thickness for CPS3</pre>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>*BEAM SECTION is used by the column deck, with SECTION=RECT, two thicknesses, and a direction vector for the local 1-axis. *SHELL SECTION is used by the S4 deck, with one thickness. *DLOAD is the distributed-load card. The checked bar uses *CLOAD, so *DLOAD is named here and is not the source of the 0.8 mm.</p>
+<p>Verified by a run means pytest executed ccx on that deck. Named from the manual means the keyword is in the user's manual and this course has not built a result on it. The pages keep those labels.</p>
+<h2 id="worked">Worked example</h2>
+<p>In bar_truss.inp the element line is type T3D2, nodes 1 and 2. The section value 0.0005 is square metres. The load line is node 2, degree of freedom 1, 40000 N. The static step has no time increment that changes the linear solution.</p>
+<p>kingpost.inp uses the same material pattern and three T3D2 members. patch_cps3.inp changes the type to CPS3 and the section value to a thickness of 0.0025 m. Reading those two section lines apart is the point of the lesson.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/deck_read.py">deck_read.py</a> prints the element type and the node count. <a href="../solutions/hand_checks.py">hand_checks.py</a> prints the analytical companions.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/deck.html">The deck laboratory</a> parses the bar file in the browser and shows the type string it found.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Quote the *ELEMENT line from the bar deck.</li><li>Say what 0.0005 means on the truss section and what 0.0025 means on the patch.</li><li>Find the card that would have to change to print reactions.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="bar_extension_m" data-tol="1e-12" data-digits="4">
+        <label>The analytical tip displacement, in metres, that the bar deck is checked against.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="thickness">
+        <fieldset>
+          <legend>The number under *SOLID SECTION in patch_cps3.inp is 0.0025. What is it?</legend>
+          <label><input type="radio" name="answer" value="thickness" data-why="CPS3 uses a thickness. T3D2 uses an area."> The plane-stress thickness in metres.</label><label><input type="radio" name="answer" value="area" data-why="That reading belongs to the truss deck."> The cross-sectional area.</label><label><input type="radio" name="answer" value="stress" data-why="Stress is an output, not a section value."> The stress in pascals.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Reusing a truss area as a shell thickness.</li><li>Putting *NSET after the step that already used the set.</li><li>Assuming every keyword in a forum example was checked in this repository.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether the student can point at a line and say what number it is.</summary>
+        <p><strong>Examiner's intention.</strong> Whether the student can point at a line and say what number it is.</p>
+        <p><strong>Prerequisites.</strong> The two section decks.</p>
+        <p><strong>Model answer.</strong> T3D2 takes an area. CPS3 takes a thickness. The print cards choose the table. The step chooses the procedure.</p>
+        <p><strong>Mathematical justification.</strong> Section data sit on the line after the keyword.</p>
+        <p><strong>Common weak answer.</strong> Reciting a keyword list with no deck.</p>
+        <p><strong>Challenging follow-up.</strong> Where does NLGEOM go when it is used?</p>
+        <p><strong>Expected defence.</strong> On the *STEP card, as in bar_nlgeom.inp. It is not a material.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>A reproduced deck is citable when the file and the version travel together. A screenshot of keywords is not the deck.</p>
+<h2 id="summary">Summary</h2>
+<p>Read keywords as typed instructions with data lines. Area, thickness, and beam dimensions are not interchangeable.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 06 runs the linear static bar and reads displacement, reaction, and stress.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="06-static.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. Installing and understanding CalculiX</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX" aria-current="page">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>Installing and understanding CalculiX</h1>
+      <p class="stand">CalculiX is a solver you run on an input deck. The deck is the model.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Name ccx, the deck, and the files a run writes.</li><li>Install it on a system this course has checked, and refuse a guessed command on a system it has not.</li><li>Read a short log before opening a picture.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lessons 00 to 03. You can name a node, an element, a material, and a support.</p>
+<h2 id="intuition">Intuition</h2>
+<p>CalculiX CrunchiX is the solver. The usual command name is ccx. GraphiX, cgx, is the companion pre- and post-processor. This course checks numbers in the text output first.</p>
+<p>An input deck is a text file of keywords. The solver builds the matrices from that text. If the text is wrong, a successful-looking picture is still the wrong model.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>The manual used for the keyword names is Guido Dhondt, CalculiX CrunchiX User's Manual. Version 2.22 is the manual edition cited from www.dhondt.de. Ubuntu packages reported by packages.ubuntu.com are calculix-ccx 2.17 on 22.04, 2.21 on 24.04, and 2.21 on 26.04. The executable path in those packages is /usr/bin/ccx.</p>
+<p>The Windows bundle linked from the CalculiX discussion as the 2.22 Windows build is https://www.dhondt.de/calculix_2.22_4win.zip. That archive contains ccx_static.exe and ccx_dynamic.exe. It does not contain a file named ccx.exe. This course runs ccx_static.exe when the name ccx is absent. macOS was not run here. No Homebrew formula is stated.</p>
+<p>A run is ccx followed by the job name without .inp, in the directory that contains the deck. The solver writes .dat for printed tables, .frd for fields, and .sta for step status.</p>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>Node lines, element connectivity, a material, a section, sets, loads, boundary cards, and a step are the minimum static model. Sets exist so a later card can name nodes without repeating them.</p>
+<p>Inspect the log. A missing section or an unknown element type is a failure to keep. The unsupported truss is kept as a failure record. On CalculiX 2.22 ccx_static the process returned status 0, the displacement table was empty, and the log said the scaled right-hand side became too small. That is not a displacement.</p>
+<h2 id="worked">Worked example</h2>
+<p>calculix/bar_truss.inp is one T3D2 element from (0,0,0) to (2,0,0), area 0.0005 m squared, E = 200 GPa, nu = 0.3, tip load 40 kN in x. Nodes 1 is fixed in x, y, and z. Node 2 is fixed in y and z so the 3D truss cannot float sideways.</p>
+<p>The analytical tip displacement is still 0.0008 m. pytest compares the .dat displacement with that value when ccx runs. If ccx is absent the test says so and does not invent the line.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/deck_read.py">deck_read.py</a> counts nodes and keywords in the bar deck. It does not solve it. Installation steps are in <a href="../ENVIRONMENT.md">ENVIRONMENT.md</a>.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/deck.html">The deck laboratory</a> fetches the same file and lists the keywords in the browser.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Find *SOLID SECTION in the bar deck and say what the next number is.</li><li>Explain the two *BOUNDARY lines.</li><li>Say what you would do if ccx is not on PATH.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="bar_reaction_n" data-tol="1e-2" data-digits="4">
+        <label>What reaction, in newtons, closes the 40 kN pull? Positive is +x on the bar.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="absent">
+        <fieldset>
+          <legend>ccx is not installed. The worksheet asks for the CalculiX tip displacement. What is an honest report?</legend>
+          <label><input type="radio" name="answer" value="absent" data-why="A missing executable is not a result."> Say the solver did not run. Keep the analytical 0.8 mm labelled as analytical.</label><label><input type="radio" name="answer" value="copy" data-why="That hides the missing run."> Copy 0.8 mm and label it CalculiX.</label><label><input type="radio" name="answer" value="skip" data-why="The closed form does not need ccx."> Skip the analytical check as well.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Writing platform commands that were not checked.</li><li>Calling the .frd picture the verification while ignoring a nonzero exit status.</li><li>Forgetting that a 3D truss has rigid modes the 1D bar does not have.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether the student can run a deck and read the log.</summary>
+        <p><strong>Examiner's intention.</strong> Whether the student can run a deck and read the log.</p>
+        <p><strong>Prerequisites.</strong> The bar deck and the closed form.</p>
+        <p><strong>Model answer.</strong> ccx reads the job stem, builds the T3D2 model, and prints displacements. The transverse restraints are part of that model. The axial check is 0.8 mm.</p>
+        <p><strong>Mathematical justification.</strong> The command is ccx and the job name, without the .inp suffix.</p>
+        <p><strong>Common weak answer.</strong> Saying the installation worked because a window opened.</p>
+        <p><strong>Challenging follow-up.</strong> What file holds the printed nodal table?</p>
+        <p><strong>Expected defence.</strong> The .dat file from *NODE PRINT. The .frd file holds field output.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>Reproducing a paper's solver run starts with the deck, the executable version, and the log. This lesson is that habit on a bar.</p>
+<h2 id="summary">Summary</h2>
+<p>CalculiX is ccx plus a deck. Install it from a source this course names for your system. Read the log. Do not invent a result when the executable is missing.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 05 explains each keyword the bar deck actually uses.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="05-input.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

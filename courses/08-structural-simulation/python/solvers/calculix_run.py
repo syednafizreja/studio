@@ -1,0 +1,129 @@
+"""Run a CalculiX deck when ccx is on PATH. A missing executable is not a result."""
+
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+
+def find_ccx():
+    """Return a CalculiX executable.
+
+    Ubuntu names it ccx. The Windows bundle from www.dhondt.de names
+    ccx_static.exe and ccx_dynamic.exe. CCX may point at one file.
+    """
+    named = os.environ.get("CCX")
+    if named and Path(named).is_file():
+        return named
+    for name in ("ccx", "ccx.exe", "ccx_static", "ccx_static.exe", "ccx_dynamic", "ccx_dynamic.exe"):
+        found = shutil.which(name)
+        if found:
+            return found
+    return None
+
+
+def run_deck(inp_path, executable=None):
+    """Run ccx on one deck. The job name is the file stem. Returns the process result.
+
+    CalculiX reads the stem and appends .inp itself. The working directory
+    is the deck directory so .dat and .frd land beside it.
+    """
+    inp_path = Path(inp_path)
+    program = executable or find_ccx()
+    if program is None:
+        raise FileNotFoundError("CalculiX ccx was not found on PATH.")
+    completed = subprocess.run(
+        [program, inp_path.stem],
+        cwd=inp_path.parent,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return completed
+
+
+def displacement_table(dat_text):
+    """Read nodal displacements from a .dat print block.
+
+    The block header contains 'displacements'. The following lines start
+    with a node id and three components until a blank line.
+    """
+    rows = {}
+    collecting = False
+    for line in dat_text.splitlines():
+        lower = line.lower()
+        if "displacements" in lower and "for set" in lower:
+            collecting = True
+            continue
+        if not collecting:
+            continue
+        if not line.strip():
+            if rows:
+                break
+            continue
+        parts = line.split()
+        if len(parts) < 4:
+            collecting = False
+            if rows:
+                break
+            continue
+        try:
+            node = int(float(parts[0]))
+            rows[node] = tuple(float(part) for part in parts[1:4])
+        except ValueError:
+            if rows:
+                break
+            collecting = False
+    return rows
+
+
+def stress_table(dat_text):
+    """Read the first stress block. Each line starts with an element id."""
+    rows = {}
+    collecting = False
+    for line in dat_text.splitlines():
+        lower = line.lower()
+        if "stresses" in lower and "for set" in lower:
+            collecting = True
+            continue
+        if not collecting:
+            continue
+        if not line.strip():
+            if rows:
+                break
+            continue
+        parts = line.split()
+        if len(parts) < 2:
+            continue
+        try:
+            element = int(float(parts[0]))
+        except ValueError:
+            if rows:
+                break
+            continue
+        rows[element] = tuple(float(part) for part in parts[1:])
+    return rows
+
+
+def buckle_factors(text):
+    """Factors from a *BUCKLE print. They are in the .dat file, one mode per line."""
+    factors = []
+    collecting = False
+    for line in text.splitlines():
+        upper = line.upper()
+        if "FACTOR" in upper and "BUCKLING" not in upper:
+            collecting = True
+            continue
+        if "BUCKLING" in upper:
+            continue
+        if not collecting:
+            continue
+        parts = line.split()
+        if len(parts) < 2:
+            continue
+        try:
+            int(float(parts[0]))
+            factors.append(float(parts[1]))
+        except ValueError:
+            continue
+    return factors

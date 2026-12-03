@@ -1,0 +1,8 @@
+*.dat
+*.frd
+*.sta
+*.cvg
+*.12d
+*.rout
+__pycache__/
+*.pyc

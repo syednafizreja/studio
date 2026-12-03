@@ -1,0 +1,10 @@
+{
+  "name": "pinned-euler-column",
+  "length_m": 2.0,
+  "width_m": 0.05,
+  "depth_m": 0.2,
+  "modulus_pa": 200000000000.0,
+  "effective_factor": 1.0,
+  "axis": "weak",
+  "reference_load_n": 1000.0
+}

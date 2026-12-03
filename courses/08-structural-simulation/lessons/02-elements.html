@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 02. Element selection and model idealisation</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="02">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation" aria-current="page">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 02</p>
+      <h1>Element selection and model idealisation</h1>
+      <p class="stand">The element is the theory you are willing to live with.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Match bar, truss, beam, continuum, shell, and solid elements to the deformation they include.</li><li>Reject an element that cannot carry the load you applied.</li><li>Keep the Course 07 elements distinct from CalculiX element names.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lessons 00 and 01, and the Course 07 element list: bar, truss, Euler beam, constant-strain triangle.</p>
+<h2 id="intuition">Intuition</h2>
+<p>A truss member carries axial force. A beam adds bending, and in some theories shear. A shell adds membrane and bending in a surface. A solid fills a volume. A plane-stress triangle is a 2D continuum, not a shell.</p>
+<p>Interpolation order changes what the element can represent inside itself. A linear bar is exact for an end load because the true displacement is linear. It is not exact for every load.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>Course 07 degrees of freedom: bar, one axial displacement; truss node, two translations; Euler beam node, transverse displacement and rotation, plus axial displacement in the frame element of this course; triangle node, two in-plane translations.</p>
+<p>CalculiX names that this course uses, after the user's manual element list: T3D2 truss, CPS3 plane stress, B31 beam, S4 shell. B31 is a beam element with a beam section. It is not the Euler matrix in academy_sim.beam. S4 is a shell. CPS3 is plane stress. They are not substitutes.</p>
+<pre class="eq">truss: axial only; Euler beam: bending, no shear; shell: membrane and bending</pre>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>An inappropriate choice is a horizontal truss asked to carry a transverse load. Its transverse stiffness is zero. The model is a mechanism. Adding a tiny spring would hide that fact.</p>
+<p>One-dimensional models are the bar, truss, and beam. Two-dimensional models in this course are plane stress and a flat shell idealisation. Three-dimensional solids are named and are not the checked patch.</p>
+<h2 id="worked">Worked example</h2>
+<p>The same 12 kN and the same 2 m length give two answers. As a hanger with area 500 mm squared the extension is 0.24 mm. As the Course 05 cantilever, depth 200 mm, the tip deflection is 4.8 mm. Both use E = 200 GPa. The ratio is the idealisation, not a mesh error.</p>
+<p>The king-post truss from Course 05 remains a pin-jointed model: rafters 7.5 kN compression, chord 4.5 kN tension. A beam element on those members would be a different structure.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/elements.py">elements.py</a> prints the hanger extension and the cantilever deflection.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/elements.html">The element laboratory</a> computes both numbers and draws the two idealisations.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Name the degrees of freedom of T3D2 and of an Euler beam node.</li><li>Say why CPS3 is not S4.</li><li>Give one load a truss cannot carry.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="hanger_m" data-tol="1e-12" data-digits="4">
+        <label>What is the hanger extension under 12 kN, in metres?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="shell">
+        <fieldset>
+          <legend>Which pairing is honest?</legend>
+          <label><input type="radio" name="answer" value="shell" data-why="The formulations have different degrees of freedom."> CPS3 is plane stress. S4 is a shell. The Course 07 triangle is not a shell.</label><label><input type="radio" name="answer" value="same" data-why="A shell has bending stiffness a plane-stress triangle does not."> CPS3 and S4 are two names for one element.</label><label><input type="radio" name="answer" value="euler" data-why="B31 is a CalculiX beam element. The teaching matrix omits shear."> B31 is the Course 07 Euler beam.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Using a truss for a frame and then trusting a bending moment that the element cannot form.</li><li>Calling every surface mesh a shell analysis.</li><li>Refining a mesh to repair a missing stiffness.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether element choice is recognised as a theory choice.</summary>
+        <p><strong>Examiner's intention.</strong> Whether element choice is recognised as a theory choice.</p>
+        <p><strong>Prerequisites.</strong> Course 07 elements and the hanger number.</p>
+        <p><strong>Model answer.</strong> The hanger moves 0.24 mm axially. The cantilever moves 4.8 mm transversely. A shell element is a further theory, with a thickness and a normal.</p>
+        <p><strong>Mathematical justification.</strong> delta_axial = P L / (E A), delta_bend = P L^3 / (3 E I).</p>
+        <p><strong>Common weak answer.</strong> Saying a finer mesh would make the truss into a beam.</p>
+        <p><strong>Challenging follow-up.</strong> What degree of freedom does the Euler beam add that the truss does not have?</p>
+        <p><strong>Expected defence.</strong> Rotation. The truss has no bending stiffness.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>ShellForm and the rib studies use shell theory on different surfaces. This lesson does not analyse those surfaces.</p>
+<h2 id="summary">Summary</h2>
+<p>Select the element that contains the deformation you intend to compute. Name the theory when you compare two programs.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 03 separates a material, a section, and a support that merely makes the matrix invertible.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="03-materials.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

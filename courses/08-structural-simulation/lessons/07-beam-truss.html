@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 07. Beam and truss modelling</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="07">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling" aria-current="page">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 07</p>
+      <h1>Beam and truss modelling</h1>
+      <p class="stand">A truss carries force along its axis. A beam carries moment. The programs must be told which one you mean.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Build the king-post in OpenSees and in CalculiX as a truss.</li><li>Build the cantilever as an Euler beam and say what B31 adds.</li><li>Recover a reaction and an internal force.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lesson 06, Course 05 joints, and Course 07 beam elements.</p>
+<h2 id="intuition">Intuition</h2>
+<p>Element local axes follow the member. A direction card rotates a beam section so the strong axis is the one you think it is. A swapped direction is a swapped I.</p>
+<p>Releases matter when a joint is a pin. The truss has no rotational unknown, which is a total release of moments. A beam with a moment release is a different card and is not used in the checked Euler frame.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>The plane truss stiffness is (EA/L) in the member direction, rotated by the direction cosines. Internal force is EA/L times the axial stretch. Course 05 joint equilibrium gives the same member forces for this loading.</p>
+<p>The Euler frame matrix in academy_sim.beam has axial, bending, and rotation terms and no shear term. OpenSees elasticBeamColumn with a Linear geomTransf is the element asked to match it. CalculiX B31 uses *BEAM SECTION and is not forced to equal that matrix.</p>
+<pre class="eq">cantilever tip = P L^3 / (3 E I) = 0.0048 m</pre>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>Orientation for the column deck is the vector on the line after the rectangular thicknesses. That vector is the local 1-direction and must not be parallel to the beam. The checked Euler cantilever does not need that card because its axes are in the teaching matrix.</p>
+<p>Internal beam forces in the Euler model can be recovered from the end shears and moments. The simply supported beam reactions are 8 kN and 4 kN. The moment under the load is 16 kN m.</p>
+<h2 id="worked">Worked example</h2>
+<p>King-post: nodes (0,0), (6,0), (3,4) m, A = 500 mm squared, E = 200 GPa, 12 kN down at the apex. Left support fixed, right support a roller. Apex displacement is 0.57 mm downward in the teaching truss.</p>
+<p>Simply supported beam: span 6 m, 12 kN down at 2 m, section 50 mm by 200 mm. Two elements with a node at the load recover 6.4 mm downward. One element on the whole span cannot represent the kink in shear and is the Course 07 warning, repeated here.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/beam_truss.py">beam_truss.py</a> prints the rafter force and the beam reactions. OpenSees scripts live in <a href="../python/solvers/opensees_models.py">opensees_models.py</a>.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/beam.html">The beam laboratory</a> recovers the reactions from the teaching beam. <a href="../labs/truss.html">The truss laboratory</a> recovers the member forces.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Compute the cantilever tip on paper.</li><li>State the geomTransf used for the OpenSees comparison.</li><li>Explain one reason a B31 tip may differ.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="beam_down_m" data-tol="1e-9" data-digits="4">
+        <label>Downward displacement under the 12 kN load, in metres, from the two-element Euler beam.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="release">
+        <fieldset>
+          <legend>The king-post members have no moment. Why?</legend>
+          <label><input type="radio" name="answer" value="release" data-why="That is the theory."> The element is a pin-ended truss. Rotation is not an unknown.</label><label><input type="radio" name="answer" value="forgot" data-why="They were never part of this element."> The bending rows were left out by mistake.</label><label><input type="radio" name="answer" value="area" data-why="The area is 500 mm squared."> The area is zero.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Comparing B31 deflections with Euler deflections as if the theories were identical.</li><li>Putting a beam orientation along the member axis.</li><li>Reading a truss axial force as a bending moment.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether truss and beam results are being kept in their own theories.</summary>
+        <p><strong>Examiner's intention.</strong> Whether truss and beam results are being kept in their own theories.</p>
+        <p><strong>Prerequisites.</strong> Course 05 numbers.</p>
+        <p><strong>Model answer.</strong> The truss matches the joint method. The Euler beam matches 6.4 mm and the 8 kN and 4 kN reactions. OpenSees Linear beam-column is the program asked to match the Euler matrix. B31 is reported separately.</p>
+        <p><strong>Mathematical justification.</strong> P a^2 b^2 / (3 E I L) = 0.0064 m.</p>
+        <p><strong>Common weak answer.</strong> One screenshot with both programs and no element name.</p>
+        <p><strong>Challenging follow-up.</strong> What does a Linear geomTransf exclude?</p>
+        <p><strong>Expected defence.</strong> Geometric nonlinearity. P-delta and corotational transformations are different choices and are not this check.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>A published frame model should name the element and the transformation. This lesson is that naming on a small frame.</p>
+<h2 id="summary">Summary</h2>
+<p>Truss and beam are different structures. Match OpenSees to the Euler matrix. Do not force CalculiX B31 onto that matrix.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 08 separates a continuum patch from a shell.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="08-continuum-shell.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "teaching-sdof",
+  "mass_kg": 1000.0,
+  "stiffness_n_per_m": 1000000.0,
+  "step_force_n": 1000.0,
+  "pulse_amplitude_m_s2": 0.5,
+  "pulse_duration_s": 0.2,
+  "note": "The pulse is a half-sine written for this course. It is not a recorded ground motion."
+}

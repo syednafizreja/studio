@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 17. Introductory transient analysis</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="17">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis" aria-current="page">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 17</p>
+      <h1>Introductory transient analysis</h1>
+      <p class="stand">Time integration advances an equation of motion. The pulse in this lesson was written for the lesson.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Write the equation of motion for a base acceleration.</li><li>Apply Newmark average acceleration to the undamped oscillator.</li><li>Separate a teaching excitation from a recorded ground motion.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lesson 16 and the Course 03 time-stepping habit.</p>
+<h2 id="intuition">Intuition</h2>
+<p>A support that accelerates drags the mass. The relative equation looks like a force of minus mass times the ground acceleration. Uniform excitation means every support sees that same acceleration, which is the usual first model and a poor model of a long bridge.</p>
+<p>Damping removes energy. Zero damping is a choice. It makes the free vibration continue. It is not a measured damping ratio of a building.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>m u_double_dot + c u_dot + k u = F(t), or minus m a_g(t) for uniform base acceleration. Newmark with gamma = 1/2 and beta = 1/4 is the average-acceleration method. It is unconditionally stable for a linear oscillator and still has period error.</p>
+<p>The step-force check uses F = 1000 N, rest initial conditions, and no damping. The exact solution is (F/k) (1 - cos omega t). At half a period the exact displacement is 2 mm. Twenty Newmark steps land very near that value. The time step is T/40 of a full period, which is T/20 of the half-period window.</p>
+<p>The teaching pulse is a half-sine of amplitude 0.5 m/s squared and duration 0.2 s, then zero. It is not a recorded accelerogram, not a code spectrum, and not a validation of a seismic design.</p>
+<pre class="eq">u(t) = (F/k) (1 - cos omega t)</pre>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>Time-step selection: the Newmark error on this smooth force falls as the step is refined. The laboratory compares T/20 against a coarser step. A step that is long next to the pulse duration aliases the pulse.</p>
+<p>Drift in a frame would be a relative displacement between floors. This lesson extracts the oscillator displacement. It does not extract a storey drift from a building model. No code check is made.</p>
+<h2 id="worked">Worked example</h2>
+<p>Exact half-period displacement: 0.002 m. The shared Newmark history ends within a fraction of a micrometre of that value at the step size in the snapshot. That gap is the integration error, and it is printed rather than zeroed.</p>
+<p>A small elastic OpenSees oscillator can run the same Newmark step and the same pulse. A nonlinear frame under the pulse is not part of the checked script. Adding one would be a new model and would need its own convergence record.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/transient.py">transient.py</a> prints the exact half-period displacement and the Newmark value. sdof_step() and sdof_pulse() are the OpenSees runs.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/modal.html">The modal and transient laboratory</a> draws the Newmark history against the exact step response.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Derive the 2 mm half-period result.</li><li>State gamma and beta.</li><li>Write the sentence that says what the half-sine is not.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="exact_half_m" data-tol="1e-12" data-digits="4">
+        <label>Exact displacement at half a period under the 1000 N step, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="record">
+        <fieldset>
+          <legend>The half-sine acceleration is used in UniformExcitation. What is it?</legend>
+          <label><input type="radio" name="answer" value="record" data-why="It was not read from a strong-motion database."> A teaching pulse defined in this course.</label><label><input type="radio" name="answer" value="peer" data-why="No record file is in the data folder."> A recorded earthquake.</label><label><input type="radio" name="answer" value="code" data-why="No spectrum and no code clause were applied."> A code design spectrum.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Calling the pulse El Centro, or any named record.</li><li>Claiming code compliance from one oscillator.</li><li>Using a time step longer than the pulse and trusting the peak.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether the excitation and the integrator are named honestly.</summary>
+        <p><strong>Examiner's intention.</strong> Whether the excitation and the integrator are named honestly.</p>
+        <p><strong>Prerequisites.</strong> The exact step solution and Newmark's parameters.</p>
+        <p><strong>Model answer.</strong> The equation is integrated with average acceleration. The step force has an exact 2 mm peak relative to the static line at half a period. The half-sine is a teaching acceleration. Damping is zero in that check. No code and no experiment are involved.</p>
+        <p><strong>Mathematical justification.</strong> u = (F/k) (1 - cos omega t).</p>
+        <p><strong>Common weak answer.</strong> A building drift labelled as seismic performance.</p>
+        <p><strong>Challenging follow-up.</strong> What does beta = 1/4 give you on a linear oscillator?</p>
+        <p><strong>Expected defence.</strong> Unconditional stability and a period error that shrinks as the step shrinks. It does not remove modelling error.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>Seismic research uses recorded motions, damping models, and experimental checks. Pathway 07 on the Academy homepage stays planned. This lesson does not open it.</p>
+<h2 id="summary">Summary</h2>
+<p>Integrate an equation you wrote, on an excitation you wrote. The 2 mm check is the step force. The half-sine is not a ground-motion record.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 18 asks for two separate models, each verified on its own theory.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="18-project.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

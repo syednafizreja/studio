@@ -1,0 +1,32 @@
+** One flat S4 shell. Membrane and bending are both present.
+** This is not the CPS3 patch and it is not the Course 06 educational shell.
+** The normal is the element orientation from the node order. No pressure result
+** from this file is used as an Euler or plane-stress benchmark.
+*NODE
+1, 0.0, 0.0, 0.0
+2, 1.0, 0.0, 0.0
+3, 1.0, 1.0, 0.0
+4, 0.0, 1.0, 0.0
+*ELEMENT, TYPE=S4, ELSET=PLATE
+1, 1, 2, 3, 4
+*NSET, NSET=NALL
+1, 2, 3, 4
+*MATERIAL, NAME=STEEL
+*ELASTIC
+200000000000.0, 0.3
+*SHELL SECTION, ELSET=PLATE, MATERIAL=STEEL
+0.01
+*BOUNDARY
+1, 1, 3, 0.0
+2, 2, 3, 0.0
+4, 1, 1, 0.0
+4, 3, 3, 0.0
+*STEP
+*STATIC
+*CLOAD
+3, 3, -100.0
+*NODE PRINT, NSET=NALL
+U
+*NODE FILE
+U
+*END STEP

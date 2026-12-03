@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 00. From FEM theory to engineering software</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="00">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software" aria-current="page">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 00</p>
+      <h1>From FEM theory to engineering software</h1>
+      <p class="stand">Course 07 built a solver you can read. Production software hides that solver behind an input file.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Name the stages from a mesh to a checked displacement.</li><li>Separate an educational stiffness routine from CalculiX and from OpenSeesPy.</li><li>Say what a converged run still does not establish.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Courses 01 to 07. You can form a bar stiffness, assemble it, impose a support, and recover a reaction. You have not been assumed to know CalculiX or OpenSeesPy.</p>
+<h2 id="intuition">Intuition</h2>
+<p>Course 07 kept the element matrices in view. A production solver still builds those matrices, but the input is a deck or a script and the output is a file of fields.</p>
+<p>The need for that software is practical. A frame, a shell, a contact face, or a time history is too large to assemble by hand. The theory does not become optional because the assembly is hidden.</p>
+<p>Verification asks whether the discrete model was solved as written. Validation asks whether that model is the physical structure. A green residual answers only the first question.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>A linear static solve is K u = F after the supports have removed the rigid modes. K comes from element stiffness, transformed and assembled. F comes from consistent or concentrated loads. The solver factors K or iterates. Post-processing recovers strain and stress from u.</p>
+<pre class="eq">K u = F, then epsilon = B u_e, then sigma = D epsilon</pre>
+<p>Course 07 wrote B and D for a bar, a truss, a beam, and a constant-strain triangle. CalculiX and OpenSees use their own element libraries. Matching a number is fair only when the idealisation matches.</p>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>Pre-processing defines geometry, mesh, materials, sections, loads, and supports. The analysis procedure selects static, buckling, frequency, or transient. The linear solver is one part of that procedure. Post-processing reads displacements, reactions, and stresses.</p>
+<p>An educational code and a production code can share a theory and still differ in quadrature, shear deformation, stress output location, and default constraints. Those differences are part of the result.</p>
+<h2 id="worked">Worked example</h2>
+<p>The Course 05 bar is the reference. Length 2 m, area 500 mm squared, modulus 200 GPa, axial force 40 kN. Extension P L / (E A) = 0.8 mm. Stress P / A = 80 MPa. The support force on the bar is 40 kN opposite the pull.</p>
+<p>Course 07 recovers that extension with two linear bars. A CalculiX T3D2 deck of the same axial idealisation is checked against the same closed form in pytest, when ccx is installed. The browser does not pretend to be that run.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/workflow.py">workflow.py</a> prints the extension and the stress from the shared functions. Read <a href="../ENVIRONMENT.md">ENVIRONMENT.md</a> before installing a solver.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/workflow.html">The workflow laboratory</a> computes the same extension in JavaScript. It does not run Python and it does not run CalculiX.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>List the six decisions that still have to be made after a Course 06 mesh exists.</li><li>Compute 0.8 mm from P, L, E, and A on paper.</li><li>Write one sentence that separates a residual from a measured displacement.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="bar_extension_m" data-tol="1e-12" data-digits="4">
+        <label>What is the analytical extension of the 40 kN bar, in metres?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="hidden">
+        <fieldset>
+          <legend>Course 07 and CalculiX both print 0.8 mm on this bar. What has been shown?</legend>
+          <label><input type="radio" name="answer" value="hidden" data-why="Agreement on this bar is a verification of that idealisation."> The axial idealisations agree with the closed form. A shell design has not been validated.</label><label><input type="radio" name="answer" value="shell" data-why="That shell was not given a material or a load in Course 06, and it is not this bar."> The Course 06 shell is safe.</label><label><input type="radio" name="answer" value="code" data-why="No code clause was evaluated."> A building code check has passed.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Treating a solver logo as a verification.</li><li>Comparing a beam element that includes shear with an Euler beam and calling the gap a bug before naming the theories.</li><li>Reading a colour plot before reading the number and the units.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether production software is being treated as a different theory or as a hidden one.</summary>
+        <p><strong>Examiner's intention.</strong> Whether production software is being treated as a different theory or as a hidden one.</p>
+        <p><strong>Prerequisites.</strong> Course 07 bar and the meaning of K u = F.</p>
+        <p><strong>Model answer.</strong> The software builds a discrete model from the input, solves it, and writes fields. The 0.8 mm bar is the check when the idealisation is the same axial bar.</p>
+        <p><strong>Mathematical justification.</strong> u = P L / (E A).</p>
+        <p><strong>Common weak answer.</strong> Saying the commercial solver is simply more accurate.</p>
+        <p><strong>Challenging follow-up.</strong> Which extra restraint does a 3D truss need before its axial answer can be compared with a 1D bar?</p>
+        <p><strong>Expected defence.</strong> The transverse rigid modes must be restrained. Those restraints are not in the 1D unknown list.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>Later studies in this Academy run solvers on frames and shells. This lesson does not run those studies and does not transfer this bar result to them.</p>
+<h2 id="summary">Summary</h2>
+<p>Engineering software is a hidden finite element program with a defined input, a chosen element, a numerical procedure, and an output that still has to be checked. The uniform bar remains the first check.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 01 walks one problem from the physical bar to the verified displacement.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="01-workflow.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

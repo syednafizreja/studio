@@ -1,0 +1,8 @@
+{
+  "name": "steel01-teaching-cycle",
+  "modulus_pa": 200000000000.0,
+  "yield_pa": 250000000.0,
+  "hardening_ratio": 0.02,
+  "strains": [0.0, 0.002, 0.0],
+  "note": "Kinematic bilinear rule with the Steel01 parameter b. Not a NiTi model."
+}

@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 10. Geometric and material nonlinearity</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="10">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity" aria-current="page">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 10</p>
+      <h1>Geometric and material nonlinearity</h1>
+      <p class="stand">Nonlinearity changes the tangent. A small bar with NLGEOM is still a small bar.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Separate geometric and material nonlinearity.</li><li>Follow a Newton iteration on a scalar residual.</li><li>State what the checked nonlinear files actually contain.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lesson 09 and the linear bar.</p>
+<h2 id="intuition">Intuition</h2>
+<p>Geometric nonlinearity means the equilibrium is written on the displaced shape, or the strain measure itself is nonlinear. Material nonlinearity means the stress-strain law changes, usually because of yielding.</p>
+<p>A Newton loop linearises the residual, solves for a correction, and repeats. The residual has to fall. A large load step can diverge even when a smaller step would converge. That is a numerical fact, not evidence that the structure is impossible.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>The teaching scalar problem is k u + c u^3 = P with k = 1000 N/m, c = 1000 N/m cubed, and P = 100 N. The tangent is k + 3 c u squared. The loop from zero meets a residual below 1e-12. That loop is not CalculiX.</p>
+<p>bar_nlgeom.inp is the T3D2 bar with NLGEOM on the step. The axial strain is about 0.0004, so the geometric change is small. The file does not include plasticity and it does not include an imperfection.</p>
+<p>The bilinear material in Lesson 14 is the material nonlinearity this course calculates. It is not switched on inside the NLGEOM bar.</p>
+<pre class="eq">R(u) = k u + c u^3 - P, Kt = dR/du</pre>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>Load increments cut the path into steps. A convergence test watches a residual norm or a displacement increment. Loosening the test until the step passes hides a residual that still carries force.</p>
+<p>Imperfections are introduced here as an idea: a small geometric disturbance selects a buckling path. None of the checked files is an imperfect shell. A basic NLGEOM bar does not validate an imperfection-sensitive shell design.</p>
+<h2 id="worked">Worked example</h2>
+<p>The Newton unknown for the cubic is whatever the shared function returns, and the last residual is at the tolerance. The page check asks for the step count of that same function.</p>
+<p>The linear bar tip is 0.8 mm. The NLGEOM run is allowed to differ slightly. It is still the axial bar. It is not a snap-through of a shallow arch, and the course does not claim that it is.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/newton_loop.py">newton_loop.py</a> prints the unknown and the residual. The deck is <a href="../calculix/bar_nlgeom.inp">bar_nlgeom.inp</a>.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/nonlinear.html">The convergence laboratory</a> plots the residual of the scalar loop.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Write Kt for the cubic at u = 0.</li><li>Say which nonlinear flag the bar deck sets.</li><li>Say which nonlinear effects it does not set.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="newton_steps" data-tol="0" data-digits="0">
+        <label>How many residual evaluations does the scalar Newton loop record before it stops?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="shell">
+        <fieldset>
+          <legend>The NLGEOM bar finishes. What may you claim?</legend>
+          <label><input type="radio" name="answer" value="shell" data-why="The file contains one truss and no imperfection."> The axial bar was run with geometric nonlinearity at a small strain. Not a shell proof.</label><label><input type="radio" name="answer" value="capacity" data-why="No shell and no imperfection were in the deck."> An imperfect shell's capacity is now known.</label><label><input type="radio" name="answer" value="plastic" data-why="The material card is still linear elastic."> The steel yielded.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Treating a fallen residual as experimental validation.</li><li>Using one huge increment and concluding the physics failed.</li><li>Importing a NiTi model into a story that ran linear steel.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether the flags in the deck match the claims in the sentence.</summary>
+        <p><strong>Examiner's intention.</strong> Whether the flags in the deck match the claims in the sentence.</p>
+        <p><strong>Prerequisites.</strong> The cubic residual and the NLGEOM deck.</p>
+        <p><strong>Model answer.</strong> Geometric nonlinearity is requested on one small truss. Material nonlinearity is a separate bilinear example. The Newton loop you can see is scalar. None of these is an imperfect shell.</p>
+        <p><strong>Mathematical justification.</strong> Kt = k + 3 c u^2.</p>
+        <p><strong>Common weak answer.</strong> Saying nonlinear means the hard problem is finished.</p>
+        <p><strong>Challenging follow-up.</strong> What would you add before talking about shell buckling capacity?</p>
+        <p><strong>Expected defence.</strong> A shell element, a nonlinear path, an imperfection study, and a check against a known case. This bar is not those additions.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>Nonlinear shell papers live or die on imperfections and equilibrium paths. This course stops before that claim.</p>
+<h2 id="summary">Summary</h2>
+<p>Name the nonlinearity the file actually uses. Watch the residual. Do not promote a small NLGEOM bar into a shell proof.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 11 reads the files CalculiX writes and refuses to trust a contour without a number.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="11-output.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course 08 question bank</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide">
+  <header class="course-head"><a class="mark" href="index.html">Course 08</a></header>
+  <main id="main">
+    <article class="sheet">
+      <h1>Question bank</h1>
+      <p class="stand">Thirty-two questions for a viva. A written answer is not a certificate.</p>
+      <p>The page does not run Python. CalculiX and OpenSeesPy are not executed by opening this file. Numbers that name a solver run are from the recorded Windows CalculiX 2.22 execution or from the teaching functions.</p>
+    <article class="question" id="q01">
+      <h2>01. Solver architecture</h2>
+      <p>What does a linear static program build before it factors K?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> It builds element stiffness, transforms and assembles them, and reduces the supports. The factorisation is the solve, not the model.</p>
+        <p><strong>Mathematical justification.</strong> K u = F after the supports.</p>
+        <p><strong>Common weak answer.</strong> Saying the solver just runs.</p>
+        <p><strong>Challenging follow-up.</strong> Where does a reaction come from after that solve?</p>
+        <p><strong>Expected defence.</strong> From K u minus the applied force on that degree of freedom.</p>
+      </details>
+    </article>
+    <article class="question" id="q02">
+      <h2>02. Element formulation</h2>
+      <p>Which degree of freedom does an Euler beam node have that a truss node does not?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> Rotation. The truss member has axial stiffness only.</p>
+        <p><strong>Mathematical justification.</strong> The beam matrix has bending and rotation terms.</p>
+        <p><strong>Common weak answer.</strong> Saying both carry moment.</p>
+        <p><strong>Challenging follow-up.</strong> What happens if a transverse load is applied to a truss with no transverse stiffness?</p>
+        <p><strong>Expected defence.</strong> The free stiffness is singular. A spring must not be added to hide that.</p>
+      </details>
+    </article>
+    <article class="question" id="q03">
+      <h2>03. Shell versus continuum</h2>
+      <p>Why is CPS3 not a shell?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> CPS3 is plane stress. It has in-plane translations and no bending stiffness. S4 is a shell, with a midsurface and a thickness that carries membrane force and bending.</p>
+        <p><strong>Mathematical justification.</strong> A shell has a rotation or a bending resultant. Plane stress does not.</p>
+        <p><strong>Common weak answer.</strong> Saying a thickness card makes every element a shell.</p>
+        <p><strong>Challenging follow-up.</strong> What is the Course 06 shell in this course?</p>
+        <p><strong>Expected defence.</strong> Geometry only. It is not given a material, a load, or a support here.</p>
+      </details>
+    </article>
+    <article class="question" id="q04">
+      <h2>04. Material properties</h2>
+      <p>Which inputs are material, and which are section?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> E, nu, density, Fy, and b are material. Area, second moment, and shell thickness are section.</p>
+        <p><strong>Mathematical justification.</strong> epsilon_y = Fy / E = 0.00125 for the teaching steel.</p>
+        <p><strong>Common weak answer.</strong> Putting thickness into the modulus.</p>
+        <p><strong>Challenging follow-up.</strong> Does density change the static bar extension?</p>
+        <p><strong>Expected defence.</strong> No. A static step does not build the mass matrix.</p>
+      </details>
+    </article>
+    <article class="question" id="q05">
+      <h2>05. Boundary conditions</h2>
+      <p>What is the difference between an essential condition and a natural one?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> Essential conditions prescribe displacement or rotation. Natural conditions prescribe force or moment.</p>
+        <p><strong>Mathematical justification.</strong> u(0) = 0 is essential on the bar. N(L) = P is natural.</p>
+        <p><strong>Common weak answer.</strong> Calling every fix a physical support.</p>
+        <p><strong>Challenging follow-up.</strong> When is a support only a numerical patch?</p>
+        <p><strong>Expected defence.</strong> When it exists to create a pivot and is not part of the structure. This course does not add that spring.</p>
+      </details>
+    </article>
+    <article class="question" id="q06">
+      <h2>06. CalculiX input semantics</h2>
+      <p>What does the number under *SOLID SECTION mean for T3D2 and for CPS3?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> For T3D2 it is the area. For CPS3 it is the thickness. The bar deck uses 0.0005 m squared. The patch uses 0.0025 m.</p>
+        <p><strong>Mathematical justification.</strong> The two decks are in calculix/.</p>
+        <p><strong>Common weak answer.</strong> Using one number for both.</p>
+        <p><strong>Challenging follow-up.</strong> Where does NLGEOM go?</p>
+        <p><strong>Expected defence.</strong> On the *STEP card, as in bar_nlgeom.inp.</p>
+      </details>
+    </article>
+    <article class="question" id="q07">
+      <h2>07. CalculiX sets</h2>
+      <p>Why must an *NSET appear before a step uses it?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> The step is read after the model block. A set used before it exists is not the set you think you named.</p>
+        <p><strong>Mathematical justification.</strong> shell_s4.inp defines NALL before the step.</p>
+        <p><strong>Common weak answer.</strong> Relying on a later set.</p>
+        <p><strong>Challenging follow-up.</strong> What does *NODE PRINT write?</p>
+        <p><strong>Expected defence.</strong> A table in the .dat file. The .frd file is the field file.</p>
+      </details>
+    </article>
+    <article class="question" id="q08">
+      <h2>08. OpenSeesPy model construction</h2>
+      <p>What do ndm and ndf mean?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> ndm is the space dimension. ndf is the number of unknowns at a node. A plane truss uses 2 and 2. A plane frame uses 2 and 3.</p>
+        <p><strong>Mathematical justification.</strong> model(basic, ndm, ndf) comes before nodes and elements.</p>
+        <p><strong>Common weak answer.</strong> Using ndf = 2 for a beam.</p>
+        <p><strong>Challenging follow-up.</strong> What does a Linear geomTransf exclude?</p>
+        <p><strong>Expected defence.</strong> Geometric nonlinearity. P-delta and corotational transformations are different models.</p>
+      </details>
+    </article>
+    <article class="question" id="q09">
+      <h2>09. Static analysis</h2>
+      <p>What closes the static check on the portal?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> The sum of the horizontal support reactions plus the 10 kN load is zero. The teaching drift is a separate displacement check.</p>
+        <p><strong>Mathematical justification.</strong> Sum of horizontal reactions = -10 kN on the frame.</p>
+        <p><strong>Common weak answer.</strong> Reporting drift without the reactions.</p>
+        <p><strong>Challenging follow-up.</strong> Which program is asked to match that Euler frame?</p>
+        <p><strong>Expected defence.</strong> OpenSees elasticBeamColumn with a Linear transformation, when the library is actually imported.</p>
+      </details>
+    </article>
+    <article class="question" id="q10">
+      <h2>10. Nonlinear convergence</h2>
+      <p>What does a fallen residual prove?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> That the discrete residual of that step met the test. It does not prove that the idealisation is the physical structure.</p>
+        <p><strong>Mathematical justification.</strong> R(u) = k u + c u cubed - P for the scalar loop.</p>
+        <p><strong>Common weak answer.</strong> Calling a residual an experiment.</p>
+        <p><strong>Challenging follow-up.</strong> What nonlinear flag does bar_nlgeom.inp set?</p>
+        <p><strong>Expected defence.</strong> NLGEOM on one elastic truss. No plasticity and no imperfection.</p>
+      </details>
+    </article>
+    <article class="question" id="q11">
+      <h2>11. Eigenvalue buckling</h2>
+      <p>What does a buckling factor multiply?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> The reference load of the previous static step. The product is the critical load of that discrete model, not a measured collapse load.</p>
+        <p><strong>Mathematical justification.</strong> (K + lambda Kg) phi = 0.</p>
+        <p><strong>Common weak answer.</strong> Reporting the factor as a force in newtons.</p>
+        <p><strong>Challenging follow-up.</strong> What was the first factor of the shipped B31 deck on Windows CalculiX 2.22?</p>
+        <p><strong>Expected defence.</strong> 732.8435 for a 1000 N reference. The Euler load is about 1.028 MN. They are not the same result.</p>
+      </details>
+    </article>
+    <article class="question" id="q12">
+      <h2>12. Modal analysis</h2>
+      <p>What does ops.eigen return for the teaching oscillator?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> omega squared. The circular frequency is the square root. The period is 2 pi over that frequency.</p>
+        <p><strong>Mathematical justification.</strong> T = 2 pi sqrt(m/k).</p>
+        <p><strong>Common weak answer.</strong> Labelling the eigenvalue as hertz.</p>
+        <p><strong>Challenging follow-up.</strong> Is that period the portal period?</p>
+        <p><strong>Expected defence.</strong> No. The portal static model has no mass in this course.</p>
+      </details>
+    </article>
+    <article class="question" id="q13">
+      <h2>13. Damping</h2>
+      <p>What does zero damping mean in the step-force check?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> It is a modelling choice. Free vibration would not decay. It is not a measured damping ratio of a building.</p>
+        <p><strong>Mathematical justification.</strong> c = 0 in m u_double_dot + c u_dot + k u = F.</p>
+        <p><strong>Common weak answer.</strong> Calling zero damping a conservative code rule.</p>
+        <p><strong>Challenging follow-up.</strong> Where would a damping ratio enter?</p>
+        <p><strong>Expected defence.</strong> In the damping term. This check leaves it out and says so.</p>
+      </details>
+    </article>
+    <article class="question" id="q14">
+      <h2>14. Newmark integration</h2>
+      <p>Which beta and gamma define average acceleration?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> beta = 1/4 and gamma = 1/2. The method is unconditionally stable for a linear oscillator and still has period error.</p>
+        <p><strong>Mathematical justification.</strong> u(t) = (F/k) (1 - cos omega t) is the exact step solution.</p>
+        <p><strong>Common weak answer.</strong> Saying the time step removes modelling error.</p>
+        <p><strong>Challenging follow-up.</strong> What is the exact half-period displacement under 1000 N?</p>
+        <p><strong>Expected defence.</strong> 0.002 m, because F/k is 0.001 m and 1 - cos(pi) is 2.</p>
+      </details>
+    </article>
+    <article class="question" id="q15">
+      <h2>15. Mesh sensitivity</h2>
+      <p>Why can one Euler element not carry the 12 kN beam?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> The load is between the ends. One element has no node under the load, so the shear kink is not in the mesh. Two elements, with a node at 2 m, recover 8 kN and 4 kN.</p>
+        <p><strong>Mathematical justification.</strong> The closed form is P a squared b squared over 3 E I L.</p>
+        <p><strong>Common weak answer.</strong> Refining a truss and expecting a moment.</p>
+        <p><strong>Challenging follow-up.</strong> Does refining CPS3 create shell bending?</p>
+        <p><strong>Expected defence.</strong> No. The element still has no bending stiffness.</p>
+      </details>
+    </article>
+    <article class="question" id="q16">
+      <h2>16. Numerical errors</h2>
+      <p>Name two numerical errors that are not modelling errors.</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> A Newton step that stops early, and a Newmark period error from a coarse time step. Both can be reduced without changing the theory. A wrong element cannot.</p>
+        <p><strong>Mathematical justification.</strong> The scalar loop stops at a residual near 1e-14.</p>
+        <p><strong>Common weak answer.</strong> Blaming the mesh for a missing support.</p>
+        <p><strong>Challenging follow-up.</strong> What did a display scale of 100 change?</p>
+        <p><strong>Expected defence.</strong> The picture. Not the displacement in the table.</p>
+      </details>
+    </article>
+    <article class="question" id="q17">
+      <h2>17. Verification</h2>
+      <p>What is verification in this course?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> A check that the discrete model was solved as written: equilibrium, a closed form where the theory matches, or a second implementation of that same theory.</p>
+        <p><strong>Mathematical justification.</strong> The bar check is u = P L / (E A) = 0.0008 m.</p>
+        <p><strong>Common weak answer.</strong> A green residual with no equation.</p>
+        <p><strong>Challenging follow-up.</strong> Which comparison is refused?</p>
+        <p><strong>Expected defence.</strong> B31 against the Euler tip, and S4 against the plane-stress patch, as if the theories were the same.</p>
+      </details>
+    </article>
+    <article class="question" id="q18">
+      <h2>18. Validation</h2>
+      <p>What would validation require that this course does not have?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> A measurement on a physical specimen, and a statement of what was and was not matched. Agreement with a formula is verification of the idealisation.</p>
+        <p><strong>Mathematical justification.</strong> No specimen is in the data folder.</p>
+        <p><strong>Common weak answer.</strong> Calling the Euler load a laboratory failure load.</p>
+        <p><strong>Challenging follow-up.</strong> Does a passing pytest suite validate a building?</p>
+        <p><strong>Expected defence.</strong> No. It checks the written models.</p>
+      </details>
+    </article>
+    <article class="question" id="q19">
+      <h2>19. Solver selection</h2>
+      <p>When should the two programs not share one results table?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> When the elements differ. A plane-stress patch and an Euler portal answer different questions. Put each number under its theory.</p>
+        <p><strong>Mathematical justification.</strong> Part A is CPS3. Part B is the frame.</p>
+        <p><strong>Common weak answer.</strong> One column titled simulation.</p>
+        <p><strong>Challenging follow-up.</strong> Which OpenSees element matches the teaching beam?</p>
+        <p><strong>Expected defence.</strong> elasticBeamColumn with geomTransf Linear.</p>
+      </details>
+    </article>
+    <article class="question" id="q20">
+      <h2>20. Research reproducibility</h2>
+      <p>What has to travel with a solver number?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> The input, the script, the program version, the platform, the command, and the tolerance. A contour without those is not reproducible.</p>
+        <p><strong>Mathematical justification.</strong> The Windows record names CalculiX 2.22 and ccx_static built on 4 Aug 2024.</p>
+        <p><strong>Common weak answer.</strong> A screenshot alone.</p>
+        <p><strong>Challenging follow-up.</strong> What do you do if the executable is missing?</p>
+        <p><strong>Expected defence.</strong> Say it did not run. Keep the analytical number labelled as analytical.</p>
+      </details>
+    </article>
+    <article class="question" id="q21">
+      <h2>21. Units</h2>
+      <p>What unit system do the datasets use?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> Metres, newtons, kilograms, seconds, and pascals. A millimetre length with a pascal modulus is a different problem.</p>
+        <p><strong>Mathematical justification.</strong> 40 kN on 500 mm squared is 80 MPa.</p>
+        <p><strong>Common weak answer.</strong> Mixing mm and Pa.</p>
+        <p><strong>Challenging follow-up.</strong> What is 0.0005 on the truss section card?</p>
+        <p><strong>Expected defence.</strong> Square metres of area.</p>
+      </details>
+    </article>
+    <article class="question" id="q22">
+      <h2>22. Result interpretation</h2>
+      <p>A contour is red at the tip. What do you know?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> Nothing quantitative, until you read the legend and the .dat number. The analytical bar stress is 80 MPa, which is below the 250 MPa teaching yield.</p>
+        <p><strong>Mathematical justification.</strong> Colour is a scale, not a measurement.</p>
+        <p><strong>Common weak answer.</strong> Saying red means failure.</p>
+        <p><strong>Challenging follow-up.</strong> Which file holds the printed nodal table?</p>
+        <p><strong>Expected defence.</strong> The .dat file. The .frd file holds fields. cgx is the native viewer. ParaView was not part of the checked run.</p>
+      </details>
+    </article>
+    <article class="question" id="q23">
+      <h2>23. 3D truss restraints</h2>
+      <p>Why does the T3D2 bar restrain y and z at the tip?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> A 3D truss has rigid modes the 1D bar does not have. Those restraints let the axial answer be compared. They are part of the model.</p>
+        <p><strong>Mathematical justification.</strong> The axial tip on CalculiX 2.22 was 0.0008 m.</p>
+        <p><strong>Common weak answer.</strong> Deleting them and still quoting 0.8 mm as that run.</p>
+        <p><strong>Challenging follow-up.</strong> Does nu change the truss axial stiffness?</p>
+        <p><strong>Expected defence.</strong> No. It is stored on *ELASTIC and unused by T3D2.</p>
+      </details>
+    </article>
+    <article class="question" id="q24">
+      <h2>24. Plane-stress patch</h2>
+      <p>What lateral displacement does nu = 0.3 imply on the patch?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> Axial strain is 0.0004. Lateral strain is -0.00012. Over a height of 0.2 m the displacement is -2.4e-5 m. The Windows 2.22 run printed that value.</p>
+        <p><strong>Mathematical justification.</strong> sigma_xx = 80 MPa as well.</p>
+        <p><strong>Common weak answer.</strong> Calling the patch a shell.</p>
+        <p><strong>Challenging follow-up.</strong> How is the 40 kN applied?</p>
+        <p><strong>Expected defence.</strong> 20 kN on each right-hand node.</p>
+      </details>
+    </article>
+    <article class="question" id="q25">
+      <h2>25. King-post output</h2>
+      <p>Which CalculiX numbers match the plane truss, and which do not?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> The apex displacement -0.00057 m and the 6 kN vertical reactions match. The printed stress tensor of an inclined T3D2 member is not the scalar member force of -7.5 kN.</p>
+        <p><strong>Mathematical justification.</strong> The chord lies on x, and its sxx was 9 MPa, which is 4.5 kN over the area.</p>
+        <p><strong>Common weak answer.</strong> Reading sxx of a rafter as the member force.</p>
+        <p><strong>Challenging follow-up.</strong> What element is the OpenSees king-post?</p>
+        <p><strong>Expected defence.</strong> A truss element with an Elastic material.</p>
+      </details>
+    </article>
+    <article class="question" id="q26">
+      <h2>26. B31 limitation</h2>
+      <p>Why is the B31 factor not corrected until it equals Euler?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> Because B31 is a different element. The shipped deck leaves the bending rotations free. The Windows 2.22 first factor was 732.8435. Forcing it to 1028 would hide the element.</p>
+        <p><strong>Mathematical justification.</strong> Pcr = pi squared E I over L squared is the analytical column only.</p>
+        <p><strong>Common weak answer.</strong> Editing the table.</p>
+        <p><strong>Challenging follow-up.</strong> What did fixing rotations 4 and 5 do on that build?</p>
+        <p><strong>Expected defence.</strong> It removed the bending mode and left a first factor near 4.35e10.</p>
+      </details>
+    </article>
+    <article class="question" id="q27">
+      <h2>27. Singular model</h2>
+      <p>What did CalculiX 2.22 do with singular.inp?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> ccx_static returned status 0. The .dat file was empty. The log said the scaled right-hand side became too small. No displacement is taken from that run. The teaching solver raises SingularSystem and adds no spring.</p>
+        <p><strong>Mathematical justification.</strong> Archive the input and the log.</p>
+        <p><strong>Common weak answer.</strong> Replacing the empty table with 0.</p>
+        <p><strong>Challenging follow-up.</strong> What is the forbidden repair?</p>
+        <p><strong>Expected defence.</strong> A silent spring on the diagonal.</p>
+      </details>
+    </article>
+    <article class="question" id="q28">
+      <h2>28. Material hysteresis</h2>
+      <p>What are the two stresses on the strain path 0, 0.002, 0?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> 253 MPa and then -147 MPa, for Fy = 250 MPa, E = 200 GPa, and b = 0.02. The post-yield slope is b E.</p>
+        <p><strong>Mathematical justification.</strong> Et = 0.02 times 200 GPa.</p>
+        <p><strong>Common weak answer.</strong> Calling the loop a cyclic test of the portal.</p>
+        <p><strong>Challenging follow-up.</strong> Is this the NiTi model?</p>
+        <p><strong>Expected defence.</strong> No. Steel01 is the uniaxial probe. The portal stays elastic.</p>
+      </details>
+    </article>
+    <article class="question" id="q29">
+      <h2>29. Time-step sensitivity</h2>
+      <p>What should happen to the Newmark error as the step is shortened on the smooth step force?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> The end displacement should move toward the exact 0.002 m. A step that is long beside a pulse can miss the pulse. That is a different error.</p>
+        <p><strong>Mathematical justification.</strong> The teaching half-period uses 20 steps.</p>
+        <p><strong>Common weak answer.</strong> Trusting one coarse step because it finished.</p>
+        <p><strong>Challenging follow-up.</strong> What is the teaching pulse?</p>
+        <p><strong>Expected defence.</strong> A half-sine of 0.5 m/s squared for 0.2 s, written for this course. It is not a record and not a code spectrum.</p>
+      </details>
+    </article>
+    <article class="question" id="q30">
+      <h2>30. Model sensitivity</h2>
+      <p>Name one change that alters the Euler load and one that does not.</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> Changing K, L, E, or I changes Pcr. Changing the colour scale does not. Changing a truss area changes member stiffness and displacement, not the determinate member forces of this king-post.</p>
+        <p><strong>Mathematical justification.</strong> Pcr depends on 1 over (K L) squared.</p>
+        <p><strong>Common weak answer.</strong> Refining a colour scale and calling it convergence.</p>
+        <p><strong>Challenging follow-up.</strong> What does a Linear transformation miss if the sway is large?</p>
+        <p><strong>Expected defence.</strong> Geometric stiffness. The portal check is small-displacement theory.</p>
+      </details>
+    </article>
+    <article class="question" id="q31">
+      <h2>31. Failed OpenSees step</h2>
+      <p>What do the scripts do if analyze returns nonzero?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> They raise. They do not return the last trial as an accepted result.</p>
+        <p><strong>Mathematical justification.</strong> steel_cycle and the transients say so in the error.</p>
+        <p><strong>Common weak answer.</strong> Catching the error and printing the analytical answer.</p>
+        <p><strong>Challenging follow-up.</strong> What should the report contain?</p>
+        <p><strong>Expected defence.</strong> The script, the status, and the log. Not a filled-in displacement.</p>
+      </details>
+    </article>
+    <article class="question" id="q32">
+      <h2>32. Integrated project</h2>
+      <p>Why are Part A and Part B not one comparison?</p>
+      <details>
+        <summary>Examiner notes</summary>
+        <p><strong>Model answer.</strong> Part A is a CPS3 patch checked against 80 MPa. Part B is an Euler portal checked against equilibrium. The theories differ, so the decimals are not one verification.</p>
+        <p><strong>Mathematical justification.</strong> Each part names its equation before its number.</p>
+        <p><strong>Common weak answer.</strong> A shell displacement beside a frame drift with no theory column.</p>
+        <p><strong>Challenging follow-up.</strong> What remains unchecked?</p>
+        <p><strong>Expected defence.</strong> Shell design, geometric collapse, a recorded ground motion, a code clause, and a laboratory specimen.</p>
+      </details>
+    </article>
+      <p><a href="oral.html">Oral format</a></p>
+    </article>
+  </main>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 09. Buckling and eigenvalue analysis</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="09">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis" aria-current="page">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 09</p>
+      <h1>Buckling and eigenvalue analysis</h1>
+      <p class="stand">A buckling factor scales the reference load. It is not the collapse load of a real imperfect member.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Write the linear buckling eigenvalue problem.</li><li>Compute a pinned Euler load.</li><li>Explain boundary-condition and mesh sensitivity, and the limit of the factor.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lesson 08, Course 05 Euler buckling, and Course 04 eigenvalues.</p>
+<h2 id="intuition">Intuition</h2>
+<p>A column can carry a compressive load and still be straight in the linear theory. The buckling calculation asks for a load level at which a second, bent shape is also an equilibrium. That shape is the eigenmode.</p>
+<p>The factor multiplies the reference load that was already applied. Change the reference load and the factor changes so the product stays the critical load, if the theory is linear. Change the supports and the product changes because the structure changed.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>Linearised buckling solves (K + lambda Kg) phi = 0. K is the stiffness at the reference state. Kg is the geometric stiffness from the reference stress. lambda is the factor. phi is the mode.</p>
+<pre class="eq">Pcr = pi^2 E I / (K L)^2</pre>
+<p>For the pinned rectangle, bending about the weak axis, I = depth * width^3 / 12, L = 2 m, K_factor = 1, E = 200 GPa. The analytical load is that formula. CalculiX *BUCKLE, after a static preload, reports factors on the preload. The column deck uses B31, so the factor times 1000 N is a beam-element estimate, not a promise that it equals the Euler load. pytest records the gap instead of hiding it.</p>
+<p>An eigenvalue buckling factor ignores large-displacement collapse, plasticity, and imperfections. It is not the capacity of an imperfection-sensitive shell.</p>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>Mesh sensitivity: too few beam elements can miss the half-wave. Boundary sensitivity: a fixed end changes the effective length. The deck pins the end translations in the plane and restrains the out-of-plane translation. Fixing beam rotations 4 and 5 as well removed the bending mode on the Windows 2.22 static executable and left a factor near 4.35e10. Those rotations are free in the deck that is shipped.</p>
+<p>The reference load in column_buckle.inp is 1000 N of compression. Read the factor, multiply, and then compare with the analytical Euler load with the theory difference stated.</p>
+<h2 id="worked">Worked example</h2>
+<p>Weak I for 50 mm by 200 mm is 2.0833e-6 m to the fourth. Pcr is about 1.028e6 N. That is the analytical number the page check uses.</p>
+<p>On CalculiX 2.22, the Windows executable ccx_static built on 4 Aug 2024, the first printed factor of column_buckle.inp was 732.8435. Times the 1000 N reference, that estimate is 732.8 kN. The log contains a NaN warning and then the factor table. The Euler load is not that factor. Another CalculiX build can print a different factor. The page check stays the Euler load.</p>
+<p>A mode shape that is sideways is the one to read. A mode that is axial shortening or a restrained direction means the supports did not select the Euler problem you think you posed.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/euler_load.py">euler_load.py</a> prints Pcr. The deck is <a href="../calculix/column_buckle.inp">column_buckle.inp</a>.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/buckle.html">The buckling laboratory</a> recomputes the Euler load as you change the effective-length factor. It does not run *BUCKLE.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Compute Pcr for K_factor = 2 and say what support that implies.</li><li>Write the eigenvalue equation in words.</li><li>State one physical effect the factor leaves out.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="euler_pcr_n" data-tol="1" data-digits="6">
+        <label>Pinned weak-axis Euler load, in newtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="factor">
+        <fieldset>
+          <legend>A buckling factor of 500 is printed for a 1000 N reference load. What is the critical load in that linear problem?</legend>
+          <label><input type="radio" name="answer" value="factor" data-why="The factor scales the reference load."> 500 kN, and only for that discrete model.</label><label><input type="radio" name="answer" value="collapse" data-why="No imperfect nonlinear test was run."> The measured collapse load.</label><label><input type="radio" name="answer" value="euler" data-why="The element still has to be the Euler theory."> Exactly the Euler load, whatever the element was.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Reporting the factor as a force.</li><li>Calling the first mode meaningful when the supports removed that direction.</li><li>Using a linear factor as the design capacity of a thin shell.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether lambda is being read as a load, and whether the element matches Euler.</summary>
+        <p><strong>Examiner's intention.</strong> Whether lambda is being read as a load, and whether the element matches Euler.</p>
+        <p><strong>Prerequisites.</strong> The Euler formula and *BUCKLE.</p>
+        <p><strong>Model answer.</strong> Pcr is pi squared E I over L squared for this pin-ended column. The CalculiX factor multiplies the 1000 N preload on a B31 mesh. The two are compared with the theory gap visible. Neither one is a shell test.</p>
+        <p><strong>Mathematical justification.</strong> (K + lambda Kg) phi = 0.</p>
+        <p><strong>Common weak answer.</strong> Saying the eigenvalue is the laboratory failure load.</p>
+        <p><strong>Challenging follow-up.</strong> What does an imperfection do that this eigenvalue omits?</p>
+        <p><strong>Expected defence.</strong> It selects a path and usually lowers the peak load in a nonlinear analysis. The linear factor does not include that path.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>Shell buckling research needs nonlinear analysis and measured imperfections. This factor is the teaching eigenvalue only.</p>
+<h2 id="summary">Summary</h2>
+<p>Linear buckling scales a reference load by an eigenvalue. The Euler column is the analytical check. The factor is not a complete collapse prediction.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 10 separates a small nonlinear bar from a claim about shells.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="10-nonlinear.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

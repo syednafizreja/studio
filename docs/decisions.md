@@ -97,3 +97,13 @@ Pathway 05 stays partial. Plates, shells, geometric nonlinearity, and dynamics a
 ## 2026-12-03 - Course 07 checks the same matrix with NumPy and SciPy
 
 Element stiffness is still written out in `python/academy_fem/elements`. NumPy and SciPy only solve or measure a matrix the package has already formed. A sparse LU must agree with the teaching elimination on the reduced bar, and a singular matrix must still be refused with no added spring. Inputs for the classroom problems live in `data/`. Tolerances are explained in `courses/07-finite-element-methods/tests/TOLERANCES.md`. Gmsh remains optional. A skipped import is not a mesh. The question bank is `questions.html`. Pages still do not run Python.
+
+## 2026-12-03 - Course 08 teaches elementary CalculiX and OpenSeesPy models, and pathway 05 stays partly open
+
+Course 08 lives under `courses/08-structural-simulation/`. It is the eighth taught course. Progress is `academy-course-08` in this browser. It is not a certificate and it is not `studio-arrows-cleared`. Pathway 05 stays partial. Pathways 01 and 02 stay open to begin. Pathways 03 and 04 stay partly open. Pathways 06 to 12 stay planned. A teaching transient does not open the seismic pathway.
+
+The educational calculations are `python/academy_sim`, with a JavaScript twin in `js/sim.js`. Pages calculate in JavaScript. They do not run Python, CalculiX, or OpenSeesPy. CalculiX decks live in `calculix/`. OpenSeesPy models live in `python/solvers/opensees_models.py` and run only when that package imports. A missing program is reported. Its result is not invented.
+
+The two packages are not forced onto one formulation. The browser bar, truss, Euler beam, and portal use the teaching functions. CalculiX `T3D2`, `CPS3`, and `B31` are separate decks. `CPS3` is plane stress and is not `S4`. An eigenvalue factor is not a nonlinear buckling capacity. `Steel01` is not the NiTi return map. The transient is a teaching half-sine, not a ground-motion record.
+
+A Windows CalculiX 2.22 `ccx_static` run, built 4 August 2024, is recorded in `verification/MATRIX.md` as that run. The automated test does not lock the B31 factor or the shell displacement to that build. Ubuntu `calculix-ccx` is 2.17 on 22.04 and 2.21 on 24.04 and 26.04. The executable is `ccx`. The official Windows zip contains `ccx_static.exe` and `ccx_dynamic.exe`, not `ccx.exe`. A skip is not a solver pass. Verification is not experimental validation. No specimen was tested.

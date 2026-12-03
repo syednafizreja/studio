@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 08. Continuum and shell modelling foundations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="08">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations" aria-current="page">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 08</p>
+      <h1>Continuum and shell modelling foundations</h1>
+      <p class="stand">A plane-stress triangle lives in its plane. A shell has a thickness and a normal, and it can bend.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>State what CPS3 carries and what it cannot carry.</li><li>State what an S4 shell adds.</li><li>Judge mesh quality without calling a plane-stress mesh a shell.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lesson 02, the Course 07 constant-strain triangle, and the Course 06 shell as geometry only.</p>
+<h2 id="intuition">Intuition</h2>
+<p>Continuum discretisation fills the area or the volume with elements that strain in their own plane or space. A shell idealisation collapses the thickness into a number and keeps a midsurface.</p>
+<p>Membrane behaviour is in-plane stretching. Bending is curvature of the midsurface. A plane-stress element has membrane response in its plane and no bending stiffness out of that plane.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>CPS3 in the CalculiX manual is a three-node plane-stress element. The section value is the thickness. The checked patch is a rectangle 2 m by 0.2 m, thickness 0.0025 m, so the area matches the bar. Two triangles share the diagonal.</p>
+<p>S4 is a four-node shell. *SHELL SECTION gives the thickness. The node order sets the surface. shell_s4.inp is that element with a normal load. Its displacement is not compared with the patch and not compared with the Euler beam.</p>
+<p>Interpolation: CPS3 is linear in the plane, so a constant strain state is inside its space. A coarse shell mesh can represent a bilinear surface and still miss a boundary layer. Mesh quality, distorted angles, and a flipped normal are modelling errors, not post-processing themes.</p>
+<pre class="eq">plane stress: in-plane sigma; shell: membrane force and bending moment</pre>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>Boundary conditions on the patch restrain the left edge axially and one node transversely, so the patch can contract with nu. Fully fixing the left edge in both directions would add a constraint the uniaxial bar does not have.</p>
+<p>The Course 06 educational shell is still only a surface. This lesson does not assign it a thickness, a load, or a support.</p>
+<h2 id="worked">Worked example</h2>
+<p>Analytical uniaxial stress on the patch is 80 MPa if the total force is 40 kN and the area is 0.0005 m squared. The right-hand nodes each receive 20 kN. That pair of forces is the consistent split of a uniform traction on a linear edge.</p>
+<p>The hanger at 0.24 mm and the cantilever at 4.8 mm remain the browser evidence that membrane and bending are different answers. The S4 file is the shell keyword example, solved only when ccx is present, and not used as either of those two numbers.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/idealisation.py">idealisation.py</a> prints the hanger and the cantilever. The patch deck is <a href="../calculix/patch_cps3.inp">patch_cps3.inp</a>.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/shell.html">The shell idealisation laboratory</a> plots those two displacements and names the S4 deck without copying a solver displacement into the picture.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Compute the patch area from thickness and height.</li><li>Say what a flipped shell normal changes.</li><li>Explain why refining CPS3 does not create bending stiffness.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="cantilever_down_m" data-tol="1e-9" data-digits="4">
+        <label>Cantilever tip deflection for 12 kN on 2 m, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="plane">
+        <fieldset>
+          <legend>A constant-strain triangle in plane stress is refined. What appears?</legend>
+          <label><input type="radio" name="answer" value="plane" data-why="Bending stiffness was never in the element."> A better plane-stress approximation. Not a shell.</label><label><input type="radio" name="answer" value="shell" data-why="No rotational degree of freedom was added."> Shell bending moments.</label><label><input type="radio" name="answer" value="course06" data-why="That surface is still only geometry."> The Course 06 shell analysis.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Calling CPS3 a shell because it has a thickness.</li><li>Using the Course 06 node count as a stress result.</li><li>Ignoring a warped or flipped shell and reading the contour anyway.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether plane stress and shell theory are being kept apart.</summary>
+        <p><strong>Examiner's intention.</strong> Whether plane stress and shell theory are being kept apart.</p>
+        <p><strong>Prerequisites.</strong> The patch area and the cantilever formula.</p>
+        <p><strong>Model answer.</strong> CPS3 carries in-plane stress. S4 carries membrane force and bending. The 4.8 mm tip is an Euler beam, not the shell deck.</p>
+        <p><strong>Mathematical justification.</strong> A = thickness times height = 0.0005 m squared on the patch.</p>
+        <p><strong>Common weak answer.</strong> Saying thickness on a card makes every element a shell.</p>
+        <p><strong>Challenging follow-up.</strong> What does the shell deck's result get compared with in this course?</p>
+        <p><strong>Expected defence.</strong> Nothing analytical in the Euler or bar set. It is a different model.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>A shell-buckling paper needs a shell theory, imperfections, and experiments. This lesson does not provide that chain.</p>
+<h2 id="summary">Summary</h2>
+<p>Continuum plane stress and shell bending are different models. Thickness on CPS3 is not a shell. The Course 06 surface is still not an analysis.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 09 derives a linear buckling factor and compares an Euler column with a CalculiX eigenvalue.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="09-buckling.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

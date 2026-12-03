@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 03. Materials, sections and boundary conditions</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="03">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions" aria-current="page">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 03</p>
+      <h1>Materials, sections and boundary conditions</h1>
+      <p class="stand">E, density, a thickness, and a support are different kinds of input.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Assign elastic constants, density, and a section with units.</li><li>Separate essential and natural boundary conditions.</li><li>Reject a support that exists only to silence a singular matrix.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lesson 02 and the Course 05 supports: pin, roller, and fixed end.</p>
+<h2 id="intuition">Intuition</h2>
+<p>The modulus and Poisson's ratio describe the material. Area, second moment, and shell thickness describe the section. A support describes the surroundings. Putting a thickness into E, or a support into the material card, mixes those jobs.</p>
+<p>Density enters mass and therefore frequency and dynamics. A static bar does not need it. Leaving a dummy density in a static deck is harmless only if no dynamic step reads it.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>Isotropic linear elasticity in 3D needs E and nu. A truss uses E and A. Poisson's ratio is stored on the CalculiX *ELASTIC card and does not change the T3D2 axial stiffness. The plane-stress patch does use nu for the lateral strain.</p>
+<p>Essential conditions prescribe displacement or rotation. Natural conditions prescribe force or moment. A distributed load is a natural contribution to F. A concentrated load is a nodal entry in F.</p>
+<pre class="eq">essential: u = u_bar on the support; natural: traction or nodal force</pre>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>The rectangle is 50 mm by 200 mm. Strong-axis I is b h^3 / 12 with h = 200 mm. Weak-axis I swaps the dimensions. A beam section card that swaps them changes the stiffness by a large factor.</p>
+<p>A physically correct support is one the structure has. A numerical support is one added so a pivot appears. Course 07 refuses the second kind. This course does too.</p>
+<h2 id="worked">Worked example</h2>
+<p>Yield strain for the teaching bilinear material is Fy / E = 250 MPa / 200 GPa = 0.00125. That number is a material fact. It is not a support.</p>
+<p>On the bar, u(0) = 0 is essential and matches the grip. Fixing the tip as well would make the stress calculation a different problem. The matrix would solve. The structure would not be the one that was pulled.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/materials.py">materials.py</a> prints the yield strain and both second moments of the rectangle.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/elements.html">The element laboratory</a> keeps the section fixed while the theory changes, so the section is not blamed for the theory.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Compute I strong and I weak for the 50 mm by 200 mm rectangle.</li><li>Classify u(0) = 0 and N(L) = P.</li><li>Say what density is for, on a static bar.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="yield_strain" data-tol="1e-12" data-digits="5">
+        <label>What is Fy / E for the teaching steel, as a strain?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="pivot">
+        <fieldset>
+          <legend>The free stiffness is singular. What should you do?</legend>
+          <label><input type="radio" name="answer" value="pivot" data-why="A spring is a different structure."> Find the missing physical support. Do not add a spring.</label><label><input type="radio" name="answer" value="spring" data-why="That hides a rigid mode."> Add a small spring on the diagonal.</label><label><input type="radio" name="answer" value="delete" data-why="The load may be legitimate. The support is the open question."> Delete the load.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Using Poisson's ratio as if it scaled a truss.</li><li>Entering shell thickness as an area on a solid-section card, or the reverse.</li><li>Freezing a mechanism with a spring and reporting the displacement.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether a solvable model is being confused with a physically supported one.</summary>
+        <p><strong>Examiner's intention.</strong> Whether a solvable model is being confused with a physically supported one.</p>
+        <p><strong>Prerequisites.</strong> Essential and natural conditions.</p>
+        <p><strong>Model answer.</strong> E and nu are the material. A and I or the thickness are the section. A support must belong to the structure. Yield begins at a strain of 0.00125 for this teaching steel.</p>
+        <p><strong>Mathematical justification.</strong> epsilon_y = Fy / E.</p>
+        <p><strong>Common weak answer.</strong> Saying any fix that removes the warning is acceptable.</p>
+        <p><strong>Challenging follow-up.</strong> Does *DENSITY change the 0.8 mm static bar?</p>
+        <p><strong>Expected defence.</strong> Not in a static step that never builds a mass matrix.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>A seismic model needs mass. This static bar does not become that model by adding a density card.</p>
+<h2 id="summary">Summary</h2>
+<p>Material, section, and support are separate inputs. A support is physical or it is a disguise.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 04 installs CalculiX and reads a real solver log.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="04-calculix.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

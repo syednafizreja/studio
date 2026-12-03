@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 13. Building structural systems</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="13">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems" aria-current="page">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 13</p>
+      <h1>Building structural systems</h1>
+      <p class="stand">A small frame is enough if the reactions close and the element is the one you named.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Build a 2D truss and a 2D elastic frame.</li><li>Assign a transformation, a section, and a mass where a mass belongs.</li><li>Compare with hand calculations where the formulations match.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lesson 12, Course 05, and Course 07.</p>
+<h2 id="intuition">Intuition</h2>
+<p>A structural system is nodes, members, supports, and loads that together represent a question. The king-post question is member force. The beam question is deflection and reaction. The portal question is drift and base shear.</p>
+<p>Mass is not a load. A static pattern does not use the mass. A later eigen command does. Putting mass on a static-only model changes nothing until a dynamic analysis is asked for.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>The truss element uses area and an elastic modulus. The beam-column element uses area, modulus, and Iz, plus a geometric transformation. Linear means small-displacement kinematics.</p>
+<p>Course 07's truss and beam are the formulations that match. The portal has no Course 07 twin. Its check is equilibrium of the discrete model and agreement with OpenSees when that program runs.</p>
+<pre class="eq">sum of horizontal reactions + 10 kN = 0</pre>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>Cross-section: A = 0.01 m squared, I strong = b h cubed over 12. Boundary conditions: pins and rollers for the truss, a fixed root for the cantilever, two fixed bases for the portal.</p>
+<p>Static load patterns are Plain patterns with a Linear time series for a one-step load, or a Constant series when a transient needs a steady force. The names matter because a later lesson reuses them.</p>
+<h2 id="worked">Worked example</h2>
+<p>Cantilever: 2 m, 12 kN down, Euler tip 4.8 mm downward, root shear equal to the load. That is the hand calculation and the teaching beam, and the OpenSees target.</p>
+<p>King-post apex movement is 0.57 mm down. Rafter compression is 7.5 kN. Those are the Course 05 and Course 07 numbers, recovered again from the shared truss function.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/beam_truss.py">beam_truss.py</a> and <a href="../python/examples/cantilever_opensees.py">cantilever_opensees.py</a>. The example prints an OpenSees tip only if the import works.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/beam.html">The beam laboratory</a> and <a href="../labs/builder.html">the builder</a> compute the teaching values.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Write the cantilever formula and the number.</li><li>Show horizontal equilibrium of the portal.</li><li>Name one model you will not compare with B31.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="cantilever_down_m" data-tol="1e-9" data-digits="4">
+        <label>Euler cantilever tip, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="mass">
+        <fieldset>
+          <legend>You add mass and run only a static load pattern. What changes in the static displacement?</legend>
+          <label><input type="radio" name="answer" value="mass" data-why="The static stiffness problem does not use M."> Nothing. Mass waits for a dynamic or eigen analysis.</label><label><input type="radio" name="answer" value="softer" data-why="E and I did not change."> The frame becomes softer.</label><label><input type="radio" name="answer" value="heavier" data-why="Weight is a load. Mass is not automatically a weight."> The reactions grow by the weight.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Comparing the portal with the king-post displacement.</li><li>Forgetting the transformation tag on the beam element.</li><li>Reporting an OpenSees number from a script that never imported.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether each system has a check that belongs to it.</summary>
+        <p><strong>Examiner's intention.</strong> Whether each system has a check that belongs to it.</p>
+        <p><strong>Prerequisites.</strong> The three closed checks: truss forces, cantilever tip, portal shear.</p>
+        <p><strong>Model answer.</strong> The truss matches joints. The cantilever matches P L cubed over 3 E I. The portal matches equilibrium and, when executed, elasticBeamColumn. Mass is unused in the static solve.</p>
+        <p><strong>Mathematical justification.</strong> delta = P L^3 / (3 E I) = 0.0048 m.</p>
+        <p><strong>Common weak answer.</strong> One sentence that says the model ran.</p>
+        <p><strong>Challenging follow-up.</strong> Which of these three is indeterminate?</p>
+        <p><strong>Expected defence.</strong> The fixed portal. The truss and the simply supported beam are determinate.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>Hand equilibrium is still the first check of a research model. This portal is small enough that the check fits on a page.</p>
+<h2 id="summary">Summary</h2>
+<p>Build the truss, the Euler cantilever, and the portal. Check forces, the closed-form tip, and base shear. Leave B31 in its own column.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 14 draws a bilinear cycle and keeps it separate from any NiTi model.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="14-nonlinear-material.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

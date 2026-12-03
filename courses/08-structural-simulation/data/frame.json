@@ -1,0 +1,10 @@
+{
+  "name": "fixed-portal",
+  "height_m": 3.0,
+  "span_m": 4.0,
+  "width_m": 0.05,
+  "depth_m": 0.2,
+  "modulus_pa": 200000000000.0,
+  "horizontal_load_n": 10000.0,
+  "note": "Euler-Bernoulli frame. Not a CalculiX B31 model."
+}

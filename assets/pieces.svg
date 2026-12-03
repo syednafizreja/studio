@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img">
-  <title>Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Seven taught courses are open. Two of twelve paths are open to begin, and three paths are partly open.</title>
-  <desc>Engineering Mathematics and Computational Foundations, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, Engineering Statics and Structural Mechanics I, Computational Geometry and Parametric Modelling for Engineers, and Finite Element Methods from First Principles are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Pathways 03, 04, and 05 are partly open. Seven paths are planned. No pathway is in development.</desc>
+  <title>Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Eight taught courses are open. Two of twelve paths are open to begin, and three paths are partly open.</title>
+  <desc>Engineering Mathematics and Computational Foundations, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, Engineering Statics and Structural Mechanics I, Computational Geometry and Parametric Modelling for Engineers, Finite Element Methods from First Principles, and Computational Structural Simulation with CalculiX and OpenSeesPy are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Pathways 03, 04, and 05 are partly open. Seven paths are planned. No pathway is in development.</desc>
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M24 0 H0 V24" fill="none" stroke="#121a26" stroke-width="1"/>
@@ -80,13 +80,13 @@
       <rect width="278" height="448" rx="18" fill="#0c121b" stroke="#243246"/>
       <text class="index" x="18.0" y="36.0">03</text>
       <text class="title" x="18.0" y="72.0">Courses</text>
-      <text class="stat" x="18.0" y="118.0">7</text>
+      <text class="stat" x="18.0" y="118.0">8</text>
       <text class="note" x="18.0" y="146.0">taught</text>
       <path d="M48 250 L120 196 L196 250" class="member"/>
       <circle cx="120" cy="196" r="4" class="bead"/>
       <circle class="halo mover" cx="120" cy="196" r="8"><animate attributeName="opacity" values="0.15;0.45;0.15" dur="3.2s" repeatCount="indefinite"/></circle>
       <text class="note" x="18.0" y="328.0">foundations and Python</text>
-      <text class="note" x="18.0" y="356.0">through finite elements</text>
+      <text class="note" x="18.0" y="356.0">through structural simulation</text>
       <text class="sandnote" x="18.0" y="384.0">not a certificate</text>
     </g>
     <g transform="translate(902 56)">

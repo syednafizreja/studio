@@ -1,0 +1,19 @@
+** Deliberately unsupported truss. Do not repair it by adding a spring.
+** CalculiX 2.22 ccx_static returned status 0, wrote an empty .dat file,
+** and reported that the scaled right-hand side became too small.
+** No displacement from that run is used.
+*NODE
+1, 0.0, 0.0, 0.0
+2, 1.0, 0.0, 0.0
+*ELEMENT, TYPE=T3D2, ELSET=BAR
+1, 1, 2
+*MATERIAL, NAME=STEEL
+*ELASTIC
+200000000000.0, 0.3
+*SOLID SECTION, ELSET=BAR, MATERIAL=STEEL
+0.0005
+*STEP
+*STATIC
+*CLOAD
+2, 1, 1.0
+*END STEP

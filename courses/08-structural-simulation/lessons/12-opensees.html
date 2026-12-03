@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 12. The OpenSeesPy modelling framework</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="12">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework" aria-current="page">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 12</p>
+      <h1>The OpenSeesPy modelling framework</h1>
+      <p class="stand">OpenSeesPy builds a model by commands: dimension, nodes, elements, and an analysis the user assembles.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>Name the model builder, ndm, ndf, nodes, constraints, transformations, elements, materials, and the analysis objects.</li><li>Contrast that sequence with a CalculiX deck.</li><li>Keep the teaching JavaScript frame out of any sentence that claims an OpenSees run.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lessons 00 to 11. You can read a deck. You do not yet need to have called OpenSees.</p>
+<h2 id="intuition">Intuition</h2>
+<p>A deck is a document the solver reads. OpenSeesPy is a library: your script calls ops.model, ops.node, ops.element, and then an analysis. The order is the model. A forgotten fix is a forgotten support.</p>
+<p>ndm is the space dimension. ndf is the number of degrees of freedom at each node. A plane truss uses 2 and 2. A plane frame uses 2 and 3 because of the rotation.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>The analysis objects are the constraint handler, the numberer, the system of equations, the convergence test, the algorithm, the integrator, and the analysis type. Static load control with a linear algorithm is enough for the elastic checks. A nonlinear material needs a Newton algorithm and a real test.</p>
+<p>CalculiX binds those choices inside ccx. OpenSees makes them visible. Neither visibility nor invisibility proves the element.</p>
+<pre class="eq">model(basic, ndm, ndf) then nodes, elements, pattern, analysis</pre>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>The checked OpenSees elements are truss with an Elastic material, elasticBeamColumn with Linear transformation, and Steel01 on a unit-length truss used as a stress probe. Mass is ops.mass. A load pattern ties a time series to nodal loads.</p>
+<p>The browser builder in the laboratory assembles the same Euler portal with academy_sim. It prints that it did not call OpenSees. The script that does call OpenSees is opensees_models.py, and it runs only when the package imports.</p>
+<h2 id="worked">Worked example</h2>
+<p>The portal is 3 m high and 4 m wide, fixed at both bases, with the 50 mm by 200 mm section and a 10 kN horizontal load at the left eaves. The teaching drift is the frame_drift_m value. Base shear closes to -10 kN.</p>
+<p>An OpenSees run of elasticBeamColumn and Linear is compared with that drift when the package is installed. A CalculiX shell of a different mesh is not that comparison.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/frame_check.py">frame_check.py</a> prints the teaching drift and the base shear. The OpenSees function is portal() in the solver module.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/builder.html">The model-builder laboratory</a> assembles the portal in JavaScript and shows the drift.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>State ndm and ndf for the plane truss and the plane frame.</li><li>Name the geomTransf on the checked beam.</li><li>Say what the page does when the import fails.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="frame_drift_m" data-tol="1e-9" data-digits="4">
+        <label>Teaching portal drift at the loaded eaves, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="import">
+        <fieldset>
+          <legend>OpenSeesPy does not import. What does the course do?</legend>
+          <label><input type="radio" name="answer" value="import" data-why="Absence is reported."> It says the library is absent and keeps the teaching drift labelled as the Euler model.</label><label><input type="radio" name="answer" value="copy" data-why="That would fake a run."> It copies the teaching drift into an OpenSees table.</label><label><input type="radio" name="answer" value="calculix" data-why="The shell is a different model."> It runs the shell deck instead and uses that drift.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Assuming a script ran because the file exists.</li><li>Using ndf = 2 for a beam and then discovering the rotation has nowhere to go.</li><li>Comparing the portal drift with a CalculiX B31 model as if they were the same element.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether the student can say which program produced a number.</summary>
+        <p><strong>Examiner's intention.</strong> Whether the student can say which program produced a number.</p>
+        <p><strong>Prerequisites.</strong> The portal equilibrium.</p>
+        <p><strong>Model answer.</strong> OpenSeesPy is a sequence of modelling commands and analysis objects. The teaching drift comes from the Euler assembler. The OpenSees comparison uses elasticBeamColumn and Linear, and only when the import works.</p>
+        <p><strong>Mathematical justification.</strong> Sum of base horizontal reactions = -10 kN.</p>
+        <p><strong>Common weak answer.</strong> Saying the Python file is the result.</p>
+        <p><strong>Challenging follow-up.</strong> What does ndf = 3 buy in a plane frame?</p>
+        <p><strong>Expected defence.</strong> A rotation at each node, which the beam element needs.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>A reproducible OpenSees study is the script, the version, and the check. A plot without the script is not reproducible.</p>
+<h2 id="summary">Summary</h2>
+<p>OpenSeesPy exposes the model builder and the analysis objects. CalculiX hides them in a deck. The portal check is Euler against Euler, when OpenSees is really executed.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 13 builds the truss, the cantilever, and the portal as structural systems.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="13-systems.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

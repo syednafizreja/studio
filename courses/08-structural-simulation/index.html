@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computational Structural Simulation with CalculiX and OpenSeesPy</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide" data-lesson="index">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 08</p>
+      <h1>Computational Structural Simulation with CalculiX and OpenSeesPy</h1>
+      <p class="stand">Turn geometry, materials, loads and boundary conditions into verified structural simulations.</p>
+      <p class="status" data-state="now">Available now</p>
+      <p>This course assumes Courses 01 to 07. It does not assume that you have used CalculiX or OpenSeesPy. The browser pages compute the teaching models in JavaScript. A CalculiX deck or an OpenSeesPy script runs only when you execute it, and only when that program is installed.</p>
+      <p>The shared checks are the Course 05 and Course 07 models where the idealisation matches: a 2 m bar, a king-post truss, an Euler beam, a plane-stress patch, a pinned Euler column, a bilinear uniaxial probe, and one oscillator. A CalculiX B31 column is not forced to equal the Euler load. An OpenSees elasticBeamColumn with a Linear transformation is the frame element asked to match the teaching portal. Steel01 is not a NiTi model. The half-sine pulse is not a ground-motion record.</p>
+      <h2>How a lesson is organised</h2>
+      <p>The page does not run Python, CalculiX, or OpenSeesPy. Tolerances are stated in <a href="tests/TOLERANCES.md">tests/TOLERANCES.md</a>. The verification matrix is <a href="verification/MATRIX.md">verification/MATRIX.md</a>. A passing check is not experimental validation and not a certificate. Up is +y.</p>
+      <h2>Lessons</h2>
+      <ol>
+        <li><a href="lessons/00-software.html">00. From FEM theory to engineering software</a></li>
+        <li><a href="lessons/01-workflow.html">01. The complete simulation workflow</a></li>
+        <li><a href="lessons/02-elements.html">02. Element selection and model idealisation</a></li>
+        <li><a href="lessons/03-materials.html">03. Materials, sections and boundary conditions</a></li>
+        <li><a href="lessons/04-calculix.html">04. Installing and understanding CalculiX</a></li>
+        <li><a href="lessons/05-input.html">05. CalculiX input files from first principles</a></li>
+        <li><a href="lessons/06-static.html">06. Linear static analysis</a></li>
+        <li><a href="lessons/07-beam-truss.html">07. Beam and truss modelling</a></li>
+        <li><a href="lessons/08-continuum-shell.html">08. Continuum and shell modelling foundations</a></li>
+        <li><a href="lessons/09-buckling.html">09. Buckling and eigenvalue analysis</a></li>
+        <li><a href="lessons/10-nonlinear.html">10. Geometric and material nonlinearity</a></li>
+        <li><a href="lessons/11-output.html">11. CalculiX output and a result viewer</a></li>
+        <li><a href="lessons/12-opensees.html">12. The OpenSeesPy modelling framework</a></li>
+        <li><a href="lessons/13-systems.html">13. Building structural systems</a></li>
+        <li><a href="lessons/14-nonlinear-material.html">14. Materials and nonlinear structural response</a></li>
+        <li><a href="lessons/15-diagnostics.html">15. Static analysis and model diagnostics</a></li>
+        <li><a href="lessons/16-modal.html">16. Eigenvalue and modal analysis</a></li>
+        <li><a href="lessons/17-transient.html">17. Introductory transient analysis</a></li>
+        <li><a href="lessons/18-project.html">18. Integrated computational simulation project</a></li>
+      </ol>
+      <h2>Laboratories</h2>
+      <p>These pages are JavaScript. The page does not run Python.</p>
+      <ul>
+        <li><a href="labs/workflow.html">Solver workflow explorer</a></li>
+        <li><a href="labs/elements.html">Element selection laboratory</a></li>
+        <li><a href="labs/deck.html">CalculiX input-deck explorer</a></li>
+        <li><a href="labs/truss.html">Static bar and truss simulation</a></li>
+        <li><a href="labs/beam.html">Beam simulation and reaction recovery</a></li>
+        <li><a href="labs/shell.html">Mesh and shell idealisation explorer</a></li>
+        <li><a href="labs/buckle.html">Linear buckling eigenvalue explorer</a></li>
+        <li><a href="labs/nonlinear.html">Nonlinear convergence explorer</a></li>
+        <li><a href="labs/fields.html">Result interpretation exercise</a></li>
+        <li><a href="labs/builder.html">OpenSeesPy model-builder laboratory</a></li>
+        <li><a href="labs/hysteresis.html">OpenSeesPy material hysteresis explorer</a></li>
+        <li><a href="labs/modal.html">Modal and transient response laboratory</a></li>
+      </ul>
+      <h2>Files you can run</h2>
+      <ul>
+        <li><a href="exercises/RUN.md">How to run the files</a></li>
+        <li><a href="ENVIRONMENT.md">Installation notes</a></li>
+        <li><a href="requirements.txt">Python requirements for the educational checks</a></li>
+        <li><a href="calculix/bar_truss.inp">CalculiX bar deck</a> and the other decks in <a href="calculix/kingpost.inp">the same folder</a></li>
+        <li><a href="python/solvers/opensees_models.py">OpenSeesPy scripts</a></li>
+        <li><a href="python/post/write_vtk.py">Analytical VTK writer</a></li>
+        <li><a href="data/bar.json">Engineering datasets</a></li>
+        <li><a href="solutions/hand_checks.py">Worked solution checks</a></li>
+        <li><a href="notebooks/checks.ipynb">Notebooks</a></li>
+        <li><a href="verification/REPRODUCIBILITY.md">Reproducibility checklist</a></li>
+        <li><a href="project/README.md">Integrated project</a></li>
+      </ul>
+      <h2>Assessment</h2>
+      <p><a href="assessment.html">What is assessed</a>. <a href="oral.html">Oral examination</a>. <a href="questions.html">Question bank</a>. <a href="applications.html">Where the method is used later</a>.</p>
+      <h2>What you should be able to do at the end</h2>
+      <ul>
+        <li>Say what a solver receives, what model it builds, and what a converged step still does not prove.</li>
+        <li>Read a small CalculiX deck and run it when ccx is installed.</li>
+        <li>Build a small OpenSeesPy model and keep its element distinct from a CalculiX beam.</li>
+        <li>Check equilibrium, a closed form, and a log, including a run that does not produce a displacement table.</li>
+      </ul>
+      <p>Pathway 05 on the Academy homepage stays partly open. A shell design, a nonlinear shell proof, and seismic analysis are not this course. Pathways 06 to 12 stay planned.</p>
+      <h2>Marks</h2>
+      <p>Each lesson can be marked in this browser under <code>academy-course-08</code>. The mark is not a grade, not a certificate, and not an offer of admission or publication.</p>
+      <p>Code on this site is <a href="../../LICENSE">MIT</a>. The lesson text is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../../index.html">Academy</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/course.js"></script>
+</body>
+</html>

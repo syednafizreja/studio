@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 01. The complete simulation workflow</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="01">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 08</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-software.html" data-id="00" title="From FEM theory to engineering software">00</a></li>
+<li><a href="01-workflow.html" data-id="01" title="The complete simulation workflow" aria-current="page">01</a></li>
+<li><a href="02-elements.html" data-id="02" title="Element selection and model idealisation">02</a></li>
+<li><a href="03-materials.html" data-id="03" title="Materials, sections and boundary conditions">03</a></li>
+<li><a href="04-calculix.html" data-id="04" title="Installing and understanding CalculiX">04</a></li>
+<li><a href="05-input.html" data-id="05" title="CalculiX input files from first principles">05</a></li>
+<li><a href="06-static.html" data-id="06" title="Linear static analysis">06</a></li>
+<li><a href="07-beam-truss.html" data-id="07" title="Beam and truss modelling">07</a></li>
+<li><a href="08-continuum-shell.html" data-id="08" title="Continuum and shell modelling foundations">08</a></li>
+<li><a href="09-buckling.html" data-id="09" title="Buckling and eigenvalue analysis">09</a></li>
+<li><a href="10-nonlinear.html" data-id="10" title="Geometric and material nonlinearity">10</a></li>
+<li><a href="11-output.html" data-id="11" title="CalculiX output and a result viewer">11</a></li>
+<li><a href="12-opensees.html" data-id="12" title="The OpenSeesPy modelling framework">12</a></li>
+<li><a href="13-systems.html" data-id="13" title="Building structural systems">13</a></li>
+<li><a href="14-nonlinear-material.html" data-id="14" title="Materials and nonlinear structural response">14</a></li>
+<li><a href="15-diagnostics.html" data-id="15" title="Static analysis and model diagnostics">15</a></li>
+<li><a href="16-modal.html" data-id="16" title="Eigenvalue and modal analysis">16</a></li>
+<li><a href="17-transient.html" data-id="17" title="Introductory transient analysis">17</a></li>
+<li><a href="18-project.html" data-id="18" title="Integrated computational simulation project">18</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 01</p>
+      <h1>The complete simulation workflow</h1>
+      <p class="stand">One bar, followed from the object on the bench to a number you can defend.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. A mark stored under <code>academy-course-08</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+<ul><li>State the idealisation before the mesh.</li><li>Name degrees of freedom, supports, and units.</li><li>Interpret a displacement only after equilibrium is checked.</li></ul>
+<h2 id="previous">Required previous knowledge</h2>
+<p>Lesson 00 and the Course 05 bar. You can compute P L / (E A).</p>
+<h2 id="intuition">Intuition</h2>
+<p>The physical bar is steel, with a grip and a load. The idealisation keeps axis, area, modulus, and a static axial force. It drops temperature, plasticity, and buckling.</p>
+<p>Units have to be one system. This course uses metres, newtons, and pascals. A millimetre model with a pascal modulus is a different problem.</p>
+<p>Mesh compatibility means elements meet at the nodes they claim to share. A gap or a duplicate node changes the model.</p>
+<h2 id="technical">Mathematical derivation</h2>
+<p>The strong form on 0 to L is dN/dx + q = 0, N = E A du/dx, with u(0) = 0 and N(L) = P for the end-loaded bar. The essential condition fixes displacement. The natural condition states force.</p>
+<pre class="eq">u(x) = P x / (E A), N = P, sigma = P / A</pre>
+<p>Output interpretation: nodal u is the unknown that was solved. Stress is recovered. A reaction is K u minus the applied load on that degree of freedom.</p>
+<h2 id="engineering">Engineering and computational application</h2>
+<p>The workflow is physical problem, idealisation, geometry, mesh, material, supports, loads, procedure, solve, post-process, verify. Skipping idealisation makes the later files look complete while the question is still open.</p>
+<p>A model can be solvable and still be the wrong structure. Fixing every node makes K invertible. It also removes the motion you meant to compute.</p>
+<h2 id="worked">Worked example</h2>
+<p>Geometry: nodes at 0 and 2 m. One truss element, or two bars as in Course 07. Material: E = 200 GPa, A = 500 mm squared. Support: u(0) = 0. Load: 40 kN at the tip. Procedure: linear static.</p>
+<p>The displacement at the tip is 0.0008 m. The reaction at the fixed end is -40000 N if positive means the positive x direction on the bar. Sum of axial forces is zero. That equilibrium check is part of the result.</p>
+<h2 id="python">Python</h2>
+<p><a href="../exercises/equilibrium.py">equilibrium.py</a> prints the tip displacement and the reaction that closes equilibrium.</p>
+<h2 id="experiment">Interactive experiment</h2>
+<p><a href="../labs/workflow.html">The workflow laboratory</a> shows the same bar and refuses to print a stress before the material exists in the story.</p>
+<h2 id="practice">Practice</h2>
+<ol><li>Write the unit of every number in the worked example.</li><li>State which boundary condition is essential.</li><li>Explain why a duplicate node at the tip would change the force path.</li></ol>
+<h2 id="verification">Verification check</h2>
+<form class="check" data-check="numeric" data-source="bar_stress_pa" data-tol="1" data-digits="4">
+        <label>What is the axial stress, in pascals?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="essential">
+        <fieldset>
+          <legend>Which statement is the essential boundary condition on this bar?</legend>
+          <label><input type="radio" name="answer" value="essential" data-why="Displacement is prescribed."> u(0) = 0.</label><label><input type="radio" name="answer" value="natural" data-why="That one is natural."> N(L) = P.</label><label><input type="radio" name="answer" value="both" data-why="A natural condition states a force."> Both are essential.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+<h2 id="mistakes">Common mistakes</h2>
+<ul><li>Mixing millimetres and pascals.</li><li>Calling a restraint that only cures a singular matrix a physical support.</li><li>Reporting stress from a model whose reactions do not balance the load.</li></ul>
+<h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Whether the student can walk the whole chain without skipping the idealisation.</summary>
+        <p><strong>Examiner's intention.</strong> Whether the student can walk the whole chain without skipping the idealisation.</p>
+        <p><strong>Prerequisites.</strong> The bar closed form.</p>
+        <p><strong>Model answer.</strong> The model is a prismatic linear-elastic bar, fixed at one end, pulled by 40 kN. The tip moves 0.8 mm and the stress is 80 MPa. Equilibrium of the free body closes.</p>
+        <p><strong>Mathematical justification.</strong> sigma = P / A = 80 MPa.</p>
+        <p><strong>Common weak answer.</strong> Starting the answer from a button in a graphical interface.</p>
+        <p><strong>Challenging follow-up.</strong> What would a transverse restraint on a 3D truss mean for this comparison?</p>
+        <p><strong>Expected defence.</strong> It removes a rigid mode the 1D theory does not have. The axial answer can then be compared.</p>
+      </details>
+<h2 id="research">Where this skill is used</h2>
+<p>A later shell or frame study is a different idealisation. Citing this bar does not verify that study.</p>
+<h2 id="summary">Summary</h2>
+<p>The workflow is a chain of decisions. The bar makes every decision visible because the closed form is known.</p>
+<h2 id="next">Next</h2>
+<p>Lesson 02 asks which element is allowed to carry which deformation.</p>
+<p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+<p>That mark stays in this browser under the key <code>academy-course-08</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="02-elements.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>
