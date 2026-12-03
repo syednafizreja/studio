@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 05. Thermodynamic restrictions on constitutive models</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="05">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 11</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a constitutive model?">00</a></li>
+<li><a href="01-stress.html" data-id="01" title="Stress: from force to the stress tensor">01</a></li>
+<li><a href="02-strain.html" data-id="02" title="Strain and deformation kinematics">02</a></li>
+<li><a href="03-elasticity.html" data-id="03" title="Linear elasticity from first principles">03</a></li>
+<li><a href="04-energy.html" data-id="04" title="Energy, work and thermodynamics of materials">04</a></li>
+<li><a href="05-thermodynamics.html" data-id="05" title="Thermodynamic restrictions on constitutive models" aria-current="page">05</a></li>
+<li><a href="06-plasticity.html" data-id="06" title="Elasticity, plasticity and inelasticity">06</a></li>
+<li><a href="07-internal.html" data-id="07" title="Internal variables and history-dependent material laws">07</a></li>
+<li><a href="08-return-map.html" data-id="08" title="Constitutive update algorithms">08</a></li>
+<li><a href="09-tangent.html" data-id="09" title="Tangent moduli and numerical consistency">09</a></li>
+<li><a href="10-hysteresis.html" data-id="10" title="Hysteresis and cyclic material response">10</a></li>
+<li><a href="11-sma.html" data-id="11" title="Shape-memory alloys and superelasticity">11</a></li>
+<li><a href="12-superelastic.html" data-id="12" title="One-dimensional superelastic constitutive modelling">12</a></li>
+<li><a href="13-free-energy.html" data-id="13" title="Thermodynamic formulation of the NiTi return map">13</a></li>
+<li><a href="14-implement.html" data-id="14" title="Implementing a NiTi return map in Python">14</a></li>
+<li><a href="15-testing.html" data-id="15" title="Experimental materials testing and data processing">15</a></li>
+<li><a href="16-identification.html" data-id="16" title="Inverse parameter identification">16</a></li>
+<li><a href="17-uncertainty.html" data-id="17" title="Uncertainty, bootstrap and parameter confidence">17</a></li>
+<li><a href="18-structural.html" data-id="18" title="Material models inside structural simulation">18</a></li>
+<li><a href="19-response.html" data-id="19" title="From material behaviour to structural response">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: develop, identify and verify a superelastic model">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 05</p>
+      <h1>Thermodynamic restrictions on constitutive models</h1>
+      <p class="stand">At fixed temperature the mechanical inequality is stress power minus the rate of free energy.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees or CalculiX. A mark stored under <code>academy-course-11</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>State the isothermal Clausius-Duhem form used here.</li><li>Identify stress with the derivative of psi at frozen internal variables.</li><li>Separate a theorem, a discrete check, and an experiment.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 04. Entropy is introduced only as far as the inequality needs.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The material can store energy in strain and in its internal rearrangements. What the stress puts in, minus what the storage accounts for, is what must not come out of nothing.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>This course takes the local isothermal mechanical statement D = sigma deps - d psi >= 0. Work on the material is positive. Temperature is not a state in the educational models, so entropy rate and heat flux are omitted rather than measured.</p>
+<p>psi is the Helmholtz free energy. Internal variables are the arguments of psi besides strain. Their conjugates are the derivatives of psi. If stress is d psi / d eps at frozen internal variables, those conjugates carry the dissipation when the internal variables move.</p>
+<p>Rate-independent response puts the thresholds in a yield or transformation condition. Rate-dependent response would add a viscous part. The educational laws are rate-independent. No viscosity parameter is fitted.</p>
+<p>A discrete trapezoid can miss this inequality on a coarse step and satisfy a gate on a fine path. Neither numerical result is a calorimeter.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>sigma_0 and H_eq in the NiTi potential are built from the same stresses the return map uses. Lesson 13 checks the algebra against the source.</p>
+<p>Do not copy a textbook inequality until its stress sign and its temperature assumption match this statement.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>At eps = 0.02 and the forward z, the educational potential is 4.480161943319837 MJ/m^3. The stress from d psi / d eps at that frozen z matches the return-map stress.</p>
+      <h2 id="python">Python</h2>
+      <p>helmholtz_free_energy and stress_from_energy. They do not import the research package.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/free-energy.html">Free energy</a> computes the same relations in JavaScript. It does not run Python, OpenSees, or CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Name two terms the isothermal statement drops.</li><li>Say why a nonnegative plot is not a proof of the theorem.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="free_energy_MJ_per_m3" data-tol="1e-6" data-digits="6">
+        <label>Free energy at the forward state, in MJ/m^3. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Adding a temperature law the code does not have.</li><li>Treating a passed tolerance as experimental validation.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>What the isothermal assumption removes</summary>
+        <p><strong>Examiner's intention.</strong> Stop a temperature claim the code cannot support.</p>
+        <p><strong>Prerequisites.</strong> The first and second laws.</p>
+        <p><strong>Technically sound model answer.</strong> Isothermal here means one fixed temperature, no heat flux in the mechanical check, and no entropy stored as a state. The thresholds sigma_Ms, sigma_Mf, sigma_As, and sigma_Af are numbers at that unspoken temperature. They do not move when the stress changes. The model therefore cannot represent the shape-memory effect, which needs a temperature change to recover residual martensite.</p>
+        <p><strong>Mathematical or computational justification.</strong> The mechanical dissipation used in the check is D = sigma : deps - d psi, with T held out of the state. A full Clausius-Duhem statement also contains entropy, temperature rate, and heat flux. Those terms are omitted, not proved to vanish in a real test.</p>
+        <p><strong>Common weak answer.</strong> Saying the alloy was modelled across temperatures because NiTi is a shape-memory alloy.</p>
+        <p><strong>Challenging follow-up.</strong> Which new state variable enters first if the model becomes non-isothermal?</p>
+        <p><strong>Expected defence.</strong> List the terms you dropped and the behaviour you can no longer claim.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-five questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>thermodynamics.py in the diagrid repository is the source of the potential. The course reimplements it and does not modify the repository.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Write the inequality, the frozen derivative, and the limit of a numerical check.</p>
+      <h2 id="next">Next</h2>
+      <p>Plasticity gives the first internal variable a yield surface.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-11</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="06-plasticity.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

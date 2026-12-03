@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 10. Hysteresis and cyclic material response</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="10">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 11</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a constitutive model?">00</a></li>
+<li><a href="01-stress.html" data-id="01" title="Stress: from force to the stress tensor">01</a></li>
+<li><a href="02-strain.html" data-id="02" title="Strain and deformation kinematics">02</a></li>
+<li><a href="03-elasticity.html" data-id="03" title="Linear elasticity from first principles">03</a></li>
+<li><a href="04-energy.html" data-id="04" title="Energy, work and thermodynamics of materials">04</a></li>
+<li><a href="05-thermodynamics.html" data-id="05" title="Thermodynamic restrictions on constitutive models">05</a></li>
+<li><a href="06-plasticity.html" data-id="06" title="Elasticity, plasticity and inelasticity">06</a></li>
+<li><a href="07-internal.html" data-id="07" title="Internal variables and history-dependent material laws">07</a></li>
+<li><a href="08-return-map.html" data-id="08" title="Constitutive update algorithms">08</a></li>
+<li><a href="09-tangent.html" data-id="09" title="Tangent moduli and numerical consistency">09</a></li>
+<li><a href="10-hysteresis.html" data-id="10" title="Hysteresis and cyclic material response" aria-current="page">10</a></li>
+<li><a href="11-sma.html" data-id="11" title="Shape-memory alloys and superelasticity">11</a></li>
+<li><a href="12-superelastic.html" data-id="12" title="One-dimensional superelastic constitutive modelling">12</a></li>
+<li><a href="13-free-energy.html" data-id="13" title="Thermodynamic formulation of the NiTi return map">13</a></li>
+<li><a href="14-implement.html" data-id="14" title="Implementing a NiTi return map in Python">14</a></li>
+<li><a href="15-testing.html" data-id="15" title="Experimental materials testing and data processing">15</a></li>
+<li><a href="16-identification.html" data-id="16" title="Inverse parameter identification">16</a></li>
+<li><a href="17-uncertainty.html" data-id="17" title="Uncertainty, bootstrap and parameter confidence">17</a></li>
+<li><a href="18-structural.html" data-id="18" title="Material models inside structural simulation">18</a></li>
+<li><a href="19-response.html" data-id="19" title="From material behaviour to structural response">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: develop, identify and verify a superelastic model">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 10</p>
+      <h1>Hysteresis and cyclic material response</h1>
+      <p class="stand">The enclosed area is net work. Dissipation is what remains after the free-energy change.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees or CalculiX. A mark stored under <code>academy-course-11</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Compute a loop area.</li><li>Separate residual strain, stored energy, and dissipation.</li><li>Describe hardening, softening, and degradation without inventing a damage variable.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 04 and 08.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Walk the strain out and back. If the return path is below the outbound path, the device did net work on the material.</p>
+<p>If the material stored more free energy than it started with, that stored part is not heat.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Loop area is the closed trapezoidal sum of sigma d eps. Units are MJ/m^3 when stress is in MPa.</p>
+<p>A 241-point sine of amplitude 0.03 has area greater than 1 MJ/m^3 and ends with |z| below 0.05. That statement is about this generated path.</p>
+<p>Residual strain is the strain at zero stress after unload, when such a strain exists. The educational superelastic model can return near the origin. The bilinear model keeps plastic strain.</p>
+<p>Cyclic degradation would need an extra variable that shrinks the loop. This course does not implement that variable. Softening here only means a slope you can see, not a damage model.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>An experiment and a simulation can share a loop shape and differ in heat, rate, and temperature. Lesson 15 keeps the data synthetic.</p>
+<p>The one-step dissipation from 0 to 0.02 is negative. That fact belongs in this lesson so the area is not mistaken for a passed thermodynamic check.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>The coarse dissipation is -0.5611336032388654 MJ/m^3. The fine 5001-point minimum is -1.700029006457271e-15 MJ/m^3.</p>
+      <h2 id="python">Python</h2>
+      <p>loop_area and cycle_dissipation. The hysteresis laboratory draws a generated cycle.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/hysteresis.html">Cyclic hysteresis</a> computes the same relations in JavaScript. It does not run Python, OpenSees, or CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>State what must be true before the loop area equals dissipation.</li><li>Give the coarse dissipation and say why it is kept.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="increment_dissipation_MJ_per_m3" data-tol="1e-6" data-digits="6">
+        <label>One-step dissipation from 0 to 0.02, in MJ/m^3. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Equating every pretty loop with a valid material.</li><li>Deleting the negative coarse value to make the story cleaner.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>What a hysteresis loop encloses</summary>
+        <p><strong>Examiner's intention.</strong> Separate work, free energy, and dissipation.</p>
+        <p><strong>Prerequisites.</strong> A closed stress-strain cycle.</p>
+        <p><strong>Technically sound model answer.</strong> The area enclosed by a stress-strain loop is the net mechanical work per unit volume over that path. It equals the dissipated energy only when the free energy returns to its starting value. If the internal variable does not return, part of the area is a change in stored free energy. Calling every loop area heat is the weak claim.</p>
+        <p><strong>Mathematical or computational justification.</strong> Work is the trapezoidal sum 0.5 (sigma_i + sigma_{i-1}) (eps_i - eps_{i-1}). Dissipation of a step is that work minus the change in Helmholtz free energy. A 241-point teaching cycle of amplitude 0.03 has area greater than 1 MJ/m^3 and ends with |z| < 0.05, so most of that area is dissipated, which is still a numerical statement about this model.</p>
+        <p><strong>Common weak answer.</strong> Equating the geometric area with experimental heat.</p>
+        <p><strong>Challenging follow-up.</strong> How would you check that the free energy actually returned?</p>
+        <p><strong>Expected defence.</strong> Write the three quantities and say which one the plot shows directly.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-five questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The research dissipation gate uses the NumPy sine. A math.sin grid is not that number.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Work, storage, and dissipation are three numbers. The plot shows the first.</p>
+      <h2 id="next">Next</h2>
+      <p>Shape-memory alloys give a physical reading of the flag-shaped loop.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-11</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="11-sma.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

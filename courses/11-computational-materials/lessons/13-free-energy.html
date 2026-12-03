@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 13. Thermodynamic formulation of the NiTi return map</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="13">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 11</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a constitutive model?">00</a></li>
+<li><a href="01-stress.html" data-id="01" title="Stress: from force to the stress tensor">01</a></li>
+<li><a href="02-strain.html" data-id="02" title="Strain and deformation kinematics">02</a></li>
+<li><a href="03-elasticity.html" data-id="03" title="Linear elasticity from first principles">03</a></li>
+<li><a href="04-energy.html" data-id="04" title="Energy, work and thermodynamics of materials">04</a></li>
+<li><a href="05-thermodynamics.html" data-id="05" title="Thermodynamic restrictions on constitutive models">05</a></li>
+<li><a href="06-plasticity.html" data-id="06" title="Elasticity, plasticity and inelasticity">06</a></li>
+<li><a href="07-internal.html" data-id="07" title="Internal variables and history-dependent material laws">07</a></li>
+<li><a href="08-return-map.html" data-id="08" title="Constitutive update algorithms">08</a></li>
+<li><a href="09-tangent.html" data-id="09" title="Tangent moduli and numerical consistency">09</a></li>
+<li><a href="10-hysteresis.html" data-id="10" title="Hysteresis and cyclic material response">10</a></li>
+<li><a href="11-sma.html" data-id="11" title="Shape-memory alloys and superelasticity">11</a></li>
+<li><a href="12-superelastic.html" data-id="12" title="One-dimensional superelastic constitutive modelling">12</a></li>
+<li><a href="13-free-energy.html" data-id="13" title="Thermodynamic formulation of the NiTi return map" aria-current="page">13</a></li>
+<li><a href="14-implement.html" data-id="14" title="Implementing a NiTi return map in Python">14</a></li>
+<li><a href="15-testing.html" data-id="15" title="Experimental materials testing and data processing">15</a></li>
+<li><a href="16-identification.html" data-id="16" title="Inverse parameter identification">16</a></li>
+<li><a href="17-uncertainty.html" data-id="17" title="Uncertainty, bootstrap and parameter confidence">17</a></li>
+<li><a href="18-structural.html" data-id="18" title="Material models inside structural simulation">18</a></li>
+<li><a href="19-response.html" data-id="19" title="From material behaviour to structural response">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: develop, identify and verify a superelastic model">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 13</p>
+      <h1>Thermodynamic formulation of the NiTi return map</h1>
+      <p class="stand">The free energy, the trapezoidal work, and the discrete dissipation are taken from the source, including the coarse negative step.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees or CalculiX. A mark stored under <code>academy-course-11</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Write psi as coded.</li><li>Compute one coarse dissipation and the fine-path minimum.</li><li>Separate theory, algorithm, check, and experiment.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 05 and 12.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The elastic part is the triangle on the lattice strain. The transformation part grows with |z| and with z squared. Moving z spends the conjugate force.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>sigma_0 = 0.5 (sigma_Ms + sigma_Af) = 245 MPa. H_eq = 0.5 (H_f + H_r) = 70 MPa.</p>
+<p>psi = 0.5 E (eps - eps_L z)^2 + eps_L (sigma_0 |z| + 0.5 H_eq z^2). At the forward state, psi = 4.480161943319837 MJ/m^3.</p>
+<p>Discrete dissipation uses trapezoidal stress work minus the change in psi. One jump from 0 to 0.02 gives -0.5611336032388654 MJ/m^3.</p>
+<p>The 5001-point protocol is 0.05 times NumPy sin of linspace(0, 10 pi, 5001). Its minimum is -1.700029006457271e-15. The gate is D >= -1e-9. A math.sin grid is a different value and is not quoted.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A theoretically admissible continuous model, a discrete algorithm, a numerical check, and an experiment are four different claims. This lesson supplies the second and a limited third.</p>
+<p>Nonnegative dissipation on the tested fine path is not proof of every path and not proof of a real alloy.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>stress_from_energy at fixed z matches E (eps - eps_L z). The snapshot flag energy_matches_stress is 1.</p>
+      <h2 id="python">Python</h2>
+      <p>thermodynamics.py. cycle_dissipation calls the educational update.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/dissipation.html">Dissipation check</a> computes the same relations in JavaScript. It does not run Python, OpenSees, or CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Explain the negative coarse step without changing the gate.</li><li>Say which sine implementation the stored minimum requires.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="energy_matches_stress" data-tol="0" data-digits="0">
+        <label>1 if the energy derivative matches the stress, else 0. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Smoothing the coarse failure.</li><li>Calling the fine gate a thermodynamic theorem.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Why one coarse step can be negative</summary>
+        <p><strong>Examiner's intention.</strong> Explain the 0 to 0.02 jump without weakening the gate.</p>
+        <p><strong>Prerequisites.</strong> Trapezoidal work and a changing z.</p>
+        <p><strong>Technically sound model answer.</strong> From 0 to 0.02 in one step the trapezoid uses the average of 0 and the final stress, while psi jumps by the elastic and transformation terms at the final z. That average underestimates the work along the real curved path, so D is -0.5611336032388654 MJ/m^3. The fine sine path does not show that deficit. The coarse result is kept as a teaching failure. It is not edited away.</p>
+        <p><strong>Mathematical or computational justification.</strong> The missing work is the difference between the curved sigma(eps) and the straight chord. Refinement adds intermediate states so the chord tracks the curve. The tolerance is not opened to admit -0.56.</p>
+        <p><strong>Common weak answer.</strong> Saying the model is thermodynamically inadmissible because one student step was coarse, or hiding the negative value.</p>
+        <p><strong>Challenging follow-up.</strong> How many states do you need before you are willing to quote the minimum?</p>
+        <p><strong>Expected defence.</strong> Show the coarse number and the refined number and say what each one is evidence of.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-five questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The minimum is stored in pareto_canopies.json metadata. The course recomputed it with NumPy and did not edit that file.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Copy the potential, keep the coarse failure, and limit the fine check to its path.</p>
+      <h2 id="next">Next</h2>
+      <p>Implement the same branches in a file a student can read line by line.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-11</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="14-implement.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

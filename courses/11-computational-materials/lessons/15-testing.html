@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 15. Experimental materials testing and data processing</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="15">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 11</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a constitutive model?">00</a></li>
+<li><a href="01-stress.html" data-id="01" title="Stress: from force to the stress tensor">01</a></li>
+<li><a href="02-strain.html" data-id="02" title="Strain and deformation kinematics">02</a></li>
+<li><a href="03-elasticity.html" data-id="03" title="Linear elasticity from first principles">03</a></li>
+<li><a href="04-energy.html" data-id="04" title="Energy, work and thermodynamics of materials">04</a></li>
+<li><a href="05-thermodynamics.html" data-id="05" title="Thermodynamic restrictions on constitutive models">05</a></li>
+<li><a href="06-plasticity.html" data-id="06" title="Elasticity, plasticity and inelasticity">06</a></li>
+<li><a href="07-internal.html" data-id="07" title="Internal variables and history-dependent material laws">07</a></li>
+<li><a href="08-return-map.html" data-id="08" title="Constitutive update algorithms">08</a></li>
+<li><a href="09-tangent.html" data-id="09" title="Tangent moduli and numerical consistency">09</a></li>
+<li><a href="10-hysteresis.html" data-id="10" title="Hysteresis and cyclic material response">10</a></li>
+<li><a href="11-sma.html" data-id="11" title="Shape-memory alloys and superelasticity">11</a></li>
+<li><a href="12-superelastic.html" data-id="12" title="One-dimensional superelastic constitutive modelling">12</a></li>
+<li><a href="13-free-energy.html" data-id="13" title="Thermodynamic formulation of the NiTi return map">13</a></li>
+<li><a href="14-implement.html" data-id="14" title="Implementing a NiTi return map in Python">14</a></li>
+<li><a href="15-testing.html" data-id="15" title="Experimental materials testing and data processing" aria-current="page">15</a></li>
+<li><a href="16-identification.html" data-id="16" title="Inverse parameter identification">16</a></li>
+<li><a href="17-uncertainty.html" data-id="17" title="Uncertainty, bootstrap and parameter confidence">17</a></li>
+<li><a href="18-structural.html" data-id="18" title="Material models inside structural simulation">18</a></li>
+<li><a href="19-response.html" data-id="19" title="From material behaviour to structural response">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: develop, identify and verify a superelastic model">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 15</p>
+      <h1>Experimental materials testing and data processing</h1>
+      <p class="stand">A stress-strain curve is force and length turned into stress and strain, with a protocol and an uncertainty. The curves here are generated.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees or CalculiX. A mark stored under <code>academy-course-11</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Convert force and area, and displacement and gauge length.</li><li>Name noise, sampling, and cycle identification.</li><li>Keep synthetic rows distinct from a coupon.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 01 and 02.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A machine records force and grip movement. Stress needs the specimen area. Strain needs a gauge length, or a local strain gauge. A grip-to-grip displacement is not automatically that strain.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>sigma = F / A0 for engineering stress. eps = Delta L / L0 for engineering strain. Calibration, sampling rate, and the loading rate belong in the protocol.</p>
+<p>Noise, baseline drift, and filtering change the curve before any model sees it. Repeatability is a second specimen, not a second plot style.</p>
+<p>The teaching file uses 121 generated points, amplitude 0.04, the exact return map, and uniform noise of amplitude 2 MPa from random.Random(11). The observed column is not a measurement.</p>
+<p>No employer record and no private laboratory file is imported.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Cycle identification means finding reversals in the strain history. A monotonic pull never sees the reverse parameters, which lesson 16 uses.</p>
+<p>The research noise scale of about 13.04 MPa is a different synthetic protocol. Do not mix it with the 2 MPa teaching file.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>The stored research noise fraction is 0.03 and the seed is 42. Those facts describe the identification file, not a lab book.</p>
+      <h2 id="python">Python</h2>
+      <p>experiments.py writes and reads the CSV. data/README.md states that the rows are generated.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/identification.html">Parameter identification</a> computes the same relations in JavaScript. It does not run Python, OpenSees, or CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Explain why grip displacement can mis-state strain.</li><li>Say how you would recognise a generated column.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="noise_fraction" data-tol="1e-9" data-digits="2">
+        <label>Research synthetic noise fraction. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Publishing a proprietary curve.</li><li>Calling the seeded file an experiment.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Synthetic recovery is not validation</summary>
+        <p><strong>Examiner's intention.</strong> Keep the data source visible.</p>
+        <p><strong>Prerequisites.</strong> An inverse problem with a known generator.</p>
+        <p><strong>Technically sound model answer.</strong> If the observations were generated by the same model you then identify, plus noise you added, a recovered parameter checks the optimiser and the identifiability of that exercise. It does not check that the model is the material. The noiseless recovery of sigma_Ms = 380 MPa is that kind of check. The research 8 percent gate is the same kind of check on a smooth stand-in. Neither one is a coupon test.</p>
+        <p><strong>Mathematical or computational justification.</strong> The objective is a sum of squared stress residuals. Bounds and the initial guess are part of the result. A different start can find a different local minimum when more than one parameter moves.</p>
+        <p><strong>Common weak answer.</strong> Writing validated because the curve overlay looks tight.</p>
+        <p><strong>Challenging follow-up.</strong> What extra evidence would move the claim from recovery to validation?</p>
+        <p><strong>Expected defence.</strong> State who generated the data and which claim that forbids.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-five questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>If a real coupon is used later, its licence and protocol have to be stated. This course does not add one.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Process the raw channels into stress and strain, and label generated data as generated.</p>
+      <h2 id="next">Next</h2>
+      <p>Identification asks which parameters those stresses can see.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-11</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="16-identification.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

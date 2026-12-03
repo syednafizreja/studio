@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 08. Constitutive update algorithms</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="08">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 11</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a constitutive model?">00</a></li>
+<li><a href="01-stress.html" data-id="01" title="Stress: from force to the stress tensor">01</a></li>
+<li><a href="02-strain.html" data-id="02" title="Strain and deformation kinematics">02</a></li>
+<li><a href="03-elasticity.html" data-id="03" title="Linear elasticity from first principles">03</a></li>
+<li><a href="04-energy.html" data-id="04" title="Energy, work and thermodynamics of materials">04</a></li>
+<li><a href="05-thermodynamics.html" data-id="05" title="Thermodynamic restrictions on constitutive models">05</a></li>
+<li><a href="06-plasticity.html" data-id="06" title="Elasticity, plasticity and inelasticity">06</a></li>
+<li><a href="07-internal.html" data-id="07" title="Internal variables and history-dependent material laws">07</a></li>
+<li><a href="08-return-map.html" data-id="08" title="Constitutive update algorithms" aria-current="page">08</a></li>
+<li><a href="09-tangent.html" data-id="09" title="Tangent moduli and numerical consistency">09</a></li>
+<li><a href="10-hysteresis.html" data-id="10" title="Hysteresis and cyclic material response">10</a></li>
+<li><a href="11-sma.html" data-id="11" title="Shape-memory alloys and superelasticity">11</a></li>
+<li><a href="12-superelastic.html" data-id="12" title="One-dimensional superelastic constitutive modelling">12</a></li>
+<li><a href="13-free-energy.html" data-id="13" title="Thermodynamic formulation of the NiTi return map">13</a></li>
+<li><a href="14-implement.html" data-id="14" title="Implementing a NiTi return map in Python">14</a></li>
+<li><a href="15-testing.html" data-id="15" title="Experimental materials testing and data processing">15</a></li>
+<li><a href="16-identification.html" data-id="16" title="Inverse parameter identification">16</a></li>
+<li><a href="17-uncertainty.html" data-id="17" title="Uncertainty, bootstrap and parameter confidence">17</a></li>
+<li><a href="18-structural.html" data-id="18" title="Material models inside structural simulation">18</a></li>
+<li><a href="19-response.html" data-id="19" title="From material behaviour to structural response">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: develop, identify and verify a superelastic model">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 08</p>
+      <h1>Constitutive update algorithms</h1>
+      <p class="stand">A trial freezes the state. A corrector moves it. The structural Newton calls that pair. It is not the same loop.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees or CalculiX. A mark stored under <code>academy-course-11</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Form an elastic predictor.</li><li>Correct a yielded step.</li><li>Separate the material residual from the joint residual.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 06 and 07.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Guess that the extra strain is elastic. If that guess breaks the yield limit, slide the plastic strain until the limit holds again.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The continuous law is a rate equation. The implementation advances it over a finite strain increment. Those are not the same object.</p>
+<p>Predictor: sigma_trial = E (eps - eps_p) with eps_p frozen. If f(sigma_trial) <= 0, accept it and keep tangent E.</p>
+<p>Corrector: d lambda = f_trial / (E + H), eps_p increases by sign(sigma_trial) d lambda, and alpha increases by d lambda. The tangent becomes E H / (E + H) when H > 0.</p>
+<p>The structural Newton solves equilibrium of assembled forces. Each trial displacement produces strains, and each strain calls this update. The material solve newton_solve, which drives stress to 500 MPa, is a scalar residual. It is not a mesh.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>From z = 0 the scalar NiTi solve reaches strain 0.0725 in 4 iterations. The absolute stress residual is 4.547473508864641e-13 MPa. The gate is 1e-12 MPa and at most 5 iterations.</p>
+<p>A closed form at 500 MPa once the bar is saturated is 0.06 + 500/40000 = 0.0725.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>At strain 0.002, E = 200000 MPa, yield 250 MPa, and H = 10000 MPa, the trial 400 MPa is corrected to 257.1428571428571 MPa.</p>
+      <h2 id="python">Python</h2>
+      <p>plastic_update and newton_solve. The return-map laboratory shows the trial and the correction.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/return-map.html">Return map</a> computes the same relations in JavaScript. It does not run Python, OpenSees, or CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute the trial at strain 0.001 and say why no correction happens.</li><li>Name the unknown in the structural Newton.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="forward_z" data-tol="1e-8" data-digits="6">
+        <label>z after one pull to strain 0.02. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using one Newton loop for both residuals.</li><li>Updating plastic strain inside the predictor.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>The elastic predictor</summary>
+        <p><strong>Examiner's intention.</strong> Check the frozen-state trial.</p>
+        <p><strong>Prerequisites.</strong> One-dimensional plasticity.</p>
+        <p><strong>Technically sound model answer.</strong> The predictor freezes the plastic strain and applies Hooke's law to the new total strain. sigma_trial = E (eps - eps_p). If the yield function at that trial is not positive, the trial is the solution and the tangent is E. If it is positive, a corrector reduces the elastic strain until the yield function is zero. The predictor is not a new constitutive law.</p>
+        <p><strong>Mathematical or computational justification.</strong> At E = 200000 MPa, eps = 0.001 and eps_p = 0, the trial is 200 MPa, which is below 250 MPa, so the tangent stays 200000 MPa. At eps = 0.002 the trial is 400 MPa and the corrector is required.</p>
+        <p><strong>Common weak answer.</strong> Always scaling the trial by a fixed factor, or updating the plastic strain during the trial.</p>
+        <p><strong>Challenging follow-up.</strong> Why must the corrector know the sign of the trial stress?</p>
+        <p><strong>Expected defence.</strong> Compute one trial, accept or reject it, and state the tangent in each case.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-five questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>solver.py in the research tree is a Newton loop on the legacy map. The OpenSees analysis is a different solver. Do not merge them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Freeze, test, correct, then let the structural loop call that sequence.</p>
+      <h2 id="next">Next</h2>
+      <p>The tangent is the derivative of this discrete map.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-11</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="09-tangent.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 09. Tangent moduli and numerical consistency</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="09">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 11</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a constitutive model?">00</a></li>
+<li><a href="01-stress.html" data-id="01" title="Stress: from force to the stress tensor">01</a></li>
+<li><a href="02-strain.html" data-id="02" title="Strain and deformation kinematics">02</a></li>
+<li><a href="03-elasticity.html" data-id="03" title="Linear elasticity from first principles">03</a></li>
+<li><a href="04-energy.html" data-id="04" title="Energy, work and thermodynamics of materials">04</a></li>
+<li><a href="05-thermodynamics.html" data-id="05" title="Thermodynamic restrictions on constitutive models">05</a></li>
+<li><a href="06-plasticity.html" data-id="06" title="Elasticity, plasticity and inelasticity">06</a></li>
+<li><a href="07-internal.html" data-id="07" title="Internal variables and history-dependent material laws">07</a></li>
+<li><a href="08-return-map.html" data-id="08" title="Constitutive update algorithms">08</a></li>
+<li><a href="09-tangent.html" data-id="09" title="Tangent moduli and numerical consistency" aria-current="page">09</a></li>
+<li><a href="10-hysteresis.html" data-id="10" title="Hysteresis and cyclic material response">10</a></li>
+<li><a href="11-sma.html" data-id="11" title="Shape-memory alloys and superelasticity">11</a></li>
+<li><a href="12-superelastic.html" data-id="12" title="One-dimensional superelastic constitutive modelling">12</a></li>
+<li><a href="13-free-energy.html" data-id="13" title="Thermodynamic formulation of the NiTi return map">13</a></li>
+<li><a href="14-implement.html" data-id="14" title="Implementing a NiTi return map in Python">14</a></li>
+<li><a href="15-testing.html" data-id="15" title="Experimental materials testing and data processing">15</a></li>
+<li><a href="16-identification.html" data-id="16" title="Inverse parameter identification">16</a></li>
+<li><a href="17-uncertainty.html" data-id="17" title="Uncertainty, bootstrap and parameter confidence">17</a></li>
+<li><a href="18-structural.html" data-id="18" title="Material models inside structural simulation">18</a></li>
+<li><a href="19-response.html" data-id="19" title="From material behaviour to structural response">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: develop, identify and verify a superelastic model">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 09</p>
+      <h1>Tangent moduli and numerical consistency</h1>
+      <p class="stand">The algorithmic tangent is the slope of the accepted update. A finite difference checks it only on the states and steps you actually ran.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees or CalculiX. A mark stored under <code>academy-course-11</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Derive the plastic and forward-transformation tangents.</li><li>Compare them with a central difference.</li><li>Refuse a one-point proof.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 08.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Newton needs the slope of the function it is iterating. The slope of the elastic law is the wrong slope after the corrector has moved the state.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Elastic branch: tangent E. Plastic branch: E H / (E + H). Forward NiTi branch: E H_f / (E eps_L + H_f) = 1133.6032388663969 MPa for the defaults.</p>
+<p>A central difference uses (sigma(eps+h) - sigma(eps-h)) / (2h) at frozen old state. h = 0 is rejected.</p>
+<p>On the states (0.001, 0), (-0.001, 0), (0.025, 0.2), and (-0.025, -0.2), with h = 1e-7, the maximum relative error of this reimplementation is 1.8504164817172542e-10. The gate is 1e-7.</p>
+<p>At eps = 0.0095 the forward test is strict, so the tangent remains E while the stress is 380 MPa. The tangent jumps just beyond that strain. A stencil across the jump is not either one-sided tangent.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A secant modulus between two distant points is a different number. It can be useful in a plot and wrong in Newton.</p>
+<p>Passing the four-state check does not certify every future strain.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>The analytical forward tangent and the update tangent at strain 0.02 agree at 1133.6032388663969 MPa.</p>
+      <h2 id="python">Python</h2>
+      <p>tangents.py compares the update with the difference. The tangent laboratory lets you change h.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/tangent.html">Tangent comparison</a> computes the same relations in JavaScript. It does not run Python, OpenSees, or CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Increase h until the relative gap grows and explain the growth.</li><li>State the tangent at |z| = 1.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="forward_tangent_MPa" data-tol="1e-6" data-digits="6">
+        <label>Forward tangent, in MPa. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Trusting one small error.</li><li>Sampling the corner with a two-sided difference and calling it the algorithm.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>A finite-difference step</summary>
+        <p><strong>Examiner's intention.</strong> Stop a one-point tangent proof.</p>
+        <p><strong>Prerequisites.</strong> A central difference.</p>
+        <p><strong>Technically sound model answer.</strong> A central difference (sigma(eps+h) - sigma(eps-h)) / (2h) estimates the tangent only while h is small enough for the branch and large enough to avoid roundoff. The four research states at h = 1e-7 give a maximum relative error of 1.8504164817172542e-10 for this reimplementation. That match is necessary and not sufficient. A step of zero is rejected. A difference that crosses the kink at 0.0095 is not the one-sided tangent.</p>
+        <p><strong>Mathematical or computational justification.</strong> The states are (0.001, 0), (-0.001, 0), (0.025, 0.2), and (-0.025, -0.2). The gate is a relative error below 1e-7. Passing it does not validate the alloy.</p>
+        <p><strong>Common weak answer.</strong> Quoting one small error at one strain as a general proof.</p>
+        <p><strong>Challenging follow-up.</strong> What happens to the estimate if h is 0.01 and the branch changes inside the stencil?</p>
+        <p><strong>Expected defence.</strong> Report h, the states, the relative error, and the gate.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-five questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The stored pareto metadata records the same relative error. The course recomputed it. It did not rewrite the JSON.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Report the branch, the step, the states, and the gate.</p>
+      <h2 id="next">Next</h2>
+      <p>A cycle turns those branches into a loop.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-11</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="10-hysteresis.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

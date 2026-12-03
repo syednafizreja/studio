@@ -1,0 +1,482 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course 11 oral questions</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head"><a class="mark" href="index.html">Course 11</a></header>
+  <main id="main">
+    <article class="sheet">
+      <h1>Oral question bank</h1>
+      <p class="stand">Forty-five questions for a defence of an educational constitutive model. They are not a certificate.</p>
+      <p>This page does not run Python. Each question states the examiner's intention, the prerequisites, a technically sound model answer, the mathematical or computational justification, a common weak answer, a follow-up, and the expected defence.</p>
+    <article class="question">
+      <h2>Question 1. What a constitutive model is</h2>
+      <p><strong>Examiner's intention.</strong> Hear whether the candidate separates a material law from a structural model.</p>
+      <p><strong>Prerequisites.</strong> A spring and a tensile bar.</p>
+      <p><strong>Technically sound model answer.</strong> A constitutive model gives stress from strain and from the internal state the material still remembers. A structural model gives displacements and member forces from loads, supports, and that material law. The spring F = k x is a force-level constitutive statement. The bar sigma = E eps is the same idea written per unit area. A finite element solver cannot form an internal force until a constitutive update has returned a stress.</p>
+      <p><strong>Mathematical or computational justification.</strong> At an integration point the element knows a strain. The material returns sigma and, for Newton, a tangent d(sigma)/d(eps). Assembly then sums element forces. Those are different functions.</p>
+      <p><strong>Common weak answer.</strong> Calling the whole frame a constitutive model, or saying the material is just Young's modulus.</p>
+      <p><strong>Challenging follow-up.</strong> Where is the internal state stored, and what happens if two points have the same strain and different states?</p>
+      <p><strong>Expected defence.</strong> Name the inputs, the output, the state, and the structural object that consumes the stress.</p>
+    </article>
+    <article class="question">
+      <h2>Question 2. Stress is not a force</h2>
+      <p><strong>Examiner's intention.</strong> Check the unit and the area.</p>
+      <p><strong>Prerequisites.</strong> Statics and a cut through a bar.</p>
+      <p><strong>Technically sound model answer.</strong> Force is a resultant, in newtons. Stress is that resultant divided by the area of the cut when the traction is uniform, in N/m^2 or MPa. A 10 kN force on 200 mm^2 is 50 MPa. The same force on a different area is a different stress. Stress does not tell you the force until the area is stated.</p>
+      <p><strong>Mathematical or computational justification.</strong> sigma = F / A for uniform normal traction. 200 mm^2 = 2e-4 m^2, so F/A = 10000 / 2e-4 = 5e7 Pa = 50 MPa.</p>
+      <p><strong>Common weak answer.</strong> Reporting 50 without a unit, or treating 50 MPa as 50 N.</p>
+      <p><strong>Challenging follow-up.</strong> If the traction varies over the cut, which stress is sigma = F/A?</p>
+      <p><strong>Expected defence.</strong> State the area, the unit, and that the formula assumes uniform normal traction.</p>
+    </article>
+    <article class="question">
+      <h2>Question 3. Engineering strain</h2>
+      <p><strong>Examiner's intention.</strong> Check the reference length.</p>
+      <p><strong>Prerequisites.</strong> Displacement and a gauge length.</p>
+      <p><strong>Technically sound model answer.</strong> Engineering strain is the change in length divided by the original length. It is dimensionless. A bar of length 2 m at strain 0.00025 extends 0.0005 m. Engineering strain uses the original length. A finite-strain measure uses a different reference and is not this number.</p>
+      <p><strong>Mathematical or computational justification.</strong> eps = (L - L0) / L0. Extension = eps * L0 = 0.00025 * 2 = 0.0005 m.</p>
+      <p><strong>Common weak answer.</strong> Dividing the extension by the current length and still calling it engineering strain.</p>
+      <p><strong>Challenging follow-up.</strong> When is |eps| = 0.06 no longer a small-strain number for this course?</p>
+      <p><strong>Expected defence.</strong> Give the reference length and say which strain measure you used.</p>
+    </article>
+    <article class="question">
+      <h2>Question 4. Hooke's law in one dimension</h2>
+      <p><strong>Examiner's intention.</strong> Check linearity and recovery.</p>
+      <p><strong>Prerequisites.</strong> Stress and engineering strain.</p>
+      <p><strong>Technically sound model answer.</strong> One-dimensional Hooke's law says sigma = E eps while the response is linear and the unloading path returns along the same line. E is the slope, in stress per unit strain. For the classroom bar E is 200000 MPa, so 50 MPa produces strain 0.00025. The law is not a yield criterion and it stores no plastic strain.</p>
+      <p><strong>Mathematical or computational justification.</strong> eps = sigma / E = 50 / 200000 = 0.00025. The energy density is 0.5 * sigma * eps = 0.00625 MJ/m^3 because one MPa of energy density is one MJ/m^3.</p>
+      <p><strong>Common weak answer.</strong> Using E as a force, or applying Hooke after the stress has passed a yield limit without saying so.</p>
+      <p><strong>Challenging follow-up.</strong> What changes in the formula if you only know G and nu?</p>
+      <p><strong>Expected defence.</strong> State the range in which you claim linearity.</p>
+    </article>
+    <article class="question">
+      <h2>Question 5. Young's modulus and Poisson's ratio</h2>
+      <p><strong>Examiner's intention.</strong> Check whether nu is tied to lateral strain.</p>
+      <p><strong>Prerequisites.</strong> Uniaxial stress.</p>
+      <p><strong>Technically sound model answer.</strong> Young's modulus is the uniaxial slope E = sigma / eps_axial. Poisson's ratio is nu = - eps_lateral / eps_axial for that same test. They are independent parameters of an isotropic linear solid until thermodynamics or stability bounds them. nu = 0.3 with E = 200000 MPa gives G = 76923.07692307692 MPa.</p>
+      <p><strong>Mathematical or computational justification.</strong> G = E / (2 (1 + nu)). K = E / (3 (1 - 2 nu)). lambda = E nu / ((1 + nu) (1 - 2 nu)). At nu = 0.5 the bulk modulus is unbounded and the material is incompressible in this linear theory.</p>
+      <p><strong>Common weak answer.</strong> Calling nu a modulus, or using G = E / 2.</p>
+      <p><strong>Challenging follow-up.</strong> Why does nu = 0.5 break a displacement-based linear element that assumes a finite K?</p>
+      <p><strong>Expected defence.</strong> Derive G from E and nu and name the test that defines nu.</p>
+    </article>
+    <article class="question">
+      <h2>Question 6. Recoverable elastic energy</h2>
+      <p><strong>Examiner's intention.</strong> Separate stored energy from dissipated work.</p>
+      <p><strong>Prerequisites.</strong> Uniaxial Hooke's law.</p>
+      <p><strong>Technically sound model answer.</strong> On a linear elastic path the stress power integrates to 0.5 sigma eps per unit volume. Unloading to the origin returns that energy to the loading device. The loop area is zero. The classroom bar stores 0.00625 MJ/m^3 at 50 MPa. Nothing in that calculation is plastic dissipation.</p>
+      <p><strong>Mathematical or computational justification.</strong> psi = 0.5 E eps^2 = 0.5 * 50 * 0.00025 MJ/m^3. The factor 0.5 is the triangle under the line, not an arbitrary safety factor.</p>
+      <p><strong>Common weak answer.</strong> Saying any area on a plot is heat, including the triangle under an elastic line.</p>
+      <p><strong>Challenging follow-up.</strong> If the path unloads on a different line, which part of the area is still stored?</p>
+      <p><strong>Expected defence.</strong> Compute the triangle and say what unloading does to it.</p>
+    </article>
+    <article class="question">
+      <h2>Question 7. Yield stress</h2>
+      <p><strong>Examiner's intention.</strong> Check the meaning of the elastic limit in one dimension.</p>
+      <p><strong>Prerequisites.</strong> Hooke's law and a tensile test sketch.</p>
+      <p><strong>Technically sound model answer.</strong> The yield stress is the stress at which the elastic predictor is no longer accepted and plastic strain begins to grow. In the classroom bilinear law it is 250 MPa when the accumulated plastic strain is zero. Hardening then raises the limit to 250 + H alpha. The yield stress is not the failure load of a structure.</p>
+      <p><strong>Mathematical or computational justification.</strong> f = |sigma| - (250 + 10000 alpha). Elastic continuation requires f <= 0. At strain 0.002 from a virgin state the returned stress is 257.1428571428571 MPa and f is about -5.68e-14 MPa, so the point sits on the yield surface.</p>
+      <p><strong>Common weak answer.</strong> Quoting 250 MPa as the stress at every later strain.</p>
+      <p><strong>Challenging follow-up.</strong> What is the yield stress after alpha = 0.001 if H = 10000 MPa?</p>
+      <p><strong>Expected defence.</strong> Write f and say which variable moves the limit.</p>
+    </article>
+    <article class="question">
+      <h2>Question 8. Why the current strain is not enough</h2>
+      <p><strong>Examiner's intention.</strong> Force the candidate to use an internal variable.</p>
+      <p><strong>Prerequisites.</strong> One loading and unloading path.</p>
+      <p><strong>Technically sound model answer.</strong> Two histories can share the current strain and not the current stress. A plastic bar loaded to 0.002 and unloaded to 0.00125 still carries plastic strain. A virgin bar at 0.00125 does not. The signed-martensite model does the same thing: strain 0.012 after a visit to 0.02 is not the virgin response at 0.012. The gap is larger than 1 MPa in both comparisons.</p>
+      <p><strong>Mathematical or computational justification.</strong> The state is (eps_p, alpha) for the bilinear law and z for the return map. The update function takes the new strain and the old state. Strain alone is not the argument list.</p>
+      <p><strong>Common weak answer.</strong> Saying stress is a function of strain because the plot is a curve.</p>
+      <p><strong>Challenging follow-up.</strong> Which variable would you store at an integration point, and why not the previous stress alone?</p>
+      <p><strong>Expected defence.</strong> Show two stresses at one strain and name the state that differs.</p>
+    </article>
+    <article class="question">
+      <h2>Question 9. The elastic predictor</h2>
+      <p><strong>Examiner's intention.</strong> Check the frozen-state trial.</p>
+      <p><strong>Prerequisites.</strong> One-dimensional plasticity.</p>
+      <p><strong>Technically sound model answer.</strong> The predictor freezes the plastic strain and applies Hooke's law to the new total strain. sigma_trial = E (eps - eps_p). If the yield function at that trial is not positive, the trial is the solution and the tangent is E. If it is positive, a corrector reduces the elastic strain until the yield function is zero. The predictor is not a new constitutive law.</p>
+      <p><strong>Mathematical or computational justification.</strong> At E = 200000 MPa, eps = 0.001 and eps_p = 0, the trial is 200 MPa, which is below 250 MPa, so the tangent stays 200000 MPa. At eps = 0.002 the trial is 400 MPa and the corrector is required.</p>
+      <p><strong>Common weak answer.</strong> Always scaling the trial by a fixed factor, or updating the plastic strain during the trial.</p>
+      <p><strong>Challenging follow-up.</strong> Why must the corrector know the sign of the trial stress?</p>
+      <p><strong>Expected defence.</strong> Compute one trial, accept or reject it, and state the tangent in each case.</p>
+    </article>
+    <article class="question">
+      <h2>Question 10. What a hysteresis loop encloses</h2>
+      <p><strong>Examiner's intention.</strong> Separate work, free energy, and dissipation.</p>
+      <p><strong>Prerequisites.</strong> A closed stress-strain cycle.</p>
+      <p><strong>Technically sound model answer.</strong> The area enclosed by a stress-strain loop is the net mechanical work per unit volume over that path. It equals the dissipated energy only when the free energy returns to its starting value. If the internal variable does not return, part of the area is a change in stored free energy. Calling every loop area heat is the weak claim.</p>
+      <p><strong>Mathematical or computational justification.</strong> Work is the trapezoidal sum 0.5 (sigma_i + sigma_{i-1}) (eps_i - eps_{i-1}). Dissipation of a step is that work minus the change in Helmholtz free energy. A 241-point teaching cycle of amplitude 0.03 has area greater than 1 MJ/m^3 and ends with |z| < 0.05, so most of that area is dissipated, which is still a numerical statement about this model.</p>
+      <p><strong>Common weak answer.</strong> Equating the geometric area with experimental heat.</p>
+      <p><strong>Challenging follow-up.</strong> How would you check that the free energy actually returned?</p>
+      <p><strong>Expected defence.</strong> Write the three quantities and say which one the plot shows directly.</p>
+    </article>
+    <article class="question">
+      <h2>Question 11. Components of the stress tensor</h2>
+      <p><strong>Examiner's intention.</strong> Check the face and the direction.</p>
+      <p><strong>Prerequisites.</strong> A plane cut and a traction.</p>
+      <p><strong>Technically sound model answer.</strong> In this course sigma_ij is the traction component in direction j on the face whose outward normal is direction i. sigma_xx is normal stress. sigma_xy is shear. The traction is t_j = sigma_ij n_i. Moment balance with no body couple makes the tensor symmetric, so the traction can also be written with the usual Cauchy map. A single sigma = F/A is only the normal component on a cut perpendicular to the bar.</p>
+      <p><strong>Mathematical or computational justification.</strong> The classroom plane stress sigma_x = 80 MPa, sigma_y = 20 MPa, tau_xy = 30 MPa has principals 92.42640687119285 MPa and 7.573593128807147 MPa. The mean is 50 MPa and the radius is the square root of 30^2 + 30^2.</p>
+      <p><strong>Common weak answer.</strong> Naming every diagonal term a force, or ignoring shear.</p>
+      <p><strong>Challenging follow-up.</strong> Which component does a uniaxial bar test leave undetermined in 3D?</p>
+      <p><strong>Expected defence.</strong> Point to a face, a direction, and a unit for one component.</p>
+    </article>
+    <article class="question">
+      <h2>Question 12. Engineering shear and tensor shear</h2>
+      <p><strong>Examiner's intention.</strong> Stop a factor-of-two mistake.</p>
+      <p><strong>Prerequisites.</strong> The infinitesimal strain tensor.</p>
+      <p><strong>Technically sound model answer.</strong> The tensorial shear strain eps_xy is half the sum of the two displacement gradients. The engineering shear strain gamma_xy is twice that, the change in angle. A stiffness matrix that multiplies engineering shear must use G on the shear diagonal, not 2G. Using 2G there double-counts the factor that already sits inside gamma.</p>
+      <p><strong>Mathematical or computational justification.</strong> For the gradient [[0.01, 0.2], [0, -0.004]] the tensor shear is 0.1 and the engineering shear is 0.2. The volumetric strain is 0.006.</p>
+      <p><strong>Common weak answer.</strong> Saying the two shears are the same symbol.</p>
+      <p><strong>Challenging follow-up.</strong> If a paper writes D with 2G on the shear entry, which shear vector is it using?</p>
+      <p><strong>Expected defence.</strong> State gamma = 2 eps_xy and the matching matrix entry.</p>
+    </article>
+    <article class="question">
+      <h2>Question 13. Small strain and finite strain</h2>
+      <p><strong>Examiner's intention.</strong> Check whether the candidate knows what was linearised.</p>
+      <p><strong>Prerequisites.</strong> Displacement gradient.</p>
+      <p><strong>Technically sound model answer.</strong> Small-strain theory takes the symmetric part of the displacement gradient and drops products of those gradients. It is the theory used for the educational elasticity, plasticity, and NiTi updates. Finite strain keeps a nonlinear measure such as Green-Lagrange strain and a conjugate stress. Superelastic strains of several percent already sit near the edge of the small-strain story. This course does not implement a finite-strain transformation.</p>
+      <p><strong>Mathematical or computational justification.</strong> eps = (grad u + (grad u)^T) / 2. The omitted term in Green-Lagrange strain is (1/2) (grad u)^T grad u. At a shear gradient of 0.2 that term is not small, so the classroom tensor example is only an illustration of the linear formula.</p>
+      <p><strong>Common weak answer.</strong> Claiming the return map is valid for arbitrary rotation because the code accepts a number.</p>
+      <p><strong>Challenging follow-up.</strong> What would have to be redefined first: the strain, the stress, or the internal variable?</p>
+      <p><strong>Expected defence.</strong> Name the measure you integrated and the term you dropped.</p>
+    </article>
+    <article class="question">
+      <h2>Question 14. The Lame parameters</h2>
+      <p><strong>Examiner's intention.</strong> Connect lambda and mu to E and nu.</p>
+      <p><strong>Prerequisites.</strong> Isotropic linear elasticity.</p>
+      <p><strong>Technically sound model answer.</strong> The Lame shear parameter mu is G. The Lame lambda multiplies the volumetric strain in sigma = lambda tr(eps) I + 2 mu eps. Both are derived from E and nu for an isotropic solid. They are not independent physical tests. At E = 200000 MPa and nu = 0.3, lambda is 115384.61538461538 MPa and mu is G.</p>
+      <p><strong>Mathematical or computational justification.</strong> lambda = E nu / ((1 + nu) (1 - 2 nu)) and mu = E / (2 (1 + nu)). The 3D matrix in this course uses engineering shear, so the shear entries are mu, not 2 mu.</p>
+      <p><strong>Common weak answer.</strong> Treating lambda as Young's modulus.</p>
+      <p><strong>Challenging follow-up.</strong> Which parameter blows up as nu approaches 0.5, and which stress does that constraint remove?</p>
+      <p><strong>Expected defence.</strong> Write sigma for a pure shear and for a pure dilatation.</p>
+    </article>
+    <article class="question">
+      <h2>Question 15. Plane stress and plane strain</h2>
+      <p><strong>Examiner's intention.</strong> Check which component is set to zero.</p>
+      <p><strong>Prerequisites.</strong> The 3D isotropic law.</p>
+      <p><strong>Technically sound model answer.</strong> Plane stress sets the out-of-plane normal stress to zero and lets the out-of-plane strain follow from that constraint. It is the thin-sheet idealisation. Plane strain sets the out-of-plane strain to zero and lets a normal stress appear. It is the long-body idealisation. They produce different matrices. Both matrices in this course are symmetric. Neither is a shell theory.</p>
+      <p><strong>Mathematical or computational justification.</strong> Under plane strain, eps_z = 0 gives sigma_z = lambda (eps_x + eps_y) for the isotropic law before the in-plane reduction. Under plane stress, sigma_z = 0 gives eps_z = -nu / E times the sum of the in-plane stresses in uncoupled form.</p>
+      <p><strong>Common weak answer.</strong> Saying plane stress means all stresses are in a plane, including a forgotten sigma_z that was never set.</p>
+      <p><strong>Challenging follow-up.</strong> A long pipeline and a thin panel: which idealisation, and why?</p>
+      <p><strong>Expected defence.</strong> State the constrained component and the component that is a reaction to that constraint.</p>
+    </article>
+    <article class="question">
+      <h2>Question 16. Stress as a derivative of free energy</h2>
+      <p><strong>Examiner's intention.</strong> Check the frozen-variable derivative.</p>
+      <p><strong>Prerequisites.</strong> Helmholtz free energy at fixed temperature.</p>
+      <p><strong>Technically sound model answer.</strong> If the Helmholtz free energy psi depends on strain and on internal variables, the stress at frozen internal variables is the derivative of psi with respect to strain. In the educational NiTi potential that derivative is E (eps - eps_L z), which is exactly the stress the return map reports at the updated z. The derivative does not by itself decide whether z may change.</p>
+      <p><strong>Mathematical or computational justification.</strong> psi = 0.5 E (eps - eps_L z)^2 + eps_L (sigma_0 |z| + 0.5 H_eq z^2), with sigma_0 = 0.5 (sigma_Ms + sigma_Af) = 245 MPa and H_eq = 70 MPa. At eps = 0.02 and the forward z, psi = 4.480161943319837 MJ/m^3.</p>
+      <p><strong>Common weak answer.</strong> Differentiating through a changing z and calling that the stress.</p>
+      <p><strong>Challenging follow-up.</strong> What is the thermodynamic force conjugate to z under the sign convention D = sigma deps - d psi?</p>
+      <p><strong>Expected defence.</strong> Differentiate at fixed z and compare with the stress the update returned.</p>
+    </article>
+    <article class="question">
+      <h2>Question 17. What the isothermal assumption removes</h2>
+      <p><strong>Examiner's intention.</strong> Stop a temperature claim the code cannot support.</p>
+      <p><strong>Prerequisites.</strong> The first and second laws.</p>
+      <p><strong>Technically sound model answer.</strong> Isothermal here means one fixed temperature, no heat flux in the mechanical check, and no entropy stored as a state. The thresholds sigma_Ms, sigma_Mf, sigma_As, and sigma_Af are numbers at that unspoken temperature. They do not move when the stress changes. The model therefore cannot represent the shape-memory effect, which needs a temperature change to recover residual martensite.</p>
+      <p><strong>Mathematical or computational justification.</strong> The mechanical dissipation used in the check is D = sigma : deps - d psi, with T held out of the state. A full Clausius-Duhem statement also contains entropy, temperature rate, and heat flux. Those terms are omitted, not proved to vanish in a real test.</p>
+      <p><strong>Common weak answer.</strong> Saying the alloy was modelled across temperatures because NiTi is a shape-memory alloy.</p>
+      <p><strong>Challenging follow-up.</strong> Which new state variable enters first if the model becomes non-isothermal?</p>
+      <p><strong>Expected defence.</strong> List the terms you dropped and the behaviour you can no longer claim.</p>
+    </article>
+    <article class="question">
+      <h2>Question 18. Isotropic hardening</h2>
+      <p><strong>Examiner's intention.</strong> Check that the yield surface grows rather than translates.</p>
+      <p><strong>Prerequisites.</strong> A one-dimensional yield function.</p>
+      <p><strong>Technically sound model answer.</strong> Isotropic hardening increases the radius of the elastic range with accumulated plastic strain. In the classroom law the limit is 250 + 10000 alpha, and alpha grows with the plastic multiplier on both tension and compression. Kinematic hardening would move a backstress instead. This package implements the isotropic form. It does not implement a backstress.</p>
+      <p><strong>Mathematical or computational justification.</strong> The plastic tangent on the flowing branch is E H / (E + H) = 200000 * 10000 / 210000 = 9523.809523809523 MPa. Perfect plasticity is H = 0, and the consistent tangent is then 0 while flow continues.</p>
+      <p><strong>Common weak answer.</strong> Calling any slope after yield kinematic hardening.</p>
+      <p><strong>Challenging follow-up.</strong> After a tension excursion, is the compressive yield stress larger or is the centre moved?</p>
+      <p><strong>Expected defence.</strong> Write the limit and say which variable you did not include.</p>
+    </article>
+    <article class="question">
+      <h2>Question 19. The consistency condition</h2>
+      <p><strong>Examiner's intention.</strong> Check the discrete yield residual.</p>
+      <p><strong>Prerequisites.</strong> Return mapping.</p>
+      <p><strong>Technically sound model answer.</strong> During plastic flow the yield function stays at zero. That is consistency. The algorithm enforces it by choosing the plastic increment so that the corrected stress lies on the updated surface. A residual of order 1e-14 MPa at the classroom point is roundoff, not a new tolerance you may relax to 1 MPa.</p>
+      <p><strong>Mathematical or computational justification.</strong> d lambda = f_trial / (E + H). Then sigma = sigma_trial - sign(sigma_trial) E d lambda, and alpha increases by d lambda. Recomputing f at the updated state is the check. The gate used in the test is 1e-9 MPa.</p>
+      <p><strong>Common weak answer.</strong> Stopping when the stress looks close on a plot.</p>
+      <p><strong>Challenging follow-up.</strong> What residual do you accept, and in which unit?</p>
+      <p><strong>Expected defence.</strong> Recompute f after the update and compare it with the gate.</p>
+    </article>
+    <article class="question">
+      <h2>Question 20. Algorithmic tangent and elastic tangent</h2>
+      <p><strong>Examiner's intention.</strong> Check which branch supplied the slope.</p>
+      <p><strong>Prerequisites.</strong> Elastic predictor and plastic corrector.</p>
+      <p><strong>Technically sound model answer.</strong> On an elastic step the algorithmic tangent is E. On a plastic step for isotropic hardening it is E H / (E + H), the slope of the returned stress with respect to the new strain at fixed old state. Using E inside a plastic step is the wrong Newton derivative. It can still converge on a tiny problem and fail on a larger one. The elastic modulus and the algorithmic tangent are equal only on the elastic branch.</p>
+      <p><strong>Mathematical or computational justification.</strong> For the NiTi forward branch the same construction gives E H_f / (E eps_L + H_f) = 1133.6032388663969 MPa. After |z| reaches 1 the tangent returns to E because the transformation strain is locked.</p>
+      <p><strong>Common weak answer.</strong> Reporting one modulus for the whole loop.</p>
+      <p><strong>Challenging follow-up.</strong> At the corner eps = sigma_Ms / E, which tangent does the strict inequality select?</p>
+      <p><strong>Expected defence.</strong> Name the branch, then the tangent, then the state at which you evaluated it.</p>
+    </article>
+    <article class="question">
+      <h2>Question 21. A finite-difference step</h2>
+      <p><strong>Examiner's intention.</strong> Stop a one-point tangent proof.</p>
+      <p><strong>Prerequisites.</strong> A central difference.</p>
+      <p><strong>Technically sound model answer.</strong> A central difference (sigma(eps+h) - sigma(eps-h)) / (2h) estimates the tangent only while h is small enough for the branch and large enough to avoid roundoff. The four research states at h = 1e-7 give a maximum relative error of 1.8504164817172542e-10 for this reimplementation. That match is necessary and not sufficient. A step of zero is rejected. A difference that crosses the kink at 0.0095 is not the one-sided tangent.</p>
+      <p><strong>Mathematical or computational justification.</strong> The states are (0.001, 0), (-0.001, 0), (0.025, 0.2), and (-0.025, -0.2). The gate is a relative error below 1e-7. Passing it does not validate the alloy.</p>
+      <p><strong>Common weak answer.</strong> Quoting one small error at one strain as a general proof.</p>
+      <p><strong>Challenging follow-up.</strong> What happens to the estimate if h is 0.01 and the branch changes inside the stencil?</p>
+      <p><strong>Expected defence.</strong> Report h, the states, the relative error, and the gate.</p>
+    </article>
+    <article class="question">
+      <h2>Question 22. Dissipation and stored energy</h2>
+      <p><strong>Examiner's intention.</strong> Keep the free-energy change in the account.</p>
+      <p><strong>Prerequisites.</strong> Helmholtz free energy and trapezoidal work.</p>
+      <p><strong>Technically sound model answer.</strong> For one step, mechanical work minus the increase in free energy is the discrete dissipation used here. Positive work can still give negative dissipation if the free energy rises by more than the trapezoidal work, which is what one jump from 0 to 0.02 does. Stored energy is the free-energy value, not the loop area.</p>
+      <p><strong>Mathematical or computational justification.</strong> D = 0.5 (sigma_n + sigma_new) (eps_new - eps_n) - (psi_new - psi_n). The jump gives -0.5611336032388654 MJ/m^3. The sign convention is work done on the material minus the rise in psi.</p>
+      <p><strong>Common weak answer.</strong> Dropping the free-energy term and calling the work dissipation.</p>
+      <p><strong>Challenging follow-up.</strong> If psi returns to its start over a closed cycle, what does the loop area become?</p>
+      <p><strong>Expected defence.</strong> Compute both terms for one step and state the sign convention.</p>
+    </article>
+    <article class="question">
+      <h2>Question 23. Superelasticity and the shape-memory effect</h2>
+      <p><strong>Examiner's intention.</strong> Keep temperature in the distinction.</p>
+      <p><strong>Prerequisites.</strong> Austenite, martensite, and one isothermal loop.</p>
+      <p><strong>Technically sound model answer.</strong> Superelasticity, in the usual materials sense, is stress-induced transformation that reverses on unloading at a temperature where austenite is stable without stress. The shape-memory effect leaves residual martensite on unloading and recovers it by heating. The educational model can draw a flag-shaped loop because its reverse threshold is below its forward threshold. It cannot heat the material. It does not contain the shape-memory effect.</p>
+      <p><strong>Mathematical or computational justification.</strong> The implemented state is z at fixed thresholds. There is no temperature argument in niti_update. A residual z after unload is a mechanical history, not a demonstration that heating would clear it.</p>
+      <p><strong>Common weak answer.</strong> Using the two names as synonyms because both involve NiTi.</p>
+      <p><strong>Challenging follow-up.</strong> What experiment would show the shape-memory effect and is absent from this model?</p>
+      <p><strong>Expected defence.</strong> Define both and say which one the code can represent.</p>
+    </article>
+    <article class="question">
+      <h2>Question 24. The signed martensite fraction</h2>
+      <p><strong>Examiner's intention.</strong> Check the bounds and the sign.</p>
+      <p><strong>Prerequisites.</strong> Transformation strain eps_L z.</p>
+      <p><strong>Technically sound model answer.</strong> z is the internal variable in [-1, 1]. Its sign selects the tensile or compressive transformation strain. eps_L z is subtracted from the total strain before Hooke's law. z = 0 is the parent phase in this idealisation. z = 1 is saturated tensile martensite. The update stores z only. The previous strain is not an internal variable. A value outside [-1, 1] is an error, not a clamped silent failure.</p>
+      <p><strong>Mathematical or computational justification.</strong> At eps = 0.02 from z = 0 the update returns z = 0.1700404858299595. At eps = 0.08 it returns z = 1 and stress 800 MPa. The completion strain from z = 0 is 0.07125.</p>
+      <p><strong>Common weak answer.</strong> Treating z as a volume fraction that can be 2, or as a temperature.</p>
+      <p><strong>Challenging follow-up.</strong> Why can the same strain produce two different values of z?</p>
+      <p><strong>Expected defence.</strong> State the bounds, the strain split, and what is not stored.</p>
+    </article>
+    <article class="question">
+      <h2>Question 25. Forward and reverse thresholds</h2>
+      <p><strong>Examiner's intention.</strong> Check the two stresses that start the two transformations.</p>
+      <p><strong>Prerequisites.</strong> The signed return map.</p>
+      <p><strong>Technically sound model answer.</strong> Forward transformation may start when the absolute trial stress exceeds sigma_Ms + H_f |z|, with H_f = sigma_Mf - sigma_Ms = 70 MPa. Reverse transformation may start when the signed trial falls below sigma_Af + H_r |z|, with H_r = sigma_As - sigma_Af = 70 MPa. The inequalities in the source are strict on the forward side. At exactly 380 MPa from z = 0 the step stays elastic.</p>
+      <p><strong>Mathematical or computational justification.</strong> sigma_f = 380 + 70 |z| and sigma_r = 110 + 70 |z|, in MPa, for the default parameters. The forward tangent is E H_f / (E eps_L + H_f). The reverse tangent uses H_r in the same shape.</p>
+      <p><strong>Common weak answer.</strong> Using one stress for both directions, or using sigma_As as the reverse start.</p>
+      <p><strong>Challenging follow-up.</strong> Which threshold is not an argument of the OpenSees SelfCentering call?</p>
+      <p><strong>Expected defence.</strong> Write both thresholds and the branch each one opens.</p>
+    </article>
+    <article class="question">
+      <h2>Question 26. A discrete Clausius-Duhem check</h2>
+      <p><strong>Examiner's intention.</strong> Keep the check smaller than the theorem.</p>
+      <p><strong>Prerequisites.</strong> The isothermal dissipation inequality.</p>
+      <p><strong>Technically sound model answer.</strong> The continuous statement used here is sigma deps - d psi >= 0 at constant temperature, after the stress has been identified with the derivative of psi at fixed z. The code checks a trapezoidal approximation of that statement on a chosen path. A pass on that path is not a proof for every path, and it is not a calorimetric experiment.</p>
+      <p><strong>Mathematical or computational justification.</strong> The published path is 0.05 sin of a NumPy linspace from 0 to 10 pi with 5001 points. Its minimum step dissipation is -1.700029006457271e-15 MJ/m^3. The gate is -1e-9. A hand-written sine on a different grid is a different number.</p>
+      <p><strong>Common weak answer.</strong> Calling the inequality proved because one array stayed above a tolerance.</p>
+      <p><strong>Challenging follow-up.</strong> What would a negative value on a refined path mean, as opposed to a negative value on one coarse jump?</p>
+      <p><strong>Expected defence.</strong> State the path, the quadrature, the minimum, and the gate.</p>
+    </article>
+    <article class="question">
+      <h2>Question 27. Why one coarse step can be negative</h2>
+      <p><strong>Examiner's intention.</strong> Explain the 0 to 0.02 jump without weakening the gate.</p>
+      <p><strong>Prerequisites.</strong> Trapezoidal work and a changing z.</p>
+      <p><strong>Technically sound model answer.</strong> From 0 to 0.02 in one step the trapezoid uses the average of 0 and the final stress, while psi jumps by the elastic and transformation terms at the final z. That average underestimates the work along the real curved path, so D is -0.5611336032388654 MJ/m^3. The fine sine path does not show that deficit. The coarse result is kept as a teaching failure. It is not edited away.</p>
+      <p><strong>Mathematical or computational justification.</strong> The missing work is the difference between the curved sigma(eps) and the straight chord. Refinement adds intermediate states so the chord tracks the curve. The tolerance is not opened to admit -0.56.</p>
+      <p><strong>Common weak answer.</strong> Saying the model is thermodynamically inadmissible because one student step was coarse, or hiding the negative value.</p>
+      <p><strong>Challenging follow-up.</strong> How many states do you need before you are willing to quote the minimum?</p>
+      <p><strong>Expected defence.</strong> Show the coarse number and the refined number and say what each one is evidence of.</p>
+    </article>
+    <article class="question">
+      <h2>Question 28. Branches of the return map</h2>
+      <p><strong>Examiner's intention.</strong> Walk one step through the source order.</p>
+      <p><strong>Prerequisites.</strong> niti_update.</p>
+      <p><strong>Technically sound model answer.</strong> The update first forms a trial stress at frozen z. If z is nonzero and the trial has fallen through the reverse threshold, it reverses, either partly or through zero. Passing through zero resets z and recomputes an elastic trial, which may then enter the forward branch. The forward branch increases |z| if the trial is beyond the forward threshold and the signs agree. Otherwise the trial is elastic. Saturation at |z| = 1 returns the tangent to E.</p>
+      <p><strong>Mathematical or computational justification.</strong> Partial forward tangent is E H_f / (E eps_L + H_f). Partial reverse uses H_r. The educational function returns stress, z, and that tangent. It does not return the previous strain.</p>
+      <p><strong>Common weak answer.</strong> Describing the loop as four hand-drawn lines with no trial state.</p>
+      <p><strong>Challenging follow-up.</strong> What happens if the reverse step would cross z = 0 and the new trial is still above the forward threshold?</p>
+      <p><strong>Expected defence.</strong> Order the branches as the code does, including the reset.</p>
+    </article>
+    <article class="question">
+      <h2>Question 29. The tangent jump at first transformation</h2>
+      <p><strong>Examiner's intention.</strong> Treat the corner as a real discontinuity.</p>
+      <p><strong>Prerequisites.</strong> The strict forward test.</p>
+      <p><strong>Technically sound model answer.</strong> At eps = sigma_Ms / E = 0.0095 from z = 0 the trial stress is 380 MPa. The forward test asks for a stress strictly greater than sigma_Ms, so z stays 0, the stress is 380 MPa, and the tangent stays 40000 MPa. Just above that strain the tangent becomes 1133.6032388663969 MPa. Stress is continuous. Tangent is not. A finite difference that straddles the corner does not equal either one-sided slope.</p>
+      <p><strong>Mathematical or computational justification.</strong> The four-state tangent check deliberately avoids 0.0095. Quoting its 1.85e-10 relative error at the corner would be a false report.</p>
+      <p><strong>Common weak answer.</strong> Saying the model is smooth because the plot looks smooth.</p>
+      <p><strong>Challenging follow-up.</strong> Which one-sided tangent should a Newton iteration use if the trial lands exactly on 380 MPa?</p>
+      <p><strong>Expected defence.</strong> Evaluate both sides of the corner and state which inequality the code uses.</p>
+    </article>
+    <article class="question">
+      <h2>Question 30. Why sigma_As is silent on a monotonic path</h2>
+      <p><strong>Examiner's intention.</strong> Connect identifiability to the data that were seen.</p>
+      <p><strong>Prerequisites.</strong> Forward loading without reversal.</p>
+      <p><strong>Technically sound model answer.</strong> On a monotonic pull from z = 0 the reverse branch never runs. sigma_As and sigma_Af do not enter the stress. Their finite-difference sensitivity on monotonic_forward is 0. A nested cycle that reverses does move when sigma_As moves. A perfect fit on a pull test does not identify the reverse parameters.</p>
+      <p><strong>Mathematical or computational justification.</strong> parameter_sensitivity shifts one threshold by 1 MPa. The forward path to 0.03 has root-mean-square sensitivity 0 for sigma_As. The nested teaching cycle has a positive sigma_As sensitivity. The recovered value is therefore data-dependent.</p>
+      <p><strong>Common weak answer.</strong> Reporting all six parameters as identified because the forward curve looks right.</p>
+      <p><strong>Challenging follow-up.</strong> Which extra experiment would you add before quoting sigma_As?</p>
+      <p><strong>Expected defence.</strong> Show a zero sensitivity and a nonzero sensitivity and name the path for each.</p>
+    </article>
+    <article class="question">
+      <h2>Question 31. A bootstrap interval and a point estimate</h2>
+      <p><strong>Examiner's intention.</strong> Stop the candidate treating a percentile as a calibration.</p>
+      <p><strong>Prerequisites.</strong> A residual resample.</p>
+      <p><strong>Technically sound model answer.</strong> A point estimate is one minimiser of the objective. A bootstrap interval is a spread of minimisers on resampled residuals. The teaching line fit uses seed 7 and 200 resamples. The point is 199500 MPa and the percentile interval contains the true 200000 MPa. That is a classroom demonstration. It is not the research interval, and it is not a coverage proof.</p>
+      <p><strong>Mathematical or computational justification.</strong> The research file used 20 residual resamples of a different model. Its percentiles are not the teaching interval. A narrow interval can still exclude the truth when the fit is biased or the sample is small.</p>
+      <p><strong>Common weak answer.</strong> Saying 95 percent confidence because the label says 95.</p>
+      <p><strong>Challenging follow-up.</strong> Why can the truth lie outside a percentile interval even when the curve looks close?</p>
+      <p><strong>Expected defence.</strong> Name the point, the resample, the model that was fit, and what was not claimed.</p>
+    </article>
+    <article class="question">
+      <h2>Question 32. What the stored intervals miss</h2>
+      <p><strong>Examiner's intention.</strong> Use the counts in the transcribed JSON.</p>
+      <p><strong>Prerequisites.</strong> data/diff_id_uncertainty.json at commit 1f648409.</p>
+      <p><strong>Technically sound model answer.</strong> The stored summary is a 20-member residual bootstrap of a smooth approximation, not of the return map. Every recovered parameter is within 8 percent of the synthetic truth. The recovered sigma_Ms and sigma_As lie outside their reported intervals: two misses. The true sigma_Mf, sigma_Af, and eps_L lie outside, on the low side: three misses. The true E, sigma_Ms, and sigma_As lie inside. These intervals are not calibrated coverage and not intervals around the printed point.</p>
+      <p><strong>Mathematical or computational justification.</strong> The largest relative recovery error is 7.28201693560222 percent, on eps_L. The noise is 3 percent with seed 42 and sigma_noise = 13.04089068825911 MPa. The course transcribed the summary and did not copy the loops or rerun the fit.</p>
+      <p><strong>Common weak answer.</strong> Reading VALIDATION.md as an experimental calibration.</p>
+      <p><strong>Challenging follow-up.</strong> Which comparison is the 8 percent gate: point versus truth, or truth versus interval?</p>
+      <p><strong>Expected defence.</strong> Quote the two miss counts and say what population was resampled.</p>
+    </article>
+    <article class="question">
+      <h2>Question 33. The smooth fit and the exact update</h2>
+      <p><strong>Examiner's intention.</strong> Keep the identification model distinct from the simulator.</p>
+      <p><strong>Prerequisites.</strong> diff_ident_sciml.py.</p>
+      <p><strong>Technically sound model answer.</strong> The synthetic observations were built from the exact niti_update plus noise. The optimiser fitted smooth_stress_history, a different function. Recovery of the six numbers within 8 percent is recovery of a smooth stand-in on synthetic data. It is not a fit of the return map and not a fit to a coupon. This course does not reimplement that smooth map and does not add PyTorch.</p>
+      <p><strong>Mathematical or computational justification.</strong> The educational recovery of sigma_Ms uses scipy.optimize.least_squares on the exact return map, one free parameter, H_f held fixed, start 360 MPa, bounds 250 to 500. On noiseless monotonic_forward it returns 380 within 1e-6 MPa.</p>
+      <p><strong>Common weak answer.</strong> Saying the paper fitted the same function that the frame integrated.</p>
+      <p><strong>Challenging follow-up.</strong> If the smooth model and the return map disagree on an unloading branch, which one did the stored fit see?</p>
+      <p><strong>Expected defence.</strong> Name the observation model and the fitting model separately.</p>
+    </article>
+    <article class="question">
+      <h2>Question 34. The SelfCentering gap</h2>
+      <p><strong>Examiner's intention.</strong> Correct the 270 MPa reading.</p>
+      <p><strong>Prerequisites.</strong> The OpenSees SelfCentering arguments in solver_opensees.py.</p>
+      <p><strong>Technically sound model answer.</strong> beta is (sigma_act - sigma_reverse) / sigma_act for the initial flag. With 380 MPa and 110 MPa, beta is 0.7105263157894737. The initial reverse activation stress is (1 - beta) times 380 MPa, which is 110 MPa. The vertical gap between the upper and lower lines is beta times 380 MPa, which is 270 MPa. 270 MPa is the gap, not the reverse corner.</p>
+      <p><strong>Mathematical or computational justification.</strong> The call uses pascals: k1 = 40e9, sigAct = 380e6, epsSlip = 0, epsBear = 0.071, rBear = 1, and k2 equal to the forward return-map tangent. The educational flag is a reading of those branches in MPa. It is not an OpenSees process.</p>
+      <p><strong>Common weak answer.</strong> Saying the flag reverses at 270 MPa.</p>
+      <p><strong>Challenging follow-up.</strong> After forward flow, which stress does the lower corner track for these parameters?</p>
+      <p><strong>Expected defence.</strong> Compute beta, the gap, and the initial reverse stress, and give the unit.</p>
+    </article>
+    <article class="question">
+      <h2>Question 35. Bearing strain and completion strain</h2>
+      <p><strong>Examiner's intention.</strong> Stop the identification of 0.071 with 0.06 or with 0.07125.</p>
+      <p><strong>Prerequisites.</strong> A monotonic pull past the flag plateau.</p>
+      <p><strong>Technically sound model answer.</strong> eps_L is 0.06, the transformation strain at |z| = 1. The strain at which a virgin return map first reaches |z| = 1 is 0.07125. The OpenSees bearing strain is 0.071, a separate argument. Below 0.071 the educational flag and the return map agree to about 1e-13 in stress for these defaults, because k2 and beta were copied. At strain 0.072 the flag stress exceeds the return-map stress by 9.7165991902836 MPa. The code paths were never the same.</p>
+      <p><strong>Mathematical or computational justification.</strong> At 0.072 the return map has z = 1 and tangent 40000 MPa. The flag is on the bearing branch with tangent k1. sigma_As is not read by the flag.</p>
+      <p><strong>Common weak answer.</strong> Saying the models disagree on ordinary unloading, or that 0.07125 is the bearing strain.</p>
+      <p><strong>Challenging follow-up.</strong> Why is 0.07125 a poor demonstration strain for the saturated branch in binary floating point?</p>
+      <p><strong>Expected defence.</strong> Quote the agreement regime and the 0.072 gap, and name both implementations.</p>
+    </article>
+    <article class="question">
+      <h2>Question 36. Equal activation force</h2>
+      <p><strong>Examiner's intention.</strong> Check the area scaling.</p>
+      <p><strong>Prerequisites.</strong> Steel02 beside the flag.</p>
+      <p><strong>Technically sound model answer.</strong> The steel comparison uses Fy = 355 MPa and scales the steel area by 380/355 so that the axial force at first activation matches the NiTi activation force. The elastic stiffness ratio that follows is 5 * 380 / 355 = 5.352112676056338, because the steel modulus is 200000 MPa and the flag modulus is 40000 MPa. Equal activation force is not equal energy dissipation and not an equal hysteresis loop.</p>
+      <p><strong>Mathematical or computational justification.</strong> Steel02 in the source is Fy = 355e6 Pa, E = 200e9, b = 0.01, R0 = 18, cR1 = 0.925, cR2 = 0.15, with OpenSees defaults for the isotropic parameters that were not passed. The course bilinear law is not that Steel02 curve.</p>
+      <p><strong>Common weak answer.</strong> Claiming the steels have the same stress-strain curve because the forces match at one point.</p>
+      <p><strong>Challenging follow-up.</strong> If the areas match and the yield forces do not, which comparison did the source refuse?</p>
+      <p><strong>Expected defence.</strong> Compute the area ratio and say what was equal and what was not.</p>
+    </article>
+    <article class="question">
+      <h2>Question 37. Material Newton and structural Newton</h2>
+      <p><strong>Examiner's intention.</strong> Keep the residual in the right equation.</p>
+      <p><strong>Prerequisites.</strong> A scalar return map and a global equilibrium loop.</p>
+      <p><strong>Technically sound model answer.</strong> The material Newton, in the educational solver, changes strain until the constitutive stress equals a target stress, with the old internal variable held as the state. Five iterations and a residual below 1e-12 MPa are the gate. The structural Newton changes displacements until nodal equilibrium is satisfied, and each iteration calls the material update at the integration points. The educational solve to 500 MPa reaches strain 0.0725 in 4 iterations with absolute residual 4.547473508864641e-13 MPa. That is not a frame.</p>
+      <p><strong>Mathematical or computational justification.</strong> The closed form at 500 MPa from z = 0, once the material is saturated, is eps = 0.06 + 500/40000 = 0.0725. The iteration count is evidence about this scalar residual, not about OpenSees convergence.</p>
+      <p><strong>Common weak answer.</strong> Describing one Newton loop that does both jobs without a residual.</p>
+      <p><strong>Challenging follow-up.</strong> What is the unknown in each loop, and which loop calls the other?</p>
+      <p><strong>Expected defence.</strong> State both residuals and say which one you drove to 500 MPa.</p>
+    </article>
+    <article class="question">
+      <h2>Question 38. Three materials at one imposed displacement</h2>
+      <p><strong>Examiner's intention.</strong> Keep the comparison conditions explicit.</p>
+      <p><strong>Prerequisites.</strong> A spring of area 100 mm^2 and length 1 m.</p>
+      <p><strong>Technically sound model answer.</strong> At an imposed displacement of 0.02 m the strain is 0.02. With E = 40000 MPa the elastic force is 80000 N. The educational superelastic force is 39190.28340080971 N. The bilinear law with yield 250 MPa and H = 2000 MPa gives 27619.047619047615 N. The ordering is a consequence of these parameters at this one displacement. It is not a ranking of alloys and not the diagrid roof drift.</p>
+      <p><strong>Mathematical or computational justification.</strong> Force in newtons is stress in MPa times area in mm^2. A static target of 50000 N asks for 500 MPa. The elastic displacement is 0.0125 m, the superelastic displacement is 0.0725 m, and the virgin bilinear displacement is 0.1375 m.</p>
+      <p><strong>Common weak answer.</strong> Saying the superelastic spring is softer in every sense because one force was smaller.</p>
+      <p><strong>Challenging follow-up.</strong> What would you have to recompute before comparing energy or residual displacement?</p>
+      <p><strong>Expected defence.</strong> State the shared strain, the three forces, and the study you did not run.</p>
+    </article>
+    <article class="question">
+      <h2>Question 39. Two NiTi pathways</h2>
+      <p><strong>Examiner's intention.</strong> Refuse a merged description.</p>
+      <p><strong>Prerequisites.</strong> solver_opensees.py and constitutive_sma.py.</p>
+      <p><strong>Technically sound model answer.</strong> Pathway A is the OpenSees structural fuse: SelfCentering, or Steel02 with the area scaled to the same activation force. Pathway B is the standalone signed-martensite return map niti_update, duplicated in niti.py, with its own free energy and its own identification. The frame builder does not import niti_update. Numerical agreement below bearing, for these copied parameters, is not a shared implementation.</p>
+      <p><strong>Mathematical or computational justification.</strong> optimize_nsga2 calls niti_update only inside constitutive metadata for a tangent and dissipation record. solver.py is a Newton loop on the legacy map. Neither call is the corotational truss integrator.</p>
+      <p><strong>Common weak answer.</strong> Saying the diagrid elements run the Python return map.</p>
+      <p><strong>Challenging follow-up.</strong> Which file would you open to prove the fuse material name?</p>
+      <p><strong>Expected defence.</strong> Describe both pathways and the one call that must not be invented.</p>
+    </article>
+    <article class="question">
+      <h2>Question 40. The frame does not call the return map</h2>
+      <p><strong>Examiner's intention.</strong> Ask for the import evidence.</p>
+      <p><strong>Prerequisites.</strong> build_opensees_model.</p>
+      <p><strong>Technically sound model answer.</strong> The OpenSees model builds corotational truss fuses and assigns SelfCentering or Steel02. A search of that builder finds no niti_update. The Python return map therefore does not supply the fuse stress during the seismic analysis. Metadata computed before or beside the analysis can still call the return map. Metadata is not integration.</p>
+      <p><strong>Mathematical or computational justification.</strong> The educational package does not import diagrid_opt. Reimplementing the branches in academy_materials is a teaching copy, checked by recomputation, not a link that would make the frame call it.</p>
+      <p><strong>Common weak answer.</strong> Inferring a call from the fact that both objects are about NiTi.</p>
+      <p><strong>Challenging follow-up.</strong> What would a supported software mechanism have to provide before the Python update could be an OpenSees material?</p>
+      <p><strong>Expected defence.</strong> Name the function that integrates the fuse and the function that does not.</p>
+    </article>
+    <article class="question">
+      <h2>Question 41. Synthetic recovery is not validation</h2>
+      <p><strong>Examiner's intention.</strong> Keep the data source visible.</p>
+      <p><strong>Prerequisites.</strong> An inverse problem with a known generator.</p>
+      <p><strong>Technically sound model answer.</strong> If the observations were generated by the same model you then identify, plus noise you added, a recovered parameter checks the optimiser and the identifiability of that exercise. It does not check that the model is the material. The noiseless recovery of sigma_Ms = 380 MPa is that kind of check. The research 8 percent gate is the same kind of check on a smooth stand-in. Neither one is a coupon test.</p>
+      <p><strong>Mathematical or computational justification.</strong> The objective is a sum of squared stress residuals. Bounds and the initial guess are part of the result. A different start can find a different local minimum when more than one parameter moves.</p>
+      <p><strong>Common weak answer.</strong> Writing validated because the curve overlay looks tight.</p>
+      <p><strong>Challenging follow-up.</strong> What extra evidence would move the claim from recovery to validation?</p>
+      <p><strong>Expected defence.</strong> State who generated the data and which claim that forbids.</p>
+    </article>
+    <article class="question">
+      <h2>Question 42. A nonnegative check is not thermodynamic proof</h2>
+      <p><strong>Examiner's intention.</strong> Limit the sentence to the paths that were computed.</p>
+      <p><strong>Prerequisites.</strong> The dissipation gate.</p>
+      <p><strong>Technically sound model answer.</strong> Nonnegative discrete dissipation on the tested steps supports the implementation of this quadrature on those steps, within -1e-9 MJ/m^3. It does not prove the continuous model for every strain history, every temperature, or every mesh of the internal variable. It does not measure heat. The coarse negative step shows that the quadrature itself can fail while the fine path passes.</p>
+      <p><strong>Mathematical or computational justification.</strong> The continuous claim would be sigma deps - d psi >= 0 under the stated isothermal potential. The numerical claim is a minimum on one array. The experimental claim would need a measured energy balance. These three sentences are not interchangeable.</p>
+      <p><strong>Common weak answer.</strong> Writing thermodynamically consistent as a blanket label after one plot.</p>
+      <p><strong>Challenging follow-up.</strong> Which path, if found, would make you withdraw the numerical claim without touching the theory?</p>
+      <p><strong>Expected defence.</strong> Separate the theorem, the algorithm, the check, and the experiment.</p>
+    </article>
+    <article class="question">
+      <h2>Question 43. Twenty bootstrap members</h2>
+      <p><strong>Examiner's intention.</strong> Treat the sample size as part of the result.</p>
+      <p><strong>Prerequisites.</strong> The stored bootstrap_members field.</p>
+      <p><strong>Technically sound model answer.</strong> Twenty residual resamples can produce a percentile interval. They cannot demonstrate frequentist coverage. Two recovered parameters already fall outside their own intervals, and three true parameters fall outside as well. Increasing the member count would change the interval. It would still be an interval for the smooth synthetic fit unless the data and the model changed.</p>
+      <p><strong>Mathematical or computational justification.</strong> bootstrap_members = 20, noise fraction = 0.03, adam_steps = 300, lbfgs_max_iterations = 80. VALIDATION.md prints rounded cousins of these figures and is not a second experiment.</p>
+      <p><strong>Common weak answer.</strong> Treating 20 as a large sample because a plot was drawn.</p>
+      <p><strong>Challenging follow-up.</strong> What would you report if a 21st resample moved a bound past the truth?</p>
+      <p><strong>Expected defence.</strong> Quote the member count and the miss counts together.</p>
+    </article>
+    <article class="question">
+      <h2>Question 44. An educational model and a validated law</h2>
+      <p><strong>Examiner's intention.</strong> Choose the label the evidence supports.</p>
+      <p><strong>Prerequisites.</strong> The whole course record.</p>
+      <p><strong>Technically sound model answer.</strong> The course implements an educational one-dimensional isothermal return map, an educational flag reading, and an educational bilinear law. The return map matches the research branches by recomputation. The flag matches that map only below bearing for the default copied parameters. No coupon from a laboratory is in the repository. The honest label is educational or research-development. It is not a validated material law.</p>
+      <p><strong>Mathematical or computational justification.</strong> Verification here means the residual, the tangent error, the dissipation gate, and the synthetic recovery. Validation would compare the model with measurements it did not generate. Those measurements are absent.</p>
+      <p><strong>Common weak answer.</strong> Using the word validated because the tests passed.</p>
+      <p><strong>Challenging follow-up.</strong> Which single missing comparison blocks the stronger label?</p>
+      <p><strong>Expected defence.</strong> Use the weaker label and list the checks that do exist.</p>
+    </article>
+    <article class="question">
+      <h2>Question 45. What a reviewer would still demand</h2>
+      <p><strong>Examiner's intention.</strong> End on the unfinished scientific argument.</p>
+      <p><strong>Prerequisites.</strong> A manuscript paragraph about this model.</p>
+      <p><strong>Technically sound model answer.</strong> A reviewer can accept the educational derivation and still demand a finite-strain statement, a temperature law or an explicit isothermal limit, a measured cycle with its protocol, an identification on that measurement, a reported uncertainty that matches the fitted model, and a structural element that actually calls the update. None of those demands is met by a passing pytest file. The diagrid campaign's drift and carbon figures answer a different question and were not recomputed here.</p>
+      <p><strong>Mathematical or computational justification.</strong> The attributed campaign figures live in the paper table and the research handoff at commit 1f648409. They are not Course 11 output. Quoting them requires that attribution. They do not validate z.</p>
+      <p><strong>Common weak answer.</strong> Promising Q1 readiness from one verified teaching example.</p>
+      <p><strong>Challenging follow-up.</strong> Which demand, if you could meet only one, would change the label of the material model?</p>
+      <p><strong>Expected defence.</strong> List the demands and mark each as done or absent.</p>
+    </article>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+</body>
+</html>

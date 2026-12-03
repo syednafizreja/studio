@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. Energy, work and thermodynamics of materials</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 11</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a constitutive model?">00</a></li>
+<li><a href="01-stress.html" data-id="01" title="Stress: from force to the stress tensor">01</a></li>
+<li><a href="02-strain.html" data-id="02" title="Strain and deformation kinematics">02</a></li>
+<li><a href="03-elasticity.html" data-id="03" title="Linear elasticity from first principles">03</a></li>
+<li><a href="04-energy.html" data-id="04" title="Energy, work and thermodynamics of materials" aria-current="page">04</a></li>
+<li><a href="05-thermodynamics.html" data-id="05" title="Thermodynamic restrictions on constitutive models">05</a></li>
+<li><a href="06-plasticity.html" data-id="06" title="Elasticity, plasticity and inelasticity">06</a></li>
+<li><a href="07-internal.html" data-id="07" title="Internal variables and history-dependent material laws">07</a></li>
+<li><a href="08-return-map.html" data-id="08" title="Constitutive update algorithms">08</a></li>
+<li><a href="09-tangent.html" data-id="09" title="Tangent moduli and numerical consistency">09</a></li>
+<li><a href="10-hysteresis.html" data-id="10" title="Hysteresis and cyclic material response">10</a></li>
+<li><a href="11-sma.html" data-id="11" title="Shape-memory alloys and superelasticity">11</a></li>
+<li><a href="12-superelastic.html" data-id="12" title="One-dimensional superelastic constitutive modelling">12</a></li>
+<li><a href="13-free-energy.html" data-id="13" title="Thermodynamic formulation of the NiTi return map">13</a></li>
+<li><a href="14-implement.html" data-id="14" title="Implementing a NiTi return map in Python">14</a></li>
+<li><a href="15-testing.html" data-id="15" title="Experimental materials testing and data processing">15</a></li>
+<li><a href="16-identification.html" data-id="16" title="Inverse parameter identification">16</a></li>
+<li><a href="17-uncertainty.html" data-id="17" title="Uncertainty, bootstrap and parameter confidence">17</a></li>
+<li><a href="18-structural.html" data-id="18" title="Material models inside structural simulation">18</a></li>
+<li><a href="19-response.html" data-id="19" title="From material behaviour to structural response">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: develop, identify and verify a superelastic model">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>Energy, work and thermodynamics of materials</h1>
+      <p class="stand">Elastic work can be stored. A loop that does not close can dissipate. The two are different accounts.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees or CalculiX. A mark stored under <code>academy-course-11</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Compute the elastic triangle.</li><li>State the sign convention for work on the material.</li><li>Separate stored energy from dissipated energy.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Hooke's law.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Load an elastic bar and unload it. The device gets the energy back. Load it past yield and unload it. Some energy does not come back.</p>
+<p>The plot shows work. It does not label that work as heat until the stored part is removed.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The stress power is sigma times the strain rate in one dimension. Work on the material over a step is positive when stress and the strain increment share a sign.</p>
+<p>For linear elasticity the stored energy density is 0.5 sigma eps. One MPa of energy density is one MJ/m^3.</p>
+<p>The first law accounts for internal energy, heat, and work. The second law says entropy is not destroyed. Lesson 05 writes the mechanical inequality used in this course.</p>
+<p>On the elastic line the unloading path coincides with the loading path, the loop area is zero, and the stored triangle returns.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A damper, a plastic hinge, and a transforming alloy can all enclose area. The area is net work. The free-energy change still has to be subtracted before the result is called dissipation.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>At 50 MPa and strain 0.00025 the stored energy is 0.00625 MJ/m^3.</p>
+      <h2 id="python">Python</h2>
+      <p>The energy laboratory integrates the triangle. helmholtz_free_energy is the later potential, not this triangle.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/energy.html">Stored energy</a> computes the same relations in JavaScript. It does not run Python, OpenSees, or CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Double the stress on the same elastic line and state the factor on the energy.</li><li>Explain why a closed elastic loop has zero area.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="elastic_energy_MJ_per_m3" data-tol="1e-8" data-digits="6">
+        <label>Stored energy at 50 MPa, in MJ/m^3. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling the elastic triangle dissipation.</li><li>Mixing N/mm^2 with MJ/m^3 without the unit identity.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Recoverable elastic energy</summary>
+        <p><strong>Examiner's intention.</strong> Separate stored energy from dissipated work.</p>
+        <p><strong>Prerequisites.</strong> Uniaxial Hooke's law.</p>
+        <p><strong>Technically sound model answer.</strong> On a linear elastic path the stress power integrates to 0.5 sigma eps per unit volume. Unloading to the origin returns that energy to the loading device. The loop area is zero. The classroom bar stores 0.00625 MJ/m^3 at 50 MPa. Nothing in that calculation is plastic dissipation.</p>
+        <p><strong>Mathematical or computational justification.</strong> psi = 0.5 E eps^2 = 0.5 * 50 * 0.00025 MJ/m^3. The factor 0.5 is the triangle under the line, not an arbitrary safety factor.</p>
+        <p><strong>Common weak answer.</strong> Saying any area on a plot is heat, including the triangle under an elastic line.</p>
+        <p><strong>Challenging follow-up.</strong> If the path unloads on a different line, which part of the area is still stored?</p>
+        <p><strong>Expected defence.</strong> Compute the triangle and say what unloading does to it.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-five questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid fuse dissipates seismic work. This lesson does not compute that work.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Store the triangle. Dissipate only what does not return.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson writes the restriction the potential has to obey.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-11</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="05-thermodynamics.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

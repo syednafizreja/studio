@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 12. One-dimensional superelastic constitutive modelling</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="12">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 11</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a constitutive model?">00</a></li>
+<li><a href="01-stress.html" data-id="01" title="Stress: from force to the stress tensor">01</a></li>
+<li><a href="02-strain.html" data-id="02" title="Strain and deformation kinematics">02</a></li>
+<li><a href="03-elasticity.html" data-id="03" title="Linear elasticity from first principles">03</a></li>
+<li><a href="04-energy.html" data-id="04" title="Energy, work and thermodynamics of materials">04</a></li>
+<li><a href="05-thermodynamics.html" data-id="05" title="Thermodynamic restrictions on constitutive models">05</a></li>
+<li><a href="06-plasticity.html" data-id="06" title="Elasticity, plasticity and inelasticity">06</a></li>
+<li><a href="07-internal.html" data-id="07" title="Internal variables and history-dependent material laws">07</a></li>
+<li><a href="08-return-map.html" data-id="08" title="Constitutive update algorithms">08</a></li>
+<li><a href="09-tangent.html" data-id="09" title="Tangent moduli and numerical consistency">09</a></li>
+<li><a href="10-hysteresis.html" data-id="10" title="Hysteresis and cyclic material response">10</a></li>
+<li><a href="11-sma.html" data-id="11" title="Shape-memory alloys and superelasticity">11</a></li>
+<li><a href="12-superelastic.html" data-id="12" title="One-dimensional superelastic constitutive modelling" aria-current="page">12</a></li>
+<li><a href="13-free-energy.html" data-id="13" title="Thermodynamic formulation of the NiTi return map">13</a></li>
+<li><a href="14-implement.html" data-id="14" title="Implementing a NiTi return map in Python">14</a></li>
+<li><a href="15-testing.html" data-id="15" title="Experimental materials testing and data processing">15</a></li>
+<li><a href="16-identification.html" data-id="16" title="Inverse parameter identification">16</a></li>
+<li><a href="17-uncertainty.html" data-id="17" title="Uncertainty, bootstrap and parameter confidence">17</a></li>
+<li><a href="18-structural.html" data-id="18" title="Material models inside structural simulation">18</a></li>
+<li><a href="19-response.html" data-id="19" title="From material behaviour to structural response">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: develop, identify and verify a superelastic model">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 12</p>
+      <h1>One-dimensional superelastic constitutive modelling</h1>
+      <p class="stand">Derive the educational law first. Then read constitutive_sma.py and keep its omissions.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees or CalculiX. A mark stored under <code>academy-course-11</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Split strain into elastic and transformation parts.</li><li>Write the forward and reverse tests.</li><li>Map every symbol onto the source.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 08 and 11.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Part of the strain stretches the lattice. Part of it is the transformation strain eps_L z. The stress sees only the lattice part.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>eps = sigma / E + eps_L z, with z in [-1, 1]. Equivalently sigma = E (eps - eps_L z).</p>
+<p>H_f = sigma_Mf - sigma_Ms = 70 MPa and H_r = sigma_As - sigma_Af = 70 MPa at the defaults E = 40000 MPa, eps_L = 0.06, sigma_Ms = 380, sigma_Mf = 450, sigma_As = 180, sigma_Af = 110, all stresses in MPa.</p>
+<p>Forward flow when |z| < 1 and |sigma_trial| > sigma_Ms + H_f |z|, with a sign condition. Reverse flow when a nonzero z has fallen below sigma_Af + H_r |z| in the signed test used by the source.</p>
+<p>The source function is niti_update(eps_new, z_n). It returns stress, z, and the algorithmic tangent. Valid z is [-1, 1]. There is no temperature, no rate, and no 3D transformation system.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>At strain 0.02 from z = 0 the stress is 391.90283400809716 MPa, z is 0.1700404858299595, and the tangent is 1133.6032388663969 MPa.</p>
+<p>The virgin completion strain is 0.07125. At strain 0.08, z = 1, the stress is 800 MPa, and the tangent is 40000 MPa.</p>
+<p>At strain 0.0095 the step stays elastic. Stress is continuous and the tangent is not.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Completion strain = (380 + 40000 * 0.06 + 70) / 40000 = 0.07125.</p>
+      <h2 id="python">Python</h2>
+      <p>academy_materials.superelastic.niti_update reimplements the branches and does not import diagrid_opt.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/superelastic.html">Superelastic response</a> computes the same relations in JavaScript. It does not run Python, OpenSees, or CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Recompute the forward tangent from E, eps_L, and H_f.</li><li>State three phenomena the function does not represent.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="forward_stress_MPa" data-tol="1e-6" data-digits="6">
+        <label>Stress at strain 0.02 from z = 0, in MPa. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Adding a temperature argument.</li><li>Quoting 0.06 as the completion strain.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Forward and reverse thresholds</summary>
+        <p><strong>Examiner's intention.</strong> Check the two stresses that start the two transformations.</p>
+        <p><strong>Prerequisites.</strong> The signed return map.</p>
+        <p><strong>Technically sound model answer.</strong> Forward transformation may start when the absolute trial stress exceeds sigma_Ms + H_f |z|, with H_f = sigma_Mf - sigma_Ms = 70 MPa. Reverse transformation may start when the signed trial falls below sigma_Af + H_r |z|, with H_r = sigma_As - sigma_Af = 70 MPa. The inequalities in the source are strict on the forward side. At exactly 380 MPa from z = 0 the step stays elastic.</p>
+        <p><strong>Mathematical or computational justification.</strong> sigma_f = 380 + 70 |z| and sigma_r = 110 + 70 |z|, in MPa, for the default parameters. The forward tangent is E H_f / (E eps_L + H_f). The reverse tangent uses H_r in the same shape.</p>
+        <p><strong>Common weak answer.</strong> Using one stress for both directions, or using sigma_As as the reverse start.</p>
+        <p><strong>Challenging follow-up.</strong> Which threshold is not an argument of the OpenSees SelfCentering call?</p>
+        <p><strong>Expected defence.</strong> Write both thresholds and the branch each one opens.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-five questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>niti.py duplicates the update. The frame does not call either copy.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The educational law and the source law share branches. They are still a teaching reimplementation.</p>
+      <h2 id="next">Next</h2>
+      <p>The potential that sits under this update is next.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-11</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="13-free-energy.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

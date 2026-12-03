@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 11. Shape-memory alloys and superelasticity</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="11">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 11</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a constitutive model?">00</a></li>
+<li><a href="01-stress.html" data-id="01" title="Stress: from force to the stress tensor">01</a></li>
+<li><a href="02-strain.html" data-id="02" title="Strain and deformation kinematics">02</a></li>
+<li><a href="03-elasticity.html" data-id="03" title="Linear elasticity from first principles">03</a></li>
+<li><a href="04-energy.html" data-id="04" title="Energy, work and thermodynamics of materials">04</a></li>
+<li><a href="05-thermodynamics.html" data-id="05" title="Thermodynamic restrictions on constitutive models">05</a></li>
+<li><a href="06-plasticity.html" data-id="06" title="Elasticity, plasticity and inelasticity">06</a></li>
+<li><a href="07-internal.html" data-id="07" title="Internal variables and history-dependent material laws">07</a></li>
+<li><a href="08-return-map.html" data-id="08" title="Constitutive update algorithms">08</a></li>
+<li><a href="09-tangent.html" data-id="09" title="Tangent moduli and numerical consistency">09</a></li>
+<li><a href="10-hysteresis.html" data-id="10" title="Hysteresis and cyclic material response">10</a></li>
+<li><a href="11-sma.html" data-id="11" title="Shape-memory alloys and superelasticity" aria-current="page">11</a></li>
+<li><a href="12-superelastic.html" data-id="12" title="One-dimensional superelastic constitutive modelling">12</a></li>
+<li><a href="13-free-energy.html" data-id="13" title="Thermodynamic formulation of the NiTi return map">13</a></li>
+<li><a href="14-implement.html" data-id="14" title="Implementing a NiTi return map in Python">14</a></li>
+<li><a href="15-testing.html" data-id="15" title="Experimental materials testing and data processing">15</a></li>
+<li><a href="16-identification.html" data-id="16" title="Inverse parameter identification">16</a></li>
+<li><a href="17-uncertainty.html" data-id="17" title="Uncertainty, bootstrap and parameter confidence">17</a></li>
+<li><a href="18-structural.html" data-id="18" title="Material models inside structural simulation">18</a></li>
+<li><a href="19-response.html" data-id="19" title="From material behaviour to structural response">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: develop, identify and verify a superelastic model">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 11</p>
+      <h1>Shape-memory alloys and superelasticity</h1>
+      <p class="stand">Superelasticity reverses on unloading. The shape-memory effect needs heat. This model has no temperature.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees or CalculiX. A mark stored under <code>academy-course-11</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Name austenite, martensite, and the two transformations.</li><li>Separate superelasticity from the shape-memory effect.</li><li>State what an isothermal model cannot claim.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>A hysteresis loop.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Some NiTi wires stretch by transformation and spring back when the load falls, if the temperature is high enough for austenite to be the unloaded phase.</p>
+<p>If the wire stays long after unload, heating can restore the short length. That second experiment is the shape-memory effect. The code never changes temperature, so it cannot do that experiment.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Forward transformation here means |z| increases under stress. Reverse transformation means |z| decreases on unload.</p>
+<p>The transformation stress and the transformation strain eps_L are parameters. eps_L = 0.06 at the defaults. They are not a measured coupon in this repository.</p>
+<p>Residual deformation is a leftover strain or a leftover z. A flag that closes has little residual strain. A flag that stops midway keeps z.</p>
+<p>Temperature-dependent transformation is the physical idea that the thresholds move with temperature. The implementation does not contain that movement.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The OpenSees gap is 270 MPa and the initial reverse stress is 110 MPa. Those are flag geometry, not a temperature.</p>
+<p>Do not describe the diagrid fuse as a full thermo-mechanical alloy.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>beta = (380 - 110) / 380 = 0.7105263157894737. The gap beta times 380 MPa is 270 MPa.</p>
+      <h2 id="python">Python</h2>
+      <p>flag.py reads the SelfCentering branches. It does not import OpenSees.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/transformation.html">Transformation</a> computes the same relations in JavaScript. It does not run Python, OpenSees, or CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Define both phenomena in one sentence each.</li><li>Say which one the return map can draw.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="flag_gap_MPa" data-tol="1e-6" data-digits="4">
+        <label>Initial flag gap, in MPa. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using superelastic and shape-memory as synonyms.</li><li>Inferring a temperature law from the word NiTi.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Superelasticity and the shape-memory effect</summary>
+        <p><strong>Examiner's intention.</strong> Keep temperature in the distinction.</p>
+        <p><strong>Prerequisites.</strong> Austenite, martensite, and one isothermal loop.</p>
+        <p><strong>Technically sound model answer.</strong> Superelasticity, in the usual materials sense, is stress-induced transformation that reverses on unloading at a temperature where austenite is stable without stress. The shape-memory effect leaves residual martensite on unloading and recovers it by heating. The educational model can draw a flag-shaped loop because its reverse threshold is below its forward threshold. It cannot heat the material. It does not contain the shape-memory effect.</p>
+        <p><strong>Mathematical or computational justification.</strong> The implemented state is z at fixed thresholds. There is no temperature argument in niti_update. A residual z after unload is a mechanical history, not a demonstration that heating would clear it.</p>
+        <p><strong>Common weak answer.</strong> Using the two names as synonyms because both involve NiTi.</p>
+        <p><strong>Challenging follow-up.</strong> What experiment would show the shape-memory effect and is absent from this model?</p>
+        <p><strong>Expected defence.</strong> Define both and say which one the code can represent.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-five questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The research papers and handoff must not be taught as thermo-mechanical if the handoff says otherwise. This course follows the source code.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The loop is mechanical and isothermal. Heating is a different model.</p>
+      <h2 id="next">Next</h2>
+      <p>Derive the one-dimensional law, then match it to the source.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-11</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="12-superelastic.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

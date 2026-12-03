@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computational Materials and Constitutive Modelling</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide" data-lesson="index">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 11</a>
+    <p class="progress" id="progress">Progress stays in this browser. A mark is not a certificate.</p>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 11</p>
+      <h1>Computational Materials and Constitutive Modelling</h1>
+      <p class="stand">From material behaviour and stress-strain relationships to thermodynamically consistent computational material models.</p>
+      <p class="status" data-state="now">Available now</p>
+      <p>This course assumes Courses 01 to 10. The browser pages compute the teaching models in JavaScript. This page does not run Python, OpenSees, or CalculiX. A script runs only when you execute it. The educational return map is not the OpenSees fuse, and neither one is a validated alloy.</p>
+      <p>Pathways 01 and 02 stay open to begin. Pathways 03, 04, 05, and 07 stay partly open. Pathway 06 is partly open through this course and is not finished. Pathways 08, 09, 10, 11, and 12 stay planned. A design-code shell is not open. The shell specialisation is not finished. It is not open as a completed materials path.</p>
+      <h2>How a lesson is organised</h2>
+      <p>Intuition, then a derivation with units, then a numerical check. The evidence standard is <a href="verification/EVIDENCE.md">verification/EVIDENCE.md</a>. The matrix is <a href="verification/MATRIX.md">verification/MATRIX.md</a>. A passing check is not experimental validation and not a certificate.</p>
+      <h2>Lessons</h2>
+      <ol>
+        <li><a href="lessons/00-what.html">00. What is a constitutive model?</a></li>
+        <li><a href="lessons/01-stress.html">01. Stress: from force to the stress tensor</a></li>
+        <li><a href="lessons/02-strain.html">02. Strain and deformation kinematics</a></li>
+        <li><a href="lessons/03-elasticity.html">03. Linear elasticity from first principles</a></li>
+        <li><a href="lessons/04-energy.html">04. Energy, work and thermodynamics of materials</a></li>
+        <li><a href="lessons/05-thermodynamics.html">05. Thermodynamic restrictions on constitutive models</a></li>
+        <li><a href="lessons/06-plasticity.html">06. Elasticity, plasticity and inelasticity</a></li>
+        <li><a href="lessons/07-internal.html">07. Internal variables and history-dependent material laws</a></li>
+        <li><a href="lessons/08-return-map.html">08. Constitutive update algorithms</a></li>
+        <li><a href="lessons/09-tangent.html">09. Tangent moduli and numerical consistency</a></li>
+        <li><a href="lessons/10-hysteresis.html">10. Hysteresis and cyclic material response</a></li>
+        <li><a href="lessons/11-sma.html">11. Shape-memory alloys and superelasticity</a></li>
+        <li><a href="lessons/12-superelastic.html">12. One-dimensional superelastic constitutive modelling</a></li>
+        <li><a href="lessons/13-free-energy.html">13. Thermodynamic formulation of the NiTi return map</a></li>
+        <li><a href="lessons/14-implement.html">14. Implementing a NiTi return map in Python</a></li>
+        <li><a href="lessons/15-testing.html">15. Experimental materials testing and data processing</a></li>
+        <li><a href="lessons/16-identification.html">16. Inverse parameter identification</a></li>
+        <li><a href="lessons/17-uncertainty.html">17. Uncertainty, bootstrap and parameter confidence</a></li>
+        <li><a href="lessons/18-structural.html">18. Material models inside structural simulation</a></li>
+        <li><a href="lessons/19-response.html">19. From material behaviour to structural response</a></li>
+        <li><a href="lessons/20-project.html">20. Integrated project: develop, identify and verify a superelastic model</a></li>
+      </ol>
+      <h2>Laboratories</h2>
+      <p>These pages are JavaScript. The page does not run Python, OpenSees, or CalculiX. A drawn curve is not a solver contour.</p>
+      <ul>
+        <li><a href="labs/stress.html">Stress and strain</a></li>
+        <li><a href="labs/tensor.html">Stress tensor</a></li>
+        <li><a href="labs/elastic.html">Elastic constitutive relationship</a></li>
+        <li><a href="labs/energy.html">Energy storage and dissipation</a></li>
+        <li><a href="labs/plastic.html">Elastic and plastic response</a></li>
+        <li><a href="labs/return-map.html">Return mapping</a></li>
+        <li><a href="labs/tangent.html">Tangent comparison</a></li>
+        <li><a href="labs/hysteresis.html">Cyclic hysteresis</a></li>
+        <li><a href="labs/transformation.html">Austenite to martensite</a></li>
+        <li><a href="labs/superelastic.html">One-dimensional superelastic response</a></li>
+        <li><a href="labs/free-energy.html">Thermodynamic free energy</a></li>
+        <li><a href="labs/dissipation.html">Dissipation and the Clausius-Duhem check</a></li>
+        <li><a href="labs/identification.html">Parameter identification</a></li>
+        <li><a href="labs/structural.html">Material law and structural response</a></li>
+      </ul>
+      <h2>Files you can run</h2>
+      <ul>
+        <li><a href="exercises/RUN.md">How to run the files</a></li>
+        <li><a href="ENVIRONMENT.md">Installation notes</a></li>
+        <li><a href="requirements.txt">Python requirements</a></li>
+        <li><a href="prerequisites.html">Prerequisite map</a></li>
+        <li><a href="data/README.md">Classroom data</a></li>
+        <li><a href="data/synthetic_cycle.csv">Synthetic cycle</a></li>
+        <li><a href="solutions/hand_checks.py">Worked solution checks</a></li>
+        <li><a href="notebooks/checks.ipynb">Forward checks</a></li>
+        <li><a href="notebooks/cycle.ipynb">Cycle notebook</a></li>
+        <li><a href="project/run_project.py">Project script</a></li>
+        <li><a href="questions.html">Oral questions</a></li>
+        <li><a href="oral.html">How the oral works</a></li>
+        <li><a href="assessment.html">Assessment</a></li>
+        <li><a href="applications.html">Research connections</a></li>
+        <li><a href="python/SOURCE.md">Source note</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/course.js"></script>
+</body>
+</html>

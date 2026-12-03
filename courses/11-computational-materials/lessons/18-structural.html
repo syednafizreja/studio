@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 18. Material models inside structural simulation</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="18">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 11</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a constitutive model?">00</a></li>
+<li><a href="01-stress.html" data-id="01" title="Stress: from force to the stress tensor">01</a></li>
+<li><a href="02-strain.html" data-id="02" title="Strain and deformation kinematics">02</a></li>
+<li><a href="03-elasticity.html" data-id="03" title="Linear elasticity from first principles">03</a></li>
+<li><a href="04-energy.html" data-id="04" title="Energy, work and thermodynamics of materials">04</a></li>
+<li><a href="05-thermodynamics.html" data-id="05" title="Thermodynamic restrictions on constitutive models">05</a></li>
+<li><a href="06-plasticity.html" data-id="06" title="Elasticity, plasticity and inelasticity">06</a></li>
+<li><a href="07-internal.html" data-id="07" title="Internal variables and history-dependent material laws">07</a></li>
+<li><a href="08-return-map.html" data-id="08" title="Constitutive update algorithms">08</a></li>
+<li><a href="09-tangent.html" data-id="09" title="Tangent moduli and numerical consistency">09</a></li>
+<li><a href="10-hysteresis.html" data-id="10" title="Hysteresis and cyclic material response">10</a></li>
+<li><a href="11-sma.html" data-id="11" title="Shape-memory alloys and superelasticity">11</a></li>
+<li><a href="12-superelastic.html" data-id="12" title="One-dimensional superelastic constitutive modelling">12</a></li>
+<li><a href="13-free-energy.html" data-id="13" title="Thermodynamic formulation of the NiTi return map">13</a></li>
+<li><a href="14-implement.html" data-id="14" title="Implementing a NiTi return map in Python">14</a></li>
+<li><a href="15-testing.html" data-id="15" title="Experimental materials testing and data processing">15</a></li>
+<li><a href="16-identification.html" data-id="16" title="Inverse parameter identification">16</a></li>
+<li><a href="17-uncertainty.html" data-id="17" title="Uncertainty, bootstrap and parameter confidence">17</a></li>
+<li><a href="18-structural.html" data-id="18" title="Material models inside structural simulation" aria-current="page">18</a></li>
+<li><a href="19-response.html" data-id="19" title="From material behaviour to structural response">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: develop, identify and verify a superelastic model">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 18</p>
+      <h1>Material models inside structural simulation</h1>
+      <p class="stand">OpenSees integrates SelfCentering or Steel02. The Python return map is a different pathway, even where the stresses match.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees or CalculiX. A mark stored under <code>academy-course-11</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Place a material update inside element equilibrium.</li><li>Read the SelfCentering arguments and the Steel02 arguments.</li><li>State the bearing split.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 08 and 12, and Course 08.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>An element asks an integration point for stress and for a tangent. The point asks the material. The element builds a force and a stiffness. The solver assembles them and iterates equilibrium.</p>
+<p>A Python function on your disk is not inside that loop unless the solver has a way to call it.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>History lives at the integration point. A new global iteration must either commit or restore that history. Losing it mixes two load paths.</p>
+<p>SelfCentering in the source uses k1 = 40e9 Pa, k2 equal to the forward tangent in pascals, sigAct = 380e6 Pa, beta = 0.7105263157894737, epsSlip = 0, epsBear = 0.071, and rBear = 1.</p>
+<p>The initial reverse stress is 110 MPa. The gap is 270 MPa. sigma_As is not an argument.</p>
+<p>For these defaults the educational flag and the return map agree to roundoff at strains at or below 0.071, including unload. At strain 0.072 the stresses differ by 9.7165991902836 MPa. Agreement is copied parameters. The builder never calls niti_update.</p>
+<p>Steel02 uses Fy = 355 MPa, E = 200000 MPa, b = 0.01, R0 = 18, cR1 = 0.925, cR2 = 0.15. The steel area is scaled by 380/355. No CalculiX user material is implemented.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>optimize_nsga2 calls niti_update for metadata. Metadata is not the fuse integrator.</p>
+<p>The educational flag raises if epsSlip is not zero. The source passes zero.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>The stiffness ratio after the area scaling is 5 * 380 / 355.</p>
+      <h2 id="python">Python</h2>
+      <p>flag.py and the structural laboratory. They do not launch OpenSees.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/superelastic.html">Superelastic response</a> computes the same relations in JavaScript. It does not run Python, OpenSees, or CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute the gap from beta and 380 MPa.</li><li>Say what would be required before Python could be an OpenSees material.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="flag_beta" data-tol="1e-9" data-digits="6">
+        <label>SelfCentering beta for 380 and 110 MPa. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Claiming the frame integrates the return map.</li><li>Calling 270 MPa the reverse stress.</li><li>Inventing a CalculiX UMAT.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>The SelfCentering gap</summary>
+        <p><strong>Examiner's intention.</strong> Correct the 270 MPa reading.</p>
+        <p><strong>Prerequisites.</strong> The OpenSees SelfCentering arguments in solver_opensees.py.</p>
+        <p><strong>Technically sound model answer.</strong> beta is (sigma_act - sigma_reverse) / sigma_act for the initial flag. With 380 MPa and 110 MPa, beta is 0.7105263157894737. The initial reverse activation stress is (1 - beta) times 380 MPa, which is 110 MPa. The vertical gap between the upper and lower lines is beta times 380 MPa, which is 270 MPa. 270 MPa is the gap, not the reverse corner.</p>
+        <p><strong>Mathematical or computational justification.</strong> The call uses pascals: k1 = 40e9, sigAct = 380e6, epsSlip = 0, epsBear = 0.071, rBear = 1, and k2 equal to the forward return-map tangent. The educational flag is a reading of those branches in MPa. It is not an OpenSees process.</p>
+        <p><strong>Common weak answer.</strong> Saying the flag reverses at 270 MPa.</p>
+        <p><strong>Challenging follow-up.</strong> After forward flow, which stress does the lower corner track for these parameters?</p>
+        <p><strong>Expected defence.</strong> Compute beta, the gap, and the initial reverse stress, and give the unit.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-five questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>solver_opensees.py is pathway A. constitutive_sma.py is pathway B. Keep both citations.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Integration needs an element interface. Numerical agreement is not that interface.</p>
+      <h2 id="next">Next</h2>
+      <p>A single spring shows how the material choice changes a displacement.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-11</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="19-response.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

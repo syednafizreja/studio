@@ -1,0 +1,683 @@
+"""Lesson text for Course 11. The numbers are the classroom snapshot."""
+
+
+def _p(*items: str) -> str:
+    return "\n".join(f"<p>{item}</p>" for item in items)
+
+
+def _form(source: str, label: str, tol: str, digits: str) -> str:
+    return f"""<form data-check="numeric" data-source="{source}" data-tol="{tol}" data-digits="{digits}">
+        <label>{label} <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>"""
+
+
+def bodies() -> list[dict]:
+    return [
+        {
+            "stand": "A constitutive model turns strain and internal state into stress. A structural model still has to be built around it.",
+            "objectives": [
+                "Say what a material law is for.",
+                "Separate a spring, a bar, and a frame.",
+                "Name the state a stress may depend on.",
+            ],
+            "previous": ["Courses 01 to 10. No continuum thermodynamics is assumed yet."],
+            "intuition": [
+                "A spring says how much force belongs to a change in length. A bar says the same thing per unit area. A frame asks every bar for that force and then asks whether the joints balance.",
+                "If the bar remembers that it has already yielded, today's length is not enough. The memory is part of the material law.",
+            ],
+            "technical": _p(
+                "Write the spring as F = k x while it stays linear. Force is in newtons and x is in metres, so k is in N/m.",
+                "For a uniform bar, sigma = F / A and eps = (L - L0) / L0. The one-dimensional law sigma = E eps is the bar written as a constitutive model. E is in MPa when sigma is in MPa.",
+                "A structural model is the equilibrium statement that uses this law. A finite element code evaluates the law at integration points, turns stress into an element force, and assembles those forces. Without the law the element has a strain and no stress.",
+            ),
+            "engineering": [
+                "The classroom bar uses F = 10000 N, A = 200 mm^2, L = 2 m, and E = 200000 MPa. Those inputs are a teaching choice.",
+                "Pathway A later is an OpenSees fuse. Pathway B is a Python return map. Neither is this spring. The spring only fixes the vocabulary.",
+            ],
+            "worked": [
+                "A = 200 mm^2 = 2e-4 m^2. sigma = 10000 / 2e-4 = 50 MPa. eps = 50 / 200000 = 0.00025. The extension is 0.0005 m.",
+            ],
+            "python": [
+                "bar_response in academy_materials.elasticity computes the same three numbers. The page does not run that file.",
+            ],
+            "practice": [
+                "Repeat the bar with the area doubled and state the new stress.",
+                "Say which object, spring or frame, owns the internal force.",
+            ],
+            "checks": _form("bar_stress_MPa", "Stress for 10 kN on 200 mm^2, in MPa.", "1e-6", "4")
+            + _p("The check uses the JavaScript twin. It is not a laboratory measurement."),
+            "mistakes": [
+                "Calling the whole building a constitutive model.",
+                "Dropping the area and treating stress as a force.",
+            ],
+            "research": [
+                "The diagrid study needs a fuse law before a drift exists. Course 11 teaches that law as two separate pathways. It does not run the seismic search.",
+            ],
+            "summary": ["Stress comes from a material law. Equilibrium comes from a structural model. The solver needs both."],
+            "next": "The next lesson separates force, traction, and the stress tensor.",
+        },
+        {
+            "stand": "Stress is force per area, then a traction on a face, then a tensor of those tractions.",
+            "objectives": [
+                "Compute a uniform normal stress.",
+                "Name a tensor component by its face and its direction.",
+                "Compute the in-plane principal stresses for one example.",
+            ],
+            "previous": ["Lesson 00 and a free-body cut."],
+            "intuition": [
+                "Cut the bar. The material on one side pulls on the cut. If the pull is spread evenly, divide by the cut area.",
+                "A cut that is not perpendicular to the bar feels a normal part and a sliding part. Those are the components.",
+            ],
+            "technical": _p(
+                "In this course sigma_ij is the traction component in direction j on the face whose outward normal points in direction i. The traction satisfies t_j = sigma_ij n_i.",
+                "sigma_xx is normal stress. sigma_xy is shear on the x-face, acting in y. With no body couple, moment balance gives sigma_ij = sigma_ji.",
+                "For the plane components sigma_x, sigma_y, and tau_xy the principals are the mean plus and minus the radius sqrt(((sigma_x - sigma_y) / 2)^2 + tau_xy^2). Units stay in MPa.",
+            ),
+            "engineering": [
+                "A design check may then use a principal, a von Mises stress, or a component in material axes. This lesson stops at the tensor and the principals.",
+                "One MPa is one N/mm^2 and one million pascals.",
+            ],
+            "worked": [
+                "sigma_x = 80 MPa, sigma_y = 20 MPa, tau_xy = 30 MPa. The major principal is 92.42640687119285 MPa and the minor is 7.573593128807147 MPa.",
+            ],
+            "python": ["principal_stress_2d in elasticity.py. The tensor laboratory uses the same formula."],
+            "practice": ["Swap the sign of tau_xy and confirm the principals are unchanged.", "State the face and the direction for sigma_xy."],
+            "checks": _form("principal_major_MPa", "Major principal for 80, 20, and 30 MPa.", "1e-6", "6"),
+            "mistakes": ["Reporting a principal without the components that produced it.", "Writing a force where a stress belongs."],
+            "research": ["Fuse stresses in the diagrid model are axial stresses in truss elements, not a 3D coupon tensor. Keep that idealisation visible."],
+            "summary": ["F/A is the first component. The tensor lists the traction on every face."],
+            "next": "Strain is next, including the factor of two in shear.",
+        },
+        {
+            "stand": "Engineering strain uses the original length. The tensor strain uses displacement gradients. Shear has two conventions.",
+            "objectives": [
+                "Compute engineering strain and extension.",
+                "Build the infinitesimal strain tensor.",
+                "State gamma_xy = 2 eps_xy.",
+            ],
+            "previous": ["A displacement and a derivative."],
+            "intuition": [
+                "Strain compares a length with the length it had. A shear strain compares a right angle with the angle it became.",
+                "If the displacement gradient is small, products of that gradient are dropped. That is the small-strain decision.",
+            ],
+            "technical": _p(
+                "Engineering axial strain is (L - L0) / L0. The extension is that strain times L0.",
+                "The infinitesimal tensor is eps_ij = (du_i/dx_j + du_j/dx_i) / 2. Its volumetric strain in this theory is the trace.",
+                "Engineering shear gamma_xy is the angle change, equal to 2 eps_xy. A later stiffness matrix that multiplies gamma uses G, not 2G.",
+                "Finite strain keeps quadratic terms, as in Green-Lagrange strain. This course does not integrate a finite-strain law. Several percent of transformation strain is already near the edge of the small-strain story.",
+            ),
+            "engineering": [
+                "Compatibility means the strain field must come from a displacement. A strain you invent componentwise may not.",
+                "The classroom gradient [[0.01, 0.2], [0, -0.004]] has tensor shear 0.1 and volumetric strain 0.006. The 0.2 gradient is only an illustration. It is not small.",
+            ],
+            "worked": ["The bar strain 0.00025 on a 2 m bar extends the bar by 0.0005 m."],
+            "python": ["infinitesimal_strain and volumetric_strain in elasticity.py."],
+            "practice": ["Double the gauge length at fixed extension and state the new strain.", "Convert tensor shear 0.1 into engineering shear."],
+            "checks": _form("bar_strain", "Strain at 50 MPa and E = 200000 MPa.", "1e-9", "6"),
+            "mistakes": ["Using the current length in an engineering strain.", "Feeding eps_xy into a matrix built for gamma_xy."],
+            "research": ["The return map takes one axial engineering strain. It is not a finite-strain transformation tensor."],
+            "summary": ["Say which strain you computed, which reference you used, and whether shear is gamma or eps."],
+            "next": "Hooke's law turns that strain into stress for a linear isotropic solid.",
+        },
+        {
+            "stand": "E, nu, G, K, and the Lame parameters are one isotropic law written in different tests.",
+            "objectives": [
+                "Derive G, K, and lambda from E and nu.",
+                "Distinguish plane stress from plane strain.",
+                "Use engineering shear in the 3D matrix.",
+            ],
+            "previous": ["Lessons 01 and 02."],
+            "intuition": [
+                "A pull makes the bar longer and, usually, thinner. E is the pull stiffness. nu is the thinning.",
+                "Shear and volume are the same solid seen in different tests, so G and K are not new materials.",
+            ],
+            "technical": _p(
+                "Uniaxial Hooke: sigma = E eps. nu = - eps_lateral / eps_axial.",
+                "G = E / (2 (1 + nu)). K = E / (3 (1 - 2 nu)). lambda = E nu / ((1 + nu) (1 - 2 nu)). mu = G.",
+                "The isotropic tensor law is sigma = lambda tr(eps) I + 2 mu eps.",
+                "In Voigt order with engineering shear, the shear diagonal of D is G. Plane stress sets sigma_z = 0. Plane strain sets eps_z = 0. Both reduced matrices in this course are symmetric.",
+            ),
+            "engineering": [
+                "Plane stress is a thin sheet. Plane strain is a long body held along its length. A shell is neither of these reductions by itself.",
+                "nu approaching 0.5 makes K unbounded in this linear theory.",
+            ],
+            "worked": [
+                "E = 200000 MPa and nu = 0.3 give G = 76923.07692307692 MPa, K = 166666.66666666663 MPa, and lambda = 115384.61538461538 MPa.",
+            ],
+            "python": ["shear_modulus, bulk_modulus, lame_lambda, stiffness_3d, plane_stress_matrix, and plane_strain_matrix."],
+            "practice": ["Compute G at nu = 0.", "Say which component plane strain sets to zero."],
+            "checks": _form("shear_modulus_MPa", "G for E = 200000 MPa and nu = 0.3, in MPa.", "1e-6", "4"),
+            "mistakes": ["Putting 2G on an engineering-shear diagonal.", "Using plane stress for a long restrained body."],
+            "research": ["The NiTi law later is one-dimensional. It does not use this 3D matrix. The elastic bar does."],
+            "summary": ["One isotropic solid, several parameters, and a stated shear convention."],
+            "next": "Energy says which part of the work can come back.",
+        },
+        {
+            "stand": "Elastic work can be stored. A loop that does not close can dissipate. The two are different accounts.",
+            "objectives": [
+                "Compute the elastic triangle.",
+                "State the sign convention for work on the material.",
+                "Separate stored energy from dissipated energy.",
+            ],
+            "previous": ["Hooke's law."],
+            "intuition": [
+                "Load an elastic bar and unload it. The device gets the energy back. Load it past yield and unload it. Some energy does not come back.",
+                "The plot shows work. It does not label that work as heat until the stored part is removed.",
+            ],
+            "technical": _p(
+                "The stress power is sigma times the strain rate in one dimension. Work on the material over a step is positive when stress and the strain increment share a sign.",
+                "For linear elasticity the stored energy density is 0.5 sigma eps. One MPa of energy density is one MJ/m^3.",
+                "The first law accounts for internal energy, heat, and work. The second law says entropy is not destroyed. Lesson 05 writes the mechanical inequality used in this course.",
+                "On the elastic line the unloading path coincides with the loading path, the loop area is zero, and the stored triangle returns.",
+            ),
+            "engineering": [
+                "A damper, a plastic hinge, and a transforming alloy can all enclose area. The area is net work. The free-energy change still has to be subtracted before the result is called dissipation.",
+            ],
+            "worked": ["At 50 MPa and strain 0.00025 the stored energy is 0.00625 MJ/m^3."],
+            "python": ["The energy laboratory integrates the triangle. helmholtz_free_energy is the later potential, not this triangle."],
+            "practice": ["Double the stress on the same elastic line and state the factor on the energy.", "Explain why a closed elastic loop has zero area."],
+            "checks": _form("elastic_energy_MJ_per_m3", "Stored energy at 50 MPa, in MJ/m^3.", "1e-8", "6"),
+            "mistakes": ["Calling the elastic triangle dissipation.", "Mixing N/mm^2 with MJ/m^3 without the unit identity."],
+            "research": ["The diagrid fuse dissipates seismic work. This lesson does not compute that work."],
+            "summary": ["Store the triangle. Dissipate only what does not return."],
+            "next": "The next lesson writes the restriction the potential has to obey.",
+        },
+        {
+            "stand": "At fixed temperature the mechanical inequality is stress power minus the rate of free energy.",
+            "objectives": [
+                "State the isothermal Clausius-Duhem form used here.",
+                "Identify stress with the derivative of psi at frozen internal variables.",
+                "Separate a theorem, a discrete check, and an experiment.",
+            ],
+            "previous": ["Lesson 04. Entropy is introduced only as far as the inequality needs."],
+            "intuition": [
+                "The material can store energy in strain and in its internal rearrangements. What the stress puts in, minus what the storage accounts for, is what must not come out of nothing.",
+            ],
+            "technical": _p(
+                "This course takes the local isothermal mechanical statement D = sigma deps - d psi >= 0. Work on the material is positive. Temperature is not a state in the educational models, so entropy rate and heat flux are omitted rather than measured.",
+                "psi is the Helmholtz free energy. Internal variables are the arguments of psi besides strain. Their conjugates are the derivatives of psi. If stress is d psi / d eps at frozen internal variables, those conjugates carry the dissipation when the internal variables move.",
+                "Rate-independent response puts the thresholds in a yield or transformation condition. Rate-dependent response would add a viscous part. The educational laws are rate-independent. No viscosity parameter is fitted.",
+                "A discrete trapezoid can miss this inequality on a coarse step and satisfy a gate on a fine path. Neither numerical result is a calorimeter.",
+            ),
+            "engineering": [
+                "sigma_0 and H_eq in the NiTi potential are built from the same stresses the return map uses. Lesson 13 checks the algebra against the source.",
+                "Do not copy a textbook inequality until its stress sign and its temperature assumption match this statement.",
+            ],
+            "worked": [
+                "At eps = 0.02 and the forward z, the educational potential is 4.480161943319837 MJ/m^3. The stress from d psi / d eps at that frozen z matches the return-map stress.",
+            ],
+            "python": ["helmholtz_free_energy and stress_from_energy. They do not import the research package."],
+            "practice": ["Name two terms the isothermal statement drops.", "Say why a nonnegative plot is not a proof of the theorem."],
+            "checks": _form("free_energy_MJ_per_m3", "Free energy at the forward state, in MJ/m^3.", "1e-6", "6"),
+            "mistakes": ["Adding a temperature law the code does not have.", "Treating a passed tolerance as experimental validation."],
+            "research": ["thermodynamics.py in the diagrid repository is the source of the potential. The course reimplements it and does not modify the repository."],
+            "summary": ["Write the inequality, the frozen derivative, and the limit of a numerical check."],
+            "next": "Plasticity gives the first internal variable a yield surface.",
+        },
+        {
+            "stand": "Elastic strain can return. Plastic strain stays until the load path reverses it. Start in one dimension.",
+            "objectives": [
+                "Detect yield.",
+                "Distinguish perfect plasticity from isotropic hardening.",
+                "Say what kinematic hardening would add, without implementing it.",
+            ],
+            "previous": ["Hooke's law and an internal variable."],
+            "intuition": [
+                "A paperclip bends and stays bent. The extra strain is plastic. Unloading is elastic about the new shape.",
+                "If the yield stress grows with the amount of slipping, that is isotropic hardening. If the centre of the elastic range moves, that is kinematic hardening.",
+            ],
+            "technical": _p(
+                "The classroom yield function is f = |sigma| - (sigma_y + H alpha). Flow is allowed only when f = 0 and the trial is trying to leave the interval.",
+                "Perfect plasticity is H = 0. The stress stays at the yield stress and the consistent tangent is 0 during flow.",
+                "Isotropic hardening grows alpha. The bilinear slope follows in lesson 08. Kinematic hardening is named here and not coded.",
+                "Rate dependence would make the overstress a function of plastic rate. This law has no rate.",
+            ),
+            "engineering": [
+                "The classroom numbers are E = 200000 MPa, sigma_y = 250 MPa, H = 10000 MPa. They are not a steel grade.",
+                "The structural comparison later uses a different H, equal to 2000 MPa, and E = 40000 MPa, so that the spring matches the NiTi modulus. Do not mix the two parameter sets.",
+            ],
+            "worked": [
+                "At strain 0.002 from a virgin state the stress is 257.1428571428571 MPa, the plastic strain is 0.0007142857142857143, and the tangent is 9523.809523809523 MPa.",
+            ],
+            "python": ["plastic_update in return_mapping.py. plasticity.py re-exports it."],
+            "practice": ["Set H = 0 and state the stress at strain 0.002.", "State the trial stress at strain 0.001."],
+            "checks": _form("plastic_stress_MPa", "Returned stress at strain 0.002, in MPa.", "1e-6", "6"),
+            "mistakes": ["Using the NiTi thresholds as a steel yield stress.", "Claiming the law is Steel02."],
+            "research": ["Steel02 in the diagrid source is a Giuffre-Menegotto-Pinto law with the arguments recorded in lesson 18. This bilinear law is only a teaching comparison."],
+            "summary": ["Yield is a constraint. Hardening says how the constraint moves. The implementation here is isotropic."],
+            "next": "The same strain can still hide two different states.",
+        },
+        {
+            "stand": "History is an internal variable. The current strain does not determine the stress.",
+            "objectives": [
+                "Name plastic strain, accumulated hardening, and a phase fraction.",
+                "Show two stresses at one strain.",
+                "State what the NiTi update stores.",
+            ],
+            "previous": ["Lesson 06."],
+            "intuition": [
+                "Reload a yielded bar. It yields again at a different stress from a new bar at the same strain. The bar kept a plastic strain.",
+                "A superelastic wire that has partly transformed remembers the fraction, not only the jaw position of the test machine.",
+            ],
+            "technical": _p(
+                "An internal variable is extra state in the constitutive function. Evolution laws change it when a yield or transformation condition is met. A reversal changes the sign of the rate.",
+                "The bilinear state is plastic strain and accumulated plastic strain. The NiTi state is z in [-1, 1]. The previous strain is not stored.",
+                "same_strain_two_histories compares a path that visited a larger strain with a virgin path at the shared strain. Both the plastic gap and the martensite gap exceed 1 MPa.",
+            ),
+            "engineering": [
+                "An integration point in a finite element code must store this state. Saving only the stress is not enough to restart the update.",
+                "A cyclic protocol is a sequence of reversals. Lesson 15 treats the measurement of that sequence. The data in this course are synthetic.",
+            ],
+            "worked": ["The virgin plastic response at strain 0.00125 is still elastic. The unloaded response at the same strain is not."],
+            "python": ["same_strain_two_histories in internal_variables.py."],
+            "practice": ["Explain why two curves can cross the same strain at different stresses.", "Name the variable you would checkpoint."],
+            "checks": _form("plastic_strain_internal", "Plastic strain at total strain 0.002.", "1e-9", "6"),
+            "mistakes": ["Plotting stress against strain and calling the curve a function.", "Storing the previous strain as if it were z."],
+            "research": ["The OpenSees flag stores its own history inside the material object. That history is not z, even where the stresses agree."],
+            "summary": ["Write the state. Then the strain is an input, not the whole memory."],
+            "next": "The return map is the discrete way the state is advanced.",
+        },
+        {
+            "stand": "A trial freezes the state. A corrector moves it. The structural Newton calls that pair. It is not the same loop.",
+            "objectives": [
+                "Form an elastic predictor.",
+                "Correct a yielded step.",
+                "Separate the material residual from the joint residual.",
+            ],
+            "previous": ["Lessons 06 and 07."],
+            "intuition": [
+                "Guess that the extra strain is elastic. If that guess breaks the yield limit, slide the plastic strain until the limit holds again.",
+            ],
+            "technical": _p(
+                "The continuous law is a rate equation. The implementation advances it over a finite strain increment. Those are not the same object.",
+                "Predictor: sigma_trial = E (eps - eps_p) with eps_p frozen. If f(sigma_trial) <= 0, accept it and keep tangent E.",
+                "Corrector: d lambda = f_trial / (E + H), eps_p increases by sign(sigma_trial) d lambda, and alpha increases by d lambda. The tangent becomes E H / (E + H) when H > 0.",
+                "The structural Newton solves equilibrium of assembled forces. Each trial displacement produces strains, and each strain calls this update. The material solve newton_solve, which drives stress to 500 MPa, is a scalar residual. It is not a mesh.",
+            ),
+            "engineering": [
+                "From z = 0 the scalar NiTi solve reaches strain 0.0725 in 4 iterations. The absolute stress residual is 4.547473508864641e-13 MPa. The gate is 1e-12 MPa and at most 5 iterations.",
+                "A closed form at 500 MPa once the bar is saturated is 0.06 + 500/40000 = 0.0725.",
+            ],
+            "worked": ["At strain 0.002, E = 200000 MPa, yield 250 MPa, and H = 10000 MPa, the trial 400 MPa is corrected to 257.1428571428571 MPa."],
+            "python": ["plastic_update and newton_solve. The return-map laboratory shows the trial and the correction."],
+            "practice": ["Compute the trial at strain 0.001 and say why no correction happens.", "Name the unknown in the structural Newton."],
+            "checks": _form("forward_z", "z after one pull to strain 0.02.", "1e-8", "6"),
+            "mistakes": ["Using one Newton loop for both residuals.", "Updating plastic strain inside the predictor."],
+            "research": ["solver.py in the research tree is a Newton loop on the legacy map. The OpenSees analysis is a different solver. Do not merge them."],
+            "summary": ["Freeze, test, correct, then let the structural loop call that sequence."],
+            "next": "The tangent is the derivative of this discrete map.",
+        },
+        {
+            "stand": "The algorithmic tangent is the slope of the accepted update. A finite difference checks it only on the states and steps you actually ran.",
+            "objectives": [
+                "Derive the plastic and forward-transformation tangents.",
+                "Compare them with a central difference.",
+                "Refuse a one-point proof.",
+            ],
+            "previous": ["Lesson 08."],
+            "intuition": [
+                "Newton needs the slope of the function it is iterating. The slope of the elastic law is the wrong slope after the corrector has moved the state.",
+            ],
+            "technical": _p(
+                "Elastic branch: tangent E. Plastic branch: E H / (E + H). Forward NiTi branch: E H_f / (E eps_L + H_f) = 1133.6032388663969 MPa for the defaults.",
+                "A central difference uses (sigma(eps+h) - sigma(eps-h)) / (2h) at frozen old state. h = 0 is rejected.",
+                "On the states (0.001, 0), (-0.001, 0), (0.025, 0.2), and (-0.025, -0.2), with h = 1e-7, the maximum relative error of this reimplementation is 1.8504164817172542e-10. The gate is 1e-7.",
+                "At eps = 0.0095 the forward test is strict, so the tangent remains E while the stress is 380 MPa. The tangent jumps just beyond that strain. A stencil across the jump is not either one-sided tangent.",
+            ),
+            "engineering": [
+                "A secant modulus between two distant points is a different number. It can be useful in a plot and wrong in Newton.",
+                "Passing the four-state check does not certify every future strain.",
+            ],
+            "worked": ["The analytical forward tangent and the update tangent at strain 0.02 agree at 1133.6032388663969 MPa."],
+            "python": ["tangents.py compares the update with the difference. The tangent laboratory lets you change h."],
+            "practice": ["Increase h until the relative gap grows and explain the growth.", "State the tangent at |z| = 1."],
+            "checks": _form("forward_tangent_MPa", "Forward tangent, in MPa.", "1e-6", "6"),
+            "mistakes": ["Trusting one small error.", "Sampling the corner with a two-sided difference and calling it the algorithm."],
+            "research": ["The stored pareto metadata records the same relative error. The course recomputed it. It did not rewrite the JSON."],
+            "summary": ["Report the branch, the step, the states, and the gate."],
+            "next": "A cycle turns those branches into a loop.",
+        },
+        {
+            "stand": "The enclosed area is net work. Dissipation is what remains after the free-energy change.",
+            "objectives": [
+                "Compute a loop area.",
+                "Separate residual strain, stored energy, and dissipation.",
+                "Describe hardening, softening, and degradation without inventing a damage variable.",
+            ],
+            "previous": ["Lessons 04 and 08."],
+            "intuition": [
+                "Walk the strain out and back. If the return path is below the outbound path, the device did net work on the material.",
+                "If the material stored more free energy than it started with, that stored part is not heat.",
+            ],
+            "technical": _p(
+                "Loop area is the closed trapezoidal sum of sigma d eps. Units are MJ/m^3 when stress is in MPa.",
+                "A 241-point sine of amplitude 0.03 has area greater than 1 MJ/m^3 and ends with |z| below 0.05. That statement is about this generated path.",
+                "Residual strain is the strain at zero stress after unload, when such a strain exists. The educational superelastic model can return near the origin. The bilinear model keeps plastic strain.",
+                "Cyclic degradation would need an extra variable that shrinks the loop. This course does not implement that variable. Softening here only means a slope you can see, not a damage model.",
+            ),
+            "engineering": [
+                "An experiment and a simulation can share a loop shape and differ in heat, rate, and temperature. Lesson 15 keeps the data synthetic.",
+                "The one-step dissipation from 0 to 0.02 is negative. That fact belongs in this lesson so the area is not mistaken for a passed thermodynamic check.",
+            ],
+            "worked": ["The coarse dissipation is -0.5611336032388654 MJ/m^3. The fine 5001-point minimum is -1.700029006457271e-15 MJ/m^3."],
+            "python": ["loop_area and cycle_dissipation. The hysteresis laboratory draws a generated cycle."],
+            "practice": ["State what must be true before the loop area equals dissipation.", "Give the coarse dissipation and say why it is kept."],
+            "checks": _form("increment_dissipation_MJ_per_m3", "One-step dissipation from 0 to 0.02, in MJ/m^3.", "1e-6", "6"),
+            "mistakes": ["Equating every pretty loop with a valid material.", "Deleting the negative coarse value to make the story cleaner."],
+            "research": ["The research dissipation gate uses the NumPy sine. A math.sin grid is not that number."],
+            "summary": ["Work, storage, and dissipation are three numbers. The plot shows the first."],
+            "next": "Shape-memory alloys give a physical reading of the flag-shaped loop.",
+        },
+        {
+            "stand": "Superelasticity reverses on unloading. The shape-memory effect needs heat. This model has no temperature.",
+            "objectives": [
+                "Name austenite, martensite, and the two transformations.",
+                "Separate superelasticity from the shape-memory effect.",
+                "State what an isothermal model cannot claim.",
+            ],
+            "previous": ["A hysteresis loop."],
+            "intuition": [
+                "Some NiTi wires stretch by transformation and spring back when the load falls, if the temperature is high enough for austenite to be the unloaded phase.",
+                "If the wire stays long after unload, heating can restore the short length. That second experiment is the shape-memory effect. The code never changes temperature, so it cannot do that experiment.",
+            ],
+            "technical": _p(
+                "Forward transformation here means |z| increases under stress. Reverse transformation means |z| decreases on unload.",
+                "The transformation stress and the transformation strain eps_L are parameters. eps_L = 0.06 at the defaults. They are not a measured coupon in this repository.",
+                "Residual deformation is a leftover strain or a leftover z. A flag that closes has little residual strain. A flag that stops midway keeps z.",
+                "Temperature-dependent transformation is the physical idea that the thresholds move with temperature. The implementation does not contain that movement.",
+            ),
+            "engineering": [
+                "The OpenSees gap is 270 MPa and the initial reverse stress is 110 MPa. Those are flag geometry, not a temperature.",
+                "Do not describe the diagrid fuse as a full thermo-mechanical alloy.",
+            ],
+            "worked": ["beta = (380 - 110) / 380 = 0.7105263157894737. The gap beta times 380 MPa is 270 MPa."],
+            "python": ["flag.py reads the SelfCentering branches. It does not import OpenSees."],
+            "practice": ["Define both phenomena in one sentence each.", "Say which one the return map can draw."],
+            "checks": _form("flag_gap_MPa", "Initial flag gap, in MPa.", "1e-6", "4"),
+            "mistakes": ["Using superelastic and shape-memory as synonyms.", "Inferring a temperature law from the word NiTi."],
+            "research": ["The research papers and handoff must not be taught as thermo-mechanical if the handoff says otherwise. This course follows the source code."],
+            "summary": ["The loop is mechanical and isothermal. Heating is a different model."],
+            "next": "Derive the one-dimensional law, then match it to the source.",
+        },
+        {
+            "stand": "Derive the educational law first. Then read constitutive_sma.py and keep its omissions.",
+            "objectives": [
+                "Split strain into elastic and transformation parts.",
+                "Write the forward and reverse tests.",
+                "Map every symbol onto the source.",
+            ],
+            "previous": ["Lessons 08 and 11."],
+            "intuition": [
+                "Part of the strain stretches the lattice. Part of it is the transformation strain eps_L z. The stress sees only the lattice part.",
+            ],
+            "technical": _p(
+                "eps = sigma / E + eps_L z, with z in [-1, 1]. Equivalently sigma = E (eps - eps_L z).",
+                "H_f = sigma_Mf - sigma_Ms = 70 MPa and H_r = sigma_As - sigma_Af = 70 MPa at the defaults E = 40000 MPa, eps_L = 0.06, sigma_Ms = 380, sigma_Mf = 450, sigma_As = 180, sigma_Af = 110, all stresses in MPa.",
+                "Forward flow when |z| < 1 and |sigma_trial| > sigma_Ms + H_f |z|, with a sign condition. Reverse flow when a nonzero z has fallen below sigma_Af + H_r |z| in the signed test used by the source.",
+                "The source function is niti_update(eps_new, z_n). It returns stress, z, and the algorithmic tangent. Valid z is [-1, 1]. There is no temperature, no rate, and no 3D transformation system.",
+            ),
+            "engineering": [
+                "At strain 0.02 from z = 0 the stress is 391.90283400809716 MPa, z is 0.1700404858299595, and the tangent is 1133.6032388663969 MPa.",
+                "The virgin completion strain is 0.07125. At strain 0.08, z = 1, the stress is 800 MPa, and the tangent is 40000 MPa.",
+                "At strain 0.0095 the step stays elastic. Stress is continuous and the tangent is not.",
+            ],
+            "worked": ["Completion strain = (380 + 40000 * 0.06 + 70) / 40000 = 0.07125."],
+            "python": ["academy_materials.superelastic.niti_update reimplements the branches and does not import diagrid_opt."],
+            "practice": ["Recompute the forward tangent from E, eps_L, and H_f.", "State three phenomena the function does not represent."],
+            "checks": _form("forward_stress_MPa", "Stress at strain 0.02 from z = 0, in MPa.", "1e-6", "6"),
+            "mistakes": ["Adding a temperature argument.", "Quoting 0.06 as the completion strain."],
+            "research": ["niti.py duplicates the update. The frame does not call either copy."],
+            "summary": ["The educational law and the source law share branches. They are still a teaching reimplementation."],
+            "next": "The potential that sits under this update is next.",
+        },
+        {
+            "stand": "The free energy, the trapezoidal work, and the discrete dissipation are taken from the source, including the coarse negative step.",
+            "objectives": [
+                "Write psi as coded.",
+                "Compute one coarse dissipation and the fine-path minimum.",
+                "Separate theory, algorithm, check, and experiment.",
+            ],
+            "previous": ["Lessons 05 and 12."],
+            "intuition": [
+                "The elastic part is the triangle on the lattice strain. The transformation part grows with |z| and with z squared. Moving z spends the conjugate force.",
+            ],
+            "technical": _p(
+                "sigma_0 = 0.5 (sigma_Ms + sigma_Af) = 245 MPa. H_eq = 0.5 (H_f + H_r) = 70 MPa.",
+                "psi = 0.5 E (eps - eps_L z)^2 + eps_L (sigma_0 |z| + 0.5 H_eq z^2). At the forward state, psi = 4.480161943319837 MJ/m^3.",
+                "Discrete dissipation uses trapezoidal stress work minus the change in psi. One jump from 0 to 0.02 gives -0.5611336032388654 MJ/m^3.",
+                "The 5001-point protocol is 0.05 times NumPy sin of linspace(0, 10 pi, 5001). Its minimum is -1.700029006457271e-15. The gate is D >= -1e-9. A math.sin grid is a different value and is not quoted.",
+            ),
+            "engineering": [
+                "A theoretically admissible continuous model, a discrete algorithm, a numerical check, and an experiment are four different claims. This lesson supplies the second and a limited third.",
+                "Nonnegative dissipation on the tested fine path is not proof of every path and not proof of a real alloy.",
+            ],
+            "worked": ["stress_from_energy at fixed z matches E (eps - eps_L z). The snapshot flag energy_matches_stress is 1."],
+            "python": ["thermodynamics.py. cycle_dissipation calls the educational update."],
+            "practice": ["Explain the negative coarse step without changing the gate.", "Say which sine implementation the stored minimum requires."],
+            "checks": _form("energy_matches_stress", "1 if the energy derivative matches the stress, else 0.", "0", "0"),
+            "mistakes": ["Smoothing the coarse failure.", "Calling the fine gate a thermodynamic theorem."],
+            "research": ["The minimum is stored in pareto_canopies.json metadata. The course recomputed it with NumPy and did not edit that file."],
+            "summary": ["Copy the potential, keep the coarse failure, and limit the fine check to its path."],
+            "next": "Implement the same branches in a file a student can read line by line.",
+        },
+        {
+            "stand": "The implementation is a sequence of tests. The research file is the comparison, not a paste.",
+            "objectives": [
+                "Order trial, reverse, reset, forward, and elastic return.",
+                "Store z and the tangent.",
+                "Run a small cycle from the teaching package.",
+            ],
+            "previous": ["Lesson 12."],
+            "intuition": [
+                "Each line asks one question. Is z out of range? Has unloading crossed the reverse line? Would the reverse step pass through zero? Is the trial beyond the forward line? If none of these, the trial stands.",
+            ],
+            "technical": _p(
+                "Reject z outside [-1, 1]. Form sigma_trial = E (eps - eps_L z).",
+                "If |z| > 0 and the signed trial is below the reverse threshold, take a reverse step. If that step would exhaust z, set z = 0 and recompute the trial before any forward test.",
+                "If the forward test passes, increase |z|. If the step would pass 1, set z to the sign of the trial and return tangent E. Otherwise return the partial-forward tangent.",
+                "If no inelastic branch runs, return the trial and tangent E. History for the next call is the new z only.",
+            ),
+            "engineering": [
+                "The educational solver reaches 500 MPa at strain 0.0725 in 4 iterations. That checks the scalar residual.",
+                "Compare names with constitutive_sma.py. Do not import it. The duplicate in niti.py is the legacy copy.",
+            ],
+            "worked": ["A student cycle of amplitude 0.03 over 241 points ends with |z| < 0.05 and area > 1 MJ/m^3."],
+            "python": ["examples and the notebook call niti_update. The page does not."],
+            "practice": ["Step through strain 0.0095 and state the branch.", "Step through strain 0.08 and state z and the tangent."],
+            "checks": _form("newton_iterations", "Iterations to reach 500 MPa from z = 0.", "0", "0"),
+            "mistakes": ["Pasting the research function without the branch order.", "Clamping an illegal z instead of raising."],
+            "research": ["The package is a reimplementation at the level of the branches read at commit 1f648409. A later commit of the research tree is not automatically reflected."],
+            "summary": ["Read the tests in order. Store z. Leave the research tree unchanged."],
+            "next": "Measurements, and the rule that this course does not own a private experiment.",
+        },
+        {
+            "stand": "A stress-strain curve is force and length turned into stress and strain, with a protocol and an uncertainty. The curves here are generated.",
+            "objectives": [
+                "Convert force and area, and displacement and gauge length.",
+                "Name noise, sampling, and cycle identification.",
+                "Keep synthetic rows distinct from a coupon.",
+            ],
+            "previous": ["Lessons 01 and 02."],
+            "intuition": [
+                "A machine records force and grip movement. Stress needs the specimen area. Strain needs a gauge length, or a local strain gauge. A grip-to-grip displacement is not automatically that strain.",
+            ],
+            "technical": _p(
+                "sigma = F / A0 for engineering stress. eps = Delta L / L0 for engineering strain. Calibration, sampling rate, and the loading rate belong in the protocol.",
+                "Noise, baseline drift, and filtering change the curve before any model sees it. Repeatability is a second specimen, not a second plot style.",
+                "The teaching file uses 121 generated points, amplitude 0.04, the exact return map, and uniform noise of amplitude 2 MPa from random.Random(11). The observed column is not a measurement.",
+                "No employer record and no private laboratory file is imported.",
+            ),
+            "engineering": [
+                "Cycle identification means finding reversals in the strain history. A monotonic pull never sees the reverse parameters, which lesson 16 uses.",
+                "The research noise scale of about 13.04 MPa is a different synthetic protocol. Do not mix it with the 2 MPa teaching file.",
+            ],
+            "worked": ["The stored research noise fraction is 0.03 and the seed is 42. Those facts describe the identification file, not a lab book."],
+            "python": ["experiments.py writes and reads the CSV. data/README.md states that the rows are generated."],
+            "practice": ["Explain why grip displacement can mis-state strain.", "Say how you would recognise a generated column."],
+            "checks": _form("noise_fraction", "Research synthetic noise fraction.", "1e-9", "2"),
+            "mistakes": ["Publishing a proprietary curve.", "Calling the seeded file an experiment."],
+            "research": ["If a real coupon is used later, its licence and protocol have to be stated. This course does not add one."],
+            "summary": ["Process the raw channels into stress and strain, and label generated data as generated."],
+            "next": "Identification asks which parameters those stresses can see.",
+        },
+        {
+            "stand": "An objective compares predicted and observed stress. Recovery on data the model generated is not a material test.",
+            "objectives": [
+                "Write a least-squares objective.",
+                "Recover one parameter on a noiseless forward path.",
+                "Read what diff_ident_sciml.py actually fitted.",
+            ],
+            "previous": ["Lesson 12 and a residual."],
+            "intuition": [
+                "Change a parameter, recompute the stresses, and see whether the stresses move toward the observations. If a parameter does not move the stresses on that path, the path cannot identify it.",
+            ],
+            "technical": _p(
+                "The objective is the sum of squared differences between predicted and observed stress. Bounds and the initial guess are part of the problem. A local minimum is a property of that function, not a proof of uniqueness.",
+                "recover_sigma_ms uses scipy.optimize.least_squares on the exact return map. One unknown, H_f fixed by moving sigma_Mf with the candidate, start 360 MPa, bounds 250 to 500. On noiseless monotonic_forward it returns 380 within 1e-6 MPa.",
+                "The sensitivity of stress to sigma_As and to sigma_Af on that forward path is 0. A nested cycle has a nonzero sigma_As sensitivity.",
+                "The research script builds observations from niti_update plus 3 percent noise and fits smooth_stress_history. That is a different function. PyTorch is not added to this course.",
+            ),
+            "engineering": [
+                "The 8 percent gate is on the recovered point versus the synthetic truth. All six stored parameters pass it. The largest relative error is 7.28201693560222 percent, on eps_L.",
+                "A tight overlay of a smooth model on synthetic data is not experimental identification.",
+            ],
+            "worked": ["elastic_modulus on the exact classroom pairs returns 200000 MPa. That is a line fit, not the NiTi fit."],
+            "python": ["identification.py. The identification laboratory fits a line with a noise slider."],
+            "practice": ["Explain the zero sensitivity of sigma_As.", "Name the function the research optimiser called."],
+            "checks": _form("max_error_pct", "Largest stored relative recovery error, in percent.", "1e-6", "6"),
+            "mistakes": ["Saying the frame was calibrated.", "Treating the smooth fit as the return map."],
+            "research": ["The course did not rerun Adam or L-BFGS. The stored summary was transcribed."],
+            "summary": ["Fit a named model to a named dataset. Say who generated the dataset."],
+            "next": "Uncertainty asks whether those parameters are separately known.",
+        },
+        {
+            "stand": "A close curve can hide a parameter that the data do not determine. The stored intervals are not calibrated coverage.",
+            "objectives": [
+                "Separate a point estimate from a bootstrap interval.",
+                "Read the miss counts in the stored summary.",
+                "Refuse a calibrated-interval claim.",
+            ],
+            "previous": ["Lesson 16."],
+            "intuition": [
+                "Many pairs (sigma_Ms, eps_L) can draw almost the same forward curve. The curve looks identified. The separate numbers are not.",
+            ],
+            "technical": _p(
+                "A residual bootstrap refits the model on resampled residuals. The percentile interval is a property of those refits. It is not automatically a 95 percent coverage interval.",
+                "The teaching line uses seed 7 and 200 members. The point is 199500 MPa. The interval contains 200000 MPa. That demonstration is not the research interval.",
+                "The stored file has 20 members. Recovered sigma_Ms and sigma_As fall outside their intervals: two misses. True sigma_Mf, sigma_Af, and eps_L fall outside on the low side: three misses. True E, sigma_Ms, and sigma_As fall inside.",
+                "The intervals are percentiles of a smooth fit. They are not centred on the reported point as a calibrated experimental uncertainty.",
+            ),
+            "engineering": [
+                "VALIDATION.md prints rounded values of this study. Teach the JSON, and treat the markdown as a rounded view of the same synthetic run.",
+                "Do not rerun or overwrite the research output.",
+            ],
+            "worked": ["within_8_pct is 1. bootstrap_members is 20. ci_misses_recovered is 2. ci_misses_true is 3."],
+            "python": ["uncertainty.py holds the teaching bootstrap. stored_identification.json holds the transcription."],
+            "practice": ["Explain a miss of the truth without calling the arithmetic wrong.", "Say why 20 members do not prove coverage."],
+            "checks": _form("ci_misses_true", "How many true parameters lie outside the stored intervals?", "0", "0"),
+            "mistakes": ["Quoting the intervals as experimental confidence.", "Ignoring a truth that falls outside."],
+            "research": ["The loops array was not copied. The summary fields were. The source commit is 1f648409."],
+            "summary": ["Report the point, the interval, the model, the sample size, and the misses."],
+            "next": "A structural code can use a material only through an interface it actually has.",
+        },
+        {
+            "stand": "OpenSees integrates SelfCentering or Steel02. The Python return map is a different pathway, even where the stresses match.",
+            "objectives": [
+                "Place a material update inside element equilibrium.",
+                "Read the SelfCentering arguments and the Steel02 arguments.",
+                "State the bearing split.",
+            ],
+            "previous": ["Lessons 08 and 12, and Course 08."],
+            "intuition": [
+                "An element asks an integration point for stress and for a tangent. The point asks the material. The element builds a force and a stiffness. The solver assembles them and iterates equilibrium.",
+                "A Python function on your disk is not inside that loop unless the solver has a way to call it.",
+            ],
+            "technical": _p(
+                "History lives at the integration point. A new global iteration must either commit or restore that history. Losing it mixes two load paths.",
+                "SelfCentering in the source uses k1 = 40e9 Pa, k2 equal to the forward tangent in pascals, sigAct = 380e6 Pa, beta = 0.7105263157894737, epsSlip = 0, epsBear = 0.071, and rBear = 1.",
+                "The initial reverse stress is 110 MPa. The gap is 270 MPa. sigma_As is not an argument.",
+                "For these defaults the educational flag and the return map agree to roundoff at strains at or below 0.071, including unload. At strain 0.072 the stresses differ by 9.7165991902836 MPa. Agreement is copied parameters. The builder never calls niti_update.",
+                "Steel02 uses Fy = 355 MPa, E = 200000 MPa, b = 0.01, R0 = 18, cR1 = 0.925, cR2 = 0.15. The steel area is scaled by 380/355. No CalculiX user material is implemented.",
+            ),
+            "engineering": [
+                "optimize_nsga2 calls niti_update for metadata. Metadata is not the fuse integrator.",
+                "The educational flag raises if epsSlip is not zero. The source passes zero.",
+            ],
+            "worked": ["The stiffness ratio after the area scaling is 5 * 380 / 355."],
+            "python": ["flag.py and the structural laboratory. They do not launch OpenSees."],
+            "practice": ["Compute the gap from beta and 380 MPa.", "Say what would be required before Python could be an OpenSees material."],
+            "checks": _form("flag_beta", "SelfCentering beta for 380 and 110 MPa.", "1e-9", "6"),
+            "mistakes": ["Claiming the frame integrates the return map.", "Calling 270 MPa the reverse stress.", "Inventing a CalculiX UMAT."],
+            "research": ["solver_opensees.py is pathway A. constitutive_sma.py is pathway B. Keep both citations."],
+            "summary": ["Integration needs an element interface. Numerical agreement is not that interface."],
+            "next": "A single spring shows how the material choice changes a displacement.",
+        },
+        {
+            "stand": "Same spring, same displacement, three laws. The comparison is not the diagrid campaign.",
+            "objectives": [
+                "Convert material stress into a spring force.",
+                "Compare elastic, bilinear, and superelastic responses under stated conditions.",
+                "Solve one static target without calling it a seismic analysis.",
+            ],
+            "previous": ["Lessons 06, 12, and 18."],
+            "intuition": [
+                "A softer material law, at the same strain, pushes back with a smaller force. The joint then needs a larger displacement to balance the same applied force.",
+            ],
+            "technical": _p(
+                "The spring area is 100 mm^2 and the length is 1 m. Force in newtons equals stress in MPa times that area. Strain equals displacement over length.",
+                "At displacement 0.02 m the elastic force is 80000 N, the superelastic force is 39190.28340080971 N, and the bilinear force is 27619.047619047615 N. The bilinear law uses E = 40000 MPa, yield 250 MPa, and H = 2000 MPa.",
+                "A target force of 50000 N is a target stress of 500 MPa. The elastic displacement is 0.0125 m. The superelastic displacement is 0.0725 m. The virgin bilinear displacement is 0.1375 m with a zero residual.",
+                "The bilinear static solve evaluates a virgin state at each iteration. It is the monotonic envelope, not a cyclic path.",
+            ),
+            "engineering": [
+                "Residual drift, peak drift, and carbon in the diagrid study are properties of a building model and a ground-motion set. They are not these three numbers.",
+                "Self-centering in the flag sense is a material loop that unloads toward the origin. The spring exercise does not simulate an earthquake.",
+            ],
+            "worked": ["Ordering at 0.02 m: elastic force greater than superelastic force greater than bilinear force."],
+            "python": ["structural_response.py. The laboratory draws the three forces."],
+            "practice": ["Change the imposed displacement and say which comparison condition you kept.", "Explain why 0.1375 m is not a roof drift."],
+            "checks": _form("static_superelastic_m", "Superelastic displacement at 500 MPa, in metres.", "1e-8", "6"),
+            "mistakes": ["Reporting the spring as the diagrid result.", "Comparing forces at different strains without saying so."],
+            "research": ["Attributed campaign figures, if quoted, stay on the applications page with their table and are not recomputed here."],
+            "summary": ["The constitutive law changes the spring force. The building study is a different model."],
+            "next": "The project asks you to defend the educational model under a precise label.",
+        },
+        {
+            "stand": "Build, check, and label one educational superelastic model. Do not promote it to a validated law.",
+            "objectives": [
+                "Assemble the derivation, the update, the tangent, the dissipation check, and a synthetic identification.",
+                "Put the material into the educational spring and state the comparison conditions.",
+                "Write the limitations a reviewer would still raise.",
+            ],
+            "previous": ["Lessons 00 to 19."],
+            "intuition": [
+                "A project is a chain of claims. Each claim names its evidence. The chain stops where the evidence stops.",
+            ],
+            "technical": _p(
+                "State the physical behaviour you are willing to model: isothermal superelastic tension and compression with one signed internal variable.",
+                "Give the strain split, the thresholds, the free energy, and the discrete dissipation. Run the update, the tangent comparison, a cycle, and the coarse and fine dissipation checks.",
+                "Identify one parameter on synthetic forward data and show that sigma_As is silent on that path. Read the stored miss counts without rerunning them.",
+                "Compare the flag only as a separate implementation. Quote the sub-bearing agreement and the 9.7165991902836 MPa gap at strain 0.072.",
+                "Drive the educational spring at the stated area and length. Do not call the result a diagrid analysis.",
+            ),
+            "engineering": [
+                "The label is educational. A validated law would need measurements the model did not generate, a protocol, and an element that calls the update. Those are absent.",
+                "Q1 readiness is not claimed from this example.",
+            ],
+            "worked": ["project/run_project.py prints the classroom checks and exits only if they meet the same gates as the tests."],
+            "python": ["The script uses academy_materials. It does not import the research package and does not write into the research tree."],
+            "practice": [
+                "List the 24 project tasks in the prompt and mark each as done in this course or left as a limitation.",
+                "Prepare the oral from questions.html using one number you recomputed.",
+            ],
+            "checks": _form("static_bilinear_residual_N", "Bilinear static residual at the 500 MPa target, in newtons.", "1e-6", "4"),
+            "mistakes": ["Changing the label to validated because pytest passed.", "Merging the two NiTi pathways in the report."],
+            "research": [
+                "Read applications.html before the oral. Classroom model and source implementation stay on separate lines. The materials specialisation is not finished. It is not open as a completed materials path.",
+            ],
+            "summary": ["Defend the educational model. Name the experiment you did not run."],
+            "next": "The oral and the assessment use the same evidence standard.",
+        },
+    ]

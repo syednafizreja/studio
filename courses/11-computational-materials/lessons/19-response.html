@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 19. From material behaviour to structural response</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="19">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 11</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a constitutive model?">00</a></li>
+<li><a href="01-stress.html" data-id="01" title="Stress: from force to the stress tensor">01</a></li>
+<li><a href="02-strain.html" data-id="02" title="Strain and deformation kinematics">02</a></li>
+<li><a href="03-elasticity.html" data-id="03" title="Linear elasticity from first principles">03</a></li>
+<li><a href="04-energy.html" data-id="04" title="Energy, work and thermodynamics of materials">04</a></li>
+<li><a href="05-thermodynamics.html" data-id="05" title="Thermodynamic restrictions on constitutive models">05</a></li>
+<li><a href="06-plasticity.html" data-id="06" title="Elasticity, plasticity and inelasticity">06</a></li>
+<li><a href="07-internal.html" data-id="07" title="Internal variables and history-dependent material laws">07</a></li>
+<li><a href="08-return-map.html" data-id="08" title="Constitutive update algorithms">08</a></li>
+<li><a href="09-tangent.html" data-id="09" title="Tangent moduli and numerical consistency">09</a></li>
+<li><a href="10-hysteresis.html" data-id="10" title="Hysteresis and cyclic material response">10</a></li>
+<li><a href="11-sma.html" data-id="11" title="Shape-memory alloys and superelasticity">11</a></li>
+<li><a href="12-superelastic.html" data-id="12" title="One-dimensional superelastic constitutive modelling">12</a></li>
+<li><a href="13-free-energy.html" data-id="13" title="Thermodynamic formulation of the NiTi return map">13</a></li>
+<li><a href="14-implement.html" data-id="14" title="Implementing a NiTi return map in Python">14</a></li>
+<li><a href="15-testing.html" data-id="15" title="Experimental materials testing and data processing">15</a></li>
+<li><a href="16-identification.html" data-id="16" title="Inverse parameter identification">16</a></li>
+<li><a href="17-uncertainty.html" data-id="17" title="Uncertainty, bootstrap and parameter confidence">17</a></li>
+<li><a href="18-structural.html" data-id="18" title="Material models inside structural simulation">18</a></li>
+<li><a href="19-response.html" data-id="19" title="From material behaviour to structural response" aria-current="page">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: develop, identify and verify a superelastic model">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 19</p>
+      <h1>From material behaviour to structural response</h1>
+      <p class="stand">Same spring, same displacement, three laws. The comparison is not the diagrid campaign.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees or CalculiX. A mark stored under <code>academy-course-11</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Convert material stress into a spring force.</li><li>Compare elastic, bilinear, and superelastic responses under stated conditions.</li><li>Solve one static target without calling it a seismic analysis.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 06, 12, and 18.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A softer material law, at the same strain, pushes back with a smaller force. The joint then needs a larger displacement to balance the same applied force.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The spring area is 100 mm^2 and the length is 1 m. Force in newtons equals stress in MPa times that area. Strain equals displacement over length.</p>
+<p>At displacement 0.02 m the elastic force is 80000 N, the superelastic force is 39190.28340080971 N, and the bilinear force is 27619.047619047615 N. The bilinear law uses E = 40000 MPa, yield 250 MPa, and H = 2000 MPa.</p>
+<p>A target force of 50000 N is a target stress of 500 MPa. The elastic displacement is 0.0125 m. The superelastic displacement is 0.0725 m. The virgin bilinear displacement is 0.1375 m with a zero residual.</p>
+<p>The bilinear static solve evaluates a virgin state at each iteration. It is the monotonic envelope, not a cyclic path.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Residual drift, peak drift, and carbon in the diagrid study are properties of a building model and a ground-motion set. They are not these three numbers.</p>
+<p>Self-centering in the flag sense is a material loop that unloads toward the origin. The spring exercise does not simulate an earthquake.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Ordering at 0.02 m: elastic force greater than superelastic force greater than bilinear force.</p>
+      <h2 id="python">Python</h2>
+      <p>structural_response.py. The laboratory draws the three forces.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/structural.html">Material law and structural response</a> computes the same relations in JavaScript. It does not run Python, OpenSees, or CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Change the imposed displacement and say which comparison condition you kept.</li><li>Explain why 0.1375 m is not a roof drift.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="static_superelastic_m" data-tol="1e-8" data-digits="6">
+        <label>Superelastic displacement at 500 MPa, in metres. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Reporting the spring as the diagrid result.</li><li>Comparing forces at different strains without saying so.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Three materials at one imposed displacement</summary>
+        <p><strong>Examiner's intention.</strong> Keep the comparison conditions explicit.</p>
+        <p><strong>Prerequisites.</strong> A spring of area 100 mm^2 and length 1 m.</p>
+        <p><strong>Technically sound model answer.</strong> At an imposed displacement of 0.02 m the strain is 0.02. With E = 40000 MPa the elastic force is 80000 N. The educational superelastic force is 39190.28340080971 N. The bilinear law with yield 250 MPa and H = 2000 MPa gives 27619.047619047615 N. The ordering is a consequence of these parameters at this one displacement. It is not a ranking of alloys and not the diagrid roof drift.</p>
+        <p><strong>Mathematical or computational justification.</strong> Force in newtons is stress in MPa times area in mm^2. A static target of 50000 N asks for 500 MPa. The elastic displacement is 0.0125 m, the superelastic displacement is 0.0725 m, and the virgin bilinear displacement is 0.1375 m.</p>
+        <p><strong>Common weak answer.</strong> Saying the superelastic spring is softer in every sense because one force was smaller.</p>
+        <p><strong>Challenging follow-up.</strong> What would you have to recompute before comparing energy or residual displacement?</p>
+        <p><strong>Expected defence.</strong> State the shared strain, the three forces, and the study you did not run.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-five questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Attributed campaign figures, if quoted, stay on the applications page with their table and are not recomputed here.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The constitutive law changes the spring force. The building study is a different model.</p>
+      <h2 id="next">Next</h2>
+      <p>The project asks you to defend the educational model under a precise label.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-11</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="20-project.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

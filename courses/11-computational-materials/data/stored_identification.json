@@ -1,0 +1,48 @@
+{
+  "source_commit": "1f648409c1c8fdbcbcff52dff9a0b28097072113",
+  "source_file": "data/diff_id_uncertainty.json",
+  "note": "Summary transcribed from the committed identification file. The strain and stress loops were not copied. This file is not a rerun and not an experiment.",
+  "meta": {
+    "seed": 42,
+    "sensor_noise_fraction": 0.03,
+    "sensor_noise_sigma_MPa": 13.04089068825911,
+    "bootstrap_method": "resample noisy-curve residuals with replacement",
+    "bootstrap_members": 20,
+    "adam_steps": 300,
+    "lbfgs_max_iterations": 80,
+    "all_parameters_within_8_percent": true,
+    "fit": "smooth_stress_history approximation, not niti_update"
+  },
+  "true_parameters": {
+    "E": 40000.0,
+    "eps_L": 0.06,
+    "sigma_Ms": 380.0,
+    "sigma_Mf": 450.0,
+    "sigma_As": 180.0,
+    "sigma_Af": 110.0
+  },
+  "recovered_parameters": {
+    "E": 39834.217965940596,
+    "sigma_Ms": 381.73981037491853,
+    "sigma_Mf": 452.17299736798634,
+    "sigma_As": 186.44724142943846,
+    "sigma_Af": 111.71851873546828,
+    "eps_L": 0.06436921016136132
+  },
+  "relative_recovery_error_pct": {
+    "E": 0.4144550851485129,
+    "sigma_Ms": 0.45784483550488364,
+    "sigma_Mf": 0.4828883039969645,
+    "sigma_As": 3.5818007941324836,
+    "sigma_Af": 1.5622897595166219,
+    "eps_L": 7.28201693560222
+  },
+  "confidence_intervals_95": {
+    "E": [39384.518719156615, 40482.47987395222],
+    "sigma_Ms": [378.159803843313, 380.83015001417454],
+    "sigma_Mf": [450.84658363584845, 457.8180625563239],
+    "sigma_As": [171.08574203133736, 183.8202532317722],
+    "sigma_Af": [110.63563785423547, 117.14235455889079],
+    "eps_L": [0.0627024932234163, 0.06575754035703371]
+  }
+}
