@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 01. Geometry of curved surfaces</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="01">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces" aria-current="page">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 01</p>
+      <h1>Geometry of curved surfaces</h1>
+      <p class="stand">A parametric surface is a map. The teaching cylinder is r(x, phi) = (x, R sin phi, R cos phi). It is not a form-found network.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Evaluate a parametric cylinder and its unit normal.</li><li>Separate parameter directions from global axes.</li><li>State principal, mean, and Gaussian curvature with the sign of the normal.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 06 built curves, surfaces, and normals. This lesson specialises that geometry to the cylinder and sphere used for the rest of the course. The Course 06 polynomial shell is a different surface and is not analysed here.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>x runs along the generator. phi runs around the hoop. At phi = 0 the point sits on the crown. The surface has two tangent directions and one normal.</p>
+<p>Bend a piece of paper into a cylinder. One direction was curved by the bending. The generator was not. A ball curves the same way in every direction. Those are different surfaces even when the radius looks similar.</p>
+<p>The normal has a sign. This course points it toward the convex side, so at the crown it is +z. The opposite choice is legal if you keep it everywhere.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The map, with R in metres, x in metres, and phi in radians, is</p><pre class="eq">r(x, phi) = (x, R sin phi, R cos phi)</pre><p>At R = 4 m and phi = 0 the crown is (x, 0, 4) m. The unit normal is n = (0, sin phi, cos phi). At the crown, n = (0, 0, 1).</p><p>Principal curvatures: the generator has kappa_1 = 0. The hoop, signed with this normal, has kappa_2 = -1/R. Gaussian curvature K is the product. Mean curvature H is the arithmetic mean.</p><pre class="eq">K = kappa_1 kappa_2,    H = (kappa_1 + kappa_2) / 2</pre><p>For R = 4 m, kappa_2 = -0.25 per metre, K = 0, and H = -0.125 per metre. The magnitude 0.25 per metre is not the mean. On a sphere of radius 4 m both principals are -0.25 per metre, so K = 0.0625 per square metre and H = -0.25 per metre.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A mesh is a later sampling of this map. The parameter (x, phi) is not an element number. A boundary is a curve in the parameter domain, or a set of nodes you choose to restrain.</p>
+<p>Gaussian curvature zero is why a cylinder can be unrolled. A sphere cannot. That geometric fact is not a buckling load.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>R = 4 m, phi = 0, x = 0. The point is (0, 0, 4) m and the normal z-component is 1. kappa_1 = 0, kappa_2 = -0.25 per metre, H = -0.125 per metre. Units: curvature is 1/m, Gaussian curvature is 1/m squared.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/curvature.py">curvature.py</a> prints these values. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/curvature.html">Curvature and shell geometry</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Evaluate the crown and the normal at phi = 0.</li><li>Compute H for the cylinder and state the sign convention.</li><li>Say why this surface is not form-found.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="cyl_mean_1_per_m" data-tol="1e-9" data-digits="4"><label>What is the mean curvature of the R = 4 m cylinder, in 1/m?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="parametric"><fieldset><legend>The teaching cylinder is defined by a formula. Which statement is allowed?</legend><label><input type="radio" name="answer" value="parametric" data-why="No force density was solved."> It is a parametric surface.</label><label><input type="radio" name="answer" value="found" data-why="Form-finding needs an equilibrium residual."> It is form-found because it is curved.</label><label><input type="radio" name="answer" value="shellform" data-why="This map is not the ShellForm network."> It is the ShellForm geometry.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Reporting mean curvature as +0.125 per metre under this normal.</li><li>Calling K the mean curvature.</li><li>Treating a parameter domain as a finished mesh.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Principal curvature, mean curvature, Gaussian curvature</summary>
+        <p><strong>Examiner's intention.</strong> Whether the three curvature words are being kept distinct.</p>
+        <p><strong>Prerequisites.</strong> The teaching cylinder and sphere.</p>
+        <p><strong>Technically sound model answer.</strong> Principal curvatures are the extreme normal curvatures. Gaussian curvature is their product. Mean curvature in this course is their arithmetic mean. On the cylinder of radius 4 m, with the normal toward the convex side, kappa_1 = 0, kappa_2 = -0.25 per metre, K = 0, and H = -0.125 per metre. On the sphere of the same radius both principals are -0.25 per metre, so K = 0.0625 per square metre and H = -0.25 per metre.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> K = kappa_1 kappa_2 and H = (kappa_1 + kappa_2) / 2. The sign belongs to the normal. A magnitude of 0.25 per metre is not the mean.</p>
+        <p><strong>Common weak answer.</strong> Reporting H = 0.125 per metre without the sign, or calling K the mean.</p>
+        <p><strong>Challenging follow-up.</strong> Why can a cylinder be bent into a plane, in the Gaussian sense, while a sphere cannot?</p>
+        <p><strong>Expected defence.</strong> Give both principals, the normal, K, and H, each with a unit.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellForm generates surfaces from a force-density network and a later fit. This cylinder is not that network. Do not cite this crown as a ShellForm result.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The cylinder map, the normal, and the signed curvatures are now fixed. K = 0 on the cylinder. H carries the sign of the normal.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 02 derives the first and second fundamental forms that produced those curvatures.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="02-forms.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

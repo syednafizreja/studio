@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 15. Buckling of shell structures</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="15">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures" aria-current="page">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 15</p>
+      <h1>Buckling of shell structures</h1>
+      <p class="stand">Shell buckling depends on curvature, thickness, stress path, and the edge. One roof benchmark does not license the next shape.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Describe local and global shell buckling in words.</li><li>Evaluate the Zoelly pressure and the classical cylinder stress.</li><li>Keep those formulas inside the perfect-shell hypothesis.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 14 fixed lambda. Lesson 01 fixed the sphere and cylinder curvatures.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A thin can crumples in small diamonds under axial compression. That is a local mode. A long tube can also oval or Euler-buckle as a member. The wavelength is part of the answer.</p>
+<p>Curvature stabilises and, for some shells, makes the perfect load very sensitive to dents. Both statements can be true.</p>
+<p>A spherical shell under external pressure and a cylindrical shell under axial compression are different problems. Passing one says little about the other.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The classical linear critical pressure of a complete thin perfect sphere, written here as the Zoelly formula, is</p><pre class="eq">p_cl = 2 E (t/R)^2 / sqrt(3 (1 - nu^2))</pre><p>The classical axial stress of a long perfect circular cylinder is</p><pre class="eq">sigma_cl = E (t/R) / sqrt(3 (1 - nu^2))</pre><p>For R = 2 m, t = 0.01 m, E = 2e11 Pa, nu = 0.3, p_cl is about 6.052 MPa and sigma_cl is about 605.2 MPa. They are bifurcation values. The 1915 dissertation was not opened. Treat the expressions as the standard formulas and confirm them against a primary text before publication use. They are not CalculiX factors and not test results.</p><p>Slenderness R/t for this pair is 200. Boundary conditions change the cylinder result strongly. A short shell, a stiffened shell, or a shell with a free edge is not this formula.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Mesh dependence is expected when the physical buckle wavelength is shorter than the element. A coarse mesh can miss the diamond pattern and report a stiffer mode.</p>
+<p>Identifying *BUCKLE output with these formulas failed for the flat plate, the flat strip, and a Scordelis buckling add-on on the local 2.23 build. The add-on did not finish cleanly. Those factors are not capacities and the decks are not in the course.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>t/R = 0.005. (t/R) squared = 2.5e-5. The sphere pressure is quadratic in t/R. Halving the thickness divides p_cl by four. The cylinder stress is linear in t/R, so halving t halves sigma_cl.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/buckling.py">buckling.py</a> prints both classical values. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/buckling.html">Eigenvalue buckling</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute p_cl for the teaching sphere data.</li><li>Say which hypothesis a dent violates.</li><li>Explain why Scordelis-Lo does not validate this sphere.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="zoelly_pa" data-tol="1e-2" data-digits="4"><label>What is the Zoelly pressure, in pascals?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="roof"><fieldset><legend>Which comparison is justified by a passed Scordelis roof?</legend><label><input type="radio" name="answer" value="roof" data-why="The benchmark is that roof and those supports."> That roof, that load, and that element setup.</label><label><input type="radio" name="answer" value="sphere" data-why="A sphere was not the benchmark."> Every complete sphere.</label><label><input type="radio" name="answer" value="tank" data-why="No tank test is in the course."> A welded tank on a site.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using p_cl as an allowable pressure.</li><li>Quoting the failed *BUCKLE probes as shell capacities.</li><li>Ignoring the edge conditions in the cylinder formula.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Classical cylinder and sphere formulas</summary>
+        <p><strong>Examiner's intention.</strong> Whether a perfect-shell formula is being kept inside its hypotheses.</p>
+        <p><strong>Prerequisites.</strong> The Zoelly pressure and the long-cylinder axial stress.</p>
+        <p><strong>Technically sound model answer.</strong> The Zoelly pressure used here is p_cl = 2 E (t/R) squared / sqrt(3 (1 - nu squared)), for a complete thin sphere. The long perfect cylinder under axial compression uses sigma_cl = E (t/R) / sqrt(3 (1 - nu squared)). For R = 2 m, t = 0.01 m, E = 2e11 Pa and nu = 0.3 the teaching values are about 6.052 MPa and about 605.2 MPa. They are linear bifurcation values for perfect geometry. They are not measured capacities.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> The 1915 dissertation was not opened. The formula is the classical expression as stated in the lesson, and it is marked for the author to confirm against a primary text. A secondary statement is not an experiment.</p>
+        <p><strong>Common weak answer.</strong> Using p_cl as the design pressure of a welded tank.</p>
+        <p><strong>Challenging follow-up.</strong> Which hypothesis fails first on a real sphere: perfect shape, elastic material, or complete closure?</p>
+        <p><strong>Expected defence.</strong> Name the one you did not model. Imperfection sensitivity is the usual first failure of the perfect eigenvalue.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellForm records a sphere check in its own FACTS.md at 063352b. Those relative errors belong to that mesh series. Course 10 does not rerun them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Classical sphere and cylinder formulas are perfect-geometry bifurcation values. The teaching pressure is about 6.052 MPa. One benchmark does not travel.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 16 puts a geometric change into the two-bar arch and reads the drop in peak load.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="16-imperfection.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 18. Verification, validation and mesh convergence</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="18">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence" aria-current="page">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 18</p>
+      <h1>Verification, validation and mesh convergence</h1>
+      <p class="stand">A check names the quantity, the reference, the tolerance, and the limitation. A converged mesh is not an experiment.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Use 0.3024 as the Scordelis target and not 0.3086.</li><li>Separate verification from validation.</li><li>Record mesh, support, and solver limitations.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 12 to 17 produced the numbers this lesson files. The verification matrix is the table.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Verification: did we solve the mathematics we wrote down? Validation: does that mathematics describe the physical object? A textbook number can only do the first.</p>
+<p>Two meshes that move toward a reference are evidence about discretisation. They say nothing about a wrong support that both meshes share.</p>
+<p>A patch test, where a coarse element can represent a constant stress or a linear displacement exactly, is a verification of the element on that field. This course does not claim a new element patch test.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Scordelis-Lo, as transcribed by ShellBench validation/benchmarks.csv at e3a724f from MacNeal and Harder (1985): the normalisation displacement is 0.3024. The deep-shell value 0.3086 is a different citation in that paper and is not the target. The journal PDF was not opened.</p><p>The course meshes are a whole roof. n = 2 means 4 by 4 S8R elements. n = 4 means 8 by 8. A local CalculiX 2.23 run gave vertical displacements 0.298019 and 0.303253 at the free-edge midpoint. The ratios to 0.3024 are about 0.986 and 1.003. The test asks for 5 percent and for the finer mesh to be closer. Those digits are a Windows 2.23 record in verification/EVIDENCE.md. They are not experimental measurements. Ubuntu 2.21 may differ inside the band.</p><p>The force-density residual, the curvature identities, the vessel resultants, the plate N_cr, the arch peaks, and the reaction balance are the other rows. Each row in the matrix states a limitation. The failed buckling identifications are a row, not a hidden success.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Numerical uncertainty: mesh, element, solver tolerance. Model-form uncertainty: theory, supports, nu, imperfections, load idealisation. Refining n reduces only part of the first list.</p>
+<p>Boundary-condition sensitivity was observed when a quarter roof with rotational restraints on the cut settled far below the target. The shipped model does not use that restraint.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>0.303253 is closer to 0.3024 than 0.298019 is. Both sit inside 5 percent. The deep-shell quote 0.3086 differs from 0.3024 by about 2 percent, so using the wrong target would still look close and would still be the wrong comparison.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../verification/MATRIX.md">verification/MATRIX.md</a> is the table. <a href="../exercises/scordelis_target.py">scordelis_target.py</a> prints 0.3024 and 0.3086 and refuses to treat them as equal.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/convergence.html">Mesh convergence</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>State the target and the decoy number.</li><li>Classify the roof check as verification or validation.</li><li>Name one model-form choice the mesh study does not remove.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="scordelis_target" data-tol="1e-9" data-digits="4"><label>What is the Scordelis normalisation target?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="numerical"><fieldset><legend>Both meshes lie close to 0.3024. What is still true?</legend><label><input type="radio" name="answer" value="numerical" data-why="The reference is a published numerical result."> The check is verification against a numerical target.</label><label><input type="radio" name="answer" value="experiment" data-why="No laboratory measurement is in the course."> The roof is experimentally validated.</label><label><input type="radio" name="answer" value="every" data-why="One roof is not every shell."> Every shell geometry is validated.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using 0.3086 as the target.</li><li>Calling a mesh study a validation.</li><li>Ignoring a failed buckling identification.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Verification against validation</summary>
+        <p><strong>Examiner's intention.</strong> Whether a solver check is being called an experiment.</p>
+        <p><strong>Prerequisites.</strong> A reference solution and a physical test.</p>
+        <p><strong>Technically sound model answer.</strong> Verification asks whether the discrete model solves the mathematics you claim. Validation asks whether that mathematics represents the physical object. The cantilever against the beam formula, the force-density residual, and Scordelis-Lo against 0.3024 are verification. This course has no shell experiment. A passed test is not a certificate and not a site measurement.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> State the reference, the tolerance, the quantity, and the limitation in the same paragraph. The verification matrix does that.</p>
+        <p><strong>Common weak answer.</strong> Writing validated because the residual is small.</p>
+        <p><strong>Challenging follow-up.</strong> You have a measured crown displacement from a laboratory. What extra sentence appears?</p>
+        <p><strong>Expected defence.</strong> The comparison is now a validation claim, and only for that specimen, that load, and that measurement. It still does not validate the next shell.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellBench records the 0.3024 target. The ribs verifier uses that target on its own meshes. Course 10 runs its own decks and does not import those projects.</p>
+      <h2 id="summary">Summary</h2>
+      <p>0.3024 is the target. The local fine mesh was about 0.3033. That is verification. It is not an experiment, and it is not a licence for every shell.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 19 asks you to assemble one educational shell argument and to keep its limits visible.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="19-project.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

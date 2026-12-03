@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 16. Geometric imperfections and imperfection sensitivity</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="16">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity" aria-current="page">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 16</p>
+      <h1>Geometric imperfections and imperfection sensitivity</h1>
+      <p class="stand">A shallower stress-free arch peaks lower. That is an imperfection study of a two-bar model, not an eigenmode seeded into CalculiX.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Separate a perfect geometry from a stress-free geometric change.</li><li>Compare the two sampled peaks.</li><li>State the amplitude you assumed.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 15 gave the perfect-shell formulas. The arch is a new, smaller model with an exact equilibrium path.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A perfect arch has a tallest load on the way down. Make the arch shallower before you load it, with members that are stress-free in the new shape, and that tallest load falls.</p>
+<p>An eigenmode imperfection is a different operation: take a buckling mode, scale it by a length you choose, and add it to the mesh. The scale is not in the eigenvalue.</p>
+<p>Manufacturing gives thickness errors, weld distortion, and support settlement. Each is an assumption until you measure it.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Half-span B = 1 m, rise H, EA = 1e6 N. At a crown drop v the height is H - v. The bar length is the square root of B squared + height squared. The bar force is EA (L - L0) / L0, negative in compression. Two bars give a downward load</p><pre class="eq">P = -2 N h / L</pre><p>with h the current height. The perfect arch uses H = 0.2 m and L0 equal to the length at that rise. The sampled peak is about 2961 N at a drop of about 0.0853 m.</p><p>The imperfect teaching case uses H = 0.18 m and its own stress-free length. The sampled peak is about 2174 N. The drop coordinate is measured from the shorter rise, so the two drops are not the same physical height. This is not a locked-in stress from the taller length. An earlier trial with the tall unstressed length did not lower the limit load, because the limit height was still on the path. The lesson uses the case that actually changes the peak.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Shell imperfections are often described as a fraction of the thickness. This arch uses a 0.02 m change of rise on a 0.2 m rise. Do not quote 0.02 m as a shell thickness seed.</p>
+<p>The perfect eigenvalue can sit well above the imperfect limit load. That is why Lesson 14 refused to call lambda a capacity.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Perfect peak about 2960.52 N. Imperfect peak about 2174.17 N. The imperfect peak is lower. Both are samples of 4000 stations, not a closed algebraic maximiser. A neighbour of the perfect sample is lower, which is a check that the sample is a peak of the sampled set.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/arch.py">arch.py</a> prints both peaks. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/imperfection.html">Imperfection sensitivity</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>State the two rises and which length is stress-free.</li><li>Compare the peaks.</li><li>Say what amplitude is not provided by an eigenvalue.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="arch_peak_n" data-tol="1e-3" data-digits="4"><label>What is the perfect arch peak, in newtons?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="rise"><fieldset><legend>The 0.18 m arch is stress-free at its own length. What is that model?</legend><label><input type="radio" name="answer" value="rise" data-why="The fabricated rise changed, and the bars are slack-free there."> A shallower stress-free geometry.</label><label><input type="radio" name="answer" value="mode" data-why="No shell mode was computed."> An eigenmode imperfection in CalculiX.</label><label><input type="radio" name="answer" value="shellform" data-why="ShellForm is not this arch."> A ShellForm result.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling the arch a shell buckling factor.</li><li>Hiding the stress-free-length assumption.</li><li>Using the perfect lambda as the imperfect capacity.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Imperfection sensitivity</summary>
+        <p><strong>Examiner's intention.</strong> Whether the perfect eigenvalue is being treated as a capacity.</p>
+        <p><strong>Prerequisites.</strong> A limit load and a geometric perturbation.</p>
+        <p><strong>Technically sound model answer.</strong> Thin shells, especially cylinders and spheres in compression, can lose a large part of the classical load when the shape, the thickness, or the boundary is imperfect. The teaching demonstration is a two-bar arch. The stress-free rise of 0.2 m has a sampled peak near 2961 N. The stress-free rise of 0.18 m, with its own unstressed length, peaks near 2174 N. That is a shallower perfect arch, not an eigenmode painted onto a shell mesh.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> An eigenmode imperfection has an amplitude and a sign. Neither is given by the eigenvalue analysis. The amplitude is an assumption and must be stated.</p>
+        <p><strong>Common weak answer.</strong> Multiplying the linear buckling factor by 0.5 with no reason, and calling it the imperfect capacity.</p>
+        <p><strong>Challenging follow-up.</strong> Why can the first eigenmode be a poor imperfection shape?</p>
+        <p><strong>Expected defence.</strong> The critical imperfection is not always the lowest linear mode. A nonlinear path can be more sensitive to another shape. State what you seeded.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The ribs study seeds geometric imperfections on shells and compares equal-volume layouts. Those amplitudes live in that study. This arch does not copy them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The 0.2 m arch peaks near 2961 N. The 0.18 m stress-free arch peaks near 2174 N. The amplitude is an assumption, and it is stated.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 17 separates linear statics, eigenvalues, and a Newton path on this arch.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="17-nonlinear.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

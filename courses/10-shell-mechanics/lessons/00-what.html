@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 00. What is a structural shell?</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="00">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?" aria-current="page">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 00</p>
+      <h1>What is a structural shell?</h1>
+      <p class="stand">A shell carries load through curvature. A fair drawing does not, by itself, tell you that it does.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Separate a beam, a plate, a shell, and a solid by the stress state each idealisation is allowed to carry.</li><li>Explain membrane action and bending action on a curved surface.</li><li>Say why a visually fair surface can still be an inefficient structure.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 05 drew free-body diagrams and resultants. Course 06 described a surface. Course 07 built a bar, a beam, and a plane-stress triangle. This lesson uses those words and does not repeat those courses.</p>
+<p>The <a href="../prerequisites.html">prerequisite map</a> names the earlier results.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A beam is a line with a cross-section. A plate is a flat sheet. A shell is a sheet with curvature. A solid fills the volume and does not collapse that volume onto a surface.</p>
+<p>Press a plastic ruler along its length and it bends. Curve a sheet of paper into an arch, stand it on the table, and a gentle push in the plane of the arch meets membrane stiffness before the paper folds. The same paper, pushed sideways, has almost no bending stiffness. Curvature chose the load path.</p>
+<p>An elegant render can hide a flat region, a soft edge, or a thickness that is only a colour. Efficiency here means the load is carried at an acceptable membrane stress, with a stability margin you can state. The picture does not state it.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Let the surface length scale be L and the thickness be t. Thin means t is small beside L and beside a radius of curvature R. The teaching estimate of a bending boundary layer is sqrt(R t). It is a length, in metres.</p><pre class="eq">edge length scale = sqrt(R t)</pre><p>For R = 4 m and t = 0.01 m the scale is 0.2 m. Membrane force is a stress resultant in the tangent plane, in N/m. Bending moment is a couple resultant, in N m/m. A solid model keeps the three-dimensional stress and has no resultant on a reference surface.</p><p>A load normal to a flat plate has no membrane resultant in small-deflection theory. The same load on a curved shell can be balanced by membrane forces whose directions follow the curvature. That is the structural distinction. It is not a claim that bending is absent.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Roofs, tanks, cooling towers, aircraft skins, and car panels are shells when the model uses a reference surface and a thickness. A folded plate is still a plate idealisation on each facet if curvature is concentrated in the folds.</p>
+<p>This course will not call a surface efficient because it is smooth. Later lessons compute resultants, a residual, and a buckling factor with a stated reference load.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Take R = 4 m and t = 0.01 m. Then R/t = 400 and sqrt(R t) = 0.2 m. The sheet is thin beside the radius. A band about 0.2 m wide at a restrained edge is where bending is expected to matter even if the middle of the shell is membrane-like. The 0.2 m figure is a scale, not a measured moment.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/curvature.py">curvature.py</a> prints the edge scale and the cylinder curvatures. The page does not run that file.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/curvature.html">Curvature and shell geometry</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Name one load a flat plate carries by bending and a cylinder can carry by membrane force.</li><li>Compute sqrt(R t) for R = 4 m and t = 0.01 m and state the unit.</li><li>Write one sentence a fair render is not allowed to support.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="edge_zone_m" data-tol="1e-9" data-digits="4"><label>What is sqrt(R t) for R = 4 m and t = 0.01 m, in metres?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="nothing"><fieldset><legend>A smooth rendered vault has no stated thickness, support, or load. What can you conclude?</legend><label><input type="radio" name="answer" value="nothing" data-why="The picture has no equilibrium statement."> Nothing about efficiency or capacity.</label><label><input type="radio" name="answer" value="efficient" data-why="A fair curve is not a membrane check."> The shell is efficient because the surface is fair.</label><label><input type="radio" name="answer" value="buckled" data-why="No eigenvalue was computed."> The shell has already buckled.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling every curved drawing a shell analysis.</li><li>Treating thickness as a visual weight rather than a length in the stiffness.</li><li>Using a solid-looking render to avoid stating membrane and bending resultants.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Shell, plate, beam, and solid</summary>
+        <p><strong>Examiner's intention.</strong> Whether the candidate can separate structural idealisations by geometry and by the stress state they are allowed to carry.</p>
+        <p><strong>Prerequisites.</strong> Free-body diagrams and the idea of a stress resultant.</p>
+        <p><strong>Technically sound model answer.</strong> A beam is slender in one direction and carries axial force, shear, and bending about an axis. A plate is flat, thin compared with its plan, and carries bending and twisting plus, in some models, in-plane forces. A shell is thin and curved, so membrane forces can balance a pressure through curvature. A solid keeps the full three-dimensional stress and has no reference-surface resultant. Curvature is the distinction that lets a shell carry load by membrane action.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> Thickness t over a surface length L, or over a radius R, is the usual thinness measure. The teaching edge scale is sqrt(R t). For R = 4 m and t = 0.01 m that scale is 0.2 m. It is a length, not a proof that bending is absent.</p>
+        <p><strong>Common weak answer.</strong> Saying a shell is any curved picture, or that a plate becomes a shell only because the mesh is three-dimensional.</p>
+        <p><strong>Challenging follow-up.</strong> Give one load for which a flat plate has no membrane resistance and the same load on a cylinder does.</p>
+        <p><strong>Expected defence.</strong> Name the reference surface, the thickness, the curvature, and which resultants the chosen theory keeps. Refuse a picture that has no equilibrium statement.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellForm, ShellBench, and the ribs study all use shell idealisations, and they are not the same implementation. This lesson does not open their results. The separation is in <a href="../applications.html">applications.html</a>.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A shell is a thin curved body modelled on a reference surface. Membrane action uses curvature. Bending action uses curvature change. A fair surface is not yet either result.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 01 writes the cylinder as a map from parameters to space and computes a point and a normal.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="01-surfaces.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

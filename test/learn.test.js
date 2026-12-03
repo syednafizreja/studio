@@ -11,6 +11,7 @@ import * as bank05 from "../src/learn/bank-05.js";
 import * as bank07 from "../src/learn/bank-07.js";
 import * as bank08 from "../src/learn/bank-08.js";
 import * as bank09 from "../src/learn/bank-09.js";
+import * as bank10 from "../src/learn/bank-10.js";
 import {
   LEARN_KEY,
   REVIEW_INTERVALS_MS,
@@ -53,6 +54,7 @@ const BANKS = [
   ["07", bank07],
   ["08", bank08],
   ["09", bank09],
+  ["10", bank10],
 ];
 
 function memory(initial = {}) {

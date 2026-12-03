@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 13. Linear static shell analysis</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="13">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis" aria-current="page">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 13</p>
+      <h1>Linear static shell analysis</h1>
+      <p class="stand">Linear statics scales with the load on a fixed geometry. A reaction check is part of reading the answer.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Trace geometry, mesh, material, thickness, support, and load.</li><li>Compare a tip displacement with the beam formula.</li><li>Balance the applied load against the reactions.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 12 described the deck. Course 08 balanced reactions on simpler models.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Double the load in a linear model and the displacement doubles. The shape of the response does not change. That is useful and limited.</p>
+<p>The supports push back. If the vertical reactions do not sum to the applied vertical load, the print or the model is wrong. Balance does not prove the stiffness is right.</p>
+<p>A curved shell adds membrane and bending fields the flat strip only partly illustrates. The strip is the clean static check. The roof is the curved check.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>On the cantilever, the applied force is -10 N. A successful reaction print sums to +10 N on the root. The tip is compared with -0.001 m within 1 percent in the test. A local 2.23 run was much closer than that band. The band is there so a different build is not forced to match every digit.</p><p>Linear theory uses the stiffness of the original geometry. It cannot represent a limit point, a follower-pressure update, or a membrane stress that appears only after large deflection. The vessel displacement 0.2 mm remains the analytical membrane number. It is not computed by this deck.</p><p>Scordelis vertical displacements are compared with 0.3024, not with the beam formula. Mixing those targets is a unit and a physics error.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Inspect the mesh before the solve: element count, thickness, and orientation. Inspect the result after: displacement sign, reaction sum, and whether the print belongs to the node you think.</p>
+<p>The browser laboratory integrates the beam formula. It does not contour a .frd file.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Tip -0.001 m, reaction sum +10 N, load -10 N. The signs agree: the load is downward and the support pushes upward. A model that reports a tip of -0.001 m and reactions of 0 N has not been read completely.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../python/academy_shell/decks.py">decks.py</a> writes the input. The tests run it when ccx exists. The page does not.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/static.html">Linear static response</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>State the tip and the reaction sum.</li><li>Say what doubling the load does in this theory.</li><li>Name one phenomenon linear statics cannot show.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="cantilever_tip_m" data-tol="1e-9" data-digits="4"><label>What is the analytical cantilever tip, in metres?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="balance"><fieldset><legend>Reactions sum to the load, but the tip is far from -0.001 m. What do you know?</legend><label><input type="radio" name="answer" value="balance" data-why="Balance is necessary and not sufficient."> Equilibrium of the free body holds. The stiffness may still be wrong.</label><label><input type="radio" name="answer" value="validated" data-why="No experiment was performed."> The shell is experimentally validated.</label><label><input type="radio" name="answer" value="buckled" data-why="No eigenvalue was requested."> The strip has buckled.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Treating reaction balance as a full verification.</li><li>Comparing the roof with -0.001 m.</li><li>Reporting an unconverged or missing .dat as a displacement.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Linear static shell results</summary>
+        <p><strong>Examiner's intention.</strong> Whether displacements, resultants, and reactions are read as a set.</p>
+        <p><strong>Prerequisites.</strong> Equilibrium and a support.</p>
+        <p><strong>Technically sound model answer.</strong> A linear static solve gives a displacement proportional to the load, on the original geometry. You still have to check that reactions balance the applied load, that the displacement unit and sign match the model, and that membrane and bending resultants are both inspected. A small displacement does not mean the membrane theory was appropriate.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> For the cantilever, sum of root RF in z is the check against +10 N. For the vessel, the analytical radial displacement 0.2 mm is not a substitute for that reaction check.</p>
+        <p><strong>Common weak answer.</strong> Reporting only the maximum displacement.</p>
+        <p><strong>Challenging follow-up.</strong> The load is doubled in a linear model. What happens to the reactions and to the stress?</p>
+        <p><strong>Expected defence.</strong> They double, while the mesh and the supports stay fixed. That scaling is the linear assumption, and it fails once the geometry or the material changes with load.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A research shell campaign is not this strip. Quote a campaign displacement only from that campaign's files.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Linear statics is proportional to load. The strip tip is -0.001 m and the reactions balance 10 N. Balance is not the whole check.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 14 writes the buckling eigenvalue with a sign and a reference load.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="14-eigenvalue.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 02. Surface differential geometry</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="02">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry" aria-current="page">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 02</p>
+      <h1>Surface differential geometry</h1>
+      <p class="stand">E, F, and G measure lengths on the surface. The second fundamental form measures how the normal turns.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Compute E, F, and G for the teaching cylinder.</li><li>Compute the hoop coefficient of the second fundamental form.</li><li>Recover kappa_phi = g / G and match Lesson 01.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 01 fixed the map and the normal. Partial derivatives are the new tool. No shell stress is required yet.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Walk along the generator. A step dx is a step of length |dx|, because that parameter was already a length. Walk in phi. A step dphi is an angle, so the distance is R |dphi|, not |dphi|.</p>
+<p>The second fundamental form answers a different question: as you walk, does the normal tilt, and which way? Tilting of the normal is curvature.</p>
+<p>Orthogonal parameters (F = 0) make the algebra shorter. They do not make the surface flat.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>r_x = (1, 0, 0) and r_phi = (0, R cos phi, -R sin phi). Then</p><pre class="eq">E = r_x · r_x = 1,    F = r_x · r_phi = 0,    G = r_phi · r_phi = R^2</pre><p>The first fundamental form is ds squared = E dx squared + 2 F dx dphi + G dphi squared. For R = 4 m, G = 16 square metres. The length of a hoop from phi = 0 to phi = pi/2 at fixed x is the integral of sqrt(G) dphi, which is R pi / 2.</p><p>Differentiate again: r_phi phi = (0, -R sin phi, -R cos phi). With n = (0, sin phi, cos phi), the hoop coefficient is n · r_phi phi = -R. Call it g. For R = 4 m, g = -4 m.</p><pre class="eq">kappa_phi = g / G = -R / R^2 = -1/R</pre><p>That is -0.25 per metre, the same kappa_2 as Lesson 01. Reversing n reverses g and kappa_phi. E and G do not change.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Element Jacobians are discrete versions of this metric. A bad parameter spacing makes long, thin elements even when the surface is smooth. Lesson 10 and the mesh laboratory compute that spacing directly.</p>
+<p>Do not insert E, F, G into a stress table. They are geometry.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>R = 4 m. E = 1, F = 0, G = 16 m squared, g = -4 m, kappa_phi = -0.25 per metre. The integral check: a quarter hoop has length 4 * pi / 2 = 2 pi metres, about 6.28 m.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/curvature.py">curvature.py</a> prints G and g. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/parametric.html">Parametric shell geometry</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute G and g at R = 4 m and state the units.</li><li>Explain why F = 0 does not mean zero curvature.</li><li>Say which coefficients flip when the normal flips.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="cyl_first_g_m2" data-tol="1e-9" data-digits="2"><label>What is G for the R = 4 m cylinder, in square metres?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="kappa"><fieldset><legend>The normal is reversed. Which quantity changes sign?</legend><label><input type="radio" name="answer" value="kappa" data-why="The second form follows the normal."> kappa_phi</label><label><input type="radio" name="answer" value="G" data-why="G is a dot product of tangents."> G</label><label><input type="radio" name="answer" value="E" data-why="E is r_x · r_x."> E</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling E, F, and G stresses.</li><li>Dividing g by R instead of by G and still quoting -0.25.</li><li>Dropping the sign of g.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Second fundamental form</summary>
+        <p><strong>Examiner's intention.</strong> Whether curvature is tied to the normal derivative and not only to a picture.</p>
+        <p><strong>Prerequisites.</strong> The first fundamental form and the unit normal.</p>
+        <p><strong>Technically sound model answer.</strong> The second fundamental form measures how the normal turns. For the teaching cylinder the hoop coefficient g = n · r_phi phi = -R = -4 m. The normal curvature is g / G = -1/R = -0.25 per metre. The generator has no curvature in this parameterisation.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> kappa_phi = g / G when F and the mixed second-form term are zero, as they are on this cylinder. The minus sign is the convex-side normal.</p>
+        <p><strong>Common weak answer.</strong> Dividing a length by a length and still calling the result curvature, or dropping the sign.</p>
+        <p><strong>Challenging follow-up.</strong> If the normal is reversed, which of E, G, and kappa_phi change?</p>
+        <p><strong>Expected defence.</strong> E and G stay. The second-form coefficient and kappa_phi change sign.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A fitted surface used after form-finding has its own metric. It is not automatically the network you solved. That warning is Lesson 09.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Lengths come from the first fundamental form. Normal curvature comes from the second divided by the first. The teaching numbers are G = 16 m squared and g = -4 m.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 03 places a thickness on this reference surface and says what the thin-shell idealisation drops.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="03-idealisation.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

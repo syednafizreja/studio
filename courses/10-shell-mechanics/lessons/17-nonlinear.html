@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 17. Geometrically nonlinear shell analysis</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="17">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis" aria-current="page">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 17</p>
+      <h1>Geometrically nonlinear shell analysis</h1>
+      <p class="stand">Geometric nonlinearity rebuilds equilibrium on the deformed shape. One Newton step is not the converged load. The cantilever NLGEOM run did not leave the linear tip.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Separate four analysis classes.</li><li>Perform one Newton correction and a converged correction on the arch.</li><li>Say what the shipped NLGEOM deck does and does not show.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 13 was linear statics. Lesson 14 was the eigenvalue. Lesson 16 gave the arch path.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>If the shape changes enough, the levers change. The stiffness you used at the start is no longer the stiffness at the displaced shape. That is geometric nonlinearity.</p>
+<p>Newton's method draws the tangent and steps to where the tangent meets the target. A curved path needs more than one step. Near a peak the tangent is flat and the step is unreliable.</p>
+<p>Material nonlinearity is a different switch. The steel can yield. This arch stays elastic. Elastic and geometrically nonlinear is a legitimate combination.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Linear statics: K u = F on the original geometry. Eigenvalue buckling: (K + lambda Kg) phi = 0 on a reference stress. Geometric nonlinearity: the residual of equilibrium on the current geometry is driven toward zero by iteration. Material nonlinearity: the stress-strain law itself changes.</p><p>The arch unknown is the drop. The residual is the equilibrium load minus the target. The slope is a central difference with step 1e-6 m. From a drop of 0.01 m toward 1000 N, one correction reaches about 988.93 N. Twelve corrections land on 1000 N at a drop of about 0.01481 m.</p><p>The CalculiX cantilever with *STATIC, NLGEOM at -10 N stays within the linear tip, to the test tolerance. The load is too small, and the strip too stocky, for geometric nonlinearity to show. A thinner-strip trial also tracked the beam formula. Do not present those tips as a nonlinear shell demonstration. The arch is the demonstration. A path-following method such as Riks is not claimed here.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Report the residual with the displacement. An unfinished increment is not a result. A solver that stops is not automatically at a buckling load.</p>
+<p>Limit points and path following are named so you can recognise them. The course solver path for the arch is load control below the peak.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Target 1000 N. First load about 988.93 N. Converged load 1000 N. The peak near 2961 N is above the target, so the iteration is on the stable side of this simple path. A target above the peak is not given that interpretation.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/arch.py">arch.py</a> prints the first step and the converged load. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/nonlinear.html">Nonlinear equilibrium path</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>State the four analysis classes in one line each.</li><li>Quote the first Newton load and the converged load.</li><li>Say what the NLGEOM cantilever failed to demonstrate.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="first_newton_load_n" data-tol="1e-3" data-digits="4"><label>What is the load after one Newton step from 0.01 m toward 1000 N, in newtons?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="small"><fieldset><legend>The NLGEOM cantilever tip matches the linear tip. What may you conclude?</legend><label><input type="radio" name="answer" value="small" data-why="The test was built that way."> This load does not show geometric nonlinearity.</label><label><input type="radio" name="answer" value="proof" data-why="A match to linear theory is not a nonlinear proof."> Geometric nonlinearity is confirmed.</label><label><input type="radio" name="answer" value="riks" data-why="Riks was not run."> A limit point was traced.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Stopping after one Newton step and reporting the target load.</li><li>Calling the cantilever NLGEOM run a shell limit point.</li><li>Mixing material yielding into an elastic arch.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Four analyses that are not synonyms</summary>
+        <p><strong>Examiner's intention.</strong> Whether linear static, linear buckling, geometric nonlinearity, and material nonlinearity are separated.</p>
+        <p><strong>Prerequisites.</strong> Stiffness, an eigenvalue, and a residual.</p>
+        <p><strong>Technically sound model answer.</strong> Linear statics uses K on the original geometry. Linear buckling asks for a factor on a reference stress field. Geometric nonlinearity rebuilds equilibrium on the deformed geometry and needs iteration. Material nonlinearity changes the stress-strain law. A model can be geometrically nonlinear and still elastic. This course's CalculiX NLGEOM cantilever at 10 N did not leave the linear tip, so it is not evidence of a nonlinear shell path.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> The arch Newton correction is the nonlinear example that actually moves. One step from a drop of 0.01 m reaches about 989 N when the target is 1000 N. Further corrections land on 1000 N. The tangent used a central difference of 1e-6 m.</p>
+        <p><strong>Common weak answer.</strong> Calling every *STATIC, NLGEOM run a buckling analysis.</p>
+        <p><strong>Challenging follow-up.</strong> The residual is still large. What are you not allowed to report?</p>
+        <p><strong>Expected defence.</strong> A displacement or a load factor from an unconverged increment. Report the residual and stop.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The ribs study records that a particular CalculiX build rejected a Riks card and used load control. That note is theirs. This course does not ship a Riks deck.</p>
+      <h2 id="summary">Summary</h2>
+      <p>One Newton step reaches about 989 N. Iteration reaches 1000 N. The NLGEOM strip stays linear. Path following past a limit point is not claimed.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 18 separates verification from validation and states the mesh checks.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="18-verification.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

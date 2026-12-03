@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 11. Thin-shell finite element foundations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="11">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations" aria-current="page">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 11</p>
+      <h1>Thin-shell finite element foundations</h1>
+      <p class="stand">A shell element needs membrane and bending kinematics. A constant-strain triangle has only the membrane part, and only in its plane.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Name the kinematic ingredients of a thin shell element.</li><li>Separate C and D in the stiffness.</li><li>Refuse to call a CST a general shell element.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 07 derived the CST and a beam element. Lesson 03 derived C and D. This lesson does not re-derive the CST.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Membrane action stretches the reference surface. Bending action curves it. A shell element that cannot curve has no bending stiffness, however curved the node list looks.</p>
+<p>Rotations are how many shell elements carry the slope of the normal. A solid element does not need them, because the thickness is meshed.</p>
+<p>The element frame is local. A normal that flips between neighbours flips the local frame.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The ingredients, stated and not coded as a new element, are: interpolation of the reference surface, membrane strain, curvature change, rotations, an element coordinate system, and integration through the thickness. Membrane stiffness is built from C. Bending stiffness is built from D.</p><p>The CST interpolates in-plane displacement linearly. Its membrane strain is constant. It has no curvature change and no shell rotation. Placing CST faces on a vault does not create D.</p><p>A plate element has D and a flat reference surface. A shell element has D and a curved, or at least faceted, reference surface, plus membrane terms. A solid element integrates the three-dimensional law on a volume.</p><p>This course does not claim a new shell element. CalculiX supplies S8R. Lesson 12 checks that element on two problems and does not re-derive its shear or hourglass controls.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Thickness integration is why a linear stress through the thickness can produce a moment and a zero membrane force. If the element has no such integration, it cannot report that split honestly.</p>
+<p>Course 08's flat one-element S4 file is a demonstration and is not a benchmark. Do not cite it as a shell verification.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>D/C = t squared / 12 = 8.333e-6 m squared at t = 0.01 m. A model that contains only C has no path to the plate buckling load of Lesson 14, which is proportional to D.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/stiffness.py">stiffness.py</a> prints C and D. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/thickness.html">Thickness and bending stiffness</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>List two kinematic fields a shell element needs that a CST lacks.</li><li>Say which stiffness the plate critical load uses.</li><li>State what this course has not implemented.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="stiffness_ratio_m2" data-tol="1e-12" data-digits="4"><label>What is D/C, in square metres?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="bending"><fieldset><legend>A CST mesh is draped on a vault. What is missing?</legend><label><input type="radio" name="answer" value="bending" data-why="The CST has no curvature change."> Bending kinematics.</label><label><input type="radio" name="answer" value="nodes" data-why="The nodes can still exist."> The idea of a node.</label><label><input type="radio" name="answer" value="E" data-why="E can be assigned and still not create bending."> Young's modulus.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Claiming a new shell element without a derivation, a code path, and a check.</li><li>Citing the Course 08 S4 file as a benchmark.</li><li>Confusing a faceted geometry with shell bending stiffness.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Why a constant-strain triangle is not a general shell</summary>
+        <p><strong>Examiner's intention.</strong> Whether membrane finite elements are being passed off as shell elements.</p>
+        <p><strong>Prerequisites.</strong> Course 07 plane stress and the CST.</p>
+        <p><strong>Technically sound model answer.</strong> The CST represents in-plane displacement with linear shape functions and a constant membrane strain. It has no bending curvature, no drilling or rotational stiffness of a shell, and no thickness integration for a moment. A shell element needs kinematics for the reference surface that include bending, and usually rotations. Using a CST mesh on a vault does not create those terms.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> Membrane stiffness scales with C, hence with t. Bending stiffness scales with D, hence with t cubed. A model with only C cannot reproduce the plate N_cr = 4 pi squared D / a squared.</p>
+        <p><strong>Common weak answer.</strong> Saying any triangle on a curved surface is a shell element.</p>
+        <p><strong>Challenging follow-up.</strong> Which energy is missing from a CST on a transversely loaded plate?</p>
+        <p><strong>Expected defence.</strong> The bending energy. The element can still carry in-plane force if the mesh is loaded that way.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellForm's shell elements are CalculiX elements inside that project. Reading this lesson is a prerequisite for those decks. It is not those decks.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Shell stiffness needs C and D and a reference surface. A CST supplies neither the bending kinematics nor a curved-shell theory. No new element is claimed.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 12 reads the CalculiX decks this course actually runs.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="12-calculix.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

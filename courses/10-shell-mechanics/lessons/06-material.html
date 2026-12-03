@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 06. Material and geometric modelling of shells</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="06">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells" aria-current="page">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 06</p>
+      <h1>Material and geometric modelling of shells</h1>
+      <p class="stand">The teaching material is linear, isotropic, and constant through the thickness. It is not a concrete section and not a NiTi law.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>State E, nu, t, and the units of C and D.</li><li>Say what a linear law assumes.</li><li>Distinguish a reference surface from an offset.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 03 wrote C and D. Course 05 used E I for a beam. The cantilever later sets nu = 0 on purpose.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>E says how much stress a given strain costs. nu says how much the material expands sideways when it is pulled. Density says how much mass sits in a volume, which a gravity load needs.</p>
+<p>Linear means doubling the strain doubles the stress, and unloading retraces the same line. A crack, a yield plateau, or a phase change breaks that picture.</p>
+<p>Orthotropic means the stiffness depends on direction, as in a fibre layup or timber. This course names it and does not build a layup.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The isotropic Hooke law in plane stress uses E and nu. The shell section integrates that law through t. With constant E and nu,</p><pre class="eq">C = E t / (1 - nu^2),    D = E t^3 / (12 (1 - nu^2))</pre><p>Teaching values: E = 2e11 Pa, nu = 0.3, t = 0.01 m. The cantilever deck uses the same E and t but nu = 0, and a thickness of 0.02 m, so that the tip matches E I rather than the plate modulus. Do not mix those two sections in one sentence.</p><p>An offset moves the reference surface relative to the nodes. Coupling between membrane strain and curvature appears when the reference surface is not the neutral surface. This course keeps the mid-surface unless a file says otherwise.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Density enters a gravity load. The Scordelis deck sets density = area load / thickness because the gravity acceleration is 1 in consistent units. That density is a device for the area load. It is not a measured concrete density.</p>
+<p>No design-code partial factor is applied. No creep, shrinkage, or reinforcement ratio is defined.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>At the teaching section, C is about 2.198e9 N/m. A hoop stress of 20 MPa from Lesson 04 times t recovers N = 2e5 N/m, which matches p R. The constitutive step was not required for that resultant. It is required for the 0.2 mm displacement.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/stiffness.py">stiffness.py</a> prints E, nu, C, and D. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/thickness.html">Thickness and bending stiffness</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>State the units of E, C, and D.</li><li>Explain why the cantilever uses nu = 0.</li><li>Say what this course refuses to model about reinforced concrete.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="poisson" data-tol="1e-12" data-digits="2"><label>What is Poisson's ratio in the stiffness lesson?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="iso"><fieldset><legend>Which material statement is in scope?</legend><label><input type="radio" name="answer" value="iso" data-why="E and nu are constant."> Linear isotropic elasticity.</label><label><input type="radio" name="answer" value="niti" data-why="The NiTi return map is not this course."> A superelastic return map.</label><label><input type="radio" name="answer" value="rc" data-why="No crack model is defined."> A cracked reinforced-concrete shell.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using the cantilever nu in the Zoelly formula without saying so.</li><li>Treating density in the Scordelis deck as a site material test.</li><li>Introducing an orthotropic layup with no fibre angles.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Constitutive assumptions for this course</summary>
+        <p><strong>Examiner's intention.</strong> Whether linear isotropic elasticity is being kept inside its limits.</p>
+        <p><strong>Prerequisites.</strong> Young's modulus and Poisson's ratio.</p>
+        <p><strong>Technically sound model answer.</strong> The teaching shell uses a constant E, a constant nu, and a constant thickness unless a lesson says otherwise. The steel section is E = 2e11 Pa, nu = 0.3, t = 0.01 m. The cantilever deck uses nu = 0 so that the beam formula is E I and not the plate modulus. Reinforced concrete cracking, creep, and reinforcement are not in this constitutive model.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> D and C use 1 - nu squared in the denominator for the isotropic plate. Changing nu changes both. Setting nu to zero is a modelling choice and must be stated.</p>
+        <p><strong>Common weak answer.</strong> Inserting a design-code concrete law, or a NiTi return map, into this shell course.</p>
+        <p><strong>Challenging follow-up.</strong> Why is nu = 0 in the cantilever deck and nu = 0.3 in the stiffness lesson?</p>
+        <p><strong>Expected defence.</strong> They are different models. The deck is built to meet an Euler-Bernoulli tip. The stiffness lesson keeps a nonzero Poisson ratio. Do not mix the numbers.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The NiTi study is a material model. The diaphragm and diagrid studies have their own constitutive choices. None of them is the isotropic section on this page.</p>
+      <h2 id="summary">Summary</h2>
+      <p>E, nu, and t fix C and D for the isotropic lesson. The cantilever is a different, stated section. Concrete cracking and NiTi are out of scope.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 07 separates form-finding, a parametric formula, and optimisation.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="07-form-finding.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

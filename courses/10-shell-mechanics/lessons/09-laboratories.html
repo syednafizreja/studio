@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 09. Computational form-finding laboratories</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="09">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories" aria-current="page">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 09</p>
+      <h1>Computational form-finding laboratories</h1>
+      <p class="stand">A network becomes a surface only after you decide how to connect it. Smoothing can leave the equilibrium you just proved.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Change a force density and read the new shape.</li><li>Check a nodal residual in newtons.</li><li>Explain how interpolation damages an exact network equilibrium.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 08 built one matrix. This lesson uses it twice and then leaves the nodes.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Raise q and the same load cannot pull the node as far. The tripod rises toward the anchors as q grows, for a fixed downward load.</p>
+<p>The residual is the unbalanced force. Zero means the nodes you solved are in equilibrium with the q you used. It does not describe a different set of nodes.</p>
+<p>A spline through the nodes is a new geometry. It is often what a shell mesh wants. It is not the network.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Repeat the tripod solve at a new q. The matrix diagonal is 3 q. The z equation is 3 q z = -3 + 3 q * 2, so z = 2 - 1/q for q not zero. At q = 1, z = 1 m, as before.</p><p>The residual function sums q_ij (x_i - x_j) - p_i on each free node and reports the largest absolute component, in newtons. On the solved tripod it is numerically zero. Shift z by 0.1 m and the residual becomes 0.3 N, because each of three bars contributes q times 0.1 m.</p><p>Connectivity is part of the model. A different edge list is a different structure. Reconstructing a surface means choosing faces. Those faces are for the shell mesh. They do not carry the bar force until you decide that they do.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Boundary conditions are the fixed index list. Freeing an anchor changes the size of the matrix and usually the shape.</p>
+<p>If a later shell analysis uses the smoothed surface, report the shell equilibrium, not the network residual, as the proof of balance.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>q = 1 N/m, residual about 0 N. A 0.1 m z error gives a residual of 0.3 N. The cable residual at the lesson data is 0 N. Both numbers come from the same residual function.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/network.py">network.py</a> prints both residuals. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/equilibrium.html">Equilibrium checker</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute z for the tripod at q = 2 N/m.</li><li>Compute the residual if that node is then moved 0.1 m in z.</li><li>Say which residual a smoothed shell mesh is not allowed to inherit.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="cable_residual_n" data-tol="1e-9" data-digits="4"><label>What is the cable residual, in newtons?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="old"><fieldset><legend>You spline the network and mesh the spline. Which claim is still true?</legend><label><input type="radio" name="answer" value="old" data-why="The residual belongs to the nodes that were solved."> The original nodes were in equilibrium under the old q.</label><label><input type="radio" name="answer" value="new" data-why="The spline moved the geometry."> The shell nodes inherit that residual automatically.</label><label><input type="radio" name="answer" value="buckle" data-why="No eigenvalue was computed."> The shell buckling factor is 1.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Plotting a smooth surface and reporting the pre-smooth residual.</li><li>Changing connectivity without reassembling.</li><li>Forgetting the unit of the residual.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Residual after a pretty smoothing step</summary>
+        <p><strong>Examiner's intention.</strong> Whether post-processing is allowed to silently leave equilibrium.</p>
+        <p><strong>Prerequisites.</strong> The nodal residual in newtons.</p>
+        <p><strong>Technically sound model answer.</strong> The network equilibrium lives at the nodes and the edges you solved. A spline, a subdivision surface, or a refitted mesh moves points. The new points are not automatically in equilibrium under the old q. The laboratory shifts the solved tripod node and the residual leaves zero. That is the same kind of damage a casual smoother can do.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> Report the residual in newtons on the mesh you will analyse, not on the mesh you started with.</p>
+        <p><strong>Common weak answer.</strong> Trusting a smooth render because the solver residual was small before the render.</p>
+        <p><strong>Challenging follow-up.</strong> You interpolate the network onto a surface for an S8R mesh. What must be recomputed?</p>
+        <p><strong>Expected defence.</strong> Either the residual of the new nodes, or a fresh analysis that does not claim the force-density residual as its equilibrium proof.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The ribs pipeline form-finds a network and then fits a bicubic surface. That fit is a separate step. This lesson is the reason the step must be named.</p>
+      <h2 id="summary">Summary</h2>
+      <p>q changes the shape. The residual is in newtons on a stated node set. Interpolation builds a new geometry.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 10 turns a surface into a shell model without pretending the mesh file is the analysis.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="10-mesh.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 08. Force-density method from first principles</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="08">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles" aria-current="page">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 08</p>
+      <h1>Force-density method from first principles</h1>
+      <p class="stand">Force density makes a linear solve because q is data. The tripod free node is (1, 2/3, 1) m.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Write q = N/L and the nodal balance.</li><li>Assemble the matrix for free and fixed nodes.</li><li>Recover a coordinate and a residual.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 07 stated the sum. Course 04 solved a linear system. This lesson builds one.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Each edge pulls or pushes a node along the current chord. If you prescribe the force per current length, the unknown coordinates appear linearly.</p>
+<p>Fixed nodes are anchors. They do not move, but they still pull on the free nodes. That pull is data, because the anchor coordinate is known.</p>
+<p>A one-node tripod is enough to see the matrix. A curved net is the same matrix with more rows.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>q = N/L, with N in newtons and L in metres, so q is in N/m. At free node i,</p><pre class="eq">sum_j q_ij (x_i - x_j) = p_i</pre><p>Move known coordinates to the right-hand side. If j is free, the off-diagonal entry is -q_ij. The diagonal is the sum of incident q values. The right-hand side is p_i plus the sum of q_ij times the fixed neighbour coordinate.</p><p>Tripod: anchors (0, 0, 2), (2, 0, 2), (1, 2, 2) m, free node loaded by (0, 0, -3) N, every q = 1 N/m. One free node, so the matrix is the 1 by 1 entry [3]. The z equation is 3 z = -3 + 1*2 + 1*2 + 1*2, hence z = 1 m. x = 1 m and y = 2/3 m. The residual on the solved node is numerically zero.</p><p>The same matrix is used for x, y, and z. The method is linear only while q and p are prescribed. Recovering N = q L happens after the length is known. A slack cable, a contact, or a q that depends on the unknown length makes a different problem.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>ShellForm at 063352b follows Schek (1974) with the opposite sign of q and with z upward for a compression net. Do not paste that q into this matrix.</p>
+<p>ShellBench's floor form-finding solves only z, with x and y fixed, then scales the shape to a target rise. That is a third variant. The tripod solves all three coordinates.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Diagonal 3 N/m. z right-hand side = -3 + 6 = 3 N, so z = 1 m. Residual under 1e-9 N. If you forget the anchor term, z becomes -1 m and the residual is not the course solution.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/network.py">network.py</a> solves the tripod with the same elimination as the page. The page does not run Python.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/force-density.html">Force-density network</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Write the 1 by 1 z equation for the tripod.</li><li>State the sign of q in this course and in ShellForm.</li><li>Say when the method stops being linear.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="tripod_z_m" data-tol="1e-9" data-digits="4"><label>What is the tripod free-node z, in metres?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="data"><fieldset><legend>q is prescribed and the coordinates are unknown. Why is the solve linear?</legend><label><input type="radio" name="answer" value="data" data-why="q does not depend on the unknown length."> Because q and p are data.</label><label><input type="radio" name="answer" value="short" data-why="Linearity is not a consequence of having few nodes."> Because there is only one free node.</label><label><input type="radio" name="answer" value="shell" data-why="No shell stiffness is in this matrix."> Because a shell element is linear.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Dropping the fixed-node contribution.</li><li>Mixing the ShellForm sign into this residual.</li><li>Calling the result a buckling load.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Force-density matrix</summary>
+        <p><strong>Examiner's intention.</strong> Whether the candidate can build the linear system, including fixed nodes.</p>
+        <p><strong>Prerequisites.</strong> A small linear solve and a free-body diagram at a joint.</p>
+        <p><strong>Technically sound model answer.</strong> For free node i, sum_j q_ij (x_i - x_j) = p_i. Split the neighbours into free and fixed. The diagonal entry is the sum of the incident q values. An off-diagonal entry between two free nodes is minus q. Fixed neighbours move to the right-hand side as q times the fixed coordinate. The tripod, with q = 1 N/m and load -3 N, solves at (1, 2/3, 1) m.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> The educational matrix is the same in x, y, and z. Only the right-hand side changes. ShellForm writes the opposite sign of q so a compression net stands above the supports. This course does not call that implementation its own.</p>
+        <p><strong>Common weak answer.</strong> Forgetting the fixed-node term, or using ShellForm's sign while claiming this course's formula.</p>
+        <p><strong>Challenging follow-up.</strong> Why is the unknown coordinate absent from q in this linear theory?</p>
+        <p><strong>Expected defence.</strong> q is prescribed. Length is not used again until someone recovers N = q L after the geometry is known. If q had to depend on the unknown length, the problem would be nonlinear.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellForm's network is larger and uses its own sign. Passing the tripod is a prerequisite for reading that code, not a reproduction of it.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The free-node balance with prescribed q is a linear system. The tripod solves at (1, 2/3, 1) m. N = q L is a recovery step, not an input.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 09 changes q and the supports, checks the residual, and warns about smoothing.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="09-laboratories.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

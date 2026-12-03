@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 14. Linear buckling theory</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="14">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory" aria-current="page">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 14</p>
+      <h1>Linear buckling theory</h1>
+      <p class="stand">The course writes (K + lambda Kg) phi = 0. Lambda multiplies the reference load. It is not a measured capacity.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Define K, Kg, lambda, and the mode.</li><li>Compute the Navier plate load N_cr.</li><li>State the sign convention in words.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 04 computed eigenvalues. Course 05 and Course 08 treated Euler buckling of a column. A column is not this plate.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A stiff spring resists a small push. A compressed thin plate can reach a load where a sideways shape is also an equilibrium. That neighbouring shape is a buckling mode. The load factor says how many times the reference load you must scale to reach it, in the linearised theory.</p>
+<p>The mode shape is defined up to a scale factor. The picture of a mode is not an imperfection amplitude.</p>
+<p>An eigenvalue on a perfect mesh is a property of that model. A dent, a thickness error, or a soft edge can move the real peak a long way.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>This course uses</p><pre class="eq">(K + lambda Kg) phi = 0</pre><p>K is the material stiffness on the reference geometry. Kg is the geometric stiffness from the membrane stress of a chosen reference load. Lambda is the factor on that reference load. A positive lambda means the critical state is in the same sense as the reference load. If the reference stress is tensile, the compressive critical factor may be negative. State the reference before you rank the number.</p><p>The simply supported square plate of side a, uniaxial compression, Navier mode sin(pi x / a) sin(pi y / a), gives</p><pre class="eq">N_cr = 4 pi^2 D / a^2</pre><p>For the teaching D and a = 1 m, N_cr is about 7.230e5 N/m. The derivation is the plate equation D nabla^4 w + N_x w,xx = 0 with that mode. Timoshenko's book was not re-opened for this sentence. The formula is the standard separation result and is marked for the author to confirm against that text.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>CalculiX *BUCKLE prints factors for the reference step you gave it. A plate probe and a strip probe on version 2.23 did not recover these classical loads. Those decks are not shipped. The analytical N_cr is the teaching value.</p>
+<p>Do not read lambda as a design capacity, a code factor, or an experimental collapse load.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>D about 18315 N m, a = 1 m, 4 pi squared is about 39.48, N_cr about 7.230e5 N/m. The unit is force per unit width.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/buckling.py">buckling.py</a> prints N_cr and the Zoelly pressure. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/buckling.html">Eigenvalue buckling</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>State what lambda multiplies.</li><li>Compute N_cr for the teaching plate.</li><li>Say why a mode plot has no amplitude.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="plate_ncr_n_per_m" data-tol="1e-2" data-digits="4"><label>What is N_cr for the teaching square plate, in N/m?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="same"><fieldset><legend>Kg was built from tension. A positive lambda in this convention means what?</legend><label><input type="radio" name="answer" value="same" data-why="Lambda scales the reference you built."> The critical load is in the same sense as that tension.</label><label><input type="radio" name="answer" value="collapse" data-why="No experiment is attached."> The plate has collapsed in the laboratory.</label><label><input type="radio" name="answer" value="D" data-why="D is inside K for a plate, not inside the definition of lambda."> Lambda is Young's modulus.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Omitting the reference load.</li><li>Treating the mode scale as a measured dent.</li><li>Replacing N_cr with an unidentified CalculiX factor.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Eigenvalue buckling statement</summary>
+        <p><strong>Examiner's intention.</strong> Whether the load factor is defined with a sign and a reference load.</p>
+        <p><strong>Prerequisites.</strong> A stiffness matrix and a generalised eigenvalue.</p>
+        <p><strong>Technically sound model answer.</strong> This course writes (K + lambda Kg) phi = 0. K is the material stiffness on the reference geometry. Kg is the geometric stiffness built from the stresses of a reference load. lambda multiplies that reference load. A positive lambda is the factor on the reference load in this writing. It is not the collapse load of an imperfect shell, and it is not a code capacity.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> The plate example is not an eigenvalue extracted from CalculiX. It is N_cr = 4 pi squared D / a squared for a simply supported square plate in the Navier mode. For the teaching D and a = 1 m the value is about 7.230e5 N/m.</p>
+        <p><strong>Common weak answer.</strong> Quoting a solver factor with no reference load and no mode shape.</p>
+        <p><strong>Challenging follow-up.</strong> Kg was built from a tensile reference stress. What do you expect of lambda?</p>
+        <p><strong>Expected defence.</strong> The physical buckling load, if it exists, corresponds to compression. A tensile reference makes the interesting factor negative or absent. State the reference before you rank modes.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellForm sizes with a linear buckling factor on its own reference. That factor is not N_cr of this plate.</p>
+      <h2 id="summary">Summary</h2>
+      <p>(K + lambda Kg) phi = 0, with lambda on the reference load. The plate N_cr is about 7.230e5 N/m. The factor is not a capacity.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 15 specialises buckling to shells and records the classical sphere and cylinder formulas.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="15-shell-buckling.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

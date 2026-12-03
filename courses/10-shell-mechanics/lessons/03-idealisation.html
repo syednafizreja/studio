@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 03. Shell geometry and structural behaviour</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="03">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour" aria-current="page">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 03</p>
+      <h1>Shell geometry and structural behaviour</h1>
+      <p class="stand">The reference surface carries the geometry. The thickness is a length measured along the normal. Plate theory is the flat special case.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Define the reference surface, the thickness, and the normal.</li><li>State the thin-shell assumptions this course uses.</li><li>Separate shell theory, plate theory, and three-dimensional elasticity.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 01 and 02 fixed the surface and its curvatures. Course 07 separated a beam element from a continuum element.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Pick the mid-surface, or another stated surface, and hang the thickness on the normal. Points in the material are then an offset from that surface, not a new solid mesh.</p>
+<p>A thin theory says the normal stays straight and, in the Kirchhoff-Love version, stays normal. Transverse shear strain is dropped. That is a choice. A solid element does not need it.</p>
+<p>Curvature of the reference surface is what lets membrane forces balance a pressure. A plate has no curvature, so the same pressure is carried by bending until deflections become large enough to create membrane forces.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Let the reference surface be r(x, phi) and the thickness t. A material point at offset zeta, with |zeta| less than t/2 for a mid-surface, is r + zeta n. This course takes the mid-surface unless a deck says otherwise.</p><p>Membrane stiffness and bending stiffness of an isotropic plate or shallow shell are</p><pre class="eq">C = E t / (1 - nu^2),    D = E t^3 / (12 (1 - nu^2))</pre><p>Their ratio is t squared / 12, independent of E and nu. For t = 0.01 m the ratio is 8.333e-6 square metres. C is in N/m. D is in N m.</p><p>Three-dimensional elasticity keeps all strain components. Plate theory sets the reference curvature to zero and keeps bending. Shell theory keeps both the curvature of r and the change of that curvature. This course does not derive a new shell element.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Geometric stiffness, introduced later, is not D. It comes from membrane stress acting through a change of geometry. A model can have large D and still buckle if the membrane path is compressive and thin.</p>
+<p>An offset of the reference surface moves the membrane-bending coupling. If you do not state the offset, you do not know which surface the mesh nodes sit on.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>E = 2e11 Pa, nu = 0.3, t = 0.01 m. C is about 2.198e9 N/m and D is about 1.832e4 N m. D/C = 8.333e-6 m squared. Doubling t multiplies D by eight and C by two.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/stiffness.py">stiffness.py</a> prints C and D. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/thickness.html">Thickness and bending stiffness</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute D/C for t = 0.01 m.</li><li>Say which strain a Kirchhoff-Love shell drops.</li><li>Explain why a plate is not a shell with a small mesh size.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="stiffness_ratio_m2" data-tol="1e-12" data-digits="4"><label>What is D/C for t = 0.01 m, in square metres?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="bending"><fieldset><legend>A flat plate in small-deflection theory carries a uniform pressure. Which resultant does the pressure meet first?</legend><label><input type="radio" name="answer" value="bending" data-why="A flat reference surface has no membrane balance for a lateral pressure."> Bending.</label><label><input type="radio" name="answer" value="membrane" data-why="Membrane balance needs curvature or large deflection."> Membrane force alone.</label><label><input type="radio" name="answer" value="none" data-why="The plate still has a stiffness."> Neither, because the plate is thin.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling D the geometric stiffness.</li><li>Quoting a solid stress as if it were a shell resultant without an integration through the thickness.</li><li>Moving the mesh off the mid-surface and keeping the same section card without comment.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Thin-shell assumptions</summary>
+        <p><strong>Examiner's intention.</strong> Whether the idealisation is stated before the results are trusted.</p>
+        <p><strong>Prerequisites.</strong> Plane sections and a reference surface.</p>
+        <p><strong>Technically sound model answer.</strong> A thin-shell model collapses the thickness onto a reference surface, takes the normal as straight, and often neglects transverse shear strain. Stress through the thickness is recovered from the resultants and the offset. Three-dimensional elasticity keeps all components and needs no resultant. Plate theory is the flat special case.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> The teaching stiffnesses are C = E t / (1 - nu squared) and D = E t cubed / (12 (1 - nu squared)). Their ratio is t squared / 12. For t = 0.01 m that ratio is 8.333e-6 square metres.</p>
+        <p><strong>Common weak answer.</strong> Saying thin means the shell cannot buckle, or that the assumption was checked because the picture looks smooth.</p>
+        <p><strong>Challenging follow-up.</strong> Name one effect a Kirchhoff-Love shell drops that a solid model can keep.</p>
+        <p><strong>Expected defence.</strong> Transverse shear strain, or a nonlinear stress distribution that is not a resultant on the reference surface. Say which theory you used.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellForm and the ribs study both assign a thickness to a surface. The thickness laws are theirs. This ratio is the isotropic plate identity.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The shell is a reference surface plus a thickness. C scales with t. D scales with t cubed. Plate theory is the flat case.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 04 derives the membrane resultants of a closed cylinder from equilibrium.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="04-membrane.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

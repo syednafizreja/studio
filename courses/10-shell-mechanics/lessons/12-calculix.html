@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 12. CalculiX shell modelling</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="12">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling" aria-current="page">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 12</p>
+      <h1>CalculiX shell modelling</h1>
+      <p class="stand">The checked element is S8R. The cantilever tip is the beam formula. The Scordelis roof is a published numerical target. Neither file is ShellForm.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Read an S8R section, a support, and a load in a deck.</li><li>State the cantilever and Scordelis setups without borrowing extra physics.</li><li>Say what a missing ccx executable means.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 08 ran CalculiX on bars, beams, and a flat shell demonstration. Lesson 11 limited the element claim.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A deck is a text file the solver reads. Nodes, elements, material, section, supports, and a step are visible. If a keyword is not in the file, the effect is not in the run.</p>
+<p>S8R is an eight-node shell with reduced integration, as supplied by CalculiX. This course uses it. It does not re-derive it.</p>
+<p>If the program is absent, the analytical checks still exist. The finite element digits do not. A skip is not a result.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The cantilever deck is a flat strip, length 2 m, width 0.2 m, thickness 0.02 m, E = 2e11 Pa, nu = 0, four S8R elements along the length. The root set fixes degrees of freedom 1 to 6. The tip midside node receives -10 N in the z direction. The beam formula P L cubed / (3 E I) is -0.001 m.</p><p>The Scordelis deck follows the ShellBench transcription of MacNeal and Harder: radius 25, length 50, half-angle 40 degrees, thickness 0.25, E = 4.32e8, nu = 0, area load 90 in the negative z direction, in consistent units. Density is area load divided by thickness because gravity acceleration is 1. Curved edges fix degrees of freedom 1 and 3. One centre node fixes degree of freedom 2. Rotations are free. The target vertical displacement is 0.3024. The quote 0.3086 is not the target.</p><p>Node-set lines are wrapped so a line does not exceed the solver's split limit. The set is not named NALL. The local Windows executable used for the recorded run identified itself as CalculiX 2.23, built Mon Sep 28 09:17:36 2026. Ubuntu CI may be 2.21. A tolerance of 5 percent on the roof, and 1 percent on the tip, is the test. Matching every printed digit is not required.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Membrane and bending resultants are requested only where the deck prints them. The teaching decks print displacements and, on the cantilever, reactions. Do not invent a contour the file does not contain.</p>
+<p>The command used here is ccx followed by the job stem. A flag form that this machine rejected is not the course command.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>I = b t cubed / 12 = 0.2 * 0.02 cubed / 12 = 1.333e-7 m to the fourth. P = -10 N, L = 2 m, E = 2e11 Pa. The tip is -0.001 m. Root reactions in a successful run sum to +10 N in z.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/RUN.md">RUN.md</a> says how to run the decks if ccx is installed. The page does not run them.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/static.html">Linear static response</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute the beam tip and state nu.</li><li>List the Scordelis restraints.</li><li>Say what you report if ccx is missing.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="cantilever_tip_m" data-tol="1e-9" data-digits="4"><label>What is the beam-formula tip, in metres?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="ccx"><fieldset><legend>The page draws the beam formula. What is it not?</legend><label><input type="radio" name="answer" value="ccx" data-why="The browser does not launch the solver."> A CalculiX contour.</label><label><input type="radio" name="answer" value="beam" data-why="The formula is the point of the laboratory."> The Euler-Bernoulli tip.</label><label><input type="radio" name="answer" value="unit" data-why="The unit is metres."> A displacement in metres.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Naming the node set NALL.</li><li>Putting more than 16 entries on a set line.</li><li>Quoting a skip as a displacement.</li><li>Calling this deck ShellForm.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>What the CalculiX cantilever actually checks</summary>
+        <p><strong>Examiner's intention.</strong> Whether a beam formula is being used honestly as a shell check.</p>
+        <p><strong>Prerequisites.</strong> Euler-Bernoulli deflection and an S8R deck.</p>
+        <p><strong>Technically sound model answer.</strong> The deck is a flat strip, 2 m by 0.2 m by 0.02 m, E = 2e11 Pa, nu = 0, four S8R elements, root degrees of freedom 1 to 6 fixed, tip load -10 N on the midside node. The beam formula gives -0.001 m. A local CalculiX 2.23 run matched that tip within a small fraction of a percent, and the root vertical reactions summed to +10 N. That checks this strip. It does not validate a curved shell.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> The NLGEOM step at the same 10 N stayed on the linear tip. It does not demonstrate geometric nonlinearity. The two-bar arch is the nonlinear example in this course.</p>
+        <p><strong>Common weak answer.</strong> Calling the cantilever a shell buckling proof, or quoting it as ShellForm.</p>
+        <p><strong>Challenging follow-up.</strong> Why fix rotations as well as translations at the root?</p>
+        <p><strong>Expected defence.</strong> The beam formula assumes a fixed end. A shell edge with free rotations is a different structure.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellForm writes its own decks and would not reuse an untagged ShellBench floor model. Course 10 follows that separation: its decks are in calculix/ and are educational.</p>
+      <h2 id="summary">Summary</h2>
+      <p>S8R is used, not re-derived. The cantilever target is -0.001 m. The Scordelis target is 0.3024. A missing solver is a skip.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 13 reads a linear static shell result, including reactions.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="13-static.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

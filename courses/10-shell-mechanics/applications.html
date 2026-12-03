@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research connections</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head"><a class="mark" href="index.html">Course 10</a></header>
+  <main id="main">
+    <article class="sheet">
+      <h1>Research connections</h1>
+      <p class="stand">Classroom models and source implementations stay on separate lines.</p>
+      
+      <p>This page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that ShellForm, ShellBench, or the ribs study has been reproduced. Pathways 03, 04, and 05 stay partly open. Pathways 06, 08, 09, 10, 11, and 12 stay planned. A design-code shell check is not this course. It is not open as a finished shell-design path.</p>
+      <h2>ShellForm</h2>
+      <p><strong>Classroom model.</strong> Positive force density is tension. The tripod solves at (1, 2/3, 1) m. The cable sags. S8R checks are the cantilever strip and the Scordelis roof in this course's own decks.</p>
+      <p><strong>Source implementation.</strong> <a href="https://github.com/syednafizreja/ShellForm">ShellForm</a> at commit 063352b uses Schek's sign so a compression network stands above the supports. Its sizing loop and its sphere check in paper/audit/FACTS.md are that repository's record. This course does not import the package and does not rerun the campaign. FACTS.md records a complete-sphere *BUCKLE series, R = 5 m, t = 0.10 m and 0.05 m, meshes 384 to 3456 S8R elements, finest-mesh relative errors +0.019645 and +0.013278 against a 3 percent limit. The 384-element mesh at R/t 50 is +0.03547 and fails that limit. Those figures are not Course 10 output.</p>
+      <h2>Ribs</h2>
+      <p><strong>Classroom model.</strong> The two-bar arch compares a stress-free rise of 0.2 m with a stress-free rise of 0.18 m. That is an equal teaching comparison of two geometries, not an equal-volume shell optimisation.</p>
+      <p><strong>Source implementation.</strong> Ribs versus optimised thickness is <a href="https://github.com/syednafizreja/stress-line-ribs-shell-buckling">stress-line-ribs-shell-buckling</a>. The local checkout inspected for this course was d2f850e. <code>src/ribshell/form.py</code> imports ShellBench's form-finding and does not import ShellForm. Equal volume, rib layout, thickness distribution, linear eigenvalue buckling, geometric imperfection, and a nonlinear path are that study's questions. This course does not rerun it and does not copy its factors onto this page.</p>
+      <h2>ShellBench</h2>
+      <p><strong>Classroom model.</strong> The Scordelis target 0.3024 is taken from validation/benchmarks.csv at commit e3a724f, which cites MacNeal and Harder. The educational mesh is this course's deck.</p>
+      <p><strong>Source implementation.</strong> <a href="https://github.com/syednafizreja/ShellBench">ShellBench</a> is a whole-building screening model. Its A1-A3 carbon count is not taught here. This course does not rerun the carbon workflow. The homepage keeps that count in its own scope.</p>
+      <h2>Diaphragm</h2>
+      <p><strong>Classroom model.</strong> The Diaphragm project is not solved here. No diaphragm spring is in this course. A shell floor and a vault are different idealisations.</p>
+      <p><strong>Source implementation.</strong> <a href="https://github.com/syednafizreja/diaphragm-rom-seismic">diaphragm-rom-seismic</a> compares continuum shell floors with frame models. Flexible and rigid diaphragm assumptions belong to that project. This course does not rerun it.</p>
+      <h2>Diagrid</h2>
+      <p><strong>Classroom model.</strong> Stability in this course is shell buckling and the two-bar arch. No Diagrid member is modelled.</p>
+      <p><strong>Source implementation.</strong> <a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a> is a lattice stability and dynamics study. This course does not attribute shell elements or shell buckling to that project, and it does not rerun the search.</p>
+      <p>It is not open as a reproduction of any of those repositories.</p>
+    
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+</body>
+</html>

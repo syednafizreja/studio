@@ -1,0 +1,452 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course 10 oral questions</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head"><a class="mark" href="index.html">Course 10</a></header>
+  <main id="main">
+    <article class="sheet">
+      <h1>Oral question bank</h1>
+      <p class="stand">Forty-two questions for a defence of a small shell model. They are not a certificate.</p>
+      <p>This page does not run Python. Each question states the examiner's intention, the prerequisites, a technically sound model answer, the mathematical or software explanation, a common weak answer, a follow-up, and the expected defence.</p>
+    <article class="question">
+      <h2>Question 1. Shell, plate, beam, and solid</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can separate structural idealisations by geometry and by the stress state they are allowed to carry.</p>
+      <p><strong>Prerequisites.</strong> Free-body diagrams and the idea of a stress resultant.</p>
+      <p><strong>Technically sound model answer.</strong> A beam is slender in one direction and carries axial force, shear, and bending about an axis. A plate is flat, thin compared with its plan, and carries bending and twisting plus, in some models, in-plane forces. A shell is thin and curved, so membrane forces can balance a pressure through curvature. A solid keeps the full three-dimensional stress and has no reference-surface resultant. Curvature is the distinction that lets a shell carry load by membrane action.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Thickness t over a surface length L, or over a radius R, is the usual thinness measure. The teaching edge scale is sqrt(R t). For R = 4 m and t = 0.01 m that scale is 0.2 m. It is a length, not a proof that bending is absent.</p>
+      <p><strong>Common weak answer.</strong> Saying a shell is any curved picture, or that a plate becomes a shell only because the mesh is three-dimensional.</p>
+      <p><strong>Challenging follow-up.</strong> Give one load for which a flat plate has no membrane resistance and the same load on a cylinder does.</p>
+      <p><strong>Expected defence.</strong> Name the reference surface, the thickness, the curvature, and which resultants the chosen theory keeps. Refuse a picture that has no equilibrium statement.</p>
+    </article>
+    <article class="question">
+      <h2>Question 2. Why a fair surface can still be a poor structure</h2>
+      <p><strong>Examiner's intention.</strong> Whether elegance is being used as a substitute for a load path.</p>
+      <p><strong>Prerequisites.</strong> Membrane and bending resultants.</p>
+      <p><strong>Technically sound model answer.</strong> A surface can be smooth and still send the load into bending, into a soft support, or into a region of the wrong curvature. Structural efficiency here means a large share of the load carried by membrane force at an acceptable stress and an acceptable stability margin. The drawing does not establish that share.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Equilibrium of a membrane element relates the pressure to the resultants and the curvatures. If the curvature in the load direction is zero, that relation cannot carry the pressure by membrane force alone.</p>
+      <p><strong>Common weak answer.</strong> Praising the render, or quoting a displacement without saying whether it is membrane or bending.</p>
+      <p><strong>Challenging follow-up.</strong> What would you plot, besides the shape, before calling the shell efficient?</p>
+      <p><strong>Expected defence.</strong> Ask for membrane and bending energy, or for resultants, and for the support and imperfection assumptions. A contour with no units is not a defence.</p>
+    </article>
+    <article class="question">
+      <h2>Question 3. Parametric surface</h2>
+      <p><strong>Examiner's intention.</strong> Whether a formula is being confused with a measured or form-found shape.</p>
+      <p><strong>Prerequisites.</strong> Course 06 parametric coordinates.</p>
+      <p><strong>Technically sound model answer.</strong> A parametric surface is a map from parameters to space. The teaching cylinder is r(x, phi) = (x, R sin phi, R cos phi). At R = 4 m and phi = 0 the crown is at z = 4 m. Nothing in that definition enforces nodal equilibrium.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The partial derivatives r_x and r_phi are the tangent vectors. Their cross product sets the normal. A parameter domain is not a finite element mesh.</p>
+      <p><strong>Common weak answer.</strong> Calling every formula a form-found shell.</p>
+      <p><strong>Challenging follow-up.</strong> Which residual would you compute before using the word form-found?</p>
+      <p><strong>Expected defence.</strong> Write the map, the parameter domain, and the units. Say clearly if no force density was solved.</p>
+    </article>
+    <article class="question">
+      <h2>Question 4. Unit normal</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can compute a normal and say why its sign matters.</p>
+      <p><strong>Prerequisites.</strong> A cross product and a unit vector.</p>
+      <p><strong>Technically sound model answer.</strong> For the teaching cylinder the unit normal is (0, sin phi, cos phi). At the crown it is (0, 0, 1). The opposite vector is also a unit normal. Curvature signs and shell offsets follow the chosen side.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> n = (r_x cross r_phi) / |r_x cross r_phi| when the parameters are orthogonal and ordered as in the lesson. A flipped normal flips the sign of the second fundamental form.</p>
+      <p><strong>Common weak answer.</strong> Quoting a normal with no point and no sign convention.</p>
+      <p><strong>Challenging follow-up.</strong> What breaks in a shell mesh if neighbouring elements disagree about the normal?</p>
+      <p><strong>Expected defence.</strong> State the point, the normal, and the consequence for curvature or for the element top face.</p>
+    </article>
+    <article class="question">
+      <h2>Question 5. Principal curvature, mean curvature, Gaussian curvature</h2>
+      <p><strong>Examiner's intention.</strong> Whether the three curvature words are being kept distinct.</p>
+      <p><strong>Prerequisites.</strong> The teaching cylinder and sphere.</p>
+      <p><strong>Technically sound model answer.</strong> Principal curvatures are the extreme normal curvatures. Gaussian curvature is their product. Mean curvature in this course is their arithmetic mean. On the cylinder of radius 4 m, with the normal toward the convex side, kappa_1 = 0, kappa_2 = -0.25 per metre, K = 0, and H = -0.125 per metre. On the sphere of the same radius both principals are -0.25 per metre, so K = 0.0625 per square metre and H = -0.25 per metre.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> K = kappa_1 kappa_2 and H = (kappa_1 + kappa_2) / 2. The sign belongs to the normal. A magnitude of 0.25 per metre is not the mean.</p>
+      <p><strong>Common weak answer.</strong> Reporting H = 0.125 per metre without the sign, or calling K the mean.</p>
+      <p><strong>Challenging follow-up.</strong> Why can a cylinder be bent into a plane, in the Gaussian sense, while a sphere cannot?</p>
+      <p><strong>Expected defence.</strong> Give both principals, the normal, K, and H, each with a unit.</p>
+    </article>
+    <article class="question">
+      <h2>Question 6. First fundamental form</h2>
+      <p><strong>Examiner's intention.</strong> Whether the metric is understood as a length machine on the surface.</p>
+      <p><strong>Prerequisites.</strong> Partial derivatives.</p>
+      <p><strong>Technically sound model answer.</strong> The first fundamental form gives the length of a tangent vector. For the teaching cylinder, E = r_x · r_x = 1, F = r_x · r_phi = 0, and G = r_phi · r_phi = R squared = 16 square metres. A parameter step dphi therefore has length R |dphi|.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> ds squared = E dx squared + 2 F dx dphi + G dphi squared. F = 0 means the parameter directions are orthogonal. It does not mean the surface is flat.</p>
+      <p><strong>Common weak answer.</strong> Treating E, F, and G as stresses.</p>
+      <p><strong>Challenging follow-up.</strong> What is the length of the curve phi from 0 to pi/2 at fixed x?</p>
+      <p><strong>Expected defence.</strong> Compute it from G as the integral of sqrt(G) dphi, which is R pi / 2.</p>
+    </article>
+    <article class="question">
+      <h2>Question 7. Second fundamental form</h2>
+      <p><strong>Examiner's intention.</strong> Whether curvature is tied to the normal derivative and not only to a picture.</p>
+      <p><strong>Prerequisites.</strong> The first fundamental form and the unit normal.</p>
+      <p><strong>Technically sound model answer.</strong> The second fundamental form measures how the normal turns. For the teaching cylinder the hoop coefficient g = n · r_phi phi = -R = -4 m. The normal curvature is g / G = -1/R = -0.25 per metre. The generator has no curvature in this parameterisation.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> kappa_phi = g / G when F and the mixed second-form term are zero, as they are on this cylinder. The minus sign is the convex-side normal.</p>
+      <p><strong>Common weak answer.</strong> Dividing a length by a length and still calling the result curvature, or dropping the sign.</p>
+      <p><strong>Challenging follow-up.</strong> If the normal is reversed, which of E, G, and kappa_phi change?</p>
+      <p><strong>Expected defence.</strong> E and G stay. The second-form coefficient and kappa_phi change sign.</p>
+    </article>
+    <article class="question">
+      <h2>Question 8. Thin-shell assumptions</h2>
+      <p><strong>Examiner's intention.</strong> Whether the idealisation is stated before the results are trusted.</p>
+      <p><strong>Prerequisites.</strong> Plane sections and a reference surface.</p>
+      <p><strong>Technically sound model answer.</strong> A thin-shell model collapses the thickness onto a reference surface, takes the normal as straight, and often neglects transverse shear strain. Stress through the thickness is recovered from the resultants and the offset. Three-dimensional elasticity keeps all components and needs no resultant. Plate theory is the flat special case.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The teaching stiffnesses are C = E t / (1 - nu squared) and D = E t cubed / (12 (1 - nu squared)). Their ratio is t squared / 12. For t = 0.01 m that ratio is 8.333e-6 square metres.</p>
+      <p><strong>Common weak answer.</strong> Saying thin means the shell cannot buckle, or that the assumption was checked because the picture looks smooth.</p>
+      <p><strong>Challenging follow-up.</strong> Name one effect a Kirchhoff-Love shell drops that a solid model can keep.</p>
+      <p><strong>Expected defence.</strong> Transverse shear strain, or a nonlinear stress distribution that is not a resultant on the reference surface. Say which theory you used.</p>
+    </article>
+    <article class="question">
+      <h2>Question 9. Membrane equilibrium of a pressurised cylinder</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can derive the hoop resultant from equilibrium rather than from a solver plot.</p>
+      <p><strong>Prerequisites.</strong> A free-body diagram of a diametral cut.</p>
+      <p><strong>Technically sound model answer.</strong> For a closed circular cylinder, pressure p and radius R, the hoop force per unit length is N_theta = p R. The longitudinal resultant, when the ends are closed, is N_x = p R / 2. With R = 2 m and p = 1e5 Pa those resultants are 2e5 N/m and 1e5 N/m. Dividing by t = 0.01 m gives 20 MPa and 10 MPa.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The radial displacement in the lesson uses Hooke's law with nu = 0, so the hoop strain is sigma_theta / E and w = strain times R = 2.0e-4 m. That number is membrane theory. It is not a CalculiX displacement.</p>
+      <p><strong>Common weak answer.</strong> Reading a short-cylinder finite element plot as if it were this closed-form vessel.</p>
+      <p><strong>Challenging follow-up.</strong> Why did the course refuse to quote a short-cylinder radial displacement from CalculiX?</p>
+      <p><strong>Expected defence.</strong> The probe did not recover the membrane target. Supports, length, and normals were not the closed-vessel idealisation. An unmatched plot is not evidence.</p>
+    </article>
+    <article class="question">
+      <h2>Question 10. When bending appears in a membrane shape</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate knows that supports and incompatibilities create bending.</p>
+      <p><strong>Prerequisites.</strong> Membrane equilibrium and a boundary.</p>
+      <p><strong>Technically sound model answer.</strong> A membrane solution may violate a kinematic boundary condition, such as a fixed rotation or a prevented displacement. The real shell then develops a bending boundary layer. The teaching length of that layer is sqrt(R t), 0.2 m for R = 4 m and t = 0.01 m. Away from that zone the membrane field can still dominate. At the support it does not.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> An imperfection or a concentrated force has the same role: it asks for a curvature change, and curvature change is bending.</p>
+      <p><strong>Common weak answer.</strong> Saying the shell was form-found, so the bending moment is zero everywhere.</p>
+      <p><strong>Challenging follow-up.</strong> What changes if the edge is pinned rather than fixed?</p>
+      <p><strong>Expected defence.</strong> The boundary layer changes. You do not get to delete bending from the model by naming the shape a membrane.</p>
+    </article>
+    <article class="question">
+      <h2>Question 11. Bending and twisting resultants</h2>
+      <p><strong>Examiner's intention.</strong> Whether moments are distinguished from membrane forces and from stresses.</p>
+      <p><strong>Prerequisites.</strong> A plate moment and a couple.</p>
+      <p><strong>Technically sound model answer.</strong> Bending moments are forces times a lever arm through the thickness, per unit length, so the unit is N m / m, which is N. Twisting moments are the same kind of resultant on the crossed face. A membrane force is a stress resultant in the tangent plane, in N/m. They are not interchangeable.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Curvature change of the reference surface is the kinematic partner of the bending moment in a thin theory. Transverse shear is kept only in theories that include it.</p>
+      <p><strong>Common weak answer.</strong> Calling every nonzero stress a bending stress.</p>
+      <p><strong>Challenging follow-up.</strong> How can a flat plate have bending stress and zero membrane force under a lateral load in small-deflection theory?</p>
+      <p><strong>Expected defence.</strong> The stress changes sign through the thickness and the in-plane resultant integrates to zero. The moment does not.</p>
+    </article>
+    <article class="question">
+      <h2>Question 12. Constitutive assumptions for this course</h2>
+      <p><strong>Examiner's intention.</strong> Whether linear isotropic elasticity is being kept inside its limits.</p>
+      <p><strong>Prerequisites.</strong> Young's modulus and Poisson's ratio.</p>
+      <p><strong>Technically sound model answer.</strong> The teaching shell uses a constant E, a constant nu, and a constant thickness unless a lesson says otherwise. The steel section is E = 2e11 Pa, nu = 0.3, t = 0.01 m. The cantilever deck uses nu = 0 so that the beam formula is E I and not the plate modulus. Reinforced concrete cracking, creep, and reinforcement are not in this constitutive model.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> D and C use 1 - nu squared in the denominator for the isotropic plate. Changing nu changes both. Setting nu to zero is a modelling choice and must be stated.</p>
+      <p><strong>Common weak answer.</strong> Inserting a design-code concrete law, or a NiTi return map, into this shell course.</p>
+      <p><strong>Challenging follow-up.</strong> Why is nu = 0 in the cantilever deck and nu = 0.3 in the stiffness lesson?</p>
+      <p><strong>Expected defence.</strong> They are different models. The deck is built to meet an Euler-Bernoulli tip. The stiffness lesson keeps a nonzero Poisson ratio. Do not mix the numbers.</p>
+    </article>
+    <article class="question">
+      <h2>Question 13. Form-finding against parametric drawing and against optimisation</h2>
+      <p><strong>Examiner's intention.</strong> Whether three different activities are being given one name.</p>
+      <p><strong>Prerequisites.</strong> Equilibrium and an objective function.</p>
+      <p><strong>Technically sound model answer.</strong> Form-finding, as used here, moves the geometry until a stated equilibrium is satisfied, typically a network with chosen force densities. A parametric surface is prescribed by a formula. Geometric optimisation changes variables to improve an objective, often subject to a later analysis. A parabola written by hand is not form-found. A sized thickness is not, by itself, a form-finding method.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The educational statement is sum_j q_ij (x_i - x_j) = p_i, with q = N / L. Positive q is tension. A downward p gives a sag.</p>
+      <p><strong>Common weak answer.</strong> Calling the Course 06 polynomial shell, or any rendered vault, a form-found structure.</p>
+      <p><strong>Challenging follow-up.</strong> What would you have to show, numerically, to defend the word form-found?</p>
+      <p><strong>Expected defence.</strong> The connectivity, the force densities, the fixed nodes, the loads, the solved coordinates, and a residual near zero in newtons.</p>
+    </article>
+    <article class="question">
+      <h2>Question 14. Funicular geometry</h2>
+      <p><strong>Examiner's intention.</strong> Whether the hanging chain is understood as equilibrium, not as a style.</p>
+      <p><strong>Prerequisites.</strong> A two-force member and a joint balance.</p>
+      <p><strong>Technically sound model answer.</strong> A hanging chain carries the loads by tension along its own line. Invert that shape and the same loads can be carried by compression, if the members can take compression and the supports match. The teaching cable has fixed ends at (0, 0, 0) and (2, 0, 0), end densities 2 N/m, a middle density 1 N/m, and loads (0, 0, -1) N. The left free node solves at (0.5, 0, -0.5) m with a residual of zero.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The same linear system is solved in each coordinate. The shape is an output. The force densities are inputs.</p>
+      <p><strong>Common weak answer.</strong> Saying any sagged curve is funicular for any load.</p>
+      <p><strong>Challenging follow-up.</strong> If you double every q and double the load, what happens to the shape?</p>
+      <p><strong>Expected defence.</strong> The equations are linear in q and p together. Doubling both leaves the coordinates unchanged. Doubling only the load does not.</p>
+    </article>
+    <article class="question">
+      <h2>Question 15. Force-density matrix</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can build the linear system, including fixed nodes.</p>
+      <p><strong>Prerequisites.</strong> A small linear solve and a free-body diagram at a joint.</p>
+      <p><strong>Technically sound model answer.</strong> For free node i, sum_j q_ij (x_i - x_j) = p_i. Split the neighbours into free and fixed. The diagonal entry is the sum of the incident q values. An off-diagonal entry between two free nodes is minus q. Fixed neighbours move to the right-hand side as q times the fixed coordinate. The tripod, with q = 1 N/m and load -3 N, solves at (1, 2/3, 1) m.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The educational matrix is the same in x, y, and z. Only the right-hand side changes. ShellForm writes the opposite sign of q so a compression net stands above the supports. This course does not call that implementation its own.</p>
+      <p><strong>Common weak answer.</strong> Forgetting the fixed-node term, or using ShellForm's sign while claiming this course's formula.</p>
+      <p><strong>Challenging follow-up.</strong> Why is the unknown coordinate absent from q in this linear theory?</p>
+      <p><strong>Expected defence.</strong> q is prescribed. Length is not used again until someone recovers N = q L after the geometry is known. If q had to depend on the unknown length, the problem would be nonlinear.</p>
+    </article>
+    <article class="question">
+      <h2>Question 16. What the linear force-density solution assumes</h2>
+      <p><strong>Examiner's intention.</strong> Whether linearity is being treated as a physical law rather than as a choice of unknown.</p>
+      <p><strong>Prerequisites.</strong> The definition q = N / L.</p>
+      <p><strong>Technically sound model answer.</strong> The method is linear because q and the loads are data, and the coordinates are unknown. It does not enforce a prescribed force, a prescribed length, a cable that goes slack, contact, or a bending stiffness. After the shape is known, N = q L can be recovered. If that force is not the force you wanted, you change q and solve again. You do not pretend the first shape carried a different force law.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> A negative q in this course is compression. The same symbol in ShellForm at commit 063352b is used with the opposite convention. The residual must be read with the convention that built the matrix.</p>
+      <p><strong>Common weak answer.</strong> Saying the method finds the shape of minimum mass, or the buckling load.</p>
+      <p><strong>Challenging follow-up.</strong> A member goes slack under the recovered force. What part of the method has failed?</p>
+      <p><strong>Expected defence.</strong> The constitutive or the unilateral assumption, not the linear algebra. The solve did what the prescribed q asked.</p>
+    </article>
+    <article class="question">
+      <h2>Question 17. Residual after a pretty smoothing step</h2>
+      <p><strong>Examiner's intention.</strong> Whether post-processing is allowed to silently leave equilibrium.</p>
+      <p><strong>Prerequisites.</strong> The nodal residual in newtons.</p>
+      <p><strong>Technically sound model answer.</strong> The network equilibrium lives at the nodes and the edges you solved. A spline, a subdivision surface, or a refitted mesh moves points. The new points are not automatically in equilibrium under the old q. The laboratory shifts the solved tripod node and the residual leaves zero. That is the same kind of damage a casual smoother can do.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Report the residual in newtons on the mesh you will analyse, not on the mesh you started with.</p>
+      <p><strong>Common weak answer.</strong> Trusting a smooth render because the solver residual was small before the render.</p>
+      <p><strong>Challenging follow-up.</strong> You interpolate the network onto a surface for an S8R mesh. What must be recomputed?</p>
+      <p><strong>Expected defence.</strong> Either the residual of the new nodes, or a fresh analysis that does not claim the force-density residual as its equilibrium proof.</p>
+    </article>
+    <article class="question">
+      <h2>Question 18. Geometry preparation is not the finite element model</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate separates a surface from element topology, properties, loads, and supports.</p>
+      <p><strong>Prerequisites.</strong> A mesh and a boundary condition.</p>
+      <p><strong>Technically sound model answer.</strong> A valid surface still needs an element type, an orientation, a thickness, a material, a load region, and supports. Those choices change the result. The parameter grid in the laboratory counts nodes and cells. It does not assign S8R, and it does not apply a support.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Course 06 builds geometry and Gmsh meshes. Course 10 starts the structural model after that. A physical group in Gmsh names entities. It is not a pressure.</p>
+      <p><strong>Common weak answer.</strong> Exporting a mesh and calling the file an analysis.</p>
+      <p><strong>Challenging follow-up.</strong> Name two checks you would do before the first solve.</p>
+      <p><strong>Expected defence.</strong> Normals or element orientation, and a support set that actually restrains the rigid body, plus a unit check. Mesh quality belongs on that list.</p>
+    </article>
+    <article class="question">
+      <h2>Question 19. Why a constant-strain triangle is not a general shell</h2>
+      <p><strong>Examiner's intention.</strong> Whether membrane finite elements are being passed off as shell elements.</p>
+      <p><strong>Prerequisites.</strong> Course 07 plane stress and the CST.</p>
+      <p><strong>Technically sound model answer.</strong> The CST represents in-plane displacement with linear shape functions and a constant membrane strain. It has no bending curvature, no drilling or rotational stiffness of a shell, and no thickness integration for a moment. A shell element needs kinematics for the reference surface that include bending, and usually rotations. Using a CST mesh on a vault does not create those terms.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Membrane stiffness scales with C, hence with t. Bending stiffness scales with D, hence with t cubed. A model with only C cannot reproduce the plate N_cr = 4 pi squared D / a squared.</p>
+      <p><strong>Common weak answer.</strong> Saying any triangle on a curved surface is a shell element.</p>
+      <p><strong>Challenging follow-up.</strong> Which energy is missing from a CST on a transversely loaded plate?</p>
+      <p><strong>Expected defence.</strong> The bending energy. The element can still carry in-plane force if the mesh is loaded that way.</p>
+    </article>
+    <article class="question">
+      <h2>Question 20. Shell kinematics at the level this course will defend</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate stops at what was derived and does not invent an element.</p>
+      <p><strong>Prerequisites.</strong> A reference surface, a normal, and a thickness.</p>
+      <p><strong>Technically sound model answer.</strong> This course does not claim a new shell element. It states the ingredients: membrane strains of the reference surface, curvature changes, rotations, an element coordinate frame, interpolation, and thickness integration that builds membrane and bending stiffness. CalculiX S8R is used as a supplied element. Its formulation is the solver's, and this course checks it on stated benchmarks rather than re-deriving the hourglass or shear terms.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> A flat S4 demonstration in Course 08 is explicitly not a benchmark. Course 10's checked shell element is S8R on the cantilever strip and on the Scordelis roof.</p>
+      <p><strong>Common weak answer.</strong> Presenting a derivation you did not finish, or a stiffness matrix you did not code.</p>
+      <p><strong>Challenging follow-up.</strong> What would you need before claiming that you implemented a shell element?</p>
+      <p><strong>Expected defence.</strong> The kinematics, the stiffness, the code, a patch or benchmark, and a sign convention for the normal. A picture is not that list.</p>
+    </article>
+    <article class="question">
+      <h2>Question 21. Element orientation</h2>
+      <p><strong>Examiner's intention.</strong> Whether a flipped normal is recognised as a modelling error.</p>
+      <p><strong>Prerequisites.</strong> A shell normal and a thickness offset.</p>
+      <p><strong>Technically sound model answer.</strong> The element normal decides the positive side of the thickness and the sign of the curvature. Inconsistent normals make a continuous shell look folded to the solver. The teaching cylinder fixes the normal as (0, sin phi, cos phi). A mesh must choose one rule and apply it to every element. Pressure signs follow that choice.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> A spot check is the dot product of adjacent normals, which should stay near +1 on a smooth patch. A value near -1 is a flip.</p>
+      <p><strong>Common weak answer.</strong> Ignoring the normal because the geometry node coordinates look right.</p>
+      <p><strong>Challenging follow-up.</strong> The same pressure keyword gives opposite physical loads on two elements. What do you inspect first?</p>
+      <p><strong>Expected defence.</strong> The element normals, then the load definition. Do not average the displacements and move on.</p>
+    </article>
+    <article class="question">
+      <h2>Question 22. What the CalculiX cantilever actually checks</h2>
+      <p><strong>Examiner's intention.</strong> Whether a beam formula is being used honestly as a shell check.</p>
+      <p><strong>Prerequisites.</strong> Euler-Bernoulli deflection and an S8R deck.</p>
+      <p><strong>Technically sound model answer.</strong> The deck is a flat strip, 2 m by 0.2 m by 0.02 m, E = 2e11 Pa, nu = 0, four S8R elements, root degrees of freedom 1 to 6 fixed, tip load -10 N on the midside node. The beam formula gives -0.001 m. A local CalculiX 2.23 run matched that tip within a small fraction of a percent, and the root vertical reactions summed to +10 N. That checks this strip. It does not validate a curved shell.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The NLGEOM step at the same 10 N stayed on the linear tip. It does not demonstrate geometric nonlinearity. The two-bar arch is the nonlinear example in this course.</p>
+      <p><strong>Common weak answer.</strong> Calling the cantilever a shell buckling proof, or quoting it as ShellForm.</p>
+      <p><strong>Challenging follow-up.</strong> Why fix rotations as well as translations at the root?</p>
+      <p><strong>Expected defence.</strong> The beam formula assumes a fixed end. A shell edge with free rotations is a different structure.</p>
+    </article>
+    <article class="question">
+      <h2>Question 23. Linear static shell results</h2>
+      <p><strong>Examiner's intention.</strong> Whether displacements, resultants, and reactions are read as a set.</p>
+      <p><strong>Prerequisites.</strong> Equilibrium and a support.</p>
+      <p><strong>Technically sound model answer.</strong> A linear static solve gives a displacement proportional to the load, on the original geometry. You still have to check that reactions balance the applied load, that the displacement unit and sign match the model, and that membrane and bending resultants are both inspected. A small displacement does not mean the membrane theory was appropriate.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> For the cantilever, sum of root RF in z is the check against +10 N. For the vessel, the analytical radial displacement 0.2 mm is not a substitute for that reaction check.</p>
+      <p><strong>Common weak answer.</strong> Reporting only the maximum displacement.</p>
+      <p><strong>Challenging follow-up.</strong> The load is doubled in a linear model. What happens to the reactions and to the stress?</p>
+      <p><strong>Expected defence.</strong> They double, while the mesh and the supports stay fixed. That scaling is the linear assumption, and it fails once the geometry or the material changes with load.</p>
+    </article>
+    <article class="question">
+      <h2>Question 24. Eigenvalue buckling statement</h2>
+      <p><strong>Examiner's intention.</strong> Whether the load factor is defined with a sign and a reference load.</p>
+      <p><strong>Prerequisites.</strong> A stiffness matrix and a generalised eigenvalue.</p>
+      <p><strong>Technically sound model answer.</strong> This course writes (K + lambda Kg) phi = 0. K is the material stiffness on the reference geometry. Kg is the geometric stiffness built from the stresses of a reference load. lambda multiplies that reference load. A positive lambda is the factor on the reference load in this writing. It is not the collapse load of an imperfect shell, and it is not a code capacity.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The plate example is not an eigenvalue extracted from CalculiX. It is N_cr = 4 pi squared D / a squared for a simply supported square plate in the Navier mode. For the teaching D and a = 1 m the value is about 7.230e5 N/m.</p>
+      <p><strong>Common weak answer.</strong> Quoting a solver factor with no reference load and no mode shape.</p>
+      <p><strong>Challenging follow-up.</strong> Kg was built from a tensile reference stress. What do you expect of lambda?</p>
+      <p><strong>Expected defence.</strong> The physical buckling load, if it exists, corresponds to compression. A tensile reference makes the interesting factor negative or absent. State the reference before you rank modes.</p>
+    </article>
+    <article class="question">
+      <h2>Question 25. Geometric stiffness</h2>
+      <p><strong>Examiner's intention.</strong> Whether Kg is understood as a stress effect, not as a second material.</p>
+      <p><strong>Prerequisites.</strong> Linear buckling and membrane stress.</p>
+      <p><strong>Technically sound model answer.</strong> Geometric stiffness comes from the work of the existing membrane forces through the nonlinear part of the strain, or from the equilibrium of the stressed geometry. It is zero when the reference stress is zero. It is not D and it is not C. Mesh, boundary conditions, and the membrane path all change Kg.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> A flat plate under pure bending in small-deflection theory has no mid-plane force, so this Kg mechanism is not the source of its bending stiffness.</p>
+      <p><strong>Common weak answer.</strong> Adding Kg as if it were another isotropic material matrix.</p>
+      <p><strong>Challenging follow-up.</strong> Why can two meshes with the same K rank modes differently?</p>
+      <p><strong>Expected defence.</strong> Because Kg, the stress recovery, and the kinematic constraints differ. The eigenvalue is a property of the discrete pair (K, Kg), not of the material alone.</p>
+    </article>
+    <article class="question">
+      <h2>Question 26. Classical cylinder and sphere formulas</h2>
+      <p><strong>Examiner's intention.</strong> Whether a perfect-shell formula is being kept inside its hypotheses.</p>
+      <p><strong>Prerequisites.</strong> The Zoelly pressure and the long-cylinder axial stress.</p>
+      <p><strong>Technically sound model answer.</strong> The Zoelly pressure used here is p_cl = 2 E (t/R) squared / sqrt(3 (1 - nu squared)), for a complete thin sphere. The long perfect cylinder under axial compression uses sigma_cl = E (t/R) / sqrt(3 (1 - nu squared)). For R = 2 m, t = 0.01 m, E = 2e11 Pa and nu = 0.3 the teaching values are about 6.052 MPa and about 605.2 MPa. They are linear bifurcation values for perfect geometry. They are not measured capacities.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The 1915 dissertation was not opened. The formula is the classical expression as stated in the lesson, and it is marked for the author to confirm against a primary text. A secondary statement is not an experiment.</p>
+      <p><strong>Common weak answer.</strong> Using p_cl as the design pressure of a welded tank.</p>
+      <p><strong>Challenging follow-up.</strong> Which hypothesis fails first on a real sphere: perfect shape, elastic material, or complete closure?</p>
+      <p><strong>Expected defence.</strong> Name the one you did not model. Imperfection sensitivity is the usual first failure of the perfect eigenvalue.</p>
+    </article>
+    <article class="question">
+      <h2>Question 27. One benchmark does not license every shell</h2>
+      <p><strong>Examiner's intention.</strong> Whether a passed roof is being used to bless an unrelated geometry.</p>
+      <p><strong>Prerequisites.</strong> Scordelis-Lo and the idea of a verification case.</p>
+      <p><strong>Technically sound model answer.</strong> Scordelis-Lo checks a particular barrel roof, load, and support set against a published numerical target. A cylinder, a sphere, a free-form vault, and a ribbed shell are different stiffness and stability problems. Passing one case raises confidence in that element and that setup. It does not validate the next geometry.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The target used here is 0.3024, the MacNeal and Harder normalisation recorded in the ShellBench CSV. The deep-shell quote 0.3086 is not the target.</p>
+      <p><strong>Common weak answer.</strong> Saying the element is validated for shells because one roof was close.</p>
+      <p><strong>Challenging follow-up.</strong> What would you add before trusting a pressurised sphere with the same element?</p>
+      <p><strong>Expected defence.</strong> A sphere benchmark, a normal check, a pressure sign check, and a mesh study. The roof does not supply those.</p>
+    </article>
+    <article class="question">
+      <h2>Question 28. Imperfection sensitivity</h2>
+      <p><strong>Examiner's intention.</strong> Whether the perfect eigenvalue is being treated as a capacity.</p>
+      <p><strong>Prerequisites.</strong> A limit load and a geometric perturbation.</p>
+      <p><strong>Technically sound model answer.</strong> Thin shells, especially cylinders and spheres in compression, can lose a large part of the classical load when the shape, the thickness, or the boundary is imperfect. The teaching demonstration is a two-bar arch. The stress-free rise of 0.2 m has a sampled peak near 2961 N. The stress-free rise of 0.18 m, with its own unstressed length, peaks near 2174 N. That is a shallower perfect arch, not an eigenmode painted onto a shell mesh.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> An eigenmode imperfection has an amplitude and a sign. Neither is given by the eigenvalue analysis. The amplitude is an assumption and must be stated.</p>
+      <p><strong>Common weak answer.</strong> Multiplying the linear buckling factor by 0.5 with no reason, and calling it the imperfect capacity.</p>
+      <p><strong>Challenging follow-up.</strong> Why can the first eigenmode be a poor imperfection shape?</p>
+      <p><strong>Expected defence.</strong> The critical imperfection is not always the lowest linear mode. A nonlinear path can be more sensitive to another shape. State what you seeded.</p>
+    </article>
+    <article class="question">
+      <h2>Question 29. Four analyses that are not synonyms</h2>
+      <p><strong>Examiner's intention.</strong> Whether linear static, linear buckling, geometric nonlinearity, and material nonlinearity are separated.</p>
+      <p><strong>Prerequisites.</strong> Stiffness, an eigenvalue, and a residual.</p>
+      <p><strong>Technically sound model answer.</strong> Linear statics uses K on the original geometry. Linear buckling asks for a factor on a reference stress field. Geometric nonlinearity rebuilds equilibrium on the deformed geometry and needs iteration. Material nonlinearity changes the stress-strain law. A model can be geometrically nonlinear and still elastic. This course's CalculiX NLGEOM cantilever at 10 N did not leave the linear tip, so it is not evidence of a nonlinear shell path.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The arch Newton correction is the nonlinear example that actually moves. One step from a drop of 0.01 m reaches about 989 N when the target is 1000 N. Further corrections land on 1000 N. The tangent used a central difference of 1e-6 m.</p>
+      <p><strong>Common weak answer.</strong> Calling every *STATIC, NLGEOM run a buckling analysis.</p>
+      <p><strong>Challenging follow-up.</strong> The residual is still large. What are you not allowed to report?</p>
+      <p><strong>Expected defence.</strong> A displacement or a load factor from an unconverged increment. Report the residual and stop.</p>
+    </article>
+    <article class="question">
+      <h2>Question 30. Newton convergence on the arch</h2>
+      <p><strong>Examiner's intention.</strong> Whether a tangent step is understood as a correction, not as a new theory.</p>
+      <p><strong>Prerequisites.</strong> A derivative and a residual.</p>
+      <p><strong>Technically sound model answer.</strong> The unknown is the crown drop. The residual is the equilibrium load minus the target load. One Newton step subtracts residual over slope. The slope is estimated by a central difference so the lesson does not depend on a hand derivative. If the target sits above the limit load, the iteration is not a path follower and may fail or find a state that is not the peak.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The stored converged drop for 1000 N is about 0.01481 m. The first step alone is not that drop.</p>
+      <p><strong>Common weak answer.</strong> Stopping after one iteration because the picture looks smooth.</p>
+      <p><strong>Challenging follow-up.</strong> The slope is zero. What point of the path are you near?</p>
+      <p><strong>Expected defence.</strong> A limit point, or a numerical flat spot. You need a different parameter, such as arc length, before you can pass it. This course does not claim that path follower in CalculiX.</p>
+    </article>
+    <article class="question">
+      <h2>Question 31. Scordelis-Lo target</h2>
+      <p><strong>Examiner's intention.</strong> Whether the published number and the deep-shell quote are distinguished, and whether the supports are the ones that were run.</p>
+      <p><strong>Prerequisites.</strong> A barrel vault and a symmetry condition.</p>
+      <p><strong>Technically sound model answer.</strong> The educational roof uses the ShellBench transcription of MacNeal and Harder: radius 25, length 50, half-angle 40 degrees, thickness 0.25, E = 4.32e8, nu = 0, area load 90 in the negative z direction, in consistent units. The normalisation displacement is 0.3024. The value 0.3086 is their deep-shell citation and is not the target. The journal PDF was not opened.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The mesh is this course's whole roof of S8R elements. Curved edges restrain ux and uz. One centre node restrains uy. Rotations are not restrained. A quarter model with rotational supports on the symmetry cut is a different structure and was not used.</p>
+      <p><strong>Common weak answer.</strong> Quoting 0.3086 as the error target, or claiming the run was an experiment.</p>
+      <p><strong>Challenging follow-up.</strong> Why is a closer mesh still not experimental validation?</p>
+      <p><strong>Expected defence.</strong> The reference is another numerical result. No laboratory measurement of this roof is in the course.</p>
+    </article>
+    <article class="question">
+      <h2>Question 32. Mesh convergence</h2>
+      <p><strong>Examiner's intention.</strong> Whether a smaller error on one quantity is being over-read.</p>
+      <p><strong>Prerequisites.</strong> Two meshes and a stated target.</p>
+      <p><strong>Technically sound model answer.</strong> Convergence means a chosen quantity changes less, or moves toward a trusted reference, as the mesh is refined in a controlled way. On the Scordelis roof the course asks the n = 4 mesh to be closer to 0.3024 than the n = 2 mesh, and both to lie within 5 percent. Agreement of those two meshes is not a study of thickness, supports, or imperfections.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The beam-curvature trapezoid in the browser is a different convergence demo. It is not the shell mesh.</p>
+      <p><strong>Common weak answer.</strong> One mesh, one pretty plot, and the word converged.</p>
+      <p><strong>Challenging follow-up.</strong> The displacement converged and the moment did not. Which statement is allowed?</p>
+      <p><strong>Expected defence.</strong> The displacement statement, with the meshes named. The moment needs its own table.</p>
+    </article>
+    <article class="question">
+      <h2>Question 33. Verification against validation</h2>
+      <p><strong>Examiner's intention.</strong> Whether a solver check is being called an experiment.</p>
+      <p><strong>Prerequisites.</strong> A reference solution and a physical test.</p>
+      <p><strong>Technically sound model answer.</strong> Verification asks whether the discrete model solves the mathematics you claim. Validation asks whether that mathematics represents the physical object. The cantilever against the beam formula, the force-density residual, and Scordelis-Lo against 0.3024 are verification. This course has no shell experiment. A passed test is not a certificate and not a site measurement.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> State the reference, the tolerance, the quantity, and the limitation in the same paragraph. The verification matrix does that.</p>
+      <p><strong>Common weak answer.</strong> Writing validated because the residual is small.</p>
+      <p><strong>Challenging follow-up.</strong> You have a measured crown displacement from a laboratory. What extra sentence appears?</p>
+      <p><strong>Expected defence.</strong> The comparison is now a validation claim, and only for that specimen, that load, and that measurement. It still does not validate the next shell.</p>
+    </article>
+    <article class="question">
+      <h2>Question 34. Solver convergence against mesh convergence</h2>
+      <p><strong>Examiner's intention.</strong> Whether an iterative residual is being confused with a discretisation error.</p>
+      <p><strong>Prerequisites.</strong> Newton's method and a mesh study.</p>
+      <p><strong>Technically sound model answer.</strong> Solver convergence means the nonlinear or iterative algorithm met its residual test on a fixed mesh. Mesh convergence means the discretisation was refined. You can have a tight residual on a poor mesh, and a fine mesh that did not converge. Report both, or say which one you did not run.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The arch reports both a residual on the load and a sampling of the path. CalculiX .sta output is the solver record when a deck is run. A skipped executable is not a residual.</p>
+      <p><strong>Common weak answer.</strong> Saying the job finished, so the shell capacity is known.</p>
+      <p><strong>Challenging follow-up.</strong> Job finished on a linear step. What is still unknown?</p>
+      <p><strong>Expected defence.</strong> Buckling, imperfections, mesh sensitivity, and whether the element and the supports match the question.</p>
+    </article>
+    <article class="question">
+      <h2>Question 35. Boundary-condition sensitivity</h2>
+      <p><strong>Examiner's intention.</strong> Whether a support is recognised as part of the answer.</p>
+      <p><strong>Prerequisites.</strong> A restraint list and a rigid-body mode.</p>
+      <p><strong>Technically sound model answer.</strong> Changing a translation or a rotation at an edge can change a shell result by more than refining the mesh. The Scordelis model is intentionally translational. Adding rotations on a symmetry plane over-stiffened a quarter model in the preparatory check. The published comparison uses the translational set.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> A reaction balance is necessary and not sufficient. The cantilever balances 10 N and also matches a tip. Balance alone would also be true of a wrong stiffness that was loaded consistently.</p>
+      <p><strong>Common weak answer.</strong> Copying supports from another project because the geometry looks similar.</p>
+      <p><strong>Challenging follow-up.</strong> Which degree of freedom, if restrained by mistake, most damages a symmetry cut?</p>
+      <p><strong>Expected defence.</strong> The one that the symmetry condition says must be free. On the Scordelis cut that includes the rotations the preparatory quarter model fixed.</p>
+    </article>
+    <article class="question">
+      <h2>Question 36. Reproducibility of this course</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can say what was run, from which commit, and what was not run.</p>
+      <p><strong>Prerequisites.</strong> A commit hash and a command.</p>
+      <p><strong>Technically sound model answer.</strong> Course 10 calculations live in academy_shell and the JavaScript twin. ShellForm was inspected at 063352b, ShellBench at e3a724f, and the ribs checkout at d2f850e. Those repositories were not modified and their campaigns were not rerun. A CalculiX result is reported only when ccx ran. A missing executable is a skip, not a number.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The educational force density does not import ShellForm. The ribs form module imports ShellBench's form-finding, not ShellForm. Those are three implementations.</p>
+      <p><strong>Common weak answer.</strong> Quoting a research factor you did not recompute and did not cite to a file.</p>
+      <p><strong>Challenging follow-up.</strong> Which files would you hand to someone who must repeat the tripod?</p>
+      <p><strong>Expected defence.</strong> network.py, the test, and the statement of q, the loads, and the fixed nodes. The page is not that repeat, because the page does not run Python.</p>
+    </article>
+    <article class="question">
+      <h2>Question 37. ShellForm is not this course</h2>
+      <p><strong>Examiner's intention.</strong> Whether the educational model is being inflated into the research program.</p>
+      <p><strong>Prerequisites.</strong> The sign of q and the existence of a sizing loop.</p>
+      <p><strong>Technically sound model answer.</strong> ShellForm at 063352b form-finds with Schek's sign, builds CalculiX shells, and sizes members under a linear buckling rule. Course 10 teaches the equilibrium idea, an educational positive-q network, and small S8R checks. It does not reproduce the design set, the seismic-aware load, or the carbon comparison. Passing the tripod does not mean you have reproduced ShellForm.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> FACTS.md at that commit records a sphere check on the project's own S8R and *BUCKLE path. Those relative errors are ShellForm's record. They are not Course 10 output.</p>
+      <p><strong>Common weak answer.</strong> Saying the Academy shell is ShellForm because both use a shell element.</p>
+      <p><strong>Challenging follow-up.</strong> Which single interface difference would make the two force-density matrices disagree on an identical drawing?</p>
+      <p><strong>Expected defence.</strong> The sign convention of q, or the treatment of fixed nodes and the load direction. State the one you implemented.</p>
+    </article>
+    <article class="question">
+      <h2>Question 38. The ribs study is a separate investigation</h2>
+      <p><strong>Examiner's intention.</strong> Whether rib layout and thickness optimisation are being merged into ShellForm without evidence.</p>
+      <p><strong>Prerequisites.</strong> An equal-volume comparison.</p>
+      <p><strong>Technically sound model answer.</strong> The ribs repository form-finds by importing ShellBench's network, then fitting a surface. It compares rib layouts with thickness distributions at equal volume, using linear buckling and a nonlinear load path. That is not the ShellForm sizing loop. Course 10 may discuss the questions: equal volume, rib geometry, thickness, eigenvalue, imperfection, nonlinear response, and what an optimiser is allowed to claim. It does not copy that study's factors onto the learner as if they had been recomputed here.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> A solver stop in a load-controlled nonlinear run is not automatically a buckling load. The study's own report is the place those distinctions are made. This course does not rerun it.</p>
+      <p><strong>Common weak answer.</strong> Attributing the rib optimiser to ShellForm because both projects contain a shell.</p>
+      <p><strong>Challenging follow-up.</strong> What would count as source evidence that they are one implementation?</p>
+      <p><strong>Expected defence.</strong> A shared module, an import, or a documented call. form.py importing shellbench.formfind is evidence of a ShellBench connection. It is not an import of ShellForm.</p>
+    </article>
+    <article class="question">
+      <h2>Question 39. ShellBench, the diaphragm, and the diagrid</h2>
+      <p><strong>Examiner's intention.</strong> Whether neighbouring projects are being given this course's conclusions.</p>
+      <p><strong>Prerequisites.</strong> What each repository actually computes.</p>
+      <p><strong>Technically sound model answer.</strong> ShellBench is a whole-building screening model with a shell floor idealisation and an A1 to A3 carbon count. Course 10 uses its published Scordelis transcription as a verification target. It does not teach the carbon workflow. The diaphragm project idealises a floor as a continuum and compares stiffness with a frame. That is not this course's vault. The diagrid project is a lattice stability and dynamics problem. It is not given shell elements or shell buckling by this course.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Keep each commit and each assumption on its own line. A shared word, shell or stability, is not a shared result.</p>
+      <p><strong>Common weak answer.</strong> Importing a carbon percentage or a diagrid drift into a shell viva.</p>
+      <p><strong>Challenging follow-up.</strong> Which sentence is allowed about ShellBench carbon on this course's page?</p>
+      <p><strong>Expected defence.</strong> The course does not rerun it and does not teach the full workflow. The homepage figures stay on the homepage, with their own scope.</p>
+    </article>
+    <article class="question">
+      <h2>Question 40. Numerical uncertainty and model-form uncertainty</h2>
+      <p><strong>Examiner's intention.</strong> Whether every disagreement is being blamed on the mesh.</p>
+      <p><strong>Prerequisites.</strong> Verification, a constitutive model, and a boundary condition.</p>
+      <p><strong>Technically sound model answer.</strong> Numerical uncertainty includes mesh, element type, solver tolerance, and roundoff. Model-form uncertainty includes the theory (membrane, shear-flexible shell, solid), the material law, the imperfection, the load, and the supports. Refining a mesh reduces only the first group, and only for the quantity you refined. The Zoelly formula and an S8R sphere can disagree because the formula is a perfect complete sphere and the mesh is neither perfect nor complete.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> The plate and strip buckling probes on CalculiX 2.23 did not recover the classical loads. That is model identification failure, recorded as a limitation, not as a capacity.</p>
+      <p><strong>Common weak answer.</strong> Blaming the user, or hiding the failed probe.</p>
+      <p><strong>Challenging follow-up.</strong> Give one numerical uncertainty and one model-form uncertainty in the Scordelis comparison.</p>
+      <p><strong>Expected defence.</strong> Mesh density is numerical. The choice of translational supports, nu = 0, and linear theory is model form. The reference itself is numerical, so the comparison is not validation.</p>
+    </article>
+    <article class="question">
+      <h2>Question 41. Defending the educational project</h2>
+      <p><strong>Examiner's intention.</strong> Whether the candidate can present a small shell study without borrowing authority from a paper.</p>
+      <p><strong>Prerequisites.</strong> The whole Course 10 chain.</p>
+      <p><strong>Technically sound model answer.</strong> State the question, the geometry, and whether it is parametric or form-found. Give material, thickness, mesh, normals, supports, and loads. Show a linear result, a reaction check, and the membrane and bending split if the solver prints them. Add a buckling factor only with the reference load and the mode. Add an imperfection only if you seeded one and say its amplitude. Compare with a benchmark that matches the physics. List the runs that failed. The project script in this course is that discipline on the teaching numbers. It is not ShellForm and not the ribs campaign.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> A mark in the browser under academy-course-10 is not a grade and not a certificate.</p>
+      <p><strong>Common weak answer.</strong> A long gallery of shapes and no residual, no unit, and no limitation.</p>
+      <p><strong>Challenging follow-up.</strong> Which claim would you delete if CalculiX was not installed on the machine you are defending?</p>
+      <p><strong>Expected defence.</strong> Every claim that needs ccx. Keep the analytical residual, the curvatures, the arch, and the closed-form plate and sphere formulas, and say the solver step was not run.</p>
+    </article>
+    <article class="question">
+      <h2>Question 42. Reaction balance and element quality</h2>
+      <p><strong>Examiner's intention.</strong> Whether a balanced free body and a tidy mesh are being asked to do too much.</p>
+      <p><strong>Prerequisites.</strong> A support reaction and a parameter spacing.</p>
+      <p><strong>Technically sound model answer.</strong> On the cantilever the applied load is -10 N and the root vertical reactions sum to +10 N when the deck runs. That checks the free body. It does not check the tip against -0.001 m, and the tip check does not check a curved shell. A 4 by 4 parameter grid has 25 nodes and 16 quads and an aspect ratio of 2 on the teaching patch. Those quads are not S8R elements. A flipped normal is a separate fault that a node count will not reveal.</p>
+      <p><strong>Relevant mathematical or software explanation.</strong> Report the residual or the reaction in newtons, the aspect ratio as a pure number, and the element type you actually wrote. Leave Gmsh uncounted when it was not run.</p>
+      <p><strong>Common weak answer.</strong> A balanced reaction plus a smooth picture, offered as validation.</p>
+      <p><strong>Challenging follow-up.</strong> The reactions balance and the aspect ratio is 2. What can you still not claim?</p>
+      <p><strong>Expected defence.</strong> Experimental validation, ShellForm, a buckling capacity, and an S8R result. Balance and aspect are necessary checks of the objects they measure.</p>
+    </article>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+</body>
+</html>

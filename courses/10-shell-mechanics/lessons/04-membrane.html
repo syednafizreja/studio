@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. Membrane action in shells</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells" aria-current="page">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>Membrane action in shells</h1>
+      <p class="stand">On a closed circular cylinder the hoop resultant is p R. That identity is equilibrium, not a finite element plot.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Derive N_theta and N_x for a closed pressurised cylinder.</li><li>Recover the hoop and longitudinal stresses for the teaching thickness.</li><li>State when bending still appears at an edge.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 03 named membrane and bending. A free-body diagram from Course 05 is enough for this cut.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Cut a pipe along a diameter. Pressure pushes on the projected width. The two cut walls hold that push with the hoop force.</p>
+<p>Close the ends and the pressure on an end cap is held by the longitudinal force in the wall. The end area is half the projected diametral area, so the longitudinal resultant is half the hoop resultant.</p>
+<p>A real pipe is not infinitely long, and the ends are not free to oval. Bending appears in a band near the restraint even when the middle of the pipe is close to this membrane field.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Equilibrium of a unit length of closed circular cylinder gives</p><pre class="eq">N_theta = p R,    N_x = p R / 2</pre><p>Both resultants are in N/m. With p = 1e5 Pa and R = 2 m, N_theta = 2e5 N/m and N_x = 1e5 N/m. Divide by t = 0.01 m: sigma_theta = 20 MPa and sigma_x = 10 MPa.</p><p>With nu = 0 the hoop strain is sigma_theta / E. The radial displacement is that strain times R, so w = 2.0e-4 m. Nonzero nu couples the two stresses. The lesson keeps nu = 0 so the arithmetic stays visible. This w is not a CalculiX result. A short-cylinder probe did not recover a clean membrane displacement and is not quoted as one.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Curvature is what makes N_theta balance p. If the local radius goes to infinity the membrane balance for a normal pressure disappears.</p>
+<p>Compression-dominated shells, such as a dome under self-weight, use the same idea with the sign of N reversed. The formula above is pressure, tension positive in the wall.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>p = 1e5 Pa, R = 2 m, t = 0.01 m, E = 2e11 Pa, nu = 0. Hoop resultant 200 kN/m, longitudinal resultant 100 kN/m, hoop stress 20 MPa, radial growth 0.2 mm. Check the units: Pa times m is N/m.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/membrane.py">membrane.py</a> prints the resultants. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/membrane-bending.html">Membrane and bending</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Derive N_theta from a diametral cut.</li><li>Compute the hoop stress at t = 0.01 m.</li><li>Say why the 0.2 mm figure is not a CalculiX output.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="hoop_n_per_m" data-tol="1e-6" data-digits="4"><label>What is the hoop resultant N_theta, in N/m?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="exclude"><fieldset><legend>A short CalculiX cylinder did not match this radial displacement. What is the honest report?</legend><label><input type="radio" name="answer" value="exclude" data-why="The probe is not the closed-vessel idealisation."> Do not quote it as the membrane check.</label><label><input type="radio" name="answer" value="adopt" data-why="An unmatched plot is not a new theory."> Adopt the finite element value as the new theory.</label><label><input type="radio" name="answer" value="experiment" data-why="No experiment was run."> Call it experimental validation.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Swapping hoop and longitudinal resultants.</li><li>Quoting w = 0.2 mm as a solver result.</li><li>Assuming a membrane solution satisfies a fixed edge.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Membrane equilibrium of a pressurised cylinder</summary>
+        <p><strong>Examiner's intention.</strong> Whether the candidate can derive the hoop resultant from equilibrium rather than from a solver plot.</p>
+        <p><strong>Prerequisites.</strong> A free-body diagram of a diametral cut.</p>
+        <p><strong>Technically sound model answer.</strong> For a closed circular cylinder, pressure p and radius R, the hoop force per unit length is N_theta = p R. The longitudinal resultant, when the ends are closed, is N_x = p R / 2. With R = 2 m and p = 1e5 Pa those resultants are 2e5 N/m and 1e5 N/m. Dividing by t = 0.01 m gives 20 MPa and 10 MPa.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> The radial displacement in the lesson uses Hooke's law with nu = 0, so the hoop strain is sigma_theta / E and w = strain times R = 2.0e-4 m. That number is membrane theory. It is not a CalculiX displacement.</p>
+        <p><strong>Common weak answer.</strong> Reading a short-cylinder finite element plot as if it were this closed-form vessel.</p>
+        <p><strong>Challenging follow-up.</strong> Why did the course refuse to quote a short-cylinder radial displacement from CalculiX?</p>
+        <p><strong>Expected defence.</strong> The probe did not recover the membrane target. Supports, length, and normals were not the closed-vessel idealisation. An unmatched plot is not evidence.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellBench and ShellForm shells are not this vessel. Do not transfer 20 MPa into those models.</p>
+      <h2 id="summary">Summary</h2>
+      <p>N_theta = p R and N_x = p R / 2 for the closed circular case. The teaching stresses are 20 MPa and 10 MPa. Bending returns at restraints.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 05 treats bending, twisting, and the boundary layer.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="05-bending.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

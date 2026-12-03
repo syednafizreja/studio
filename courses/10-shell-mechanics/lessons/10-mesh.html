@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 10. From form-found geometry to shell models</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="10">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 10</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is a structural shell?">00</a></li>
+<li><a href="01-surfaces.html" data-id="01" title="Geometry of curved surfaces">01</a></li>
+<li><a href="02-forms.html" data-id="02" title="Surface differential geometry">02</a></li>
+<li><a href="03-idealisation.html" data-id="03" title="Shell geometry and structural behaviour">03</a></li>
+<li><a href="04-membrane.html" data-id="04" title="Membrane action in shells">04</a></li>
+<li><a href="05-bending.html" data-id="05" title="Bending action and shell deformation">05</a></li>
+<li><a href="06-material.html" data-id="06" title="Material and geometric modelling of shells">06</a></li>
+<li><a href="07-form-finding.html" data-id="07" title="Equilibrium and form-finding">07</a></li>
+<li><a href="08-force-density.html" data-id="08" title="Force-density method from first principles">08</a></li>
+<li><a href="09-laboratories.html" data-id="09" title="Computational form-finding laboratories">09</a></li>
+<li><a href="10-mesh.html" data-id="10" title="From form-found geometry to shell models" aria-current="page">10</a></li>
+<li><a href="11-elements.html" data-id="11" title="Thin-shell finite element foundations">11</a></li>
+<li><a href="12-calculix.html" data-id="12" title="CalculiX shell modelling">12</a></li>
+<li><a href="13-static.html" data-id="13" title="Linear static shell analysis">13</a></li>
+<li><a href="14-eigenvalue.html" data-id="14" title="Linear buckling theory">14</a></li>
+<li><a href="15-shell-buckling.html" data-id="15" title="Buckling of shell structures">15</a></li>
+<li><a href="16-imperfection.html" data-id="16" title="Geometric imperfections and imperfection sensitivity">16</a></li>
+<li><a href="17-nonlinear.html" data-id="17" title="Geometrically nonlinear shell analysis">17</a></li>
+<li><a href="18-verification.html" data-id="18" title="Verification, validation and mesh convergence">18</a></li>
+<li><a href="19-project.html" data-id="19" title="Integrated research-style shell project">19</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 10</p>
+      <h1>From form-found geometry to shell models</h1>
+      <p class="stand">A surface, a mesh, a thickness, a material, a load, and a support are separate decisions. Gmsh is optional.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run CalculiX. A mark stored under <code>academy-course-10</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Count nodes and cells on a parameter grid.</li><li>Check a normal and a cell aspect.</li><li>Keep geometry preparation distinct from the finite element solve.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 06 meshed a rectangle in Gmsh and wrote a structured shell mesh without requiring Gmsh. Lesson 02 gave the metric that aspect ratio comes from.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The surface is the map. The mesh is a finite set of nodes and elements on that map. The shell model adds thickness, material, loads, and supports.</p>
+<p>A long thin quad is a poor sample of the metric even when the surface is smooth. Aspect ratio is a geometric warning, not a stress.</p>
+<p>If Gmsh is not installed, the pure-Python grid still exists. Do not invent a Gmsh node count.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>A grid with nu cells along x and nv cells around phi has (nu + 1) (nv + 1) nodes and nu nv quads. Those quads are not S8R elements. An S8R element needs midside nodes and a stated connectivity.</p><p>On a patch of length 8 m and phi span 1 rad at R = 4 m, the spacings are dx = 8/nu and ds = 4/nv. The aspect ratio is the larger divided by the smaller.</p><p>The unit normal from Lesson 01 must be consistent from cell to cell. A flipped cell reverses the positive thickness direction. The optional file exercises/cylinder.geo is a Gmsh script for learners who have Gmsh. The course tests do not execute it.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Boundary preservation means the supported edge stays the supported edge after meshing. Remeshing that drops a corner node can free a support you meant to keep.</p>
+<p>Material regions and load regions are sets of elements or faces. A geometric surface has neither until you assign them.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>nu = nv = 4 gives 25 nodes and 16 quads. dx = 2 m, ds = 1 m, aspect = 2. The crown normal is still (0, 0, 1). None of these numbers is a CalculiX output.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/mesh_inspect.py">mesh_inspect.py</a> prints the grid. It reports Gmsh as not imported when Gmsh is absent. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/mesh-shell.html">Mesh and shell model</a> computes the same relations in JavaScript. It does not run Python and it does not run CalculiX. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute node and quad counts for a 4 by 4 grid.</li><li>Compute the aspect ratio for the 8 m by 1 rad patch.</li><li>List two assignments a geometry file still lacks.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="crown_normal_z" data-tol="1e-12" data-digits="1"><label>What is the crown normal z-component?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form><form class="check" data-check="choice" data-correct="python"><fieldset><legend>Gmsh is not installed. What is a valid mesh for this lesson?</legend><label><input type="radio" name="answer" value="python" data-why="The structured grid does not need Gmsh."> The pure-Python parameter grid.</label><label><input type="radio" name="answer" value="invent" data-why="A missing program is not a node count."> A guessed Gmsh node count.</label><label><input type="radio" name="answer" value="s8r" data-why="S8R connectivity was not built by the grid function."> An S8R deck you did not write.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Equating a quad grid with an S8R mesh.</li><li>Inventing a Gmsh statistic.</li><li>Dropping the supported boundary during a remesh.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Geometry preparation is not the finite element model</summary>
+        <p><strong>Examiner's intention.</strong> Whether the candidate separates a surface from element topology, properties, loads, and supports.</p>
+        <p><strong>Prerequisites.</strong> A mesh and a boundary condition.</p>
+        <p><strong>Technically sound model answer.</strong> A valid surface still needs an element type, an orientation, a thickness, a material, a load region, and supports. Those choices change the result. The parameter grid in the laboratory counts nodes and cells. It does not assign S8R, and it does not apply a support.</p>
+        <p><strong>Relevant mathematical or software explanation.</strong> Course 06 builds geometry and Gmsh meshes. Course 10 starts the structural model after that. A physical group in Gmsh names entities. It is not a pressure.</p>
+        <p><strong>Common weak answer.</strong> Exporting a mesh and calling the file an analysis.</p>
+        <p><strong>Challenging follow-up.</strong> Name two checks you would do before the first solve.</p>
+        <p><strong>Expected defence.</strong> Normals or element orientation, and a support set that actually restrains the rigid body, plus a unit check. Mesh quality belongs on that list.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-two questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellForm writes its own CalculiX mesh. Course 06 wrote an educational surface. Neither file is this grid.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Count nodes from the loop you wrote. Check normals and aspect. Assign properties in a later step. Gmsh remains optional.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 11 says what a shell element must contain, and what a CST does not contain.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-10</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="11-elements.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

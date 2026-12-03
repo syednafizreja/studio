@@ -423,7 +423,7 @@ def static_page(title: str, stand: str, inner: str) -> str:
 
 def applications_page() -> str:
     inner = """
-      <p>This page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that every OpenSeesPy capability has been mastered. Pathway 07 is only partly open. Pathways 06, 08, 09, 10, 11, and 12 stay planned. A shell design and a nonlinear shell proof stay closed. It is not open as a finished seismic design path. Naming a repository does not open the rest of a pathway.</p>
+      <p>This page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that every OpenSeesPy capability has been mastered. Pathway 07 is only partly open. Pathways 06, 08, 09, 10, 11, and 12 stay planned. An educational shell model is Course 10. A design-code shell and a nonlinear shell proof are not this course. It is not open as a finished seismic design path. Naming a repository does not open the rest of a pathway.</p>
       <h2>Diaphragm</h2>
       <p><strong>Classroom model.</strong> Two springs and one diaphragm spring. Flexible displacements 1.12 mm and 3.52 mm. Rigid displacement 1.60 mm. No ground-motion suite is run.</p>
       <p><strong>Source implementation.</strong> The homepage describes continuum diaphragms, wall-frame models, nonlinear time histories, and reduced-order comparison in <a href="https://github.com/syednafizreja/diaphragm-rom-seismic">diaphragm-rom-seismic</a>. That study is a 605-analysis matrix. This course does not rerun it and does not quote a moving converged-count as if it were fixed. CQC error models in that repository are not the two-peak classroom sum.</p>
