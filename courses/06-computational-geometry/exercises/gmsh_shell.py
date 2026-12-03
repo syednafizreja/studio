@@ -58,8 +58,8 @@ def mesh_shell(gmsh, mesh_size_m=1.0):
 def main():
     try:
         import gmsh
-    except ImportError:
-        print("Gmsh is not installed in this interpreter. The checked mesh is the structured shell in geometry.py.")
+    except (ImportError, OSError):
+        print("Gmsh did not load in this interpreter. The checked mesh is the structured shell in geometry.py.")
         return
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)

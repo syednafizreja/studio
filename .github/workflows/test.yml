@@ -9,5 +9,6 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y libglu1-mesa
       - run: python -m pip install -r courses/02-python-engineering/requirements.txt -r courses/03-calculus-differential-equations/requirements.txt -r courses/04-linear-algebra-numerical-methods/requirements.txt -r courses/05-statics-structural-mechanics/requirements.txt -r courses/06-computational-geometry/requirements.txt
       - run: node --test

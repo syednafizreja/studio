@@ -152,12 +152,20 @@ def test_shell_package_records_quality_and_files(tmp_path):
     assert "4.1 0 8" in coarse_text
 
 
-def test_gmsh_shell_lies_on_the_equation():
+def load_gmsh():
     import importlib.util
 
     if importlib.util.find_spec("gmsh") is None:
         pytest.skip("Gmsh is not installed. The structured mesh remains the checked mesh.")
-    import gmsh
+    try:
+        import gmsh
+    except OSError as error:
+        pytest.skip(f"Gmsh did not load ({error}). The structured mesh remains the checked mesh.")
+    return gmsh
+
+
+def test_gmsh_shell_lies_on_the_equation():
+    gmsh = load_gmsh()
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "exercises"))
     import gmsh_shell
@@ -176,11 +184,7 @@ def test_gmsh_shell_lies_on_the_equation():
 
 
 def test_gmsh_panel_is_optional():
-    import importlib.util
-
-    if importlib.util.find_spec("gmsh") is None:
-        pytest.skip("Gmsh is not installed. The structured mesh remains the checked mesh.")
-    import gmsh
+    gmsh = load_gmsh()
 
     gmsh.initialize()
     try:
