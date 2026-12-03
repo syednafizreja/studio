@@ -18,22 +18,22 @@
     <a class="mark" href="index.html">Course 07</a>
     <p class="progress" id="progress">Progress stays in this browser.</p>
     <nav aria-label="Lessons"><ol class="path"><li><a href="lessons/00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
-<li><a href="lessons/01-prerequisites.html" data-id="01" title="What you need from Courses 01 to 06">01</a></li>
-<li><a href="lessons/02-strong-form.html" data-id="02" title="The strong form of a continuous bar">02</a></li>
-<li><a href="lessons/03-weak-form.html" data-id="03" title="The weak form">03</a></li>
-<li><a href="lessons/04-shape-functions.html" data-id="04" title="Interpolation and shape functions">04</a></li>
-<li><a href="lessons/05-bar-stiffness.html" data-id="05" title="Element stiffness">05</a></li>
-<li><a href="lessons/06-assembly.html" data-id="06" title="Assembly">06</a></li>
-<li><a href="lessons/07-boundary-conditions.html" data-id="07" title="Boundary conditions and reactions">07</a></li>
-<li><a href="lessons/08-quadrature.html" data-id="08" title="Numerical integration">08</a></li>
-<li><a href="lessons/09-recovery.html" data-id="09" title="Stress and strain recovery">09</a></li>
-<li><a href="lessons/10-beam-element.html" data-id="10" title="The beam element">10</a></li>
-<li><a href="lessons/11-equivalent-loads.html" data-id="11" title="A load between nodes">11</a></li>
-<li><a href="lessons/12-refinement.html" data-id="12" title="Mesh refinement">12</a></li>
-<li><a href="lessons/13-wrong-problem.html" data-id="13" title="A converged answer to the wrong problem">13</a></li>
-<li><a href="lessons/14-verification.html" data-id="14" title="Verification">14</a></li>
-<li><a href="lessons/15-from-mesh.html" data-id="15" title="From a mesh to an analysis">15</a></li>
-<li><a href="lessons/16-project.html" data-id="16" title="Your first finite element solver">16</a></li></ol></nav>
+<li><a href="lessons/01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions">01</a></li>
+<li><a href="lessons/02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="lessons/03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation">03</a></li>
+<li><a href="lessons/04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="lessons/05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="lessons/06-solving.html" data-id="06" title="Boundary Conditions and Solving the System">06</a></li>
+<li><a href="lessons/07-truss.html" data-id="07" title="Two-Dimensional Truss Elements">07</a></li>
+<li><a href="lessons/08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements">08</a></li>
+<li><a href="lessons/09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature">09</a></li>
+<li><a href="lessons/10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations">10</a></li>
+<li><a href="lessons/11-cst.html" data-id="11" title="Constant Strain Triangle Element">11</a></li>
+<li><a href="lessons/12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration">12</a></li>
+<li><a href="lessons/13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing">13</a></li>
+<li><a href="lessons/14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="lessons/15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations">15</a></li>
+<li><a href="lessons/16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver">16</a></li></ol></nav>
   </header>
   <main id="main">
     <article class="sheet">
@@ -41,68 +41,70 @@
       <h1>Finite Element Methods from First Principles</h1>
       <p class="stand">Understand, derive, implement, verify and build your first finite element solver.</p>
       <p class="status" data-state="now">Available now</p>
-      <p>This course assumes Courses 01 to 06, and only the knowledge those courses teach. It uses the Course 05 bar and the Course 05 beam as the closed-form checks. It uses a Course 06 mesh only as geometry. Every substantial lesson has an intuitive reading, a derivation with a worked number, and a computational check.</p>
-      <p>The running models are teaching models. The bar is 2 m long, 500 mm squared, pulled by 40 kN, with E = 200 GPa. The extension is 0.8 mm and the stress is 80 MPa. The beam is 6 m long, with 12 kN down at 2 m, on a 50 mm by 200 mm rectangle. Two elements recover reactions of 8 kN and 4 kN, a sagging moment of 16 kN m, and a downward displacement of 6.4 mm. They are not a building and not the educational shell.</p>
+      <p>This course assumes Courses 01 to 06, and only the knowledge those courses teach. It uses the Course 05 bar, truss, and beam as the closed-form checks. It uses a Course 06 mesh only as geometry. Every substantial lesson has an intuitive reading, a derivation with a worked number, and a computational check.</p>
+      <p>The running models are teaching models. The bar is 2 m long, 500 mm squared, pulled by 40 kN, with E = 200 GPa. The extension is 0.8 mm and the stress is 80 MPa. The king-post truss carries 7.5 kN compression in each rafter and 4.5 kN tension in the chord. The beam is 6 m long, with 12 kN down at 2 m, on a 50 mm by 200 mm rectangle. Two elements recover reactions of 8 kN and 4 kN, a sagging moment of 16 kN m, and a downward displacement of 6.4 mm. A plane-stress triangle recovers the 80 MPa patch. These are not a building and not the educational shell.</p>
       <h2>How a lesson is organised</h2>
       <p>The page does not run Python. Browser checks use the JavaScript twin of <code>python/fem.py</code>. A picture is an SVG drawing of that model. Tolerances are stated in <a href="tests/test_fem.py">tests/test_fem.py</a>. A passing test does not validate a structure. Up is +y.</p>
       <h2>Lessons</h2>
       <ol>
         <li><a href="lessons/00-what-is-fem.html">00. What Is the Finite Element Method?</a></li>
-        <li><a href="lessons/01-prerequisites.html">01. What you need from Courses 01 to 06</a></li>
-        <li><a href="lessons/02-strong-form.html">02. The strong form of a continuous bar</a></li>
-        <li><a href="lessons/03-weak-form.html">03. The weak form</a></li>
-        <li><a href="lessons/04-shape-functions.html">04. Interpolation and shape functions</a></li>
-        <li><a href="lessons/05-bar-stiffness.html">05. Element stiffness</a></li>
-        <li><a href="lessons/06-assembly.html">06. Assembly</a></li>
-        <li><a href="lessons/07-boundary-conditions.html">07. Boundary conditions and reactions</a></li>
-        <li><a href="lessons/08-quadrature.html">08. Numerical integration</a></li>
-        <li><a href="lessons/09-recovery.html">09. Stress and strain recovery</a></li>
-        <li><a href="lessons/10-beam-element.html">10. The beam element</a></li>
-        <li><a href="lessons/11-equivalent-loads.html">11. A load between nodes</a></li>
-        <li><a href="lessons/12-refinement.html">12. Mesh refinement</a></li>
-        <li><a href="lessons/13-wrong-problem.html">13. A converged answer to the wrong problem</a></li>
-        <li><a href="lessons/14-verification.html">14. Verification</a></li>
-        <li><a href="lessons/15-from-mesh.html">15. From a mesh to an analysis</a></li>
-        <li><a href="lessons/16-project.html">16. Your first finite element solver</a></li>
+        <li><a href="lessons/01-governing-equations.html">01. Governing Equations and Boundary Conditions</a></li>
+        <li><a href="lessons/02-weak-form.html">02. From Strong Form to Weak Form</a></li>
+        <li><a href="lessons/03-shape-functions.html">03. Shape Functions and Interpolation</a></li>
+        <li><a href="lessons/04-bar-element.html">04. Deriving the One-Dimensional Bar Element</a></li>
+        <li><a href="lessons/05-assembly.html">05. Element Assembly and Global Stiffness</a></li>
+        <li><a href="lessons/06-solving.html">06. Boundary Conditions and Solving the System</a></li>
+        <li><a href="lessons/07-truss.html">07. Two-Dimensional Truss Elements</a></li>
+        <li><a href="lessons/08-beam-element.html">08. Euler-Bernoulli Beam Elements</a></li>
+        <li><a href="lessons/09-quadrature.html">09. Numerical Integration and Gauss Quadrature</a></li>
+        <li><a href="lessons/10-continuum.html">10. Two-Dimensional Continuum Mechanics Foundations</a></li>
+        <li><a href="lessons/11-cst.html">11. Constant Strain Triangle Element</a></li>
+        <li><a href="lessons/12-mesh.html">12. Mesh Generation and Gmsh Integration</a></li>
+        <li><a href="lessons/13-architecture.html">13. Finite Element Solver Architecture and Post-Processing</a></li>
+        <li><a href="lessons/14-verification.html">14. Verification, Validation and Mesh Convergence</a></li>
+        <li><a href="lessons/15-limitations.html">15. Common FEM Errors and Advanced Limitations</a></li>
+        <li><a href="lessons/16-project.html">16. Integrated Project: Build and Verify a Finite Element Solver</a></li>
       </ol>
       <h2>Laboratories</h2>
       <p>These pages are JavaScript. The page does not run Python.</p>
       <ul>
-        <li><a href="labs/idealisation.html">Idealisation laboratory</a></li>
-        <li><a href="labs/shape.html">Shape-function laboratory</a></li>
-        <li><a href="labs/assembly.html">Assembly laboratory</a></li>
-        <li><a href="labs/boundary.html">Boundary laboratory</a></li>
-        <li><a href="labs/quadrature.html">Quadrature laboratory</a></li>
-        <li><a href="labs/recovery.html">Recovery laboratory</a></li>
-        <li><a href="labs/beam.html">Beam laboratory</a></li>
-        <li><a href="labs/loads.html">Load laboratory</a></li>
-        <li><a href="labs/refinement.html">Refinement laboratory</a></li>
-        <li><a href="labs/wrong.html">Wrong-support laboratory</a></li>
+        <li><a href="labs/discrete.html">Continuous and discrete structure</a></li>
+        <li><a href="labs/shape.html">Shape-function interpolation</a></li>
+        <li><a href="labs/stiffness.html">Bar-element stiffness</a></li>
+        <li><a href="labs/assembly.html">Global stiffness assembly</a></li>
+        <li><a href="labs/boundary.html">Boundary conditions and a singular model</a></li>
+        <li><a href="labs/truss.html">Two-dimensional truss</a></li>
+        <li><a href="labs/beam.html">Euler-Bernoulli beam</a></li>
+        <li><a href="labs/quadrature.html">Gauss quadrature</a></li>
+        <li><a href="labs/constitutive.html">Plane-stress constitutive matrix</a></li>
+        <li><a href="labs/cst.html">Constant-strain triangle</a></li>
+        <li><a href="labs/mesh.html">Mesh to finite element input</a></li>
+        <li><a href="labs/convergence.html">Mesh convergence and verification</a></li>
       </ul>
       <h2>Files on your computer</h2>
       <p>Instructions: <a href="exercises/RUN.md">exercises/RUN.md</a>. Environment: <a href="requirements.txt">requirements.txt</a>.</p>
       <ul>
-        <li><a href="exercises/counts.py">counts.py</a></li>
-        <li><a href="exercises/refresh.py">refresh.py</a></li>
-        <li><a href="exercises/strong_form.py">strong_form.py</a></li>
+        <li><a href="exercises/governing.py">governing.py</a></li>
         <li><a href="exercises/weak_form.py">weak_form.py</a></li>
         <li><a href="exercises/shapes.py">shapes.py</a></li>
         <li><a href="exercises/stiffness.py">stiffness.py</a></li>
         <li><a href="exercises/assembly.py">assembly.py</a></li>
         <li><a href="exercises/boundary.py">boundary.py</a></li>
-        <li><a href="exercises/quadrature.py">quadrature.py</a></li>
-        <li><a href="exercises/recovery.py">recovery.py</a></li>
+        <li><a href="exercises/truss.py">truss.py</a></li>
         <li><a href="exercises/beam.py">beam.py</a></li>
-        <li><a href="exercises/equivalent.py">equivalent.py</a></li>
-        <li><a href="exercises/refinement.py">refinement.py</a></li>
-        <li><a href="exercises/wrong_support.py">wrong_support.py</a></li>
-        <li><a href="exercises/patch.py">patch.py</a></li>
+        <li><a href="exercises/quadrature.py">quadrature.py</a></li>
+        <li><a href="exercises/continuum.py">continuum.py</a></li>
+        <li><a href="exercises/cst.py">cst.py</a></li>
+        <li><a href="exercises/mesh.py">mesh.py</a></li>
+        <li><a href="exercises/architecture.py">architecture.py</a></li>
+        <li><a href="exercises/verification.py">verification.py</a></li>
+        <li><a href="exercises/limitations.py">limitations.py</a></li>
         <li><a href="exercises/checklist.py">checklist.py</a></li>
-        <li><a href="exercises/transform.py">transform.py</a></li>
-        <li><a href="python/fem.py">Shared calculations</a> and <a href="python/check_course.py">locked printout</a></li>
+        <li><a href="python/fem.py">Snapshot shim</a>, <a href="python/academy_fem/__init__.py">academy_fem</a>, and <a href="python/check_course.py">locked printout</a></li>
+        <li><a href="python/examples/bar_end_load.py">Bar example</a>, <a href="python/examples/truss_triangle.py">truss example</a>, and <a href="python/examples/cst_patch.py">triangle example</a></li>
         <li><a href="tests/test_fem.py">pytest</a></li>
         <li><a href="notebooks/first_solver.ipynb">Notebook</a></li>
-        <li><a href="project/README.md">Project brief</a>, <a href="project/bar_study.py">project script</a>, and <a href="project/bar_report.json">report</a></li>
+        <li><a href="project/README.md">Project brief</a> and <a href="project/solver_study.py">project script</a></li>
         <li><a href="solutions/README.md">Hand checks</a> and <a href="solutions/hand_checks.py">hand_checks.py</a></li>
         <li><a href="samples/README.md">Where the numbers live</a></li>
       </ul>
@@ -112,10 +114,11 @@
       <ul>
         <li>Derive the bar stiffness from the weak form and assemble two elements.</li>
         <li>Impose a support, recover a reaction, and recover stress from the displacement.</li>
-        <li>Match the Course 05 beam with a node under the load, and explain the one-element miss.</li>
-        <li>Refuse a claim that a converged residual, or a Course 06 mesh, is already a physical result.</li>
+        <li>Match the Course 05 truss by joints and the Course 05 beam with a node under the load.</li>
+        <li>Build a plane-stress triangle, pass a patch test, and explain why refinement does not turn it into a beam.</li>
+        <li>Refuse a claim that a converged residual, a contour, or a Course 06 mesh is already a physical result.</li>
       </ul>
-      <p>That is a first solver for a bar and a beam. Pathway 05 on the Academy homepage is partly open: this course is the open module, and plates, shells, geometric nonlinearity, and dynamics are not open. Pathway 03 stays partly open because form-finding is not. Pathway 04 stays partly open because this finite element course lives on pathway 05, not as the end of statics.</p>
+      <p>That is an educational linear-elastic solver for a bar, a truss, a beam, and a plane-stress triangle. It is not CalculiX and not OpenSeesPy. Pathway 05 on the Academy homepage is partly open: this course is the open module, and plates, shells, geometric nonlinearity, and dynamics are not open. Pathway 03 stays partly open because form-finding is not. Pathway 04 stays partly open because this finite element course lives on pathway 05, not as the end of statics.</p>
       <h2>Marks</h2>
       <p>Each lesson can be marked in this browser under <code>academy-course-07</code>. The mark is not a grade, not a certificate, and not an offer of admission or publication. Lesson 16 is assessed by the derivation and the oral defence, not by the browser check.</p>
       <p>Code on this site is <a href="../../LICENSE">MIT</a>. The lesson text is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>

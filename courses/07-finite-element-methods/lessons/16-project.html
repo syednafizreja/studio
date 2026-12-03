@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lesson 16. Your first finite element solver</title>
+  <title>Lesson 16. Integrated Project: Build and Verify a Finite Element Solver</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
@@ -18,28 +18,28 @@
     <a class="mark" href="../index.html">Course 07</a>
     <p class="progress" id="progress">Progress stays in this browser.</p>
     <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
-<li><a href="01-prerequisites.html" data-id="01" title="What you need from Courses 01 to 06">01</a></li>
-<li><a href="02-strong-form.html" data-id="02" title="The strong form of a continuous bar">02</a></li>
-<li><a href="03-weak-form.html" data-id="03" title="The weak form">03</a></li>
-<li><a href="04-shape-functions.html" data-id="04" title="Interpolation and shape functions">04</a></li>
-<li><a href="05-bar-stiffness.html" data-id="05" title="Element stiffness">05</a></li>
-<li><a href="06-assembly.html" data-id="06" title="Assembly">06</a></li>
-<li><a href="07-boundary-conditions.html" data-id="07" title="Boundary conditions and reactions">07</a></li>
-<li><a href="08-quadrature.html" data-id="08" title="Numerical integration">08</a></li>
-<li><a href="09-recovery.html" data-id="09" title="Stress and strain recovery">09</a></li>
-<li><a href="10-beam-element.html" data-id="10" title="The beam element">10</a></li>
-<li><a href="11-equivalent-loads.html" data-id="11" title="A load between nodes">11</a></li>
-<li><a href="12-refinement.html" data-id="12" title="Mesh refinement">12</a></li>
-<li><a href="13-wrong-problem.html" data-id="13" title="A converged answer to the wrong problem">13</a></li>
-<li><a href="14-verification.html" data-id="14" title="Verification">14</a></li>
-<li><a href="15-from-mesh.html" data-id="15" title="From a mesh to an analysis">15</a></li>
-<li><a href="16-project.html" data-id="16" title="Your first finite element solver" aria-current="page">16</a></li></ol></nav>
+<li><a href="01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions">01</a></li>
+<li><a href="02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation">03</a></li>
+<li><a href="04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="06-solving.html" data-id="06" title="Boundary Conditions and Solving the System">06</a></li>
+<li><a href="07-truss.html" data-id="07" title="Two-Dimensional Truss Elements">07</a></li>
+<li><a href="08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements">08</a></li>
+<li><a href="09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature">09</a></li>
+<li><a href="10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations">10</a></li>
+<li><a href="11-cst.html" data-id="11" title="Constant Strain Triangle Element">11</a></li>
+<li><a href="12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration">12</a></li>
+<li><a href="13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver" aria-current="page">16</a></li></ol></nav>
   </header>
   <main id="main">
     <article class="sheet">
       <p class="kicker">Lesson 16</p>
-      <h1>Your first finite element solver</h1>
-      <p class="stand">The project prints the bar and the beam. The oral defence is the mark that matters.</p>
+      <h1>Integrated Project: Build and Verify a Finite Element Solver</h1>
+      <p class="stand">Build a documented linear-elastic teaching solver for a bar, a truss, and a plane-stress triangle, and defend the formulation.</p>
       <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
       <ul class="lesson-jump">
         <li><a href="#objectives">Objectives</a></li>
@@ -49,62 +49,80 @@
         <li><a href="#worked">Worked example</a></li>
         <li><a href="#viva">Viva</a></li>
       </ul>
+
       <h2 id="objectives">Learning objectives</h2>
-      <ul><li>Run the teaching solver and read a report you can recompute.</li><li>Defend one bar result and one beam result.</li><li>Refuse to call the report a building, a shell analysis, or a code check.</li></ul>
+      <ul>
+        <li>Assemble one package that can run a bar, a plane truss, and a plane-stress constant-strain triangle.</li>
+        <li>Verify it against closed forms, a patch test, and a mesh study, and write down what it cannot do.</li>
+        <li>Defend the formulation orally, including the assumptions and the units.</li>
+      </ul>
       <h2 id="previous">Required previous knowledge</h2>
-      <p>Lessons 00 to 15. The project does not introduce a new theory.</p>
+      <p>Lessons 01 to 15. The package already lives in <code>python/academy_fem</code> so you can read one implementation. The project asks you to be able to rebuild the argument and the checks, not to rename the files and submit the printout.</p>
       <h2 id="intuition">Intuition</h2>
-      <p>You now have a small program that does what the lessons did by hand: shape functions, stiffness, assembly, supports, a solve, and recovery. Running it is not the end. The end is being able to say which comparison passed, which comparison is not even the same structure, and which physical effects were never in the file.</p>
+      <p>The three elements are one idea at three depths. The bar is a line with one strain. The truss is that line, rotated, with pins. The triangle is the first element whose strain has more than one component. A solver architecture keeps those formulas in separate modules so a check can target one of them. The oral defence is the proof that the printout is yours: you can say what was assumed, what was verified, and what was left out.</p>
       <h2 id="technical">Mathematical derivation</h2>
-      <p>The project script calls the same functions as the tests. It writes project/bar_report.json. The bar block must show an end displacement of 0.0008 m, a reaction of -40000 N, and a stress of 80 MPa. The beam block must show reactions 8000 N and 4000 N, a moment of 16000 N m, and a downward displacement of 0.0064 m. The wrong-support block must show a tip displacement of 0 and a 12000 N reaction under the load. If a number drifts, fix the reading before you invent a new element.</p>
-<p>There is no new derivation in this lesson. The derivation is the chain from the strong form to these numbers. A browser check can confirm a digit. It cannot hear the defence.</p>
+      <p>Part A is the bar. Geometry, nodes, connectivity, E and A, axial degrees of freedom, B = [-1/L, 1/L], ke = (EA/L) [[1, -1], [-1, 1]], assembly, a fixed end, the solve, the reaction, and the stress. The comparator is delta = P L / (E A) = 0.0008 m and sigma = 80 MPa.</p>
+      <p>Part B is the truss. Direction cosines, the 4 by 4 matrix, the king-post supports, member forces with tension positive, and the comparison with method of joints: -7500 N and +4500 N.</p>
+      <p>Part C is the plane-stress triangle. Linear shapes, anticlockwise area, B, plane-stress D, ke = t A B transpose D B, the patch at 80 MPa, and a refinement study whose tip values stay below the beam formula for the reason given in Lesson 14.</p>
+      <p>The twenty tasks are the working list. Define the geometry. Define nodes and connectivity. Define materials. Establish the degrees of freedom. Derive the element matrices. Implement the shape functions. Implement the stiffness. Assemble the global matrix. Apply the boundary conditions. Solve. Recover reactions. Calculate strain and stress. Compare with analytical solutions. Run verification tests. Refine the mesh. Produce visualisations. Document assumptions and limitations. Reproduce the results from saved inputs. Explain the architecture. Defend the formulation orally.</p>
       <h2 id="engineering">Engineering and computational application</h2>
-      <p>The script is pedagogical. It is not CalculiX, not OpenSeesPy, and not a model of the educational shell. Plate elements, geometric nonlinearity, dynamics, and nonlinear materials stay outside Course 07. Pathway 05 is partly open because this course is open. Those further subjects are not.</p>
+      <p>The runnable package is <code>academy_fem</code>. Examples sit in <code>python/examples</code>. The project script writes <code>project/solver_report.json</code> from the snapshot so a later run can be compared with a saved file. The report is a teaching record. It is not a certificate, not a design-code check, and not a substitute for CalculiX or OpenSeesPy. Pathway 05 stays partly open: plates, shells, geometric nonlinearity, and dynamics are not in this package.</p>
+      <p>A browser mark under academy-course-07 records that you pressed the button on this page. The assessment of the project is the derivation, the tests, and the oral defence.</p>
       <h2 id="worked">Worked example</h2>
-      <p>One defence you can practise: the one-element beam reports the right reactions and the wrong moment, 8.889 kN m against 16 kN m. The repair is a node at the load. That paragraph is worth more than a plot.</p>
+      <p>Run the three examples and the project script from the course folder. You should see the bar tip 0.0008 m, the rafter -7500 N, and the patch stress 80 MPa. The triangle cantilever tips are about 0.000179 m, 0.000568 m, and 0.001443 m. Quote them as continuum results. Do not replace them with 0.0048 m. If Gmsh is absent, the mesh exercise says so. Do not fill in a node count for a mesh that was not generated.</p>
       <h2 id="python">Python</h2>
-      <p><a href="../project/bar_study.py">project/bar_study.py</a> writes the report. <a href="../project/README.md">The brief</a> says what to hand to a reader. <a href="../solutions/hand_checks.py">hand_checks.py</a> prints the closed forms beside the discrete values.</p>
+      <p><a href="../project/solver_study.py">solver_study.py</a> writes the report. <a href="../project/README.md">The project brief</a> lists the three parts and the limit. <a href="../solutions/hand_checks.py">hand_checks.py</a> prints the closed forms beside the discrete values.</p>
       <h2 id="experiment">Interactive experiment</h2>
-      <p><a href="../labs/beam.html">The beam laboratory</a> and <a href="../labs/wrong.html">the wrong-support laboratory</a> are the two pictures to put next to the report. The pages do not run Python.</p>
+      <p>Use the twelve laboratories as the pictures you are willing to defend. Each readout is computed. A laboratory is not the oral. The oral is the explanation of the same numbers.</p>
       <h2 id="practice">Practice</h2>
-      <ol><li>Run the project script and open the report.</li><li>Write six sentences, one for each input item, for the bar.</li><li>Prepare the oral answer on the one-element moment.</li></ol>
+      <ol>
+        <li>From memory, write ke for the bar and the order of the truss degrees of freedom.</li>
+        <li>State the patch result and one limitation of the triangle.</li>
+        <li>Prepare a two-minute account of what the package does not do.</li>
+      </ol>
       <h2 id="verification">Verification check</h2>
-      <form class="check" data-check="numeric" data-source="beam_moment_n_m" data-tol="1e-4" data-digits="4">
-        <label>Sagging moment at the load from the two-element beam, in N m.
+      <form class="check" data-check="numeric" data-source="truss_apex_down_m" data-tol="1e-9" data-digits="4">
+        <label>What is the downward apex displacement of the king-post truss, in metres?
           <input name="answer" inputmode="decimal">
         </label>
         <button type="submit">Check</button>
         <p class="check-result" role="status"></p>
-      </form><form class="check" data-check="choice" data-correct="teach">
+      </form>
+      <form class="check" data-check="choice" data-correct="teach">
         <fieldset>
-          <legend>The project report is evidence of what?</legend>
-          <label><input type="radio" name="answer" value="teach" data-why="A teaching solver on two textbook members, checked against closed forms."> The classroom bar and the classroom beam.</label><label><input type="radio" name="answer" value="shell" data-why="The Course 06 shell has been analysed."> The shell was not given a material or a load.</label><label><input type="radio" name="answer" value="code" data-why="A design code check has been passed."> No code clause was applied.</label>
+          <legend>How should the package be described?</legend>
+          <label><input type="radio" name="answer" value="teach" data-why="The label has to match the scope. CalculiX and OpenSeesPy are different programs."> An educational linear-elastic solver for a bar, a truss, a beam, and a plane-stress triangle.</label><label><input type="radio" name="answer" value="replace" data-why="A replacement for CalculiX."> It does not have that scope.</label><label><input type="radio" name="answer" value="shell" data-why="A shell analysis of the Course 06 surface."> That surface was not analysed.</label>
         </fieldset>
         <button type="submit">Check</button>
         <p class="check-result" role="status"></p>
       </form>
       <h2 id="mistakes">Common mistakes</h2>
-      <ul><li>Adding a conclusion the report does not contain.</li><li>Treating the browser mark as a grade.</li><li>Extending the element to plates because the file was easy to run.</li></ul>
+      <ul>
+        <li>Submitting the printed JSON without being able to derive B or D.</li>
+        <li>Describing the triangle as a shell, or the beam as a Timoshenko element.</li>
+        <li>Treating the browser mark as the assessment.</li>
+      </ul>
       <h2 id="viva">Viva questions</h2>
       <details>
-        <summary>To see whether the student can defend the solver without inflating it.</summary>
-        <p><strong>Examiner's intention.</strong> To see whether the student can defend the solver without inflating it.</p>
-        <p><strong>Prerequisites.</strong> The whole chain, told on one number.</p>
-        <p><strong>Model answer.</strong> The two-element beam recovers 16 kN m and 6.4 mm because the load is at a node and the theory is Euler-Bernoulli. The one-element model keeps the reactions and loses the moment. The wrong support converges to zero displacement. The report is not a shell and not a code check.</p>
-        <p><strong>Mathematical justification.</strong> M = EI v'' and u(L) = PL/(EA).</p>
-        <p><strong>Common weak answer.</strong> Reciting the names of commercial solvers.</p>
-        <p><strong>Challenging follow-up.</strong> What would you add before calling this a frame program?</p>
-        <p><strong>Expected defence.</strong> Axial terms in the beam element, inclined members that are actually loaded, and a check on a frame whose reactions you can still compute by hand. This project does not add them.</p>
+        <summary>Defend the solver in one pass.</summary>
+        <p><strong>Examiner's intention.</strong> To hear the formulation, the check, and the limit in that order.</p>
+        <p><strong>Prerequisites.</strong> The three parts above.</p>
+        <p><strong>Model answer.</strong> The weak form produces the bar stiffness. Direction cosines produce the truss. Plane-stress D and a constant B produce the triangle. The bar matches 0.0008 m, the truss matches the joint forces, and the patch matches 80 MPa. The triangle cantilever is a different model from the beam. The package is educational and linear. It is not a production code.</p>
+        <p><strong>Mathematical justification.</strong> ke = integral B transpose E A B dx for the bar, and ke = t A B transpose D B for the triangle.</p>
+        <p><strong>Common weak answer.</strong> Naming a software package in place of a matrix.</p>
+        <p><strong>Challenging follow-up.</strong> Which result would you refuse to sign, and why?</p>
+        <p><strong>Expected defence.</strong> A converged wrong support, a contour with no table, a Gmsh count that was never generated, or a shell claim from a plane-stress triangle.</p>
       </details>
       <h2 id="research">Where this skill is used</h2>
-      <p>A first solver is how a later paper's element is read. The project stops at the bar and the beam. It does not reproduce a portfolio study.</p>
+      <p>Reading a research element starts with the same questions: trial space, B, constitutive matrix, integration, supports, and the benchmark. This project is the practice version of that reading. It is not the research result.</p>
       <h2 id="summary">Summary</h2>
-      <p>The solver reproduces the bar and the beam, and it reproduces the wrong support as a warning. The defence is the comparison, the sign, the assumption, and the limit. A local mark is not a certificate.</p>
+      <p>The project is a bar, a truss, and a plane-stress triangle, verified against closed forms and a patch, with a mesh study and a written limit. The package is educational. A local mark is not a certificate. Plates, shells, and nonlinear analysis stay closed.</p>
       <h2 id="next">Next</h2>
-      <p>The <a href="../oral.html">oral page</a> collects practice questions. Pathway 05 stays partly open: plates, shells, and nonlinear analysis are not this course.</p>
+      <p>Return to the <a href="../index.html">course index</a> and the <a href="../oral.html">oral questions</a>. Pathway 05 on the Academy homepage remains partly open.</p>
+
       <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
       <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
-      <p class="pager"><a href="15-from-mesh.html">Previous lesson</a></p>
+      <p class="pager"><a href="15-limitations.html">Previous lesson</a> <a href="../index.html">Course index</a></p>
     </article>
   </main>
   <footer>
@@ -114,7 +132,6 @@
       <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
     </div>
   </footer>
-
   <script type="module" src="../js/course.js"></script>
 </body>
 </html>

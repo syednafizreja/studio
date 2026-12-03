@@ -1,0 +1,149 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 01. Governing Equations and Boundary Conditions</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="01">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions" aria-current="page">01</a></li>
+<li><a href="02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation">03</a></li>
+<li><a href="04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="06-solving.html" data-id="06" title="Boundary Conditions and Solving the System">06</a></li>
+<li><a href="07-truss.html" data-id="07" title="Two-Dimensional Truss Elements">07</a></li>
+<li><a href="08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements">08</a></li>
+<li><a href="09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature">09</a></li>
+<li><a href="10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations">10</a></li>
+<li><a href="11-cst.html" data-id="11" title="Constant Strain Triangle Element">11</a></li>
+<li><a href="12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration">12</a></li>
+<li><a href="13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 01</p>
+      <h1>Governing Equations and Boundary Conditions</h1>
+      <p class="stand">The bar is a field, a material law, and a balance of force, with two different kinds of boundary statement.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Name the field, the strain, the stress, and the internal axial force on a straight bar.</li>
+        <li>Write equilibrium, the constitutive law, and compatibility with one sign convention.</li>
+        <li>Separate an essential boundary condition from a natural one, and say why a static bar has no initial condition.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>From Course 05, axial force, stress, and strain on a prismatic bar. From Course 03, a derivative and an ordinary differential equation. The numbers are the Course 05 bar: length 2 m, area 500 mm squared, modulus 200 GPa, so EA is 1e8 N. Positive x runs from the fixed end toward the free end. Positive internal force is tension.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A continuous bar has a displacement at every station, not only at the ends. Call that field u(x), in metres. If u increases as x increases, the fibres get longer. That stretch is the strain. The material turns strain into stress, and the stress on the cross-section is the internal axial force N.</p>
+      <p>Cut out a short slice. The force on the right face, the force on the left face, and any distributed load q along the slice have to balance. That sentence is equilibrium. It becomes a differential equation because the slice can sit anywhere.</p>
+      <p>The ends are not the same kind of statement. Fixing an end tells you the displacement. Pulling an end tells you the force. A static problem does not need a starting displacement at time zero, because time is not in the equation.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Compatibility for this straight bar is the kinematic definition of strain. With the sign above,</p>
+      <pre class="eq">epsilon = du/dx</pre>
+      <p>The constitutive law is linear elasticity. Stress equals modulus times strain, and the internal force is stress times area. For a prismatic bar,</p>
+      <pre class="eq">N = E A du/dx</pre>
+      <p>N is in newtons, E in pascals, A in square metres, and du/dx is dimensionless. Equilibrium of a slice from x to x+dx, with q positive in the +x direction and measured in N/m, reads N(x+dx) - N(x) + q dx = 0. Divide by dx and take the limit:</p>
+      <pre class="eq">dN/dx + q = 0</pre>
+      <p>Substitute the material law. The strong form on the open interval is</p>
+      <pre class="eq">d/dx (E A du/dx) + q = 0</pre>
+      <p>An essential boundary condition prescribes the field itself. The fixed end is u(0) = 0. A natural boundary condition prescribes the internal force that the boundary term will later carry. A pulled end is N(L) = P. A free end with no point load is N(L) = 0. Both can be written N(L) = P with P equal to zero when nothing pulls.</p>
+      <p>If the bar also had mass and the load varied in time, the balance would include density times acceleration, and the problem would need u and the velocity at t = 0. This course is static. Those initial conditions are absent because the inertia term is absent. Do not invent a dummy initial value to make the static file look like a dynamic one.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Every term has a unit and a direction. q is not a stress. N is not a stress. P is a point force, q is a force per length. Mixing millimetres into E while A stays in metres makes a silent factor of 10 to the 6 or 10 to the 9. The educational solver keeps metres, newtons, and pascals.</p>
+      <p>The same strong form is what a finite element code is trying to satisfy, either pointwise or in the weighted sense of the next lesson. A mesh does not replace this equation. It is the equation that the mesh is asked to approximate.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Take EA constant and equal to 1e8 N, L = 2 m, and a uniform q = 20000 N/m. Fix the bar at x = 0 and leave the far end unloaded, so N(2) = 0. The strong form collapses to EA u'' + q = 0. Integrate once:</p>
+      <pre class="eq">E A du/dx = -q x + C</pre>
+      <p>The natural condition at x = L forces C = q L. A second integration with u(0) = 0 gives</p>
+      <pre class="eq">u(x) = (q / (E A)) (L x - x^2 / 2)</pre>
+      <p>Then u(1) = 0.0003 m and u(2) = 0.0004 m. The end force in the support, acting on the bar, is -N(0). N(0) = q L = 40000 N of tension at the wall side of the cut, so the support pushes back with 40000 N toward -x. The total distributed load is also 40000 N. Equilibrium of the whole bar closes.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/governing.py">governing.py</a> prints u(1) and u(2) from that closed form. The file uses the package constants. It does not decide that a building was modelled.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/discrete.html">The continuous and discrete laboratory</a> draws the related end-loaded bar, where the exact field is the straight line P x / (E A). The page computes in JavaScript. It does not run Python.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>State the unit of each of u, epsilon, N, and q.</li>
+        <li>Write the natural condition for a free end and for an end pulled by P.</li>
+        <li>Say why this static file has no initial condition.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="distributed_tip_m" data-tol="1e-9" data-digits="4">
+        <label>For q = 20000 N/m, EA = 1e8 N, and a free end at 2 m, what is u(2) in metres?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="natural">
+        <fieldset>
+          <legend>Which statement is the natural boundary condition on this distributed bar?</legend>
+          <label><input type="radio" name="answer" value="natural" data-why="N(L) = 0 is a statement about force. It is the natural condition."> N(L) = 0.</label><label><input type="radio" name="answer" value="essential" data-why="u(0) = 0 is also natural."> u(0) = 0 is essential. It prescribes the displacement.</label><label><input type="radio" name="answer" value="initial" data-why="The missing initial velocity is the natural condition."> There is no time in this problem.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Writing dN/dx = q and then also taking tension as positive, so the distributed load points the wrong way.</li>
+        <li>Calling both end statements essential. Only the prescribed displacement is essential.</li>
+        <li>Adding an initial condition because a dynamic example in another course had one.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What does each term in the strong form mean?</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the equation is a balance, a material law, or a definition of strain.</p>
+        <p><strong>Prerequisites.</strong> Course 05 axial stress and one derivative.</p>
+        <p><strong>Model answer.</strong> du/dx is the strain. E A times that strain is the tensile force. Its derivative balances the distributed load. u(0) = 0 fixes the end. N(L) states the end force.</p>
+        <p><strong>Mathematical justification.</strong> N(x+dx) - N(x) + q dx = 0 becomes dN/dx + q = 0.</p>
+        <p><strong>Common weak answer.</strong> Saying q is a stress, or that both boundary statements prescribe u.</p>
+        <p><strong>Challenging follow-up.</strong> Where would an initial condition enter, and why is it absent here?</p>
+        <p><strong>Expected defence.</strong> Only if a mass times acceleration is restored. This file is static, so the initial state is not part of the problem.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Research and commercial codes start from a balance law of this kind, in more than one dimension and often with a nonlinear material. The educational solver stops at the linear static bar, the truss, the Euler-Bernoulli beam, and a plane-stress triangle. It is not a replacement for CalculiX or OpenSeesPy.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The field is u(x). Compatibility defines the strain as du/dx. The constitutive law gives the tensile force N = E A du/dx. Equilibrium is dN/dx + q = 0. Essential data prescribe u. Natural data prescribe N. A static problem has no initial condition.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 02 turns this strong form into a weak form, so a solution is allowed to have a kink in slope.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="00-what-is-fem.html">Previous lesson</a> <a href="02-weak-form.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

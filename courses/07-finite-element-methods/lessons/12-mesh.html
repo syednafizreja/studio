@@ -1,0 +1,137 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 12. Mesh Generation and Gmsh Integration</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="12">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions">01</a></li>
+<li><a href="02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation">03</a></li>
+<li><a href="04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="06-solving.html" data-id="06" title="Boundary Conditions and Solving the System">06</a></li>
+<li><a href="07-truss.html" data-id="07" title="Two-Dimensional Truss Elements">07</a></li>
+<li><a href="08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements">08</a></li>
+<li><a href="09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature">09</a></li>
+<li><a href="10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations">10</a></li>
+<li><a href="11-cst.html" data-id="11" title="Constant Strain Triangle Element">11</a></li>
+<li><a href="12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration" aria-current="page">12</a></li>
+<li><a href="13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 12</p>
+      <h1>Mesh Generation and Gmsh Integration</h1>
+      <p class="stand">A mesh is nodes, connectivity, and labels. Gmsh is optional. A skipped Gmsh run is not a mesh.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Read node coordinates, element connectivity, and a physical group as finite element input.</li>
+        <li>Number a structured rectangle so that every node id and element id can be traced.</li>
+        <li>Handle a missing Gmsh import without inventing a node count.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 06 meshes: a node is a coordinate, an element is a list of node ids, and a physical group is a name on a set of entities. Units in this course are metres. The constant-strain triangle from Lesson 11 consumes that connectivity. Geometry alone is still not an analysis.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The solver never sees the original drawing. It sees a list of points and a list of triangles that name those points. If the ids are scrambled, the triangle changes shape. If the units change from metres to millimetres without telling the material, the stiffness changes by orders of magnitude. A boundary condition needs a named set of nodes, which is what a physical group can supply. The same rectangle must produce the same ids every time the structured mesher runs, so a result can be traced back to element 0 and node 5.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The structured rectangle uses columns across and rows up, meaning element counts. The number of nodes across a row is columns + 1. The id of the node at column c and row r is</p>
+      <pre class="eq">id = r * (columns + 1) + c</pre>
+      <p>Each rectangular cell splits into two anticlockwise triangles: bottom-left, bottom-right, top-right, and then bottom-left, top-right, top-left. On the patch strip of length 2 m and height 0.02 m, with 2 columns and 1 row, there are 6 nodes and 4 triangles. The top-right node is row 1, column 2, so its id is 1 * 3 + 2 = 5. Those counts are properties of this formula. They are not a Gmsh result.</p>
+      <p>An optional Gmsh path builds the same rectangle, assigns a physical surface, and generates triangles. Node tags from Gmsh are renumbered into a dense list starting at 0 so the educational assembler can index them. The triangle order is whatever that Gmsh build produced. If the import fails, the function returns nothing and the exercise prints one sentence. It does not substitute the structured count and call it Gmsh.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Converting geometry into an analysis still requires a material, a thickness, loads, supports, and an element type. The structured mesh of the strip can carry the Lesson 11 patch because the ids are known. A physical group would be the place to mark the left edge as a support and the right edge as a loaded boundary. This lesson does not analyse the Course 06 shell. That mesh remains geometry.</p>
+      <p>The browser laboratory draws the structured mesh only. It cannot call Gmsh. A sentence on that page that claimed a Gmsh generation would be false.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>For columns = 2 and rows = 1, list the nodes. Row 0: ids 0, 1, 2 at y = 0. Row 1: ids 3, 4, 5 at y = 0.02 m. The left cell produces triangles (0, 1, 4) and (0, 4, 3). The right cell produces (1, 2, 5) and (1, 5, 4). Element ids follow that order, 0 to 3. The same listing is what <a href="../exercises/mesh.py">mesh.py</a> prints for the structured mesh. If Gmsh loads, the script also prints a Gmsh node count and says that count is not a lesson lock. If Gmsh does not load, the script says so and stops the Gmsh branch.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/mesh.py">mesh.py</a> is the file described above. The library functions are <code>academy_fem.mesh.rectangle</code> and <code>try_gmsh_rectangle</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/mesh.html">The mesh laboratory</a> draws the structured rectangle and labels node ids and element ids from the same numbering. It does not call Gmsh and it does not display a Gmsh count.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Compute the id of the top-right node for 2 columns and 1 row.</li>
+        <li>Write the two triangles of the left cell.</li>
+        <li>Say what the exercise must print when Gmsh does not import.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="mesh_nodes" data-tol="0" data-digits="0">
+        <label>How many nodes does the structured 2 by 1 mesh of the strip contain?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="skip">
+        <fieldset>
+          <legend>Gmsh did not import. Which report is honest?</legend>
+          <label><input type="radio" name="answer" value="skip" data-why="The structured mesh is still available. It must not be relabelled as Gmsh."> Say that Gmsh did not load. Do not invent a Gmsh count.</label><label><input type="radio" name="answer" value="same" data-why="Print the structured node count and call it Gmsh."> Those ids are a different generator.</label><label><input type="radio" name="answer" value="fail" data-why="Crash the whole course check."> The optional dependency has to fail quietly.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Treating a Gmsh node tag as the dense index without the renumbering map.</li>
+        <li>Claiming a Gmsh mesh on a machine where the import failed.</li>
+        <li>Meshing in millimetres and assigning E in pascals.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is the difference between a mesh and a model?</summary>
+        <p><strong>Examiner's intention.</strong> To keep Course 06 and Course 07 apart.</p>
+        <p><strong>Prerequisites.</strong> A connectivity list and a material.</p>
+        <p><strong>Model answer.</strong> The mesh supplies coordinates and ids. The model adds a theory, E, thickness, loads, and supports. Six nodes and four triangles are the structured strip. They are not a Gmsh claim.</p>
+        <p><strong>Mathematical justification.</strong> id = r * (columns + 1) + c.</p>
+        <p><strong>Common weak answer.</strong> Reading a node count as a stress.</p>
+        <p><strong>Challenging follow-up.</strong> Why must a clockwise triangle be reported rather than flipped?</p>
+        <p><strong>Expected defence.</strong> The connectivity is data. Silent repair hides a mesh error.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Research meshes often come from Gmsh or another generator, with physical groups for supports and materials. The educational path keeps one optional Gmsh rectangle and one structured rectangle whose ids are part of the check. A failed import is a sentence, not a result.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Node id = row * (columns + 1) + column. The 2 by 1 strip has 6 nodes and 4 triangles, with the top-right id equal to 5. Gmsh may mesh the same rectangle when it imports. When it does not, no Gmsh count is invented. The mesh still needs a material and a theory before it is an analysis.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 13 separates the solver into pieces and recovers strain, stress, and reactions.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="11-cst.html">Previous lesson</a> <a href="13-architecture.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

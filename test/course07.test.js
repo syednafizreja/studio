@@ -87,7 +87,7 @@ test("downloads and lesson links resolve", () => {
 
 test("labs disclaim Python and the studio page does not load this course", () => {
   const labs = readdirSync(path.join(course, "labs")).filter((name) => name.endsWith(".html"));
-  assert.equal(labs.length, 10);
+  assert.equal(labs.length, 12);
   for (const name of labs) {
     const html = read(path.join(course, "labs", name));
     assert.match(html, /does not run Python/);
@@ -127,26 +127,28 @@ test("the classroom snapshot matches the JavaScript twin", () => {
 
 test("course Python files run", () => {
   const stdlib = [
-    "exercises/counts.py",
-    "exercises/refresh.py",
-    "exercises/strong_form.py",
+    "exercises/governing.py",
     "exercises/weak_form.py",
     "exercises/shapes.py",
     "exercises/stiffness.py",
     "exercises/assembly.py",
     "exercises/boundary.py",
-    "exercises/quadrature.py",
-    "exercises/recovery.py",
+    "exercises/truss.py",
     "exercises/beam.py",
-    "exercises/equivalent.py",
-    "exercises/refinement.py",
-    "exercises/wrong_support.py",
-    "exercises/patch.py",
+    "exercises/quadrature.py",
+    "exercises/continuum.py",
+    "exercises/cst.py",
+    "exercises/mesh.py",
+    "exercises/architecture.py",
+    "exercises/verification.py",
+    "exercises/limitations.py",
     "exercises/checklist.py",
-    "exercises/transform.py",
     "solutions/hand_checks.py",
-    "project/bar_study.py",
+    "project/solver_study.py",
     "python/check_course.py",
+    "python/examples/bar_end_load.py",
+    "python/examples/truss_triangle.py",
+    "python/examples/cst_patch.py",
   ];
   for (const relative of stdlib) {
     const ran = spawnSync("python", ["-I", path.join(course, relative)], { encoding: "utf8" });

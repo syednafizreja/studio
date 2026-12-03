@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two-dimensional truss</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course lab wide" data-lab="truss">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 07 laboratory</p>
+      <h1>Two-dimensional truss</h1>
+      <p class="stand">The king-post triangle at the apex load you set. Tension is positive.</p>
+      <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/fem.py</code>. The picture is SVG. A bar, truss, beam, or triangle drawn here is a teaching model, not a building analysis.</p>
+      <div class="controls">
+        <label>Downward apex load, in newtons
+          <input id="load" type="range" min="4000" max="24000" value="12000" step="500">
+        </label>
+      </div>
+      <svg id="plot" class="svg-lab" viewBox="0 0 640 320" role="img" aria-label="Two-dimensional truss"></svg>
+      <pre id="readout" class="step-readout"></pre>
+      <p>Member forces are the truss function. At 12 kN they match the Course 05 joint result.</p>
+      <p><a href="../index.html">Back to the course</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/labs.js"></script>
+</body>
+</html>

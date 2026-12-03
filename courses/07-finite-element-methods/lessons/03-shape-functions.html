@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 03. Shape Functions and Interpolation</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="03">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions">01</a></li>
+<li><a href="02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation" aria-current="page">03</a></li>
+<li><a href="04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="06-solving.html" data-id="06" title="Boundary Conditions and Solving the System">06</a></li>
+<li><a href="07-truss.html" data-id="07" title="Two-Dimensional Truss Elements">07</a></li>
+<li><a href="08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements">08</a></li>
+<li><a href="09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature">09</a></li>
+<li><a href="10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations">10</a></li>
+<li><a href="11-cst.html" data-id="11" title="Constant Strain Triangle Element">11</a></li>
+<li><a href="12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration">12</a></li>
+<li><a href="13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 03</p>
+      <h1>Shape Functions and Interpolation</h1>
+      <p class="stand">Two nodal values and two weights build a straight displacement between the nodes.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Write the linear bar shape functions and the interpolated displacement.</li>
+        <li>Use partition of unity, and distinguish a physical coordinate from a natural coordinate.</li>
+        <li>Say what neighbouring linear elements share, and what they are allowed to leave discontinuous.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>A nodal unknown from Lesson 00, and the trial function from Lesson 02. Differentiation of a linear polynomial.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The element does not store the whole curve. It stores the displacement at its two ends and assumes a straight line between them. The shape functions are the weights in that line. At a node, the weight on that node's value is 1 and the other weight is 0, so the line passes through both nodal values. Move either node and the whole line moves. That is interpolation: the field between the nodes is determined by the nodes.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>On an element of length L, with x measured from the first node, require N1(0) = 1, N1(L) = 0, N2(0) = 0, and N2(L) = 1. The unique linear pair is</p>
+      <pre class="eq">N1 = 1 - x/L
+N2 = x/L</pre>
+      <p>The trial displacement is</p>
+      <pre class="eq">u(x) = N1 u1 + N2 u2</pre>
+      <p>If u1 = u2 = c, then u(x) = c (N1 + N2) = c. The weights sum to 1 everywhere. That is partition of unity, and it is why a rigid translation produces no strain. The derivatives are constant:</p>
+      <pre class="eq">dN1/dx = -1/L,    dN2/dx = 1/L</pre>
+      <p>So the strain (u2 - u1) / L is the change in length divided by the original length.</p>
+      <p>The same line can be written in a natural coordinate xi that runs from -1 to 1 on every element, regardless of L. Then N1 = (1 - xi) / 2, N2 = (1 + xi) / 2, and x = (L/2) (xi + 1). The Jacobian of that map is dx/dxi = L/2. Derivatives in x are derivatives in xi divided by the Jacobian. Lesson 09 integrates in xi for that reason.</p>
+      <p>A quadratic extension uses a third node at mid-element. With r = x/L,</p>
+      <pre class="eq">N1 = (1 - r) (1 - 2 r)
+N2 = 4 r (1 - r)
+N3 = r (2 r - 1)</pre>
+      <p>These still sum to 1. This course teaches them so the idea of a higher-order line is visible. It does not build a quadratic stiffness matrix.</p>
+      <p>Two neighbouring elements that share a node share that nodal value. The interpolated u is therefore continuous at the join. Their slopes are independent, because each slope is (u_right - u_left) / L of its own element. A kink at the node is the compatibility this element offers. It matches the weak form, which never asked the slope to be continuous.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>In code, the shape function is a small pure function of x and L. The element never stores a sampled curve. Stress recovery uses the derivatives, not the values. A unit check: at x = 0 the weights are 1 and 0, at x = L they are 0 and 1, and at every x they sum to 1.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Let L = 2 m, u1 = 0, and u2 = 0.0008 m, the Course 05 end displacement. At x = 0.5 m, N1 = 0.75 and N2 = 0.25, so u = 0.0002 m. That is the same value as P x / (E A). At x = 1 m on one element that spans the whole bar, u = 0.0004 m. The <a href="../labs/shape.html">laboratory</a> lets you change u1 and u2 and watch this line.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/shapes.py">shapes.py</a> prints N1, N2, their sum, and the quadratic sum at one station.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/shape.html">The shape-function laboratory</a> evaluates N1 and N2 from the same function as the solver. Move the nodal values. The picture is the interpolated field. The page does not run Python.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Evaluate N1 and N2 at x = 0, x = L/2, and x = L.</li>
+        <li>Show that a rigid shift produces zero strain.</li>
+        <li>Say what is continuous at a shared node, and what may jump.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="shape_sum" data-tol="1e-12" data-digits="1">
+        <label>What is N1 + N2 at any station inside the element?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="value">
+        <fieldset>
+          <legend>What does u(x) = N1 u1 + N2 u2 mean?</legend>
+          <label><input type="radio" name="answer" value="value" data-why="The field between the nodes is the weighted nodal displacements."> The straight line through the two nodal displacements.</label><label><input type="radio" name="answer" value="stress" data-why="It is the stress."> Stress comes from the derivative, then from E.</label><label><input type="radio" name="answer" value="kink" data-why="It forces the slope to match the next element."> Only the value is shared. The slope may jump.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Using N = x/L for the first node. That weight belongs to the second node.</li>
+        <li>Forgetting the Jacobian when a derivative is taken in xi and then used as a strain.</li>
+        <li>Treating a quadratic formula on the page as a coded quadratic element. This course does not assemble one.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why must the shape functions sum to 1?</summary>
+        <p><strong>Examiner's intention.</strong> To connect partition of unity with a rigid motion.</p>
+        <p><strong>Prerequisites.</strong> The two linear weights.</p>
+        <p><strong>Model answer.</strong> A constant field c must be written c times the sum of the weights. The sum has to be 1, or a rigid shift would look like a strain.</p>
+        <p><strong>Mathematical justification.</strong> d/dx of a constant is 0 only if the weights reproduce the constant.</p>
+        <p><strong>Common weak answer.</strong> Saying the sum is 1 only at the nodes.</p>
+        <p><strong>Challenging follow-up.</strong> What do two elements share?</p>
+        <p><strong>Expected defence.</strong> The nodal value. Not the slope.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Higher-order and isoparametric elements are the same idea with more nodes and a map from a parent shape. The educational code implements the linear bar, the beam's cubic Hermite line, and the linear triangle.</p>
+      <h2 id="summary">Summary</h2>
+      <p>N1 = 1 - x/L and N2 = x/L. The displacement is N1 u1 + N2 u2. The weights sum to 1, their slopes are -1/L and 1/L, and a shared node makes u continuous while the slope may jump. A natural coordinate xi in [-1, 1] is the same line with Jacobian L/2.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 04 puts these shapes into the weak form and produces the element stiffness.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="02-weak-form.html">Previous lesson</a> <a href="04-bar-element.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

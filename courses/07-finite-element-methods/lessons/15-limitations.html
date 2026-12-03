@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 15. Common FEM Errors and Advanced Limitations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="15">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions">01</a></li>
+<li><a href="02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation">03</a></li>
+<li><a href="04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="06-solving.html" data-id="06" title="Boundary Conditions and Solving the System">06</a></li>
+<li><a href="07-truss.html" data-id="07" title="Two-Dimensional Truss Elements">07</a></li>
+<li><a href="08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements">08</a></li>
+<li><a href="09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature">09</a></li>
+<li><a href="10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations">10</a></li>
+<li><a href="11-cst.html" data-id="11" title="Constant Strain Triangle Element">11</a></li>
+<li><a href="12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration">12</a></li>
+<li><a href="13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations" aria-current="page">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 15</p>
+      <h1>Common FEM Errors and Advanced Limitations</h1>
+      <p class="stand">A run that finishes can still be the wrong structure, the wrong units, or a theory this solver does not contain.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Recognise singular systems, bad supports, bad units, bad connectivity, and inverted elements.</li>
+        <li>Use locking, hourglass modes, and stress singularities as names for later study, with the limits of what this code does.</li>
+        <li>Separate a numerical error from a modelling error, and name what the educational solver does not implement.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 06, 11, and 14. In particular the singular pivot, the clockwise triangle, the wrong support, and the gap between the triangle cantilever and the beam formula.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Some failures stop the program. A singular matrix and a clockwise triangle are in that class, and they should stop. Some failures produce a tidy number for a different question: a support in the wrong place, a load in kilonewtons treated as newtons, a mesh in millimetres with E in pascals, or an element connected to the wrong nodes. The file looks solved. The structure is not the one you meant.</p>
+      <p>Other limits are the theory. Linear elasticity does not know about yielding or about a geometry that changes by a large amount. This package does not add those effects under a new function name.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>A rigid-body mode is a nonzero displacement with zero strain, so K u = 0. Without a support that removes every rigid mode, K is singular. The solver reports that fact. Insufficient constraints are the same statement in modelling language. An incorrect load changes F, not K, and equilibrium of the reactions will match the load you typed, which may not be the load you intended.</p>
+      <p>An inverted triangle has a non-positive signed area. The area formula in Lesson 11 is the test. Wrong connectivity joins the wrong nodes and produces a plausible stiffness for a shape nobody drew.</p>
+      <p>Locking, introduced here and not implemented as a special element, is excessive stiffness from a constraint the low-order interpolation cannot satisfy. The coarse constant-strain triangle in bending is the classroom example: the tip stays far below the beam formula. Hourglass modes, also only introduced, are zero-energy patterns of an under-integrated quadrilateral. This course does not ship that quadrilateral. Its triangle is fully integrated at the single strain it can represent, so it does not hourglass. It can still lock in bending.</p>
+      <p>A stress singularity is an unbounded stress in the mathematical model, often at a sharp re-entrant corner or under a point load on a continuum. Refinement makes the sampled stress grow. That growth is a property of the model, not a bug in the plot. Mesh sensitivity of a regular problem is different: the stress should settle. Poor conditioning, such as a very stiff element beside a very soft one, magnifies roundoff. It is a numerical error. A wrong support is a modelling error. They need different repairs.</p>
+      <p>Linear elasticity assumes small strain, a fixed geometry, and a proportional stress-strain law. Large deformation and geometric nonlinearity, including buckling, are future topics. They need an updated geometry or a geometric stiffness. Neither is in this package.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>What this educational solver implements: a linear bar, a linear truss, an Euler-Bernoulli beam, and a plane-stress constant-strain triangle, assembled into a dense system and solved by elimination. What it does not implement: a Timoshenko beam, a plate, a shell, a brick, plasticity, contact, dynamics, geometric nonlinearity, or a sparse commercial solver. CalculiX and OpenSeesPy are not this package and are not invoked by it.</p>
+      <p>Unit discipline is part of the model. The Course 05 bar uses metres, newtons, and pascals. A stress of 80 is not 80 MPa unless the unit is written. The tests compare pascals with pascals.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Leave the bar unrestrained and the solver raises. The message says the reduced stiffness is singular and that no artificial spring is added. Pin the beam at the load as well as at the end and the tip displacement is 0 while the reaction at the loaded node is 12000 N. Both runs finish their mathematics. Only one of them is singular. The other is the wrong structure, converged. A clockwise triangle does not finish: the area check raises before a stiffness is formed.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/limitations.py">limitations.py</a> expects the singular error and prints it. It does not catch the error and then add a spring.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/boundary.html">The boundary laboratory</a> shows the singular message when the support is removed. <a href="../labs/beam.html">The beam laboratory</a> includes the wrong support as a separate model.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Classify a singular matrix, a wrong support, and a coarse triangle cantilever as numerical failure, modelling error, or element limitation.</li>
+        <li>Say what hourglass means, and whether this triangle has that mode.</li>
+        <li>Name two theories this package does not implement.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="wrong_load_node_n" data-tol="1e-2" data-digits="4">
+        <label>On the wrongly supported beam, what is the reaction at the loaded node, in newtons?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="spring">
+        <fieldset>
+          <legend>A model translates freely. What is an acceptable fix?</legend>
+          <label><input type="radio" name="answer" value="spring" data-why="A spring would be a different structure. The support has to be the one the mechanics requires."> Add the missing support. Do not add a small stiffness to hide the mode.</label><label><input type="radio" name="answer" value="hide" data-why="Add a small number to every diagonal."> That changes K and hides the mode.</label><label><input type="radio" name="answer" value="plot" data-why="Smooth the stress plot."> A singular system has not produced a unique displacement to plot.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Stabilising every model with a spring until the pivot warning goes away.</li>
+        <li>Describing locking or hourglass as if this package had implemented the elements those words usually refer to.</li>
+        <li>Treating a linear-elastic run as a prediction of collapse.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Which errors does this solver catch, and which does it faithfully compute?</summary>
+        <p><strong>Examiner's intention.</strong> To separate a raised error from a converged wrong model.</p>
+        <p><strong>Prerequisites.</strong> Lesson 06 and Lesson 14.</p>
+        <p><strong>Model answer.</strong> Singular K and a clockwise triangle raise. The wrong support solves and reports a tip of zero and a 12 kN reaction. The coarse triangle solves and is too stiff in bending. Large deformation is absent, not approximated.</p>
+        <p><strong>Mathematical justification.</strong> A rigid mode is in the null space of K. A wrong support changes the constrained set.</p>
+        <p><strong>Common weak answer.</strong> Saying every finished run is an acceptable design check.</p>
+        <p><strong>Challenging follow-up.</strong> What would geometric nonlinearity add?</p>
+        <p><strong>Expected defence.</strong> Equilibrium on the deformed geometry, or a geometric stiffness. This package does neither.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Research and commercial codes contain the element families and the nonlinear solvers named above. Using one of them still requires the checks in Lesson 14. This course does not pretend to have substituted for that software.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Singular systems and inverted elements should stop the run. Wrong supports, wrong units, and wrong connectivity can finish and still be wrong. Locking and hourglass are introduced, not implemented as extra elements. Linear elasticity is the whole of this solver. Large deformation remains a later subject.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 16 asks you to build the educational solver and defend it.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="14-verification.html">Previous lesson</a> <a href="16-project.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

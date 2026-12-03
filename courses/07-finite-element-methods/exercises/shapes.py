@@ -1,12 +1,15 @@
 # MIT. Copyright 2026 Syed Nafiz Reja Hasib.
-"""Course 07 exercise. Teaching bar and beam only."""
+
+"""Linear weights, their sum, and the quadratic sum at one station."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
-import fem as f
+from academy_fem.shape_functions import bar_shape, quadratic_shape
 
-n1, n2 = f.bar_shape(0.0)
-print("N1", n1)
-print("N2", n2)
-print("sum", n1 + n2)
-print("jacobian_m", f.snapshot()["jacobian_m"])
+linear = bar_shape(0.5, 2.0)
+quadratic = quadratic_shape(0.5, 2.0)
+print("N1", linear[0])
+print("N2", linear[1])
+print("sum", sum(linear))
+print("quadratic_sum", sum(quadratic))
+print("The sum is 1. A quadratic sum is not a quadratic element.")

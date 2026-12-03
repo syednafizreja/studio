@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 06. Boundary Conditions and Solving the System</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="06">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions">01</a></li>
+<li><a href="02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation">03</a></li>
+<li><a href="04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="06-solving.html" data-id="06" title="Boundary Conditions and Solving the System" aria-current="page">06</a></li>
+<li><a href="07-truss.html" data-id="07" title="Two-Dimensional Truss Elements">07</a></li>
+<li><a href="08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements">08</a></li>
+<li><a href="09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature">09</a></li>
+<li><a href="10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations">10</a></li>
+<li><a href="11-cst.html" data-id="11" title="Constant Strain Triangle Element">11</a></li>
+<li><a href="12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration">12</a></li>
+<li><a href="13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 06</p>
+      <h1>Boundary Conditions and Solving the System</h1>
+      <p class="stand">Prescribe the essential displacements, solve the free equations, and recover the reactions.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Partition K u = F into free and constrained blocks.</li>
+        <li>Solve Kff uf = Ff - Kfc uc, then recover reactions and internal forces.</li>
+        <li>Recognise a singular model and refuse to hide it with a small spring.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>The assembled bar from Lesson 05. Gaussian elimination from Course 04. The difference between an essential and a natural condition from Lesson 01.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Assembly wrote a force balance at every node, including the nodes you intended to hold still. Those held nodes are not unknowns. Their displacements are data. Moving the known columns to the right-hand side leaves a smaller system for the free displacements. The force balance you did not solve becomes the support reaction. If you forget the support, the bar can translate and the matrix has no unique answer. Inventing a soft spring would change the structure. The educational solver stops and says the model is singular.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Order the degrees of freedom so the free ones come first and the constrained ones second. The assembled statement K u = F splits as</p>
+      <pre class="eq">Kff uf + Kfc uc = Ff
+Kcf uf + Kcc uc = Fc</pre>
+      <p>uc is known. The first block is the reduced system</p>
+      <pre class="eq">Kff uf = Ff - Kfc uc</pre>
+      <p>When every support displacement is zero, the second term vanishes and Kff uf = Ff. The second block is not solved for uc. It is evaluated afterwards. The reaction vector, the extra force the supports apply on the structure, is</p>
+      <pre class="eq">R = Kcf uf + Kcc uc - Fc</pre>
+      <p>which is the same as (K u - F) on the constrained rows. A positive reaction uses the same sign as a positive applied force.</p>
+      <p>On the two-element bar, node 0 is fixed, uc is the scalar 0, and the free unknowns are u1 and u2. With k = 1e8 N/m and P = 40000 N,</p>
+      <pre class="eq">[[2k, -k], [-k, k]] * [u1, u2] = [0, P]</pre>
+      <p>The second row says k (u2 - u1) = P, so u2 - u1 = 0.0004 m. The first row says 2 u1 = u2, so u1 = 0.0004 m and u2 = 0.0008 m. The reaction on the bar at node 0 is -k u1 = -40000 N. Internal force in each element is (EA/L_e) (u_right - u_left) = 40000 N of tension. Global equilibrium is reaction + P = 0.</p>
+      <p>If node 0 is left free, K is 3 by 3 and singular. Its null vector is [1, 1, 1]. The pivot test in the solver compares the pivot with 1e-12 times the matrix scale and raises an error. No artificial stiffness is inserted.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Common failures are a model with no support, a support on the wrong node, a load applied to a fixed degree of freedom and then forgotten, and a mechanism that still has a rigid mode after some supports are added. A truss with a roller released in the wrong direction is the same class of mistake. The remedy is a support that matches the mechanics, not a number added to the diagonal.</p>
+      <p>The educational elimination is dense, with partial pivoting. It is the Course 04 algorithm on this matrix. It is not an iterative solver and not a commercial sparse solver.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>The numbers above are the worked example: u = [0, 0.0004, 0.0008] m and R = -40000 N at the fixed node. For the distributed bar, Ff is [20000, 10000] N on the free nodes after the fixed node has taken its 10000 N share out of the unknown list, and the solution is u = [0, 0.0003, 0.0004] m. The reaction is -40000 N, equal and opposite to the total load. The <a href="../labs/boundary.html">boundary laboratory</a> toggles the support on one element and either solves or reports the singular pivot.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/boundary.py">boundary.py</a> prints the free displacements and the reaction. <a href="../exercises/limitations.py">limitations.py</a> shows the unrestrained element being rejected.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/boundary.html">The boundary laboratory</a> forms Kff uf = Ff - Kfc uc when the left end is fixed, and it shows the solver message when the end is free. It does not add a spring.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Write the 2 by 2 reduced system for the two-element bar and solve it.</li>
+        <li>Recover the reaction from K u - F.</li>
+        <li>Name the rigid mode of the unrestrained bar.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="bar_reaction_n" data-tol="1e-2" data-digits="4">
+        <label>What is the support force on the fixed node of the end-loaded bar, in newtons? Positive is a force on the bar toward +x.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="stop">
+        <fieldset>
+          <legend>The reduced matrix is singular. What should the solver do?</legend>
+          <label><input type="radio" name="answer" value="stop" data-why="A singular model can move as a rigid body. Hiding it changes the structure."> Stop and report the missing support. Do not add a spring.</label><label><input type="radio" name="answer" value="spring" data-why="Add a tiny stiffness on the diagonal."> That spring is a different structure.</label><label><input type="radio" name="answer" value="zero" data-why="Set every displacement to zero."> A zero vector is not the general solution of a singular system.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Solving the full K, including the fixed degrees of freedom, as if they were free.</li>
+        <li>Forgetting the Kfc uc term when a support displacement is not zero.</li>
+        <li>Treating the reaction as an extra applied load and applying it twice.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Where does the reaction come from?</summary>
+        <p><strong>Examiner's intention.</strong> To see that the constrained rows are equilibrium, evaluated after the solve.</p>
+        <p><strong>Prerequisites.</strong> The partitioned system.</p>
+        <p><strong>Model answer.</strong> uf is solved from Kff uf = Ff - Kfc uc. The constrained rows then give R = K u - F. On this bar that force is -40000 N.</p>
+        <p><strong>Mathematical justification.</strong> The second block row was never used to find uc.</p>
+        <p><strong>Common weak answer.</strong> Reading the reaction off the load vector.</p>
+        <p><strong>Challenging follow-up.</strong> What if the pivot vanishes?</p>
+        <p><strong>Expected defence.</strong> The support is missing or a mechanism remains. No spring is added.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Penalty springs, Lagrange multipliers, and elimination are three ways production codes impose essential conditions. This course uses elimination only. A penalty that exists to hide a singular teaching model is not one of those methods.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Free displacements satisfy Kff uf = Ff - Kfc uc. Reactions are K u - F on the fixed rows. The two-element bar gives 0, 0.0004 m, 0.0008 m and a reaction of -40000 N. An unrestrained model is singular and is reported as such.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 07 turns the same bar into a pin-jointed member in the plane.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="05-assembly.html">Previous lesson</a> <a href="07-truss.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

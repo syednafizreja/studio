@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 08. Euler-Bernoulli Beam Elements</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="08">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions">01</a></li>
+<li><a href="02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation">03</a></li>
+<li><a href="04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="06-solving.html" data-id="06" title="Boundary Conditions and Solving the System">06</a></li>
+<li><a href="07-truss.html" data-id="07" title="Two-Dimensional Truss Elements">07</a></li>
+<li><a href="08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements" aria-current="page">08</a></li>
+<li><a href="09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature">09</a></li>
+<li><a href="10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations">10</a></li>
+<li><a href="11-cst.html" data-id="11" title="Constant Strain Triangle Element">11</a></li>
+<li><a href="12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration">12</a></li>
+<li><a href="13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 08</p>
+      <h1>Euler-Bernoulli Beam Elements</h1>
+      <p class="stand">Transverse displacement and rotation are interpolated by a cubic. Shear deformation is left out.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>State the Euler-Bernoulli assumptions and the sign convention used here.</li>
+        <li>Identify the beam stiffness for degrees of freedom [v1, theta1, v2, theta2].</li>
+        <li>Check a cantilever against P L cubed / (3 E I) and P L squared / (2 E I).</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 05 beam equilibrium and the deflection formulae. Second derivatives. The Course 05 rectangle is 50 mm wide and 200 mm deep, so I = b h cubed / 12 = 1/30000 m to the fourth. E = 200 GPa, so EI = 2e11 / 30000 N m squared. The classroom span is 6 m with 12 kN down at 2 m.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A beam element has to leave the ends at the right height and at the right slope, because the next element will share both. A cubic is the lowest polynomial with four coefficients, one for each of v1, theta1, v2, and theta2. Curvature is the second derivative of that cubic. The moment is curvature times EI. Shear is assumed to do no extra work: plane sections stay plane and stay perpendicular to the deflected axis.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>v is positive upward. theta = dv/dx is positive anticlockwise. A downward load is therefore negative. With this choice, a sagging curve has positive second derivative, and the sagging moment used in Course 05 is</p>
+      <pre class="eq">M = E I d2v/dx2</pre>
+      <p>The assumptions are: small slopes, linear elasticity, plane sections remain plane and normal to the axis, and no axial-bending coupling. Shear deformation is neglected. Timoshenko theory puts a shear angle beside the bending rotation and becomes useful for deep beams, where shear deflection is not small beside bending deflection. This course does not implement a Timoshenko element.</p>
+      <p>On xi in [-1, 1], the Hermite shapes are</p>
+      <pre class="eq">N1 = (2 - 3 xi + xi^3) / 4
+N2 = L (1 - xi - xi^2 + xi^3) / 8
+N3 = (2 + 3 xi - xi^3) / 4
+N4 = L (-1 - xi + xi^2 + xi^3) / 8</pre>
+      <p>Curvature uses d2N/dx2 = d2N/dxi2 times (2/L) squared. The stiffness is the integral of B transpose E I B, with B the row of those curvatures. For constant EI the integral closes:</p>
+      <pre class="eq">ke = (EI / L^3) * [[12,  6L, -12,  6L],
+                  [6L, 4L^2, -6L, 2L^2],
+                  [-12, -6L,  12, -6L],
+                  [6L, 2L^2, -6L, 4L^2]]</pre>
+      <p>Rows are ordered [v1, theta1, v2, theta2]. A uniform load q, positive upward, has the consistent nodal vector q L [1/2, L/12, 1/2, -L/12]. A downward distributed load of intensity w uses q = -w.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Two elements, of lengths 2 m and 4 m, put a node under the 12 kN load. The solved reactions are 8000 N and 4000 N upward, the sagging moment at the load is 16000 N m, and the downward displacement is 0.0064 m. Those are the Course 05 values. One cubic on the whole 6 m span, with the point load converted by the Hermite weights at x = 2 m, keeps reactions near 8000 N and 4000 N but gives a downward displacement of about 0.004978 m and a section moment of 80000/9 N m. The cubic cannot represent the kink in the moment diagram. Reactions alone do not prove the moment.</p>
+      <p>A cantilever of length 2 m, fixed against v and theta at the first node, with tip force -12000 N, deflects downward by 0.0048 m and rotates clockwise by 0.0036 rad. The upward reaction is 12000 N. One cubic element matches P L cubed / (3 EI) and P L squared / (2 EI) exactly, because the exact bending field of an end-loaded cantilever is a cubic.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Check the cantilever arithmetic. I = 0.05 * 0.2 cubed / 12 = 1/30000 m4. EI = 200e9 / 30000. P L cubed = 12000 * 8 = 96000. Three E I = 3 * 200e9 / 30000 = 2e7. The quotient is 0.0048 m. P L squared / (2 E I) = 48000 / (2 * 200e9 / 30000) = 0.0036 rad. The sign in the solver is negative for v and for theta because both point against the positive axes. The magnitudes are the handbook values.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/beam.py">beam.py</a> prints the cantilever and the two-element classroom beam. The matrix in <code>elements/beam2d.py</code> is the matrix written above.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/beam.html">The beam laboratory</a> draws the solved curve for the cantilever, the classroom beam, a uniform load, and the wrong support. The readout is the solver.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>State the four degrees of freedom and the sign of a downward load.</li>
+        <li>Compute the cantilever tip from the handbook formula and from the element.</li>
+        <li>Say where shear was neglected.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="cantilever_down_m" data-tol="1e-9" data-digits="4">
+        <label>What is the downward tip displacement of the 2 m cantilever, in metres?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="shear">
+        <fieldset>
+          <legend>Where is shear deformation in this element?</legend>
+          <label><input type="radio" name="answer" value="shear" data-why="Euler-Bernoulli theory sets the shear angle to zero. Timoshenko theory is a different element and is not coded here."> It is neglected. This is not a Timoshenko element.</label><label><input type="radio" name="answer" value="included" data-why="It is included in the 4 by 4 matrix."> The matrix comes from bending curvature only.</label><label><input type="radio" name="answer" value="truss" data-why="The truss element carries it."> The truss element has no bending and no shear angle either.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Taking v positive downward and then using this matrix, which was derived for v positive upward.</li>
+        <li>Trusting reactions of a one-element beam under an interior point load as a check of the moment.</li>
+        <li>Calling the element Timoshenko because a textbook chapter nearby discusses shear.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why does one element solve the cantilever exactly?</summary>
+        <p><strong>Examiner's intention.</strong> To connect polynomial degree with the exact solution.</p>
+        <p><strong>Prerequisites.</strong> The cubic Hermite field and the handbook formulae.</p>
+        <p><strong>Model answer.</strong> The exact v for a tip load is a cubic. The element contains every cubic that matches the end values. The numbers are 0.0048 m and 0.0036 rad.</p>
+        <p><strong>Mathematical justification.</strong> delta = P L^3 / (3 EI) and theta = P L^2 / (2 EI).</p>
+        <p><strong>Common weak answer.</strong> Saying every beam load is exact on one element. The interior point load on a simply supported span is not.</p>
+        <p><strong>Challenging follow-up.</strong> When would you leave Euler-Bernoulli?</p>
+        <p><strong>Expected defence.</strong> When shear deflection matters, typically a deep beam. That needs a Timoshenko element, which is not this file.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Frame programs specialise this stiffness and add axial and geometric terms. Those terms are not in the educational beam. A shell element is not a stack of these beams unless that theory is derived and checked.</p>
+      <h2 id="summary">Summary</h2>
+      <p>v is positive upward and theta is dv/dx. The stiffness is (EI/L cubed) times the standard 4 by 4 Hermite matrix. Shear is omitted. The cantilever matches 0.0048 m and 0.0036 rad. The two-element classroom beam matches 6.4 mm, 8 kN, 4 kN, and 16 kN m.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 09 integrates an element when the integrand is not a constant.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="07-truss.html">Previous lesson</a> <a href="09-quadrature.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

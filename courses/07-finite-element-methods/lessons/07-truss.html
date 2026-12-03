@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 07. Two-Dimensional Truss Elements</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="07">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions">01</a></li>
+<li><a href="02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation">03</a></li>
+<li><a href="04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="06-solving.html" data-id="06" title="Boundary Conditions and Solving the System">06</a></li>
+<li><a href="07-truss.html" data-id="07" title="Two-Dimensional Truss Elements" aria-current="page">07</a></li>
+<li><a href="08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements">08</a></li>
+<li><a href="09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature">09</a></li>
+<li><a href="10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations">10</a></li>
+<li><a href="11-cst.html" data-id="11" title="Constant Strain Triangle Element">11</a></li>
+<li><a href="12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration">12</a></li>
+<li><a href="13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 07</p>
+      <h1>Two-Dimensional Truss Elements</h1>
+      <p class="stand">A pin-ended bar in the plane carries axial force only. Its four global degrees of freedom are the two displacements at each end.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Derive the 4 by 4 truss stiffness from direction cosines.</li>
+        <li>Assemble a triangular truss, recover reactions, and recover member forces.</li>
+        <li>Explain why the element has no independent bending stiffness.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>The bar stiffness EA/L from Lesson 04, assembly from Lesson 05, and the Course 05 king-post truss: span 6 m, height 4 m, apex load 12 kN down, area 500 mm squared, E = 200 GPa. Tension is positive. Method of joints gave rafters of 7.5 kN compression and a chord of 4.5 kN tension, with vertical reactions of 6 kN each.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A truss member is the axial bar, rotated. It only cares about the projection of the end displacements along its own axis. Motion perpendicular to the member does not stretch it. Because the joints are pins, the member is not asked to carry a moment, so there is no rotational unknown and no bending stiffness to derive. If a joint needs a moment, this is the wrong element.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Place the member from (x1, y1) to (x2, y2). Its length is L = sqrt(dx squared + dy squared), with dx = x2 - x1 and dy = y2 - y1. The direction cosines are c = dx/L and s = dy/L. The axial extension is c (u2 - u1) + s (v2 - v1). Axial strain is that extension divided by L, and the tensile force is</p>
+      <pre class="eq">N = (E A / L) * (c (u2 - u1) + s (v2 - v1))</pre>
+      <p>Resolve N back onto the global axes. The four nodal forces, in the order (u1, v1, u2, v2), are N times (-c, -s, c, s). Collecting the coefficients of the four displacements produces</p>
+      <pre class="eq">ke = (E A / L) * [[ c^2,  c s, -c^2, -c s],
+                 [ c s,  s^2, -c s, -s^2],
+                 [-c^2, -c s,  c^2,  c s],
+                 [-c s, -s^2,  c s,  s^2]]</pre>
+      <p>The local axial matrix is still (EA/L) [[1, -1], [-1, 1]]. The 4 by 4 matrix is that statement written in global components. There is no row for a rotation. Adding a rotational stiffness would invent a frame element this course has not derived. The beam in Lesson 08 is a different element, with transverse displacement and rotation, and it is not this truss.</p>
+      <p>Assembly uses six degrees of freedom for a three-node triangle: two per joint. The pin at A restrains both displacements. The roller at B restrains the vertical displacement and leaves the horizontal one free. The apex load is a vertical force, negative if upward is positive.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Member force is recovered from the axial extension after the displacements are known. A negative value is compression. Reactions are K u - F on the restrained rows, the same recovery as Lesson 06. The educational function is <code>academy_fem.elements.truss2d</code>. It does not form a geometric stiffness, so it cannot see buckling.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Nodes A (0, 0), B (6, 0), and C (3, 4). Members AC and BC have length 5 m, so c = 0.6 and s = 0.8 on AC, while BC has c = 0.6 and s = -0.8. The chord AB has c = 1 and s = 0, and length 6 m. With P = 12000 N down, the solver returns -7500 N in each rafter, +4500 N in the chord, vertical reactions 6000 N, and a horizontal reaction of 0 at A. The apex moves down by 0.00057 m. Course 05 obtained the same forces by joints: at C, two vertical components 0.8 N sum to 12000 N, so each rafter carries 7500 N in compression; at A, the horizontal component 0.6 times 7500 N is the 4500 N chord tension. A section through the chord, used the same way as in Course 05, cuts the same 4500 N. The finite element result is that statics result, plus a displacement the joint method does not give.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/truss.py">truss.py</a> prints the member forces and the reactions. <a href="../python/examples/truss_triangle.py">truss_triangle.py</a> is the same model as a short example.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/truss.html">The truss laboratory</a> resolves the triangle at the load you set. Member forces are the element function, not a pasted label.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Compute c and s for a member from (0, 0) to (3, 4).</li>
+        <li>Explain which degrees of freedom the 4 by 4 matrix contains.</li>
+        <li>Check the rafter force against the method of joints.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="truss_rafter_n" data-tol="1e-2" data-digits="4">
+        <label>What is the left rafter force, in newtons? Tension is positive.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="axial">
+        <fieldset>
+          <legend>Why does this element not carry a moment?</legend>
+          <label><input type="radio" name="answer" value="axial" data-why="The kinematic assumption is a pin-ended bar. Rotation is not a strain of the member."> The joints are pins. Only axial extension is measured.</label><label><input type="radio" name="answer" value="forgot" data-why="The bending rows were left out of an otherwise complete frame element."> They were not derived, because the theory has no bending strain.</label><label><input type="radio" name="answer" value="zeroarea" data-why="The area is zero."> The area is 500 mm squared.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Using degrees instead of the dimensionless cosines c and s.</li>
+        <li>Assembling a rotational degree of freedom that the element does not have.</li>
+        <li>Calling compression positive and then comparing with the Course 05 tension-positive result.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>How do you know the truss answer is the joint answer?</summary>
+        <p><strong>Examiner's intention.</strong> To tie the matrix to method of joints.</p>
+        <p><strong>Prerequisites.</strong> Course 05 joint equilibrium.</p>
+        <p><strong>Model answer.</strong> Rafters at 7.5 kN compression, chord at 4.5 kN tension, reactions 6 kN. The apex displacement 0.57 mm is the extra kinematic result.</p>
+        <p><strong>Mathematical justification.</strong> N = (EA/L) times the axial extension, with c and s resolving it.</p>
+        <p><strong>Common weak answer.</strong> Treating the truss element as a beam.</p>
+        <p><strong>Challenging follow-up.</strong> What changes if the roller is replaced by a pin that also fixes horizontal displacement at B?</p>
+        <p><strong>Expected defence.</strong> The chord can no longer extend freely. The forces change. The old 4.5 kN is for the roller.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Large truss models are this element, assembled sparsely, often with buckling checks this course does not perform. A frame element adds bending afterwards. It is not obtained by leaving a blank row in this matrix.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Direction cosines rotate the axial bar into the plane and produce a 4 by 4 stiffness. There is no bending unknown. The king-post truss reproduces the Course 05 forces, -7500 N and +4500 N, and moves the apex down by 0.00057 m.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 08 derives the Euler-Bernoulli beam, which does carry moment and rotation.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="06-solving.html">Previous lesson</a> <a href="08-beam-element.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

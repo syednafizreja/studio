@@ -1,0 +1,146 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 10. Two-Dimensional Continuum Mechanics Foundations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="10">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions">01</a></li>
+<li><a href="02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation">03</a></li>
+<li><a href="04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="06-solving.html" data-id="06" title="Boundary Conditions and Solving the System">06</a></li>
+<li><a href="07-truss.html" data-id="07" title="Two-Dimensional Truss Elements">07</a></li>
+<li><a href="08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements">08</a></li>
+<li><a href="09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature">09</a></li>
+<li><a href="10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations" aria-current="page">10</a></li>
+<li><a href="11-cst.html" data-id="11" title="Constant Strain Triangle Element">11</a></li>
+<li><a href="12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration">12</a></li>
+<li><a href="13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 10</p>
+      <h1>Two-Dimensional Continuum Mechanics Foundations</h1>
+      <p class="stand">A flat rectangle has two displacement components, three strain components, and a constitutive matrix. It is not a shell.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Write the in-plane strain-displacement relations and the two equilibrium equations.</li>
+        <li>Derive the plane-stress constitutive matrix for an isotropic linear solid.</li>
+        <li>Separate plane stress from plane strain, and both of them from plate or shell bending.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>One-dimensional stress and strain from Course 05, Poisson's ratio as a definition, and partial derivatives from Course 03. E = 200 GPa and nu = 0.30 are the Course 05 values. The physical object in this lesson is a small rectangular plate loaded in its own plane.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A point in the rectangle can move in x and in y. Those two fields stretch the material in x, stretch it in y, and change the corner angle. Three strains follow from two displacements. Stress has the matching three components in the plane. Equilibrium now has two component equations, because a cut has a horizontal face and a vertical face.</p>
+      <p>Plane stress means the plate is thin and the faces perpendicular to z are free, so the stress through the thickness is zero. Plane strain means the body is long in z and prevented from stretching that way, so the strain through the thickness is zero. Neither statement is a bending theory. A shell bends. This rectangle, so far, only stretches and shears in its plane.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The displacement field is u(x, y) and v(x, y). Small-strain compatibility, which here means the definition of strain from the displacements, is</p>
+      <pre class="eq">epsilon_x = du/dx
+epsilon_y = dv/dy
+gamma_xy = du/dy + dv/dx</pre>
+      <p>Equilibrium, with body forces bx and by, is</p>
+      <pre class="eq">d sigma_x / dx + d tau_xy / dy + bx = 0
+d tau_xy / dx + d sigma_y / dy + by = 0</pre>
+      <p>Isotropic linear elasticity relates stress and strain through E and nu. In plane stress, sigma_z = 0. Eliminating the through-thickness strain leaves</p>
+      <pre class="eq">D = E / (1 - nu^2) * [[1, nu, 0], [nu, 1, 0], [0, 0, (1 - nu) / 2]]</pre>
+      <p>so that the stress vector [sigma_x, sigma_y, tau_xy] equals D times [epsilon_x, epsilon_y, gamma_xy]. With the classroom constants, D11 = E / (1 - nu squared) = 200e9 / 0.91, about 2.1978e11 Pa. The shear term uses the engineering shear strain gamma, not the tensor shear strain gamma/2. That is why the factor is (1 - nu) / 2 rather than a second copy of 1.</p>
+      <p>Plane strain sets epsilon_z = 0 instead. The matrix, written only after the plane-stress form is in hand, is</p>
+      <pre class="eq">D = E / ((1 + nu) (1 - 2 nu)) * [[1 - nu, nu, 0], [nu, 1 - nu, 0], [0, 0, (1 - 2 nu) / 2]]</pre>
+      <p>It is stiffer, and it is singular in the algebra if nu approaches 1/2. The educational triangle in the next lesson uses the plane-stress matrix. Plane strain is available as a second function so the two assumptions can be compared. It is not the default.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A thin sheet, a gusset, or a wall loaded in its plane is a candidate for plane stress. A long dam or a slice of a tunnel is a candidate for plane strain. A floor slab that carries load perpendicular to itself is a plate-bending problem. A curved thin structure is a shell problem. Those bending theories are not open on pathway 05. Do not read a plane-stress plot as a shell result.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Take epsilon_x = 0.0004, epsilon_y = -nu * 0.0004, and gamma_xy = 0, which is the strain in a bar that is free to contract sideways. Plane-stress D times that vector returns sigma_x = 80 MPa, sigma_y = 0, and tau = 0. The sideways strain is exactly the amount that cancels sigma_y. A plane-strain calculation on the same epsilon_x, with epsilon_y forced to 0, would leave a nonzero sigma_y and a larger sigma_x. The rectangle in Lesson 11 is loaded so that this plane-stress state is the patch.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/continuum.py">continuum.py</a> prints D11 for plane stress and for plane strain. The functions live in <code>academy_fem.materials</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/constitutive.html">The constitutive laboratory</a> rebuilds both matrices from E and nu. Plane stress is drawn first.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Write the three strains from u and v.</li>
+        <li>Compute D11 at E = 200 GPa and nu = 0.30.</li>
+        <li>Say which stress is zero in plane stress, and which strain is zero in plane strain.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="plane_stress_d11_pa" data-tol="1e3" data-digits="4">
+        <label>What is D11 of the plane-stress matrix, in pascals, at the Course 05 E and nu?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="thin">
+        <fieldset>
+          <legend>Plane stress differs from a shell theory because</legend>
+          <label><input type="radio" name="answer" value="thin" data-why="Plane stress is in-plane membrane response. A shell also bends."> sigma_z = 0 is not a bending stiffness.</label><label><input type="radio" name="answer" value="same" data-why="They are two names for the same element."> This course does not derive a shell.</label><label><input type="radio" name="answer" value="strain" data-why="Plane stress means epsilon_z = 0."> That is plane strain.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Swapping the plane-stress factor E / (1 - nu squared) with the plane-strain factor.</li>
+        <li>Using tensor shear strain in a matrix that expects engineering gamma.</li>
+        <li>Calling the rectangle a shell because it is thin.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is set to zero, and what is not?</summary>
+        <p><strong>Examiner's intention.</strong> To keep the two classical assumptions apart from bending.</p>
+        <p><strong>Prerequisites.</strong> E, nu, and a stress component.</p>
+        <p><strong>Model answer.</strong> Plane stress sets sigma_z to zero. Plane strain sets epsilon_z to zero. Neither introduces a curvature of the midsurface.</p>
+        <p><strong>Mathematical justification.</strong> The plane-stress D given above.</p>
+        <p><strong>Common weak answer.</strong> Saying thin means shell.</p>
+        <p><strong>Challenging follow-up.</strong> Why did sigma_y vanish in the uniaxial example?</p>
+        <p><strong>Expected defence.</strong> epsilon_y was set to -nu epsilon_x, which is the free lateral contraction.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The constitutive matrix D is the material block inside every continuum element. Anisotropy, plasticity, and finite strain replace this D. Pathway 05 does not open those replacements.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Two displacements produce three in-plane strains. Plane-stress D is E / (1 - nu squared) times the isotropic matrix, with D11 about 2.1978e11 Pa. Plane strain is a second assumption, used only after plane stress is clear. This is not thin-shell bending.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 11 builds the constant-strain triangle on this plane-stress matrix.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="09-quadrature.html">Previous lesson</a> <a href="11-cst.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

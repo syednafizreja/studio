@@ -1,0 +1,135 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 13. Finite Element Solver Architecture and Post-Processing</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="13">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions">01</a></li>
+<li><a href="02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation">03</a></li>
+<li><a href="04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="06-solving.html" data-id="06" title="Boundary Conditions and Solving the System">06</a></li>
+<li><a href="07-truss.html" data-id="07" title="Two-Dimensional Truss Elements">07</a></li>
+<li><a href="08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements">08</a></li>
+<li><a href="09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature">09</a></li>
+<li><a href="10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations">10</a></li>
+<li><a href="11-cst.html" data-id="11" title="Constant Strain Triangle Element">11</a></li>
+<li><a href="12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration">12</a></li>
+<li><a href="13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing" aria-current="page">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 13</p>
+      <h1>Finite Element Solver Architecture and Post-Processing</h1>
+      <p class="stand">Geometry, material, element, assembly, supports, the linear solve, and the recovery are separate jobs.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Name the responsibilities in the educational package and the reason they are split.</li>
+        <li>Recover displacements, reactions, strains, stresses, and member forces from one solved vector.</li>
+        <li>State the numerical tolerances the tests actually use.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 04 to 12. The package layout is <code>academy_fem</code> with materials, shape functions, elements, assembly, boundary conditions, a dense solver, post-processing, and verification. Pages do not run this package. The browser uses <code>js/fem.js</code>.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A solver that mixes the mesh, the material, and the printout in one script cannot be checked one claim at a time. Splitting the jobs means a wrong reaction can be traced to the boundary-condition step, and a wrong stress can be traced to B or to D, without rereading the mesh generator. The displacement vector is the only field the linear solver returns. Everything else is computed from it by a stated formula.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The solved object is u at the degrees of freedom. Reactions are K u - F, from Lesson 06. Bar strain is B u with B = [-1/L, 1/L], and stress is E times that strain. Truss member force is (EA/L) times the axial extension. Beam moment is EI times the curvature of the Hermite field. Triangle strain is B u and stress is D B u. A deformed plot is the original coordinate plus a visible scale times u. The scale is a drawing choice. It is not a large-displacement theory.</p>
+      <p>The dense solver uses Gaussian elimination with partial pivoting. A pivot smaller than 1e-12 times the maximum of 1 and the matrix scale is rejected as singular. Agreement between the Python snapshot and the JavaScript snapshot uses an absolute gap no larger than 1e-8 plus 1e-9 times the larger magnitude. Those are numerical tolerances on this teaching model. They are not site tolerances and not code safety factors.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The package is an educational linear-elastic implementation. It is not a replacement for CalculiX or OpenSeesPy. Names in the modules match the jobs: <code>mesh</code>, <code>materials</code>, <code>shape_functions</code>, <code>elements</code>, <code>assembly</code>, <code>boundary_conditions</code>, <code>solvers</code>, <code>postprocess</code>, and <code>verification</code>. A script that wants the bar, the truss, and the triangle imports those pieces rather than copying the matrices.</p>
+      <p>Output states its unit. A displacement printed in metres is not a stress. The checklist before a run is geometry, material, loads, boundary conditions, analysis type, and output. Missing any one of them means the file is not yet a model.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>On the end-loaded bar the displacement vector is [0, 0.0004, 0.0008] m. The reaction at the fixed node is -40000 N. The strain is 0.0004 and the stress is 80 MPa. On the truss the member forces are -7500 N, -7500 N, and +4500 N. On the patch the element stress is 80 MPa in x. Each of those numbers is a post-processing line on a vector that was solved once. The deformed bar, drawn with a large scale so that 0.8 mm is visible, is still a model whose true tip is 0.0008 m.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/architecture.py">architecture.py</a> prints the checklist and one recovered stress. The notebook <a href="../notebooks/first_solver.ipynb">first_solver.ipynb</a> runs on your computer. The lesson page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p>The laboratories you have already used are the pictures of these recoveries. The <a href="../labs/cst.html">triangle laboratory</a> shows element stress and a mesh in one view. The scale of a drawing is not a result.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>List the nine responsibilities and say which one owns B.</li>
+        <li>Recover bar stress from the displacement, and quote the unit.</li>
+        <li>State the singular-pivot rule in words.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="bar_stress_pa" data-tol="1" data-digits="4">
+        <label>What is the recovered axial stress in the end-loaded bar, in pascals?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="split">
+        <fieldset>
+          <legend>Why split the mesh code from the element code?</legend>
+          <label><input type="radio" name="answer" value="split" data-why="A mesh error and a constitutive error can be found separately."> Each module has one job, so a failure has an address.</label><label><input type="radio" name="answer" value="short" data-why="It makes the file shorter to read at the cost of hiding the formula."> The formulas stay in the element modules.</label><label><input type="radio" name="answer" value="commercial" data-why="It turns the package into CalculiX."> The package is a teaching solver.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Plotting a magnified displacement and reporting the magnified value as the analysis result.</li>
+        <li>Printing a stress without a unit, then comparing it with a force.</li>
+        <li>Putting a support inside the element routine so the element cannot be reused.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What does the linear solver return, and what do you compute afterwards?</summary>
+        <p><strong>Examiner's intention.</strong> To see post-processing as a separate, stated map.</p>
+        <p><strong>Prerequisites.</strong> K u = F and B.</p>
+        <p><strong>Model answer.</strong> The solver returns u. Reactions are K u - F. Strains are B u. Stresses are D B u or E times axial strain. Member forces use the axial extension. The picture scale is not part of u.</p>
+        <p><strong>Mathematical justification.</strong> Those maps are linear and are applied after the solve.</p>
+        <p><strong>Common weak answer.</strong> Saying the solver returns the stress directly.</p>
+        <p><strong>Challenging follow-up.</strong> What does a 1e-8 gap between Python and JavaScript mean?</p>
+        <p><strong>Expected defence.</strong> The two implementations agree numerically. It is not a validation against an experiment.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A research code review starts by asking which module owns the constitutive update, the contact constraint, or the output. The educational split is the same habit on a small linear problem. It does not claim feature parity with a production code.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Mesh, material, shape functions, elements, assembly, boundary conditions, the linear solver, post-processing, and verification are separate. Displacements are solved. Reactions, strains, stresses, and member forces are recovered from them. Tolerances are numerical. The package is a teaching solver, not CalculiX and not OpenSeesPy.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 14 separates a correct code, a refined mesh, and a true physical claim.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="12-mesh.html">Previous lesson</a> <a href="14-verification.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

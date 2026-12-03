@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 11. Constant Strain Triangle Element</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="11">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions">01</a></li>
+<li><a href="02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation">03</a></li>
+<li><a href="04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="06-solving.html" data-id="06" title="Boundary Conditions and Solving the System">06</a></li>
+<li><a href="07-truss.html" data-id="07" title="Two-Dimensional Truss Elements">07</a></li>
+<li><a href="08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements">08</a></li>
+<li><a href="09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature">09</a></li>
+<li><a href="10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations">10</a></li>
+<li><a href="11-cst.html" data-id="11" title="Constant Strain Triangle Element" aria-current="page">11</a></li>
+<li><a href="12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration">12</a></li>
+<li><a href="13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 11</p>
+      <h1>Constant Strain Triangle Element</h1>
+      <p class="stand">Three nodes, a linear field, one strain for the whole triangle, and ke = t A B transpose D B.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Form area coordinates, the B matrix, and the plane-stress stiffness of a three-node triangle.</li>
+        <li>State the units of t, A, B, and D.</li>
+        <li>Name the limitations of a constant strain, and refuse to call the element a shell or a brick.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 10, especially plane-stress D and the three strains. A triangle's area from its corner coordinates. The bar area 500 mm squared will reappear as thickness times height of a thin strip, so the patch can be compared with 80 MPa.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Three nodes determine a linear displacement in x and a linear displacement in y. The slope of a linear function is constant, so the strain is constant inside the triangle. One element cannot bend into a curve. It can represent a uniform stretch exactly, which is why a patch test is the right first check. Bending a cantilever with these triangles takes many of them, and even then the element is stiffer than a beam theory that was built to bend.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Number the corners anticlockwise. Twice the area is</p>
+      <pre class="eq">2A = (x2 - x1)(y3 - y1) - (x3 - x1)(y2 - y1)</pre>
+      <p>If 2A is not positive, the nodes are clockwise or the triangle is degenerate. The educational code raises an error. It does not silently reverse the nodes, because a reversed connectivity is a modelling mistake the mesh should expose. The coefficients</p>
+      <pre class="eq">b = [y2 - y3, y3 - y1, y1 - y2]
+c = [x3 - x2, x1 - x3, x2 - x1]</pre>
+      <p>give the linear shape functions Ni = (ai + bi x + ci y) / (2A). These Ni are the area coordinates: each is 1 at its own node, 0 on the opposite edge, and the three sum to 1. Their gradients are constant. The strain-displacement matrix B is 3 by 6. Column pair i contains bi/(2A) in the first row, ci/(2A) in the second row, and the shear row [ci/(2A), bi/(2A)].</p>
+      <p>Internal virtual work, with thickness t and constant B and D, integrates to</p>
+      <pre class="eq">ke = t A B transpose D B</pre>
+      <p>t is in metres, A in square metres, B in 1/m, and D in pascals, which is N/m squared. B transpose D B is N/m to the fourth. Multiplied by t A, the product is N/m, the correct unit for a stiffness that multiplies a displacement and returns a force. Stress is D B u, constant in the element. There is no stress at a node until a recovery rule averages the elements that meet there. This course reports the element stress.</p>
+      <p>Plane strain uses the other D in the same formula. The implementation defaults to plane stress. Read that case until the patch below is familiar before switching the material function.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The element has six degrees of freedom, two per node. It has no drilling rotation, no transverse displacement, and no curvature. It is not a shell element and not a solid brick. A brick would have a z displacement and six strain components. A shell would have bending stiffness. Limitations of the linear triangle: strain cannot vary inside the element, bending is poorly represented, and a coarse mesh of a cantilever is much too stiff. Incompatible modes and higher-order triangles are later remedies. They are not added here in disguise.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>The patch rectangle is 2 m long, 0.02 m high, and 0.025 m thick, so t times height equals 500e-6 m squared, the bar area. Prescribe ux = 0.0004 x and uy = -nu * 0.0004 y on every node. Each triangle returns sigma_x = 80 MPa, sigma_y about 0, and tau = 0. A force-driven version fixes the left edge in x, holds one corner in y, and splits 40000 N onto the two right-hand nodes. The recovered sigma_x is again 80 MPa. A rigid translation produces zero stress. Those checks are in the tests. They show the element can hold a constant stress. They do not show that a few triangles can bend like a beam.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/cst.py">cst.py</a> prints the patch stresses. A clockwise triangle is rejected in the tests. <a href="../python/examples/cst_patch.py">cst_patch.py</a> is the same check as an example.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/cst.html">The CST laboratory</a> draws a rectangular mesh and prints the patch stress beside the cantilever tip for the column count you choose.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Compute 2A for nodes (0, 0), (1, 0), and (0, 1).</li>
+        <li>State the unit of each factor in ke = t A B transpose D B.</li>
+        <li>Say what a constant-strain element cannot represent inside one triangle.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="patch_sigma_x_pa" data-tol="1" data-digits="4">
+        <label>On the patch with ux = 0.0004 x, what is sigma_x in pascals?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="notshell">
+        <fieldset>
+          <legend>The constant-strain triangle in this course is</legend>
+          <label><input type="radio" name="answer" value="notshell" data-why="It has in-plane degrees of freedom and a constant membrane strain."> A plane-stress triangle. Not a shell and not a brick.</label><label><input type="radio" name="answer" value="shell" data-why="A thin shell element."> No bending stiffness was derived.</label><label><input type="radio" name="answer" value="brick" data-why="A general three-dimensional solid."> There is no z displacement.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Flipping a clockwise triangle quietly and then losing the mesh error.</li>
+        <li>Using plane-strain D while comparing with a plane-stress patch of 80 MPa.</li>
+        <li>Reading a corner stress that the element does not store. The stress is constant and belongs to the element.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is the strain constant?</summary>
+        <p><strong>Examiner's intention.</strong> To connect linear shapes with B.</p>
+        <p><strong>Prerequisites.</strong> A linear shape function.</p>
+        <p><strong>Model answer.</strong> The derivatives of a linear function are constant. B contains only those derivatives. One triangle has one strain.</p>
+        <p><strong>Mathematical justification.</strong> ke = t A B transpose D B, with B constant, so the integral is the product times the area.</p>
+        <p><strong>Common weak answer.</strong> Calling it a shell because the plate is thin.</p>
+        <p><strong>Challenging follow-up.</strong> What does the patch prove, and what does it not prove?</p>
+        <p><strong>Expected defence.</strong> It proves a constant stress state. It does not prove bending accuracy.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The CST is the classical first continuum element. Production meshes usually prefer better triangles or quadrilaterals because of the bending stiffness you will measure in Lesson 14. The educational element stays the linear triangle so that B remains visible.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Anticlockwise nodes, area coordinates, and a constant B give ke = t A B transpose D B in plane stress. The patch recovers 80 MPa. A clockwise element is an error. The element is not a shell and not a brick, and one triangle cannot represent a bending gradient.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 12 connects a mesh, including an optional Gmsh mesh, to these triangles.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="10-continuum.html">Previous lesson</a> <a href="12-mesh.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 09. Numerical Integration and Gauss Quadrature</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="09">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-governing-equations.html" data-id="01" title="Governing Equations and Boundary Conditions">01</a></li>
+<li><a href="02-weak-form.html" data-id="02" title="From Strong Form to Weak Form">02</a></li>
+<li><a href="03-shape-functions.html" data-id="03" title="Shape Functions and Interpolation">03</a></li>
+<li><a href="04-bar-element.html" data-id="04" title="Deriving the One-Dimensional Bar Element">04</a></li>
+<li><a href="05-assembly.html" data-id="05" title="Element Assembly and Global Stiffness">05</a></li>
+<li><a href="06-solving.html" data-id="06" title="Boundary Conditions and Solving the System">06</a></li>
+<li><a href="07-truss.html" data-id="07" title="Two-Dimensional Truss Elements">07</a></li>
+<li><a href="08-beam-element.html" data-id="08" title="Euler-Bernoulli Beam Elements">08</a></li>
+<li><a href="09-quadrature.html" data-id="09" title="Numerical Integration and Gauss Quadrature" aria-current="page">09</a></li>
+<li><a href="10-continuum.html" data-id="10" title="Two-Dimensional Continuum Mechanics Foundations">10</a></li>
+<li><a href="11-cst.html" data-id="11" title="Constant Strain Triangle Element">11</a></li>
+<li><a href="12-mesh.html" data-id="12" title="Mesh Generation and Gmsh Integration">12</a></li>
+<li><a href="13-architecture.html" data-id="13" title="Finite Element Solver Architecture and Post-Processing">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification, Validation and Mesh Convergence">14</a></li>
+<li><a href="15-limitations.html" data-id="15" title="Common FEM Errors and Advanced Limitations">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Integrated Project: Build and Verify a Finite Element Solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 09</p>
+      <h1>Numerical Integration and Gauss Quadrature</h1>
+      <p class="stand">Map the element to xi in [-1, 1], then replace the integral by a weighted sum at known points.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Derive the one-dimensional map from natural to physical coordinates, including the Jacobian.</li>
+        <li>Apply one-point and two-point Gauss-Legendre rules and compute the error on a known integral.</li>
+        <li>Choose an integration order from the polynomial degree of the integrand.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>The natural coordinate from Lesson 03. The bar integrand is constant. The beam curvature is linear in xi, so the bending integrand is quadratic. Course 04 introduced numerical integration as an idea. This lesson fixes the Gauss rule used in the element.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A constant can be integrated by multiplying by the length. A stiffness that depends on x, or a product of curvatures, cannot. Gauss quadrature samples the integrand at a few points, multiplies by weights, and sums. The points and weights are chosen so that a polynomial up to a known degree is exact. Using fewer points than that degree is under-integration. Using enough points is full integration for that polynomial. Extra points do not repair a wrong element. They only spend more arithmetic.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Let xi run from -1 to 1. The physical coordinate on an element from 0 to L is</p>
+      <pre class="eq">x = (L / 2) (xi + 1),    dx/dxi = J = L / 2</pre>
+      <p>An integral in x becomes an integral in xi:</p>
+      <pre class="eq">integral from 0 to L of f(x) dx = integral from -1 to 1 of f(x(xi)) J dxi</pre>
+      <p>Gauss-Legendre replaces the right-hand side by a sum of weight times integrand. On [-1, 1] the one-point rule is the sample (xi, weight) = (0, 2). The two-point rule is xi = plus or minus 1/sqrt(3), each with weight 1. The three-point rule adds xi = 0 with weight 8/9 and xi = plus or minus sqrt(0.6) with weight 5/9. A rule with n points integrates a polynomial of degree 2n - 1 exactly.</p>
+      <p>Worked integral: integral of xi squared from -1 to 1 is 2/3. One point evaluates 0 squared times 2, which is 0, so the error is 2/3. Two points give (1/3) * 1 + (1/3) * 1 = 2/3, and the error is roundoff. One point is therefore exact for a constant and wrong for a quadratic.</p>
+      <p>The linear bar stiffness is a constant integrand. One point, with Jacobian L/2 and weight 2, returns EA/L exactly. The gap against the closed form is 0. The beam stiffness integrand is quadratic in xi. Two points integrate it exactly. One point would not. Under-integration of a beam or a continuum element can create a mode that stores no energy. Full integration here means enough points for the polynomial the shapes actually produce. The numerical error is then separate from the error of using too few elements.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The educational bar offers both the closed matrix and a one-point Gauss path, and the test requires them to agree. The beam offers the closed matrix and a two-point path. Their gap on a 2 m element is a few times 10 to the -9, which is roundoff, not a missing term. If a future element had a variable E(x), the same sum would be the definition of ke, and the closed form would no longer be available as a shortcut.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>One point on xi squared: contribution 2 * 0 = 0. Exact value 2/3. Error 2/3. Two points: each contribution is 1 * (1/3) = 1/3, and the sum is 2/3. For the bar of length 1 m, one point gives ke_11 = E A / L = 1e8 N/m, the same as Lesson 04. Order matters because the rule's exact degree is 2n - 1. A one-point rule that happened to look plausible on the bar is the rule that missed xi squared.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/quadrature.py">quadrature.py</a> prints the one-point and two-point errors on xi squared, and the bar gap.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/quadrature.html">The quadrature laboratory</a> lists each point, weight, and contribution, then the error. Change the number of points.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Write x(xi) and J for an element of length L.</li>
+        <li>Compute the one-point and two-point values of the integral of xi squared.</li>
+        <li>Say why one point is enough for the linear bar and not enough for xi squared.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="quadratic_one_point_error" data-tol="1e-9" data-digits="4">
+        <label>What is the error of one-point Gauss on the integral of xi squared over [-1, 1]?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="constant">
+        <fieldset>
+          <legend>Why is one Gauss point exact for the linear bar stiffness?</legend>
+          <label><input type="radio" name="answer" value="constant" data-why="One point integrates a constant. B is constant on this element."> The integrand does not vary in x.</label><label><input type="radio" name="answer" value="always" data-why="One point integrates every polynomial."> It misses xi squared.</label><label><input type="radio" name="answer" value="mesh" data-why="The mesh was refined."> Quadrature is inside one element.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Forgetting to multiply by the Jacobian, so the integral is left on [-1, 1] as if the element had length 2.</li>
+        <li>Treating under-integration as a free accuracy upgrade.</li>
+        <li>Judging a rule on a constant integrand and then using it on a quadratic one.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What does the Jacobian do?</summary>
+        <p><strong>Examiner's intention.</strong> To see the change of variable.</p>
+        <p><strong>Prerequisites.</strong> xi in [-1, 1].</p>
+        <p><strong>Model answer.</strong> dx = (L/2) dxi. The weight already integrates dxi. The Jacobian scales that sample back to metres.</p>
+        <p><strong>Mathematical justification.</strong> x = (L/2) (xi + 1).</p>
+        <p><strong>Common weak answer.</strong> Saying the natural coordinate replaces the length.</p>
+        <p><strong>Challenging follow-up.</strong> Which rule integrates the beam stiffness exactly, and why?</p>
+        <p><strong>Expected defence.</strong> Two points. The curvature product is quadratic, and two points cover degree 3.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Under-integrated continuum elements are a research topic because they can hourglass or lock. Lesson 15 names those words. This course integrates the bar and the beam at full polynomial order and does not ship an under-integrated quadrilateral.</p>
+      <h2 id="summary">Summary</h2>
+      <p>x = (L/2) (xi + 1) and J = L/2. One-point Gauss is (0, 2). Two-point Gauss is plus or minus 1/sqrt(3), with weights 1. The integral of xi squared is 2/3, and one point misses it by 2/3. The linear bar is exact at one point because its integrand is constant.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 10 leaves the line and writes strain, stress, and elasticity for a flat rectangle.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="08-beam-element.html">Previous lesson</a> <a href="10-continuum.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>
