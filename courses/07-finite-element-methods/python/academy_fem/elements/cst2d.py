@@ -19,6 +19,25 @@ def geometry(points):
     return area, slopes_x, slopes_y
 
 
+def area_coordinates(points, x_m, y_m):
+    """Linear shape functions. They are 1 at their node and 0 at the other two.
+
+    N_i = (a_i + b_i x + c_i y) / (2A). The sum is 1 at every point.
+    """
+    area, slopes_x, slopes_y = geometry(points)
+    (x1, y1), (x2, y2), (x3, y3) = points
+    constants = [
+        x2 * y3 - x3 * y2,
+        x3 * y1 - x1 * y3,
+        x1 * y2 - x2 * y1,
+    ]
+    factor = 1.0 / (2.0 * area)
+    return [
+        factor * (constants[node] + slopes_x[node] * x_m + slopes_y[node] * y_m)
+        for node in range(3)
+    ]
+
+
 def strain_displacement(points):
     area, slopes_x, slopes_y = geometry(points)
     factor = 1.0 / (2.0 * area)

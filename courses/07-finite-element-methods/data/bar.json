@@ -1,0 +1,9 @@
+{
+  "name": "course-05-bar",
+  "length_m": 2.0,
+  "area_m2": 0.0005,
+  "modulus_pa": 200000000000.0,
+  "tip_force_n": 40000.0,
+  "elements": 2,
+  "distributed_n_per_m": 20000.0
+}

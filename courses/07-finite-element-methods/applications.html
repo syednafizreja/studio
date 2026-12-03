@@ -26,6 +26,12 @@
       <p class="callout">This page does not run Python. It does not claim that a later study has been reproduced.</p>
       <p>The bar, the truss, and the Euler-Bernoulli beam are the objects a frame program specialises. The plane-stress triangle widens B and D for an in-plane problem. A shell element would add bending and membrane parts. That step is not open. Agreement under refinement supports the discrete problem that was posed, which may still be the wrong physical model.</p>
       <p>Course 06 can supply a mesh. This course does not analyse that mesh. The educational package is not CalculiX and not OpenSeesPy. A zero residual on the classroom bar is not evidence about a building, a diaphragm, or a pavement.</p>
+      <h2>What a later study still has to add</h2>
+      <p>ShellForm needs a surface mesh and a thin-shell element, membrane plus bending, and a geometric stiffness if the question is buckling. This course has a plane-stress triangle and an Euler-Bernoulli beam. It does not reproduce a ShellForm model.</p>
+      <p>ShellBench needs a discretisation of floors and frames and an automated workflow. The bar, the truss, and the beam are the element ideas a frame model uses. The published ShellBench counts are not recomputed here.</p>
+      <p>A diaphragm study needs continuum shell kinematics, checks on mesh and stiffness, and a comparison with a reduced model. Dynamics needs mass and initial conditions. This static course forms neither.</p>
+      <p>The ribs study needs shell elements, buckling, and an imperfection. A diagrid needs the structural elements and then geometric and material nonlinearity. NiTi needs a constitutive update, because E and D are not constant for that material. Those formulations are later specialist work. This solver has not produced those research results.</p>
+      <p>A shell still needs curvature and a through-thickness stress resultant. A dynamic analysis still needs a mass matrix and a time statement. A nonlinear material still needs an integration of the constitutive rate. None of those matrices is built here. Choosing this triangle for a buckling shell would be the wrong model even if every classroom test passes.</p>
       <p>Pathway 05 is partly open. This course is the open module. Plates, shells, geometric nonlinearity, and dynamics are not open.</p>
       <p><a href="index.html">Course index</a></p>
 

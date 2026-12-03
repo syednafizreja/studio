@@ -1,0 +1,11 @@
+{
+  "name": "plane-stress-patch",
+  "length_m": 2.0,
+  "height_m": 0.02,
+  "thickness_m": 0.025,
+  "modulus_pa": 200000000000.0,
+  "poisson": 0.3,
+  "axial_strain": 0.0004,
+  "columns": 2,
+  "rows": 1
+}

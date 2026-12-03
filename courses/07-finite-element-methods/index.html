@@ -44,7 +44,7 @@
       <p>This course assumes Courses 01 to 06, and only the knowledge those courses teach. It uses the Course 05 bar, truss, and beam as the closed-form checks. It uses a Course 06 mesh only as geometry. Every substantial lesson has an intuitive reading, a derivation with a worked number, and a computational check.</p>
       <p>The running models are teaching models. The bar is 2 m long, 500 mm squared, pulled by 40 kN, with E = 200 GPa. The extension is 0.8 mm and the stress is 80 MPa. The king-post truss carries 7.5 kN compression in each rafter and 4.5 kN tension in the chord. The beam is 6 m long, with 12 kN down at 2 m, on a 50 mm by 200 mm rectangle. Two elements recover reactions of 8 kN and 4 kN, a sagging moment of 16 kN m, and a downward displacement of 6.4 mm. A plane-stress triangle recovers the 80 MPa patch. These are not a building and not the educational shell.</p>
       <h2>How a lesson is organised</h2>
-      <p>The page does not run Python. Browser checks use the JavaScript twin of <code>python/fem.py</code>. A picture is an SVG drawing of that model. Tolerances are stated in <a href="tests/test_fem.py">tests/test_fem.py</a>. A passing test does not validate a structure. Up is +y.</p>
+      <p>The page does not run Python. Browser checks use the JavaScript twin of <code>python/fem.py</code>. A picture is an SVG drawing of that model. Tolerances are stated in <a href="tests/TOLERANCES.md">tests/TOLERANCES.md</a>. A passing test does not validate a structure. Up is +y.</p>
       <h2>Lessons</h2>
       <ol>
         <li><a href="lessons/00-what-is-fem.html">00. What Is the Finite Element Method?</a></li>
@@ -82,7 +82,7 @@
         <li><a href="labs/convergence.html">Mesh convergence and verification</a></li>
       </ul>
       <h2>Files on your computer</h2>
-      <p>Instructions: <a href="exercises/RUN.md">exercises/RUN.md</a>. Environment: <a href="requirements.txt">requirements.txt</a>.</p>
+      <p>Instructions: <a href="exercises/RUN.md">exercises/RUN.md</a>. Environment: <a href="ENVIRONMENT.md">ENVIRONMENT.md</a> and <a href="requirements.txt">requirements.txt</a>.</p>
       <ul>
         <li><a href="exercises/governing.py">governing.py</a></li>
         <li><a href="exercises/weak_form.py">weak_form.py</a></li>
@@ -101,15 +101,16 @@
         <li><a href="exercises/limitations.py">limitations.py</a></li>
         <li><a href="exercises/checklist.py">checklist.py</a></li>
         <li><a href="python/fem.py">Snapshot shim</a>, <a href="python/academy_fem/__init__.py">academy_fem</a>, and <a href="python/check_course.py">locked printout</a></li>
-        <li><a href="python/examples/bar_end_load.py">Bar example</a>, <a href="python/examples/truss_triangle.py">truss example</a>, and <a href="python/examples/cst_patch.py">triangle example</a></li>
-        <li><a href="tests/test_fem.py">pytest</a></li>
-        <li><a href="notebooks/first_solver.ipynb">Notebook</a></li>
+        <li><a href="python/examples/bar_end_load.py">Bar example</a>, <a href="python/examples/truss_triangle.py">truss example</a>, <a href="python/examples/cst_patch.py">triangle example</a>, <a href="python/examples/solver_agreement.py">solver comparison</a>, and <a href="python/examples/gmsh_rectangle.py">optional Gmsh rectangle</a></li>
+        <li><a href="data/bar.json">Bar data</a>, <a href="data/truss.json">truss data</a>, <a href="data/beam.json">beam data</a>, and <a href="data/cst_patch.json">patch data</a></li>
+        <li><a href="tests/test_fem.py">pytest</a> and <a href="tests/test_benchmarks.py">benchmarks</a></li>
+        <li><a href="notebooks/first_solver.ipynb">First notebook</a> and <a href="notebooks/checks.ipynb">solver notebook</a></li>
         <li><a href="project/README.md">Project brief</a> and <a href="project/solver_study.py">project script</a></li>
-        <li><a href="solutions/README.md">Hand checks</a> and <a href="solutions/hand_checks.py">hand_checks.py</a></li>
+        <li><a href="solutions/README.md">Hand checks</a>, <a href="solutions/hand_checks.py">hand_checks.py</a>, and <a href="solutions/benchmarks.py">benchmarks.py</a></li>
         <li><a href="samples/README.md">Where the numbers live</a></li>
       </ul>
       <h2>Assessment</h2>
-      <p><a href="assessment.html">What is assessed</a>. <a href="oral.html">Oral examination</a>. <a href="applications.html">Where the method is used later</a>.</p>
+      <p><a href="assessment.html">What is assessed</a>. <a href="oral.html">Oral examination</a>. <a href="questions.html">Question bank</a>. <a href="applications.html">Where the method is used later</a>.</p>
       <h2>What you should be able to do at the end</h2>
       <ul>
         <li>Derive the bar stiffness from the weak form and assemble two elements.</li>

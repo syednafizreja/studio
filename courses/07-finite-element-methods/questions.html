@@ -1,0 +1,547 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question bank</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course" data-lesson="page">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 07</a>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 07</p>
+      <h1>Professor question bank</h1>
+      <p class="callout">This page does not run Python. It does not award a certificate. Completion of a lesson is the mark button. Mastery is a correct follow-up in the learning record. They are not the same store.</p>
+      <p>Twenty-seven questions. Each one names the examiner's intention, the prerequisite, a full answer, the equation, a weak answer, a follow-up, and the defence standard. The numbers are the classroom bar, truss, beam, and plane-stress triangle.</p>
+
+      <section>
+        <h2>1. What does a finite element approximate?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Hear that the unknown is a field, and the element approximates that field from nodal values. A mesh picture is not the answer.</p>
+        <h3>Prerequisites</h3>
+        <p>Lesson 00 and the idea of a nodal degree of freedom.</p>
+        <h3>Full technical answer</h3>
+        <p>On the bar the field is the axial displacement u(x). Inside one element it is replaced by u_h(x) = N1 u1 + N2 u2. The element does not approximate the load by inventing a new material law. Strain, stress, and the nodal forces follow from that displacement. The global vector is the nodal values after assembly and after the supports have been imposed. A contour of u_h is a plot of the approximation. It is evidence only after the formulation and the supports have been checked.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">u_h(x) = N1(x) u1 + N2(x) u2</pre>
+        <h3>A common weak answer</h3>
+        <p>"The software splits the structure into elements and solves." That names a product, not a field.</p>
+        <h3>A difficult follow-up</h3>
+        <p>Which quantity is still exact for this linear bar under an end load, and which quantity would change if the load were distributed along the element? A strong reply says the end-loaded linear bar reproduces P L / (E A) because the exact displacement is linear, while a distributed load makes the exact u quadratic, so two linear elements are already an approximation between the nodes.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student points at N and at a nodal value, and refuses to treat a picture as a check.</p>
+      </section>
+
+      <section>
+        <h2>2. Write the strong form of the fixed-free bar.</h2>
+        <h3>Examiner's intention</h3>
+        <p>See equilibrium, the material law, and compatibility kept as three statements, with a sign convention.</p>
+        <h3>Prerequisites</h3>
+        <p>Course 05 axial stress, and an ordinary derivative.</p>
+        <h3>Full technical answer</h3>
+        <p>x increases to the right. Tension N is positive. A distributed load q is positive in the +x direction. Equilibrium of a slice is dN/dx + q = 0. The material law for a linear elastic bar is N = E A du/dx. Compatibility here is the statement that u is the single axial field, so the strain is du/dx and not an independent variable. There is no initial condition: the problem is static. The fixed end is u(0) = 0. The free end, if no point force is added, is N(L) = 0. A tip force P in the +x direction changes that natural condition to N(L) = P.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">dN/dx + q = 0
+N = E A du/dx
+u(0) = 0
+N(L) = P</pre>
+        <h3>A common weak answer</h3>
+        <p>Writing only E A u'' + q = 0 and calling every boundary condition "a support", so the tip force is lost.</p>
+        <h3>A difficult follow-up</h3>
+        <p>For q = 20 kN/m, L = 2 m, and no extra tip force, what is N(0)? A strong reply integrates equilibrium: N(L) - N(0) = -q L, and N(L) = 0, so the support applies N(0) = -q L = -40 kN.</p>
+        <h3>Expected defence standard</h3>
+        <p>Every term is named as equilibrium, material, or compatibility, and the sign of N(0) is defended.</p>
+      </section>
+
+      <section>
+        <h2>3. Why is the strong form a poor place to stop?</h2>
+        <h3>Examiner's intention</h3>
+        <p>The student must say what smoothness the strong form demands, not that "differential equations are hard".</p>
+        <h3>Prerequisites</h3>
+        <p>A second derivative and the idea of a jump at an element boundary.</p>
+        <h3>Full technical answer</h3>
+        <p>E A u'' + q = 0 asks for a second derivative of u at every x. A mesh of linear pieces has a displacement that is continuous and a strain that jumps at the nodes. That approximation cannot be substituted into the strong form at the node. The weak form moves one derivative onto the test function, so a function with a square-integrable first derivative is admissible. That is the space the linear bar lives in. The strong form remains the statement of the problem. The weak form is the statement we approximate.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">integral v (E A u'' + q) dx = 0</pre>
+        <h3>A common weak answer</h3>
+        <p>"Computers cannot do calculus." They can. The obstruction is the function class, not the machine.</p>
+        <h3>A difficult follow-up</h3>
+        <p>Does the weak solution have to satisfy E A u'' + q = 0 at every interior point? A strong reply says no: it has to satisfy the integrated statement against every admissible v. For this bar the exact solution does satisfy the strong form where E, A, and q are smooth. The finite element solution need not.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student distinguishes the exact field from the admissible approximation.</p>
+      </section>
+
+      <section>
+        <h2>4. Derive the weak form from the weighted residual.</h2>
+        <h3>Examiner's intention</h3>
+        <p>Watch the integration by parts and the boundary term appear, without a skipped step.</p>
+        <h3>Prerequisites</h3>
+        <p>Integration by parts and the strong form.</p>
+        <h3>Full technical answer</h3>
+        <p>Require the integral of v times (dN/dx + q) over the bar to vanish for every admissible v. Integrate v dN/dx by parts: the boundary term is v N at L minus v N at 0, and the interior term changes sign to minus N dv/dx. Then replace N by E A du/dx. If the test function vanishes where u is prescribed, the reaction at a fixed end does no virtual work and leaves the statement. A known end force stays in the boundary term and becomes the natural contribution. The result is the integral of (dv/dx) E A (du/dx) equal to the virtual work of q and of the end force.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">integral (dv/dx) E A (du/dx) dx = integral v q dx + v(L) P</pre>
+        <h3>A common weak answer</h3>
+        <p>Writing the final integral and saying "by the weak form" without showing where the boundary term went.</p>
+        <h3>A difficult follow-up</h3>
+        <p>Why may v be zero at a fixed end and still be a useful test? A strong reply says the essential condition is already imposed on u, and v only weights the equilibrium residual. Forcing v to match a nonzero support displacement would put the reaction back into the virtual work and double-count it.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student can point to the boundary term and say which end produced P and which end produced nothing because v is zero.</p>
+      </section>
+
+      <section>
+        <h2>5. How is virtual work the same statement?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Connect the test function to a virtual displacement, without a new theory.</p>
+        <h3>Prerequisites</h3>
+        <p>The weak form and the idea of work.</p>
+        <h3>Full technical answer</h3>
+        <p>Choose v as a virtual displacement, small, and zero on the essential boundary. Internal virtual work is the integral of stress times virtual strain, which for the bar is N times dv/dx, and with N = E A du/dx is the left-hand side already written. External virtual work is q times v along the bar plus P times v at a loaded end. Equilibrium in the weak sense is internal virtual work equal to external virtual work for every such v. Nothing new has been assumed. The name changes, the statement does not.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">delta W_internal = delta W_external</pre>
+        <h3>A common weak answer</h3>
+        <p>"Virtual work is energy, so the body moves to the lowest energy." The equality used here is equilibrium. Minimum potential energy is a related theorem for this elastic bar. It is not what the virtual-work line states by itself.</p>
+        <h3>A difficult follow-up</h3>
+        <p>If the material were nonlinear, which side of the virtual-work statement would change first? A strong reply says the internal side, because N would no longer be E A du/dx. The external side for a dead load would keep the same shape.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student does not invent a dynamics principle to explain a static identity.</p>
+      </section>
+
+      <section>
+        <h2>6. Separate essential and natural conditions on the bar.</h2>
+        <h3>Examiner's intention</h3>
+        <p>The student must sort conditions by what the trial function has to satisfy before the solve.</p>
+        <h3>Prerequisites</h3>
+        <p>The weak form boundary term.</p>
+        <h3>Full technical answer</h3>
+        <p>u(0) = 0 is essential. The trial function is built so that it already equals that value. The test function is zero there. N(L) = P is natural. It is not imposed on the shape functions. It enters the virtual work as P v(L), or as a nodal force when the shape function at that node is 1. Swapping them, by constraining the force and leaving the displacement unknown at a support, produces a mechanism or the wrong reaction.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">u(0) = 0 essential
+N(L) = P natural</pre>
+        <h3>A common weak answer</h3>
+        <p>"Essential means important." Both conditions are required. The distinction is where they are imposed.</p>
+        <h3>A difficult follow-up</h3>
+        <p>A prescribed nonzero end displacement u(L) = g is essential. Where does it appear in Kff uf = Ff - Kfc uc? A strong reply puts g into uc and moves Kfc uc to the right-hand side. It is not a force of size g.</p>
+        <h3>Expected defence standard</h3>
+        <p>One example of each kind, with the bar sign convention intact.</p>
+      </section>
+
+      <section>
+        <h2>7. Why do the linear bar shapes sum to one?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Partition of unity as a rigid-motion statement, not a lucky algebra check.</p>
+        <h3>Prerequisites</h3>
+        <p>N1 = 1 - x/L and N2 = x/L.</p>
+        <h3>Full technical answer</h3>
+        <p>N1 + N2 = 1 at every x in the element. A rigid translation u1 = u2 = c then gives u_h = c everywhere. If the sum were not 1, a rigid shift of the nodes would stretch the element and the stiffness would invent strain. The same identity is why a constant temperature, were it in this model, could be represented. The derivative N1' + N2' = 0, so that rigid translation has zero strain. On the natural coordinate xi in [-1, 1] the shapes are (1 - xi)/2 and (1 + xi)/2, and the Jacobian is L/2. The sum is still 1.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">N1 = 1 - x/L
+N2 = x/L
+N1 + N2 = 1</pre>
+        <h3>A common weak answer</h3>
+        <p>"They sum to one so the matrix is nice." The matrix property follows from the rigid-motion requirement. It is not the reason.</p>
+        <h3>A difficult follow-up</h3>
+        <p>The quadratic shapes on the bar also sum to 1. Why does this course still not ship a quadratic stiffness? A strong reply says the identity was taught so the idea is visible. The element used in the solver is the two-node line. A third node would change B and the degree of the integrand. That element was not derived or tested here.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student evaluates the sum at an interior station from the formulas, not from memory of the phrase.</p>
+      </section>
+
+      <section>
+        <h2>8. Which function is the trial function?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Keep u_h and v apart, including when Galerkin chooses them from the same family.</p>
+        <h3>Prerequisites</h3>
+        <p>The weak form.</p>
+        <h3>Full technical answer</h3>
+        <p>The trial function is the approximation u_h that carries the unknown nodal values and satisfies the essential conditions. The test function v weights the residual and vanishes on the essential boundary. In Galerkin's method the same shapes are used for both, so the element matrix is symmetric for this elastic bar. They are still different jobs. The trial function is what is solved for. The test function is not a second displacement of the structure. After the solve, reactions and stress are computed from the trial function alone.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">u_h = N u
+v = N c
+for arbitrary nodal c, on free degrees of freedom</pre>
+        <h3>A common weak answer</h3>
+        <p>"Trial and test are the same vector u." Then the student cannot say why a reaction calculation does not need a second solve.</p>
+        <h3>A difficult follow-up</h3>
+        <p>If the test functions were a different family from the trial functions, what property of ke would you expect to lose on this bar? A strong reply says symmetry, in general, and with it the free use of a symmetric solver. The teaching elimination does not require symmetry, but the element matrices in this course are symmetric because the two families match and the material law is symmetric.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student can say which vector is stored after the solve.</p>
+      </section>
+
+      <section>
+        <h2>9. Derive the two-node bar stiffness and its units.</h2>
+        <h3>Examiner's intention</h3>
+        <p>A complete derivation from B, not a recalled matrix.</p>
+        <h3>Prerequisites</h3>
+        <p>The weak form and N1, N2.</p>
+        <h3>Full technical answer</h3>
+        <p>Strain is B u with B = [-1/L, 1/L], units 1/m. Stress is E times that strain. Internal virtual work for constant E and A is the integral of (B c) E A (B u) dx from 0 to L. B is constant, so the integral is L times c transpose B transpose E A B u. Therefore ke = E A L (B transpose B) = (E A / L) [[1, -1], [-1, 1]]. The unit of ke is force per displacement, newtons per metre. For E = 200 GPa, A = 500 mm squared, and L = 1 m, the corner is 1e8 N/m. For the 2 m classroom bar, one element has 5e7 N/m. The tip under 40 kN is still 0.0008 m because P L / (E A) does not depend on how the length is split once the assembly is right.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">B = [-1/L, 1/L]
+ke = integral B^T E A B dx = (EA/L) [[1, -1], [-1, 1]]</pre>
+        <h3>A common weak answer</h3>
+        <p>Quoting the matrix and giving ke the unit of force. The column of ke times a displacement is a force, so ke is force over length.</p>
+        <h3>A difficult follow-up</h3>
+        <p>What changes in ke if A varies linearly along the element? A strong reply says B is unchanged for these shapes, but E A can no longer leave the integral. One-point Gauss quadrature would then be an approximation. The constant-A result in this course is exact for these shapes.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student multiplies B transpose E A B on the board and states the unit.</p>
+      </section>
+
+      <section>
+        <h2>10. What nodal forces replace a uniform axial load?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Consistent loads from virtual work, not an equal split guessed from statics alone, though they coincide here.</p>
+        <h3>Prerequisites</h3>
+        <p>The right-hand side of the weak form.</p>
+        <h3>Full technical answer</h3>
+        <p>External virtual work of q is the integral of v q dx. With v = N1 c1 + N2 c2 and constant q, each node receives q times the integral of its shape. The integral of N1 and of N2 over the element is L/2, so fe = q L/2 [1, 1]. For q = 20 kN/m and L = 2 m on one element, each node receives 20 kN. The support then cancels the left contribution. The tip displacement is 0.0004 m, not the end-load value 0.0008 m, because the resultant is 40 kN but it is not applied entirely at the tip. The exact field is u = q (L x - x squared / 2) / (E A).</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">fe = (q L / 2) [1, 1]</pre>
+        <h3>A common weak answer</h3>
+        <p>Putting the whole resultant q L on the tip node. That is a different problem.</p>
+        <h3>A difficult follow-up</h3>
+        <p>Why is the equal split exact for linear shapes and only approximate as a picture of the distributed traction between nodes? A strong reply says the nodal vector is the exact projection of q onto these shapes. The displacement between nodes is still linear, while the exact u is quadratic, so the field error remains even though the nodal loads are consistent.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student computes one number, 20 kN, and says which displacement it does not reproduce.</p>
+      </section>
+
+      <section>
+        <h2>11. Where does one element write into the global matrix?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Assembly as scatter by degrees of freedom, with a repeated contribution visible.</p>
+        <h3>Prerequisites</h3>
+        <p>ke and a two-element connectivity.</p>
+        <h3>Full technical answer</h3>
+        <p>Two elements on the 2 m bar share the middle node. Element 0 owns degrees 0 and 1. Element 1 owns degrees 1 and 2. The global entry K11 receives ke from both elements, so it is twice the diagonal of one element when the elements are equal. K01 receives only the off-diagonal of element 0. K12 receives only the off-diagonal of element 1. Nothing is added to K02. The global load vector is scattered the same way. Equilibrium of the free nodes is the corresponding rows of K u = F. The shared node is where the two element forces cancel when the stress is constant.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">K[global_i, global_j] += ke[local_i, local_j]</pre>
+        <h3>A common weak answer</h3>
+        <p>"Add the matrices on top of each other." Without the connectivity map that addition writes element 1 into the wrong degrees of freedom.</p>
+        <h3>A difficult follow-up</h3>
+        <p>Three equal elements and an end load still give a tip of 0.0008 m. What is u at x = 2/3 m? A strong reply says 0.0008 / 3 m, because constant stress on a uniform bar makes u linear in x.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student can point at one global entry and name the elements that built it.</p>
+      </section>
+
+      <section>
+        <h2>12. Derive the partitioned solve.</h2>
+        <h3>Examiner's intention</h3>
+        <p>The algebra of free and constrained degrees, including a nonzero prescribed displacement.</p>
+        <h3>Prerequisites</h3>
+        <p>A block matrix and the meaning of a reaction.</p>
+        <h3>Full technical answer</h3>
+        <p>Order the unknowns as free then constrained. K u = F is four blocks. The free rows are Kff uf + Kfc uc = Ff. The constrained value uc is known, so Kff uf = Ff - Kfc uc. Solve that. The reaction is not in Ff. It is what the constrained rows require: rc = Kcf uf + Kcc uc - Fc. In code the same numbers are the full product K u - F, which is zero on free rows after a successful solve and equal to the support force on constrained rows. For the end-loaded bar, uc = 0, so the subtraction vanishes and the support force is -40 kN when the tip force is +40 kN.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">Kff uf = Ff - Kfc uc
+r = K u - F</pre>
+        <h3>A common weak answer</h3>
+        <p>Deleting the constrained row and also deleting the column without moving Kfc uc, which is harmless only when uc is zero.</p>
+        <h3>A difficult follow-up</h3>
+        <p>If uc is 0.0001 m at the left end and F is zero, which way does the bar move? A strong reply says the free nodes follow the imposed end. The reaction is whatever force holds that displacement. It is not an applied load of 0.0001.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student writes both lines and says which one is solved and which one is recovered.</p>
+      </section>
+
+      <section>
+        <h2>13. What does a singular stiffness mean?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Rigid-body modes and missing supports, and a refusal to hide them.</p>
+        <h3>Prerequisites</h3>
+        <p>The bar matrix and a pivot.</p>
+        <h3>Full technical answer</h3>
+        <p>The free bar matrix (EA/L) [[1, -1], [-1, 1]] has a kernel: the vector [1, 1] produces no strain. Gaussian elimination meets a zero pivot. The model can translate as a rigid body. The same symptom appears if a support is applied to the wrong degree of freedom, or if a truss is not tied down in both directions. The educational solver raises an error when the pivot is tiny beside the matrix scale, at 1e-12 times max(1, the largest entry). It does not add a small spring. A spring would make the factorisation succeed and would change the displacement by an amount that depends on an arbitrary number. An unrestrained model must stay unrestrained and visible.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">ke [1, 1]^T = 0</pre>
+        <h3>A common weak answer</h3>
+        <p>"The matrix is badly conditioned, so add 1e-9 to the diagonal." That conceals a missing support and is rejected in this course.</p>
+        <h3>A difficult follow-up</h3>
+        <p>The reduced 2 by 2 bar has condition (3 + sqrt(5)) / (3 - sqrt(5)), about 6.85. Is that a rigid-body warning? A strong reply says no. Those are the two stiffness eigenvalues of a supported element pair. A condition near 7 is ordinary. A singular matrix is a zero eigenvalue, which is a different event.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student names the rigid motion and refuses the spring.</p>
+      </section>
+
+      <section>
+        <h2>14. Why does a truss element have no bending stiffness?</h2>
+        <h3>Examiner's intention</h3>
+        <p>The kinematic assumption, tied to the 4 by 4 matrix.</p>
+        <h3>Prerequisites</h3>
+        <p>Direction cosines and a pin joint.</p>
+        <h3>Full technical answer</h3>
+        <p>A truss member carries only axial force. Its strain is the elongation divided by the length. In global axes the elongation is c (u2 - u1) + s (v2 - v1), with c and s the direction cosines. The 4 by 4 matrix is (EA/L) times the outer product of [c, s, -c, -s] with itself. There is no rotational degree of freedom because a pin cannot transmit a moment, and the element has no curvature. Transverse relative motion that does not change the length is a zero-energy mode of the element. The structure becomes stiff only when other members stop those motions. Calling this element a beam would invent flexural stiffness the derivation never produced.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">ke = (EA/L) [[c^2, cs, -c^2, -cs],
+ [cs, s^2, -cs, -s^2],
+ [-c^2, -cs, c^2, cs],
+ [-cs, -s^2, cs, s^2]]</pre>
+        <h3>A common weak answer</h3>
+        <p>"Trusses are simpler beams." A beam has rotation unknowns and an EI factor. This matrix has neither.</p>
+        <h3>A difficult follow-up</h3>
+        <p>Show one rigid mode of a member from (0, 0) to (3, 4). A strong reply gives [0, 0, -0.8, 0.6], a displacement of the far node perpendicular to the member, and shows that the axial elongation is zero.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student writes c and s for a 3-4-5 member and one entry of ke.</p>
+      </section>
+
+      <section>
+        <h2>15. Defend the king-post forces two ways.</h2>
+        <h3>Examiner's intention</h3>
+        <p>The finite element result must meet the joint method, including sign.</p>
+        <h3>Prerequisites</h3>
+        <p>Course 05 method of joints, and the truss sign convention.</p>
+        <h3>Full technical answer</h3>
+        <p>The span is 6 m, the height is 4 m, and 12 kN acts downward at the apex. Each rafter is 5 m, with c = 0.6 and s = plus or minus 0.8. Vertical equilibrium and symmetry give 6 kN upward at each base. Joint equilibrium then gives 7.5 kN compression in each rafter and 4.5 kN tension in the chord. The element result stores tension as positive, so the rafters are -7500 N and the chord is +4500 N. The apex moves down 0.00057 m for E = 200 GPa and A = 500 mm squared. A sign error that reports the rafters in tension has failed the joint check even if the stiffness was symmetric.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">rafter = -7500 N
+chord = 4500 N
+Ay = By = 6000 N</pre>
+        <h3>A common weak answer</h3>
+        <p>Reading the absolute value off a diagram and calling every member a tie.</p>
+        <h3>A difficult follow-up</h3>
+        <p>If the apex load doubles, which outputs double, and which statement does not? A strong reply says the forces and the displacement double, because the model is linear. The member lengths and the classification of tension and compression do not change. Doubling does not create bending, because the element still has none.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student can get 7.5 kN from a joint without looking at the solver, then match the sign.</p>
+      </section>
+
+      <section>
+        <h2>16. What do the beam degrees of freedom mean?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Hermite interpolation, slope, and the sign of curvature.</p>
+        <h3>Prerequisites</h3>
+        <p>A cubic and the Course 05 beam sign.</p>
+        <h3>Full technical answer</h3>
+        <p>The unknowns of one element are [v1, theta1, v2, theta2]. v is positive upward. theta is dv/dx and is positive anticlockwise. The shapes are the cubic Hermite polynomials that equal 1 or 0 for value and slope at the two ends. Curvature is the second derivative. With v upward, a sagging valley has v'' positive, and this course takes the sagging moment as M = +E I v''. The stiffness is E I / L cubed times the standard 4 by 4 matrix with 12, 6 L, 4 L squared, and their symmetric partners. Shear deformation is omitted. A Timoshenko element is not in the package.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">M = + E I v''
+unknowns [v1, theta1, v2, theta2]</pre>
+        <h3>A common weak answer</h3>
+        <p>Using M = -E I v'' while keeping v positive upward, which flips the 16 kN m sagging moment of the classroom beam.</p>
+        <h3>A difficult follow-up</h3>
+        <p>Why can neighbouring beam elements share a slope when neighbouring linear bar elements need not? A strong reply says the Hermite trial function is built so that both v and dv/dx match at the node. The bar only enforces continuity of u. A jump in bar strain at a node is allowed. A jump in beam slope would be a hinge, which this element does not contain unless the rotation is released on purpose.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student states the positive directions before quoting the matrix.</p>
+      </section>
+
+      <section>
+        <h2>17. Check the cantilever, and say what is missing.</h2>
+        <h3>Examiner's intention</h3>
+        <p>The two tip formulas, the root equilibrium, and the shear omission.</p>
+        <h3>Prerequisites</h3>
+        <p>E I for the 50 mm by 200 mm rectangle, and L = 2 m, P = 12 kN.</p>
+        <h3>Full technical answer</h3>
+        <p>I = b h cubed / 12 = 1/30000 m to the fourth. The downward tip is P L cubed / (3 E I) = 0.0048 m. The rotation magnitude is P L squared / (2 E I) = 0.0036 rad. The upward reaction is 12 kN. The support moment that opposes the clockwise rotation of a downward load has magnitude P L = 24 kN m. In the solver, positive rotation is anticlockwise, so that support component is positive and the stored reaction_moment_n_m is -24000 N m. Euler-Bernoulli kinematics set the shear strain to zero. The deflection formula therefore has no shear term. Timoshenko theory adds a shear angle and becomes worth using when the beam is deep relative to its span. This course does not implement that element. Naming it is not the same as having coded it.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">delta = P L^3 / (3 E I) = 0.0048 m
+theta = P L^2 / (2 E I) = 0.0036 rad</pre>
+        <h3>A common weak answer</h3>
+        <p>Quoting the displacement and saying the element "includes everything a beam needs". The shear strain was set to zero by assumption.</p>
+        <h3>A difficult follow-up</h3>
+        <p>The classroom simply supported beam deflects 6.4 mm under the 12 kN load at 2 m. Why is one cubic on the whole 6 m span not that number? A strong reply says a single cubic cannot represent the kink in moment at the load. The reactions can still be right while the interior displacement and the section moment are not. Two elements, with a node at the load, recover 6.4 mm and 16 kN m.</p>
+        <h3>Expected defence standard</h3>
+        <p>Both tip formulas, the moment sign, and an explicit statement that shear is omitted.</p>
+      </section>
+
+      <section>
+        <h2>18. When is one Gauss point enough?</h2>
+        <h3>Examiner's intention</h3>
+        <p>The exactness rule, demonstrated on the bar and on xi squared.</p>
+        <h3>Prerequisites</h3>
+        <p>A polynomial degree and a change of variable.</p>
+        <h3>Full technical answer</h3>
+        <p>On xi in [-1, 1], n Gauss points integrate a polynomial of degree 2n - 1 exactly. The linear bar has constant B, so the stiffness integrand is constant. One point, at xi = 0 with weight 2, is exact, and the gap against the closed ke is zero apart from roundoff that is not seen on this constant. The integral of xi squared over [-1, 1] is 2/3. One point samples xi = 0 and returns 0, so the error is 2/3. Two points, at plus and minus 1/sqrt(3) with weight 1, integrate that quadratic exactly. The map from xi to x uses the Jacobian L/2. Forgetting the Jacobian scales every stiffness by the wrong length. Under-integrating a higher-order stiffness can remove a constraint. That is a later warning. This course integrates the bar and the beam at full polynomial order for the elements it derived.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">one point: (0, 2)
+two points: (+- 1/sqrt(3), 1)
+integral of xi^2 = 2/3</pre>
+        <h3>A common weak answer</h3>
+        <p>"More points are always more accurate, so use three on the bar." Three points are exact too. They do not change ke. The cost is real and the gain is zero for this integrand.</p>
+        <h3>A difficult follow-up</h3>
+        <p>The beam stiffness integrand involves the square of a second derivative of a cubic, which is linear in xi. How many points are required for an exact element matrix? A strong reply says degree 2, so 2 points are exact and 1 point is not. The course compares that one-point gap with the closed beam matrix. The gap is roundoff only when two points are used.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student computes the 2/3 error rather than reciting the point locations only.</p>
+      </section>
+
+      <section>
+        <h2>19. Separate plane stress from plane strain.</h2>
+        <h3>Examiner's intention</h3>
+        <p>The kinematic assumption, the matrix, and a refusal to call either one a shell.</p>
+        <h3>Prerequisites</h3>
+        <p>Isotropic Hooke's law and Poisson's ratio 0.30.</p>
+        <h3>Full technical answer</h3>
+        <p>Plane stress sets sigma_z to zero. The body is free to expand through the thickness. D is E / (1 - nu squared) times [[1, nu, 0], [nu, 1, 0], [0, 0, (1 - nu)/2]]. D11 is about 2.1978e11 Pa for the classroom steel. Plane strain sets epsilon_z to zero. The factor becomes E / ((1 + nu) (1 - 2 nu)), and the normal block uses 1 - nu and nu. The course derives and uses plane stress first. Plane strain is a second matrix, not a replacement that is quietly swapped. Neither matrix contains a curvature or a drilling rotation. A shell adds bending and membrane resultants through the thickness. Using the plane-stress triangle as a plate will miss the bending stiffness entirely.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">D11 = E / (1 - nu^2)</pre>
+        <h3>A common weak answer</h3>
+        <p>"Plane stress is for thin things and is therefore a shell." Thin is necessary for the stress assumption. It does not add the bending kinematics.</p>
+        <h3>A difficult follow-up</h3>
+        <p>Under uniaxial sigma_x, why is epsilon_y equal to -nu epsilon_x in plane stress, and what does that do to sigma_y? A strong reply says the Poisson effect is the lateral strain, and substituting it into D returns sigma_y = 0 and sigma_x = E epsilon_x. The patch uses that field and recovers 80 MPa.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student writes one assumption that is set to zero, and says the shell degree of freedom that is absent.</p>
+      </section>
+
+      <section>
+        <h2>20. What does the patch test ask of the triangle?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Constant strain as a completeness check, with the area formula and the refusal to flip a clockwise element.</p>
+        <h3>Prerequisites</h3>
+        <p>B for the three-node triangle and ke = t A B transpose D B.</p>
+        <h3>Full technical answer</h3>
+        <p>The shape functions are linear, so their derivatives are constant and the strain is constant in the element. A patch of such elements must reproduce a constant-strain state exactly if the formulation is consistent, apart from roundoff. The strip of length 2 m, height 0.02 m, and thickness 0.025 m has the bar area t h = 500 mm squared. The field ux = 0.0004 x and uy = -nu * 0.0004 * y produces sigma_x = 80 MPa, sigma_y = 0, and tau = 0. Twice the area is (x2 - x1)(y3 - y1) - (x3 - x1)(y2 - y1). If that quantity is not positive the nodes are clockwise or degenerate. The code raises. It does not silently reverse the connectivity, because a reversed element can hide a bad mesh. The element is not a shell and not a brick. It has no through-thickness stress variation and no bending stiffness.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">ke = t A B^T D B
+2A = (x2 - x1)(y3 - y1) - (x3 - x1)(y2 - y1)</pre>
+        <h3>A common weak answer</h3>
+        <p>"The patch passed, so the element is accurate for bending." A constant-strain pass says nothing about a linear strain field. Bending is exactly the case this triangle represents poorly.</p>
+        <h3>A difficult follow-up</h3>
+        <p>Why must the shape functions sum to 1 before a constant displacement can be stress-free? A strong reply says a rigid translation is u = c on every node. The displacement interpolation is N c, and strain is built from derivatives of N. If the sum of N is 1, the derivatives of the sum are zero and the stress of a translation is zero. The area coordinates of this triangle have that sum.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student quotes 80 MPa, the zero shear, and the clockwise refusal.</p>
+      </section>
+
+      <section>
+        <h2>21. Why does refining the triangle not reach 4.8 mm?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Model-form error separated from mesh error, with the actual sequence.</p>
+        <h3>Prerequisites</h3>
+        <p>The cantilever formula and the plane-stress mesh.</p>
+        <h3>Full technical answer</h3>
+        <p>The rectangle is 2 m by 0.2 m, thickness 0.05 m, 12 kN downward shared by the right-edge nodes, and the left edge fixed in both components. With two rows of triangles the downward tip is about 0.179 mm on 2 columns, 0.568 mm on 4 columns, and 1.443 mm on 8 columns. The sequence increases, so the mesh is not stuck, and the finest value is still under half of 4.8 mm. Part of the gap will shrink if the mesh is refined further, because a linear triangle only approximates a bending strain. Part of the gap will not shrink away: the continuum keeps shear and Poisson effect, and the fixed edge also restrains horizontal motion. Refinement checks the discrete model that was posed. It does not turn that model into Euler-Bernoulli beam theory. A smooth contour of either field would not decide which model was solved.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">0.000179 m, 0.000568 m, 0.001443 m
+against 0.0048 m</pre>
+        <h3>A common weak answer</h3>
+        <p>"The mesh is not fine enough" as a complete explanation. Fineness is one part. The theories differ even at the limit of a very fine mesh of this element type, and this course has not taken that limit.</p>
+        <h3>A difficult follow-up</h3>
+        <p>The uniform-load beam at x = 1.5 m reaches 0.0072140625 m with four Hermite elements. Why is that match not a reason to expect the same from the triangle? A strong reply says the beam load is represented exactly by the Hermite element once the station is a node, because the exact deflection is a cubic. The triangle's exact solution of its own plane-stress problem is not that cubic.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student quotes both sequences and names one assumption that refinement cannot remove.</p>
+      </section>
+
+      <section>
+        <h2>22. What must a mesh file provide, and what must a missing Gmsh import print?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Traceable ids, and honesty when the optional tool is absent.</p>
+        <h3>Prerequisites</h3>
+        <p>Course 06 nodes and connectivity.</p>
+        <h3>Full technical answer</h3>
+        <p>The solver needs coordinates, an element connectivity of node ids, a material, a thickness, and a named set of boundary nodes. The structured rectangle uses id = row * (columns + 1) + column. On the patch strip with 2 columns and 1 row there are 6 nodes and 4 triangles, and the top-right id is 5. Those integers come from the formula. Gmsh may mesh the same rectangle. Its node tags are renumbered into a dense list starting at 0. The count is whatever that build produces. It is not a lesson lock. If the import fails, the function returns nothing and the exercise prints one sentence. It must not substitute the structured count and call it Gmsh. The browser laboratory cannot call Gmsh. A sentence on that page that claimed a Gmsh generation would be false.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">id = row * (columns + 1) + column</pre>
+        <h3>A common weak answer</h3>
+        <p>"Gmsh produced 6 nodes" when the import failed and the structured mesher was used instead.</p>
+        <h3>A difficult follow-up</h3>
+        <p>Why is a physical group still not an analysis? A strong reply says a group names entities. The analysis still needs the element type, D or E A, the load, and the essential conditions. Course 06's shell mesh is geometry. This course does not analyse it.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student computes id 5 and states the sentence a failed import must print.</p>
+      </section>
+
+      <section>
+        <h2>23. What does agreement of a sparse solve actually show?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Storage and algorithm separated from formulation and from validation.</p>
+        <h3>Prerequisites</h3>
+        <p>The assembled matrix and a residual.</p>
+        <h3>Full technical answer</h3>
+        <p>The element modules build ke as explicit arrays. Assembly scatters them. Gaussian elimination, a dense NumPy solve, and a SciPy sparse LU then factor the same numbers. Agreement to a relative tolerance of 1e-9, and an absolute tolerance of 1e-12 m on the classroom displacement, says the three linear-algebra routes implemented that matrix. It does not say the matrix was the right structure. A wrong support that is still nonsingular will agree across all three solvers and still be the wrong structure. The residual norm of K u - F on the free degrees checks the arithmetic of one solve. On the reduced bar it must stay under 1e-6 N. A sparse matrix saves storage when many entries are zero. The teaching models are small, so the sparse path is a check, not a claim that this package is a large-scale solver. SciPy does not form B or D.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">||K u - F|| on the free degrees</pre>
+        <h3>A common weak answer</h3>
+        <p>"We use a sparse solver, so the analysis is industrial and validated."</p>
+        <h3>A difficult follow-up</h3>
+        <p>Give a model where all three solvers agree and the engineering conclusion is still false. A strong reply uses the beam that is pinned under the load: the tip displacement is zero, equilibrium holds, the residual on the free degrees is tiny, and the member is not the 6.4 mm classroom beam.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student can say what the residual does not know.</p>
+      </section>
+
+      <section>
+        <h2>24. Separate verification from validation.</h2>
+        <h3>Examiner's intention</h3>
+        <p>Three questions that are often collapsed into "the test passed".</p>
+        <h3>Prerequisites</h3>
+        <p>The patch, the uniform-load sequence, and the absence of an experiment.</p>
+        <h3>Full technical answer</h3>
+        <p>Code verification asks whether the program implements the mathematics that was written down. The patch test, the rigid-body stress, the bar identity ke, and the cantilever formulas belong here. Solution verification asks whether the discrete answer is close to the exact answer of that same mathematical model. The uniform-load beam, which moves from 0.006075 m to 0.0070875 m to 0.0072140625 m at x = 1.5 m, belongs here. Physical validation asks whether that mathematical model is the object in the world. This course does not validate against a measurement. A passing pytest file verifies the tested behaviour of this implementation. It does not establish that every later use of a bar, a truss, a beam, or a triangle is physically valid. A contour does not carry that missing experiment.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">w x (L^3 - 2 L x^2 + x^3) / (24 E I) = 0.0072140625 m at x = 1.5 m</pre>
+        <h3>A common weak answer</h3>
+        <p>Calling a mesh plot a validation because it looks like a textbook figure.</p>
+        <h3>A difficult follow-up</h3>
+        <p>Classify a laboratory strain gauge on the steel bar, the patch test, and the four-element uniform-load result. A strong reply says the gauge would be validation and this course did not do it, the patch is code verification, and the uniform-load sequence is solution verification of the beam model.</p>
+        <h3>Expected defence standard</h3>
+        <p>Three labels, three different activities, and no borrowed experiment.</p>
+      </section>
+
+      <section>
+        <h2>25. What numerical error is still present when the residual is small?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Separate roundoff, discretisation, and model error.</p>
+        <h3>Prerequisites</h3>
+        <p>The residual and the triangle sequence.</p>
+        <h3>Full technical answer</h3>
+        <p>A residual under 1e-6 N on the bar says the linear system that was posed was solved. It does not bound the difference between u_h and the exact u of the strong form. That difference is discretisation error. On the end-loaded bar it happens to be zero at the nodes because the exact solution is linear. On the plane-stress cantilever it is still large at 8 columns. Model-form error remains even if both the residual and the mesh error of a given theory go to zero: the theory may omit shear, plasticity, or buckling. Roundoff is the tiny gap between elimination and the sparse factorisation. Reporting only the roundoff, because it is the smallest number on the page, hides the error that matters.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">error = discretisation + model form + roundoff</pre>
+        <h3>A common weak answer</h3>
+        <p>"The residual is 1e-14, so the displacement is correct to 14 digits."</p>
+        <h3>A difficult follow-up</h3>
+        <p>Which of those three errors does a finer mesh attack, and which can it make look worse in a plot? A strong reply says a finer mesh attacks discretisation error of the posed model. Near a stress singularity the stress plot can grow as the mesh is refined. The picture gets sharper and the model error stays.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student ranks the three errors on one example from the course.</p>
+      </section>
+
+      <section>
+        <h2>26. What will a shell, a dynamic model, or a nonlinear material still require?</h2>
+        <h3>Examiner's intention</h3>
+        <p>Research-level model selection without a claim that this course already performed that research.</p>
+        <h3>Prerequisites</h3>
+        <p>The element menu of this course: bar, truss, Euler-Bernoulli beam, plane-stress triangle.</p>
+        <h3>Full technical answer</h3>
+        <p>ShellForm needs a surface mesh and a thin-shell element with membrane and bending stiffness, then a geometric stiffness if buckling is the question. This course stops at plane stress and at an Euler-Bernoulli beam. ShellBench's floors and frames need a disciplined discretisation and an automated workflow. The bar, beam, and truss are the element ideas a frame model uses. The published ShellBench counts are not recomputed here. A diaphragm study needs a continuum shell, checks on mesh and stiffness, and a comparison with a reduced model. Dynamics adds mass, time stepping, and initial conditions this static course never formed. The ribs study needs shell elements, buckling, and an imperfection. A diagrid needs the structural elements and then geometric and material nonlinearity. NiTi needs a constitutive integration, because E and D are not constant there. None of those models has been reproduced by this solver. Choosing a linear triangle for a buckling shell is a wrong selection even if every test in this course passes.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">this course: linear K u = F
+later: geometric stiffness, mass, and a nonlinear material update</pre>
+        <h3>A common weak answer</h3>
+        <p>"We have finite elements, so the shell research is the same program with a new mesh."</p>
+        <h3>A difficult follow-up</h3>
+        <p>Name one matrix this course never builds that a linear buckling analysis needs. A strong reply says the geometric stiffness, or stress stiffness, which depends on the membrane stress and multiplies the curvature of the mode. The elastic ke in this course does not contain it.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student lists the missing formulation and does not quote an uncomputed research result.</p>
+      </section>
+
+      <section>
+        <h2>27. What is locking, and does this solver contain it?</h2>
+        <h3>Examiner's intention</h3>
+        <p>An introduction that stays inside what was implemented.</p>
+        <h3>Prerequisites</h3>
+        <p>The constant-strain triangle and the beam assumptions.</p>
+        <h3>Full technical answer</h3>
+        <p>Locking is an overly stiff response because the approximation cannot represent a deformation the constraint allows, often an incompressible or a shear-free mode, unless the mesh is extreme. Hourglass modes are the opposite illness of some under-integrated elements: zero-energy patterns that are not rigid-body motions. The educational solver does not contain an under-integrated continuum element with hourglass control, and it does not contain a Timoshenko beam that can shear-lock. The constant-strain triangle is overly stiff in bending, which the cantilever sequence shows, but that demonstration is not a general locking benchmark. A student who adds a small stiffness to kill an hourglass they have not formulated is repeating the spring mistake of the singular bar. Commercial and research codes contain treatments of both problems. This package documents the names and does not claim the treatments.</p>
+        <h3>Relevant equations</h3>
+        <pre class="eq">ke = t A B^T D B
+with B constant on the triangle</pre>
+        <h3>A common weak answer</h3>
+        <p>"Our elements are locked because the matrix is symmetric." Symmetry is a property of the elastic formulation. It is not locking.</p>
+        <h3>A difficult follow-up</h3>
+        <p>Why is the phrase "the contour looks soft" not a diagnosis of hourglass modes? A strong reply says an hourglass mode is identified by a zero-energy pattern in the element kernel that is not a rigid motion, or by a displacement field that oscillates node to node under a mesh refinement that should converge. A picture without that check is not the diagnosis.</p>
+        <h3>Expected defence standard</h3>
+        <p>The student can say which of the two illnesses was actually computed in the cantilever study, and which was only named.</p>
+      </section>
+
+      <p><a href="oral.html">Short oral</a>. <a href="assessment.html">Assessment</a>. <a href="tests/TOLERANCES.md">Tolerances</a>. <a href="index.html">Course index</a>.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+</body>
+</html>

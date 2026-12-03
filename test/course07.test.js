@@ -144,11 +144,14 @@ test("course Python files run", () => {
     "exercises/limitations.py",
     "exercises/checklist.py",
     "solutions/hand_checks.py",
+    "solutions/benchmarks.py",
     "project/solver_study.py",
     "python/check_course.py",
     "python/examples/bar_end_load.py",
     "python/examples/truss_triangle.py",
     "python/examples/cst_patch.py",
+    "python/examples/solver_agreement.py",
+    "python/examples/gmsh_rectangle.py",
   ];
   for (const relative of stdlib) {
     const ran = spawnSync("python", ["-I", path.join(course, relative)], { encoding: "utf8" });
@@ -158,13 +161,17 @@ test("course Python files run", () => {
   assert.equal(pytest.status, 0, `${pytest.stdout}\n${pytest.stderr}`);
 });
 
-test("the notebook executes away from the Academy page", () => {
-  const notebook = JSON.parse(read(path.join(course, "notebooks", "first_solver.ipynb")));
-  assert.match(JSON.stringify(notebook), /does not run Python/);
-  const code = notebook.cells
-    .filter((cell) => cell.cell_type === "code")
-    .map((cell) => (Array.isArray(cell.source) ? cell.source.join("") : cell.source))
-    .join("\n");
-  const ran = spawnSync("python", ["-I", "-c", code], { encoding: "utf8", cwd: course });
-  assert.equal(ran.status, 0, `${ran.stdout}\n${ran.stderr}`);
+test("the notebooks execute away from the Academy page", () => {
+  const notebooks = readdirSync(path.join(course, "notebooks")).filter((name) => name.endsWith(".ipynb"));
+  assert.ok(notebooks.length >= 2);
+  for (const name of notebooks) {
+    const notebook = JSON.parse(read(path.join(course, "notebooks", name)));
+    assert.match(JSON.stringify(notebook), /does not run Python/, name);
+    const code = notebook.cells
+      .filter((cell) => cell.cell_type === "code")
+      .map((cell) => (Array.isArray(cell.source) ? cell.source.join("") : cell.source))
+      .join("\n");
+    const ran = spawnSync("python", ["-I", "-c", code], { encoding: "utf8", cwd: course });
+    assert.equal(ran.status, 0, `${name}\n${ran.stdout}\n${ran.stderr}`);
+  }
 });

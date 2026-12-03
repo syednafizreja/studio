@@ -1,0 +1,12 @@
+{
+  "name": "course-05-beam-and-cantilever",
+  "span_m": 6.0,
+  "point_load_n": 12000.0,
+  "point_at_m": 2.0,
+  "width_m": 0.05,
+  "depth_m": 0.2,
+  "modulus_pa": 200000000000.0,
+  "udl_n_per_m": 4000.0,
+  "cantilever_length_m": 2.0,
+  "cantilever_load_n": 12000.0
+}

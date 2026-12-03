@@ -445,6 +445,9 @@ function paintConvergence(svg) {
     text(svg, 28, 226 + index * 22, `${row.count} columns: ${formatNumber(row.value, 6)} m`, CYAN, 14);
   });
   say([
+    `station ${formatNumber(station, 1)} m`,
+    `closed form ${formatNumber(exact, 6)} m`,
+    ...rows.map((row) => `${row.count} elements ${formatNumber(row.value, 6)} m`),
     `Euler-Bernoulli cantilever ${formatNumber(beam, 6)} m`,
     `finest CST tip ${formatNumber(tips[2].value, 6)} m`,
     "The CST values rise as the mesh is refined.",
