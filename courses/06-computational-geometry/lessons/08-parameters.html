@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 08. Parametric Modelling and Design Variables</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="08">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables" aria-current="page">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 08</p>
+      <h1>Parametric Modelling and Design Variables</h1>
+      <p class="stand">Three rises give three arch radii. The grid centre is 1.5 m because the formula says so.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Name a design variable, a constraint, and a bound.</li><li>Build a parametric arch and a grid whose heights follow a formula.</li><li>Run a small sweep and keep every row, including the geometric statement of each row.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 04 and lesson 06. A parameter in lesson 03 was a position on a line. A design variable is an input you choose before the shape is built.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A parametric model is a function from a short list of inputs to a geometry. The span and the rise of an arch are design variables. A constraint is a condition those inputs must satisfy, such as a rise that stays positive and below a bound. Feasible means the constraints hold. Sensitivity, in the modest sense used here, means you change one input, hold the others, and record how a geometric output moves. It is not yet a derivative of a stress.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The circular arch has span L and rise h. Its radius is</p>
+<pre class="eq">R = ((L/2)^2 + h^2) / (2 h)</pre>
+<p>For L = 8 m and h = 2 m, R = 5.000 m. For h = 1 m, R = 8.500 m. For h = 3 m, R = 4.1667 m. A higher rise on this fixed span gives a smaller radius only after h passes the value where the expression turns. From 1 m to 2 m to 3 m, the radius falls: 8.5 m, 5 m, then 25/6 m. The sweep is three complete models, not one picture with three annotations.</p>
+<p>The rectangular grid uses x from 0 to 6 m and z from 0 to 4 m, with</p>
+<pre class="eq">y = h sin(pi x / Lx) sin(pi z / Lz)</pre>
+<p>At the centre (3, z = 2) with h = 1.5 m, y = 1.500 m. A 2 by 2 division grid has 3 times 3 = 9 nodes. The centre node exists because the divisions land on it. The node coordinates are outputs of the parameters. They are not hand-typed constants.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Reproducible parameters live in a file, not in a slider that was moved and forgotten. The project stores rise, half-spans, and divisions in <a href="../project/parameters.json">parameters.json</a>. A sweep that omits a failed row hides the boundary of the feasible set. A non-positive rise is rejected by the functions in this course. That rejection is a geometric guard, not a structural optimisation.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Arch row: L = 8 m, h = 2 m, R = 5.000 m. Grid row: Lx = 6 m, Lz = 4 m, h = 1.5 m, centre height 1.500 m, 9 nodes. Both rows can be rebuilt from those inputs alone.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/parameters.py">parameters.py</a> prints the three arch radii and the grid centre. <a href="../project/parameters.json">parameters.json</a> is the shell configuration used again in lesson 15.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/arch.html">The arch laboratory</a> changes span and rise and draws the parabola and the circular arc from the two formulas. The curves separate. The readout quotes the radius.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute R for h = 1, 2, and 3 m at L = 8 m, and keep three rows.</li><li>Say what the grid function does if the rise is zero, and why the code should refuse it.</li><li>Explain the difference between the curve parameter t and the design variable h.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="arch_radius_rise_1_m" data-tol="0.001" data-digits="1">
+        <label>Circular-arch radius for span 8 m and rise 1 m, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="grid_centre_y_m" data-tol="0.001" data-digits="1">
+        <label>Grid height at x = 3 m, z = 2 m, for h = 1.5 m, Lx = 6 m, Lz = 4 m.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Changing two inputs and attributing the whole change to one of them.</li><li>Keeping only the prettiest row of a sweep.</li><li>Calling the centre height a deflection. It is an input shape, not a response.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can hold a sweep to one variable.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can hold a sweep to one variable.</p>
+        <p><strong>Prerequisites.</strong> The arch radius formula and the meaning of a constraint.</p>
+        <p><strong>Model answer.</strong> With the span fixed at 8 m, the rises 1, 2, and 3 m give radii 8.5, 5, and 25/6 m. Each row is a different geometry. The rise must stay positive because the formula divides by 2h and because a rise of zero is not an arch.</p>
+        <p><strong>Mathematical justification.</strong> R = ((L/2)^2 + h^2) / (2h).</p>
+        <p><strong>Common weak answer.</strong> Reporting one radius for 'the arch' after several rises were tried.</p>
+        <p><strong>Challenging follow-up.</strong> What else must be written down if a later analysis uses one of these rows?</p>
+        <p><strong>Expected defence.</strong> The span, the rise, the curve type, the units, and the coordinate origin. A radius alone does not identify the model.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Parametric studies in later courses change a geometry and then analyse each row. This lesson records the geometry only. It does not rank the rows by strength or by carbon.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A design variable is a named input with a bound. Changing it changes the geometry. That change does not rank the geometry by strength.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 09 does the same constructions in Python and separates the equation from the drawing.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="07-cad.html">Previous lesson</a> <a href="09-python.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oral examination</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course" data-lesson="oral">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 06</a>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 06</p>
+      <h1>Oral examination</h1>
+      <p class="callout">This page does not run Python. It does not award a mark. Progress stored under academy-course-06 is a local note, not a certificate.</p>
+      <p>Each lesson page has one viva with an intention, the prerequisites, a model answer, a justification, a weak answer, a follow-up, and a defence. Use those as practice. They are not a script to memorise.</p>
+      <p>The questions below are practice for the oral. Each lesson page has one more, tied to that lesson's number. A confident tour of menu names does not answer them.</p>
+      <h2>Beginner</h2>
+      <h3>What is the difference between geometry and topology?</h3>
+      <p><strong>What the examiner tests.</strong> Whether the student can separate where things are from which things are joined.</p>
+      <p><strong>Prerequisite knowledge.</strong> A coordinate and the idea of a mesh.</p>
+      <p><strong>Model answer.</strong> Geometry gives positions and distances. Topology gives the joins. The member from (0, 0, 0) m to (6, 4, 0) m has length sqrt(52) m. Editing a coordinate changes that length. The statement that the two nodes are joined can stay.</p>
+      <p><strong>Relevant equation.</strong> L = sqrt(6^2 + 4^2) = sqrt(52).</p>
+      <p><strong>Common weak answer.</strong> Using the two words for the picture.</p>
+      <p><strong>Challenging follow-up.</strong> Can two meshes have the same Euler number and different shapes?</p>
+      <p><strong>Technical defence.</strong> Yes. V - E + F counts the connection. The coordinates carry the shape. The coarse shell has V - E + F = 1, and moving the nodes would keep that count.</p>
+      <h3>What is a parametric representation?</h3>
+      <p><strong>What the examiner tests.</strong> Whether a parameter is distinguished from a coordinate axis.</p>
+      <p><strong>Prerequisite knowledge.</strong> A function of one variable.</p>
+      <p><strong>Model answer.</strong> A parametric curve gives position as a function of a parameter. A line can be r(t) = a + t d. The parameter locates a point. It is not a time and not a design load.</p>
+      <p><strong>Relevant equation.</strong> r(t) = (0, 5, 0) + t (1, -1, 0), with t = 5 at the floor y = 0.</p>
+      <p><strong>Common weak answer.</strong> Saying the parameter is the x coordinate in every example.</p>
+      <p><strong>Challenging follow-up.</strong> How does the design variable h differ from t?</p>
+      <p><strong>Technical defence.</strong> h selects which arch is built. t walks along the arch that was built. For L = 8 m and h = 2 m the circular radius is 5 m. Changing h builds a different radius.</p>
+      <h2>Undergraduate</h2>
+      <h3>Why are local coordinate systems needed?</h3>
+      <p><strong>What the examiner tests.</strong> Whether the student can keep a member axis apart from the structural axes.</p>
+      <p><strong>Prerequisite knowledge.</strong> A right-handed frame and a direction vector.</p>
+      <p><strong>Model answer.</strong> Global axes belong to the structure. A member's local x follows the member, so a later section axis or element axis can be written along it. The distance does not change when the frame changes.</p>
+      <p><strong>Relevant equation.</strong> The local x axis is (B - A) / |B - A|. For this member that direction is (6, 4, 0) / sqrt(52).</p>
+      <p><strong>Common weak answer.</strong> Saying a local frame makes the member shorter.</p>
+      <p><strong>Challenging follow-up.</strong> What fails if the member is parallel to global z in the course frame?</p>
+      <p><strong>Technical defence.</strong> The course frame takes local z as global z and refuses a member parallel to that axis, because the cross product would vanish. A different construction is required. The refusal is part of the definition.</p>
+      <h3>Why are homogeneous coordinates useful?</h3>
+      <p><strong>What the examiner tests.</strong> Whether translation can be written as a matrix without mistaking the extra coordinate for a length.</p>
+      <p><strong>Prerequisite knowledge.</strong> Matrix multiplication and a translation.</p>
+      <p><strong>Model answer.</strong> A translation is not a linear map on (x, y) alone. Writing the point as (x, y, 1) lets the slide be a matrix product, and the product records the order of rotation and translation.</p>
+      <p><strong>Relevant equation.</strong> (3, 4, 1) translated by (1, 2) becomes (4, 6, 1).</p>
+      <p><strong>Common weak answer.</strong> Calling the 1 a z coordinate of 1 m.</p>
+      <p><strong>Challenging follow-up.</strong> Does rotating and then translating give the same point as translating and then rotating?</p>
+      <p><strong>Technical defence.</strong> No. Matrix multiplication is not commutative. The homogeneous product stores the order. The student should compute both orders rather than assume they match.</p>
+      <h3>What is the difference between interpolation and approximation?</h3>
+      <p><strong>What the examiner tests.</strong> Whether a control point is required to lie on the curve.</p>
+      <p><strong>Prerequisite knowledge.</strong> A quadratic Bezier and one B-spline segment.</p>
+      <p><strong>Model answer.</strong> An interpolant passes through the given points. The Bezier and the quadratic B-spline segment approximate the middle control point. At t = 1/2 the Bezier height is 2 m and the B-spline height is 3 m. The control point is at 4 m.</p>
+      <p><strong>Relevant equation.</strong> Bezier weights at t = 1/2 are 1/4, 1/2, 1/4.</p>
+      <p><strong>Common weak answer.</strong> Saying every curve through control points passes through all of them.</p>
+      <p><strong>Challenging follow-up.</strong> The linear interpolant of the parabola misses the crown by 0.5 m. Is that a structural error?</p>
+      <p><strong>Technical defence.</strong> No. It is the difference between the line and y = 4 h x (L - x) / L^2. The true crown is 2 m. The interpolant reads 1 m. That is approximation error in the geometry.</p>
+      <h3>What does curvature describe?</h3>
+      <p><strong>What the examiner tests.</strong> Whether curvature is kept apart from force and stress.</p>
+      <p><strong>Prerequisite knowledge.</strong> A second derivative and a radius.</p>
+      <p><strong>Model answer.</strong> Curvature describes how fast the tangent turns. For the parabola at the crown the slope is zero and the magnitude is 8 h / L^2. For h = 2 m and L = 8 m that is 0.25 per metre, so the radius of curvature is 4 m. A circle of radius 5 m has curvature 0.2 per metre. Same span and rise do not make the same curve.</p>
+      <p><strong>Relevant equation.</strong> kappa = 8 h / L^2 at the crown, and kappa = 1 / R for a circle.</p>
+      <p><strong>Common weak answer.</strong> Reading a curvature as a thrust or a stress.</p>
+      <p><strong>Challenging follow-up.</strong> Why does the sign matter on a shell?</p>
+      <p><strong>Technical defence.</strong> The sign says which way the surface bends relative to the normal. At the educational crown both principal curvatures are negative, so the point is elliptic. A mesh estimate of that curvature changes with the mesh. The equation and the estimate are different objects.</p>
+      <h3>How are surface normals constructed?</h3>
+      <p><strong>What the examiner tests.</strong> Whether the normal is built from tangent vectors and then normalised.</p>
+      <p><strong>Prerequisite knowledge.</strong> A cross product and a unit vector.</p>
+      <p><strong>Model answer.</strong> Two partial derivatives are tangent to the surface. Their cross product is normal. The course graph uses an upward unit normal. At the crown it is (0, 1, 0). A normal averaged from flat faces is a different object.</p>
+      <p><strong>Relevant equation.</strong> n = r_x cross r_z, then divided by its length, with the sign chosen upward.</p>
+      <p><strong>Common weak answer.</strong> Pointing "outward" without saying which cross-product order was used.</p>
+      <p><strong>Challenging follow-up.</strong> Can a face of the mesh have the smooth normal and still be flat?</p>
+      <p><strong>Technical defence.</strong> The normal can be sampled at a node and match the equation there. The triangle between nodes is still planar. Sampling the normal does not curve the face.</p>
+      <h3>What is the difference between a solid and a shell model?</h3>
+      <p><strong>What the examiner tests.</strong> Whether a picture with depth is being called a solid.</p>
+      <p><strong>Prerequisite knowledge.</strong> A surface and an interior.</p>
+      <p><strong>Model answer.</strong> The educational shell is a surface, y = h (1 - (x/a)^2) (1 - (z/b)^2), with h = 1.2 m, a = 4 m, and b = 3 m. A solid would also describe the material on one side of a closed boundary. Meshing the surface does not create that interior.</p>
+      <p><strong>Relevant equation.</strong> y(4, 0) = 0 and y(0, 0) = 1.2 m.</p>
+      <p><strong>Common weak answer.</strong> Calling it a solid because the rendering looks deep.</p>
+      <p><strong>Challenging follow-up.</strong> Does a volume mesh become necessary for this project?</p>
+      <p><strong>Technical defence.</strong> No. The project is a surface mesh. A volume mesh would be a different model. The course does not claim the surface mesh is a solid.</p>
+      <h3>Why do we discretise geometry?</h3>
+      <p><strong>What the examiner tests.</strong> Whether a mesh is understood as a finite stand-in for a continuous rule.</p>
+      <p><strong>Prerequisite knowledge.</strong> A node, an element, and an equation.</p>
+      <p><strong>Model answer.</strong> A later numerical method needs a finite list. The continuous shell still exists as the equation. The coarse mesh has 20 nodes and 24 triangles. The fine mesh has 63 nodes. Both sample one surface.</p>
+      <p><strong>Relevant equation.</strong> On the coarse grid, nodes = (4 + 1)(3 + 1) = 20.</p>
+      <p><strong>Common weak answer.</strong> Saying a fine mesh automatically makes a structural answer accurate.</p>
+      <p><strong>Challenging follow-up.</strong> What does the chord gap of 0.075 m measure?</p>
+      <p><strong>Technical defence.</strong> It is the height of the equation above the straight chord on z = 0 for a 2 m step. It is geometric approximation error. It is not a finite-element error.</p>
+      <h3>What is element connectivity?</h3>
+      <p><strong>What the examiner tests.</strong> Whether node numbers are distinguished from coordinates.</p>
+      <p><strong>Prerequisite knowledge.</strong> A triangle and an index.</p>
+      <p><strong>Model answer.</strong> Connectivity is the list of node indices that form each element. The coordinates say where those nodes are. The same three indices could be drawn at different coordinates. In the course file the indices start at 1 even though the arrays start at 0.</p>
+      <p><strong>Relevant equation.</strong> Element type 2 is a three-node triangle. V - E + F = 1 for this disk.</p>
+      <p><strong>Common weak answer.</strong> Reading the node coordinates as if they were the connectivity.</p>
+      <p><strong>Challenging follow-up.</strong> What does a duplicated node do to the connectivity?</p>
+      <p><strong>Technical defence.</strong> Two nodes with the same coordinates and different indices are not one node until the model identifies them. The course count of duplicate pairs is a geometric check, not an automatic weld.</p>
+      <h2>Advanced</h2>
+      <h3>What makes a mesh element degenerate?</h3>
+      <p><strong>What the examiner tests.</strong> Whether a zero area is recognised as a failed element, with the definition stated.</p>
+      <p><strong>Prerequisite knowledge.</strong> The Jacobian of a triangle and an angle.</p>
+      <p><strong>Model answer.</strong> For a three-node triangle the Jacobian determinant used here is the signed area of the two edge vectors in the plane of the check. It is zero when the three nodes are collinear. A negative value means the stored order is clockwise. The right triangle (0, 0), (1, 0), (0, 1) has Jacobian 1. Collinear nodes (0, 0), (1, 0), (2, 0) have Jacobian 0.</p>
+      <p><strong>Relevant equation.</strong> det = (x2 - x1)(y3 - y1) - (y2 - y1)(x3 - x1).</p>
+      <p><strong>Common weak answer.</strong> Calling every skinny triangle degenerate, without a definition.</p>
+      <p><strong>Challenging follow-up.</strong> Is a positive Jacobian a quality certificate?</p>
+      <p><strong>Technical defence.</strong> No. It says the order is anticlockwise. Aspect ratio, angles, and skewness are further definitions, and they still do not prove convergence.</p>
+      <h3>Why is mesh quality not the same as mesh convergence?</h3>
+      <p><strong>What the examiner tests.</strong> Whether four judgements stay separate.</p>
+      <p><strong>Prerequisite knowledge.</strong> An element shape measure and the idea of refining a model.</p>
+      <p><strong>Model answer.</strong> Geometry quality asks whether the surface is the intended one. Mesh quality asks whether the elements meet a stated shape definition. Numerical accuracy asks whether the discrete equations were solved as intended. Convergence evidence compares solutions as the mesh is refined under a fixed theory. This course computes the first two for triangles. It does not solve a structural theory, so it cannot show convergence of a stress.</p>
+      <p><strong>Relevant equation.</strong> Equiangular skewness uses the departure from 60 degrees. The right triangle in the test has skewness 0.25. That number is not an error norm.</p>
+      <p><strong>Common weak answer.</strong> Saying a smooth picture has converged.</p>
+      <p><strong>Challenging follow-up.</strong> The fine shell has a smaller chord gap. What has improved?</p>
+      <p><strong>Technical defence.</strong> The geometric polyline is closer to the equation. The chord gap falls from 0.075 m to 0.01875 m. No stress was computed, so nothing structural has been shown to converge.</p>
+      <h3>What information does a Gmsh physical group preserve?</h3>
+      <p><strong>What the examiner tests.</strong> Whether a name in a mesh file is being treated as a material or a load.</p>
+      <p><strong>Prerequisite knowledge.</strong> A mesh file and an entity tag.</p>
+      <p><strong>Model answer.</strong> A physical group is a label on a set of entities. The course writer stores one surface group named shell, dimension 2, tag 1. A later program can find those elements by the name. The name does not store steel, a support, or a stress.</p>
+      <p><strong>Relevant equation.</strong> The names block is `2 1 "shell"` in the course MSH 4.1 writer.</p>
+      <p><strong>Common weak answer.</strong> Saying the group is the analysis model.</p>
+      <p><strong>Challenging follow-up.</strong> The browser laboratory does not run Gmsh. What mesh is it showing?</p>
+      <p><strong>Technical defence.</strong> The structured triangulation in the course functions. If Gmsh is installed, the rectangle exercise can mesh a 2 m by 1 m panel. That count depends on the Gmsh version and is not a lesson lock. A missing Gmsh import is not a mesh.</p>
+      <h3>Why can two different meshes represent the same geometry?</h3>
+      <p><strong>What the examiner tests.</strong> Whether the equation is kept as the geometry and the mesh as a sampling.</p>
+      <p><strong>Prerequisite knowledge.</strong> A parameter grid and element connectivity.</p>
+      <p><strong>Model answer.</strong> The shell equation does not contain a node count. A 20-node mesh and a 63-node mesh can both sample it. They differ in connectivity and in geometric approximation. They are not two structures.</p>
+      <p><strong>Relevant equation.</strong> y = 1.2 (1 - (x/4)^2) (1 - (z/3)^2).</p>
+      <p><strong>Common weak answer.</strong> Saying the finer mesh is a safer building.</p>
+      <p><strong>Challenging follow-up.</strong> What would have to be added before either mesh could be analysed?</p>
+      <p><strong>Technical defence.</strong> A theory, materials, loads, supports, and a check that the discrete solution behaves as the mesh is refined. This course stops before that theory.</p>
+      <h2>Research</h2>
+      <h3>How would you verify a generated parametric shell?</h3>
+      <p><strong>What the examiner tests.</strong> Whether the student can rebuild the model from saved inputs and limit the claim.</p>
+      <p><strong>Prerequisite knowledge.</strong> The shell equation, the mesh counts, and the difference between a file and an analysis.</p>
+      <p><strong>Model answer.</strong> Read the saved rise, half-spans, and divisions. Recompute the crown, 1.2 m, the principal curvatures k1 = -0.15 per metre and k2 = -4/15 per metre, and the coarse and fine counts. Check the boundary height is zero, the normals are unit, the Jacobian signs match the stated order, and a second machine regenerates the file. State that the shell is educational and is not ShellForm.</p>
+      <p><strong>Relevant equation.</strong> k1 = -2 h / a^2 and k2 = -2 h / b^2 at the crown, with H = (k1 + k2) / 2.</p>
+      <p><strong>Common weak answer.</strong> Pointing at a rendered picture, or at an IFC file, as the verification.</p>
+      <p><strong>Challenging follow-up.</strong> The rise is changed. What must be recomputed, and what must not be invented?</p>
+      <p><strong>Technical defence.</strong> The surface, the normals, the curvatures, the mesh, and the chord gap change with the rise. No stress, carbon quantity, or form-found shape should be invented from that change. An export format may drop the connectivity. The physical group remains a label.</p>
+      <h2>Defence of the shell</h2>
+      <ol>
+        <li>Write the surface equation and the meaning of each symbol, including units.</li>
+        <li>Derive the crown curvatures and state the definition of mean curvature.</li>
+        <li>Show two meshes and one geometric error. Say what that error is not.</li>
+        <li>Say how a classmate would rebuild the file, and which formats would drop the connectivity.</li>
+        <li>Answer a change of rise without inventing a stress.</li>
+      </ol>
+      <p>A confident tour of menu names does not answer these questions.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+</body>
+</html>

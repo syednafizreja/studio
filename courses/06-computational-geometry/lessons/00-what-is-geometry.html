@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 00. What Is Computational Geometry?</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="00">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?" aria-current="page">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 00</p>
+      <h1>What Is Computational Geometry?</h1>
+      <p class="stand">The member from (0, 0, 0) m to (6, 4, 0) m is 7.211 m long. The drawing does not contain that length until it is calculated.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Separate a drawing from a mathematical description of the same object.</li><li>Separate geometry from topology, and a continuous description from a discrete one.</li><li>Say why a geometric model is an input to later analysis and not evidence of structural performance.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 05. You can read a coordinate, a vector, and a free-body diagram. You do not need Gmsh, FreeCAD, Rhino, or Grasshopper.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>An engineering drawing shows a member. The drawing is a picture of a decision that has not yet been written as numbers. Computational geometry is that writing: a point becomes three coordinates, a member becomes two points and the segment between them, and a shell becomes a rule that gives a height to every plan position. Until those numbers exist, a later program has nothing to read.</p><p>Two different questions hide in one model. Geometry asks where things are. Topology asks which things are joined, regardless of the distances. A continuous curve is a rule for every parameter. A mesh is a finite list of nodes and the faces that connect them. A shaded picture can look like the curve while storing only the list.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The classroom member runs from A = (0, 0, 0) m to B = (6, 4, 0) m. The Academy axes are x to the right, y upward, and z toward the viewer. The length is the Euclidean norm of B minus A:</p>
+<pre class="eq">L = sqrt(6^2 + 4^2 + 0^2) = sqrt(52) = 7.2111 m</pre>
+<p>That square root is geometry. It does not say whether the member is in tension, and it does not use the equilibrium you learned in Course 05. A parametric model adds inputs. The educational shell later in this course has a rise h. Changing h changes the surface. A fixed model has no such input: the coordinates are constants.</p>
+<p>A continuous surface and a mesh of that surface are not the same object. The mesh samples the surface. Between the samples the mesh is flat. The difference is geometric approximation error. It is not yet a statement about a stress.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The workflow in this course is: name the physical object, choose coordinates, write the geometric rule, sample or mesh it, inspect the nodes and the connectivity, and record the parameters so another person can rebuild the same geometry. Analysis, if it comes later, starts from that record. A smooth rendering is not the record.</p><p>Structural engineering uses this sequence for node coordinates, member centrelines, arch curves, shell surfaces, and the meshes that approximate them. This course stops when the mesh and its quality measures exist. It does not assemble a stiffness matrix and it does not solve for displacement.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Take the member AB. The picture of a line at a rise of 4 m over a run of 6 m is not yet a length. The calculation gives 7.2111 m. A program that is handed only the drawing file, and not these coordinates, cannot check that number. A program that is handed the coordinates can. The length is still not a force. Course 05 would need a load and a support before it could speak about equilibrium.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/coordinates.py">coordinates.py</a> prints the length and the unit direction. Read the coordinates before you run it. The file does not decide that a real frame was modelled.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/coordinates.html">The coordinate laboratory</a> moves node B and prints the length from the same function. The page computes in JavaScript. It does not run Python. Dragging the view does not change the geometry. Dragging the strip, or editing the numbers, does.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Write A and B, then the vector B minus A, then its length, with units.</li><li>Say which part of that sentence is geometry and which part would be needed before anyone could talk about stress.</li><li>Name one fact about AB that would stay true if you moved both points by the same vector, and one fact that would change.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="member_length_m" data-tol="0.001" data-digits="4">
+        <label>Length of the member from (0, 0, 0) m to (6, 4, 0) m, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="input">
+        <fieldset>
+          <legend>A rendered shell looks smooth and the mesh has many triangles. Which reading is fair?</legend>
+          <label><input type="radio" name="answer" value="input" data-why="The picture and the mesh describe shape. They do not replace equilibrium, a material, or a convergence check."> The geometry can be an input to a later analysis. The picture is not evidence that the structure performs well.</label><label><input type="radio" name="answer" value="proof" data-why="Appearance is not a stress and not a code check."> The smooth picture shows that the shell is strong.</label><label><input type="radio" name="answer" value="fea" data-why="This course has not run an analysis. Mesh density is not convergence evidence."> A fine mesh means the finite-element solution has already converged.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Treating a drawing as if it were already a list of coordinates.</li><li>Calling a mesh a proof of structural performance.</li><li>Using the words geometry and topology for the same question.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can keep geometry and performance apart.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can keep geometry and performance apart.</p>
+        <p><strong>Prerequisites.</strong> A coordinate and the idea of a free-body diagram from Course 05.</p>
+        <p><strong>Model answer.</strong> The member from (0, 0, 0) to (6, 4, 0) has length sqrt(52), about 7.211 m. That number is geometry. A later analysis would still need loads, supports, and a theory. A picture of the member does not contain the length until someone measures or calculates it.</p>
+        <p><strong>Mathematical justification.</strong> L = sqrt(6^2 + 4^2) = sqrt(52).</p>
+        <p><strong>Common weak answer.</strong> Saying the member is safe because the drawing looks regular.</p>
+        <p><strong>Challenging follow-up.</strong> What changes if the same two nodes are joined in the connectivity table but their coordinates are edited?</p>
+        <p><strong>Expected defence.</strong> The topology, the fact that the two nodes are joined, can stay. The length changes with the coordinates. The student should refuse to keep the old length.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Later shell and rib studies start from a surface and a mesh. This lesson does not reproduce those studies. A length computed here is not a result from them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Computational geometry writes shape as numbers and connectivity. A continuous rule and a mesh are different representations. Neither one is a structural performance claim.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 01 builds the coordinates that made this length possible.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"> <a href="01-coordinates.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 02. Geometric Transformations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="02">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations" aria-current="page">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 02</p>
+      <h1>Geometric Transformations</h1>
+      <p class="stand">A 90 degree turn sends (4, 0) m to (0, 4) m. The matrix comes before the picture.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Write translation, rotation, scaling, and reflection as maps on coordinates.</li><li>Derive the planar rotation matrix before using it in code.</li><li>See a homogeneous coordinate as a way to write translation as a matrix product.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 01. You can multiply a 2 by 2 matrix by a column, from Course 04.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A transformation is a rule that sends every point to another point. Translation slides the whole figure. Rotation turns it about an axis. Scaling stretches it from the origin unless you move the origin first. Reflection flips it across a line or a plane. The figure's connectivity can stay the same while every coordinate changes. That is another way to see geometry and topology apart.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>In the xy plane, an anticlockwise rotation by an angle theta has the matrix</p>
+<pre class="eq">R = [[cos theta, -sin theta], [sin theta, cos theta]]</pre>
+<p>The first column is where (1, 0) goes. The second column is where (0, 1) goes. For theta = 90 degrees, cos is 0 and sin is 1, so R sends (4, 0) to (0, 4). The check value is the new y-coordinate, 4.000 m. The sense is the right-hand rule about +z.</p>
+<p>A translation by (1, 2) m sends (3, 4) to (4.000, 6.000). Homogeneous coordinates write that slide as a matrix. The point (3, 4) becomes the column (3, 4, 1), and</p>
+<pre class="eq">[[1, 0, 1], [0, 1, 2], [0, 0, 1]]</pre>
+<p>multiplied by that column gives (4, 6, 1). The extra 1 is a bookkeeping coordinate, not a length in metres. Reflection in the x-axis sends (3, 1) to (3, -1.000). Scaling by 2 from the origin sends (2, 1, 0) to (4.000, 2, 0).</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A local element axis system is a rotation of the global axes, sometimes after a translation of the origin to the first node. The direction cosines in lesson 01 are the columns, or the rows, of that rotation, depending on whether the matrix maps global components to local components or the reverse. This course writes the local basis vectors in global components. It does not transform a stiffness matrix.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Rotate (4, 0) by 90 degrees anticlockwise: x' = 0 times 4 minus 1 times 0 = 0, and y' = 1 times 4 plus 0 times 0 = 4. The point is (0, 4.000) m. A second rotation by 90 degrees lands on (-4, 0). Two reflections in the x-axis cancel. A translation does not cancel a rotation: the order matters, and the homogeneous matrix product records the order.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/transforms.py">transforms.py</a> prints the rotated point, the translated point, and the homogeneous product.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/transforms.html">The transformation laboratory</a> applies the planar rotation to (4, 0) m. The drag strip and the degree field call <code>rotateXy</code>. The picture is the vector, not a decoration.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Multiply the 90 degree matrix by (4, 0) on paper.</li><li>Translate (3, 4) by (1, 2) and then rotate 90 degrees about the origin. Repeat in the other order and compare.</li><li>Say what the third homogeneous coordinate is, and what it is not.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="rotated_y_m" data-tol="0.001" data-digits="1">
+        <label>Y-coordinate, in metres, of (4, 0) after a 90 degree anticlockwise rotation.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="translated_y_m" data-tol="0.001" data-digits="1">
+        <label>Y-coordinate, in metres, of (3, 4) after translation by (1, 2).
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using a clockwise matrix while saying anticlockwise. The sign of the sine term is the whole argument.</li><li>Scaling a structure and forgetting that lengths, but not angles, change.</li><li>Treating the homogeneous 1 as a z-coordinate in metres.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can derive a rotation rather than recall a picture of one.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can derive a rotation rather than recall a picture of one.</p>
+        <p><strong>Prerequisites.</strong> Sine and cosine, and matrix multiplication.</p>
+        <p><strong>Model answer.</strong> The columns of the rotation matrix are the images of the unit vectors. For 90 degrees anticlockwise, (1, 0) goes to (0, 1) and (0, 1) goes to (-1, 0). Applied to (4, 0), the result is (0, 4).</p>
+        <p><strong>Mathematical justification.</strong> x' = x cos theta - y sin theta, y' = x sin theta + y cos theta.</p>
+        <p><strong>Common weak answer.</strong> Saying any turn of a beam is a 90 degree rotation of the global frame.</p>
+        <p><strong>Challenging follow-up.</strong> Why does a translation of the member not change the local direction cosines?</p>
+        <p><strong>Expected defence.</strong> Direction cosines come from the vector B minus A. Adding the same translation to A and to B cancels in the difference. The origin of the local frame moves. Its orientation does not.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Frame transformations are the step between a local member theory and a global model. This lesson stops at the geometry of the map.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Translation, rotation, scaling, and reflection are maps on coordinates. The rotation matrix follows from where the unit vectors go.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 03 uses a parameter along a line and a normal to a plane.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="01-coordinates.html">Previous lesson</a> <a href="03-lines-planes.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

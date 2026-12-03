@@ -126,12 +126,39 @@ export const COURSES = Object.freeze([
       lesson("15", "15-project.html", "Integrated Structural Mechanics Project"),
     ],
   },
+  {
+    id: "06",
+    folder: "06-computational-geometry",
+    title: "Computational Geometry and Parametric Modelling for Engineers",
+    short: "Course 06",
+    publication: "available",
+    home: "linked",
+    recommends: ["01", "02", "03", "04", "05"],
+    lessons: [
+      lesson("00", "00-what-is-geometry.html", "What Is Computational Geometry?"),
+      lesson("01", "01-coordinates.html", "Coordinates and Reference Frames"),
+      lesson("02", "02-transformations.html", "Geometric Transformations"),
+      lesson("03", "03-lines-planes.html", "Lines, Planes and Intersections"),
+      lesson("04", "04-curves.html", "Parametric Curves"),
+      lesson("05", "05-curvature.html", "Tangents, Normals and Curvature"),
+      lesson("06", "06-surfaces.html", "Parametric Surfaces"),
+      lesson("07", "07-cad.html", "Engineering Geometry and CAD Concepts"),
+      lesson("08", "08-parameters.html", "Parametric Modelling and Design Variables"),
+      lesson("09", "09-python.html", "Python Computational Geometry"),
+      lesson("10", "10-meshes.html", "From Continuous Geometry to Meshes"),
+      lesson("11", "11-quality.html", "Mesh Quality and Geometric Reliability"),
+      lesson("12", "12-gmsh.html", "Introduction to Gmsh"),
+      lesson("13", "13-cad-tools.html", "FreeCAD, Rhino and Grasshopper Workflows"),
+      lesson("14", "14-export.html", "Geometry Export, Inspection and Reproducibility"),
+      lesson("15", "15-project.html", "Integrated Project: Parametric Shell"),
+    ],
+  },
 ]);
 
 export const PATHWAYS = Object.freeze([
   { id: "01", title: "Engineering and mathematical foundations", publication: "available", href: "courses/01-engineering-foundations/index.html" },
   { id: "02", title: "Programming and scientific computing", publication: "available", href: "courses/02-python-engineering/index.html" },
-  { id: "03", title: "Computational geometry and parametric design", publication: "planned" },
+  { id: "03", title: "Computational geometry and parametric design", publication: "partial", href: "courses/06-computational-geometry/index.html", home: "linked" },
   { id: "04", title: "Structural mechanics and numerical methods", publication: "partial", href: "courses/05-statics-structural-mechanics/index.html", home: "linked" },
   { id: "05", title: "Finite element methods", publication: "planned" },
   { id: "06", title: "Computational materials", publication: "planned" },
@@ -189,6 +216,18 @@ export const LABS = Object.freeze([
   { courseId: "05", title: "Supports", href: "courses/05-statics-structural-mechanics/labs/supports.html", publication: "available", home: "linked" },
   { courseId: "05", title: "Torsion", href: "courses/05-statics-structural-mechanics/labs/torsion.html", publication: "available", home: "linked" },
   { courseId: "05", title: "Buckling", href: "courses/05-statics-structural-mechanics/labs/buckling.html", publication: "available", home: "linked" },
+  { courseId: "06", title: "Coordinates", href: "courses/06-computational-geometry/labs/coordinates.html", publication: "available", home: "linked" },
+  { courseId: "06", title: "Transforms", href: "courses/06-computational-geometry/labs/transforms.html", publication: "available", home: "linked" },
+  { courseId: "06", title: "Intersection", href: "courses/06-computational-geometry/labs/intersection.html", publication: "available", home: "linked" },
+  { courseId: "06", title: "Curves", href: "courses/06-computational-geometry/labs/curves.html", publication: "available", home: "linked" },
+  { courseId: "06", title: "Curvature", href: "courses/06-computational-geometry/labs/curvature.html", publication: "available", home: "linked" },
+  { courseId: "06", title: "Surfaces", href: "courses/06-computational-geometry/labs/surfaces.html", publication: "available", home: "linked" },
+  { courseId: "06", title: "Normals", href: "courses/06-computational-geometry/labs/normals.html", publication: "available", home: "linked" },
+  { courseId: "06", title: "Arch", href: "courses/06-computational-geometry/labs/arch.html", publication: "available", home: "linked" },
+  { courseId: "06", title: "Topology", href: "courses/06-computational-geometry/labs/topology.html", publication: "available", home: "linked" },
+  { courseId: "06", title: "Quality", href: "courses/06-computational-geometry/labs/quality.html", publication: "available", home: "linked" },
+  { courseId: "06", title: "Gmsh", href: "courses/06-computational-geometry/labs/gmsh.html", publication: "available", home: "linked" },
+  { courseId: "06", title: "Shell", href: "courses/06-computational-geometry/labs/shell.html", publication: "available", home: "linked" },
 ]);
 
 export const RESEARCH = Object.freeze([
@@ -241,7 +280,7 @@ export function listedCourses(linkCourse05) {
 
 export function listedPathways(linkCourse05) {
   return PATHWAYS.map((item) => {
-    if (item.id === "04" && !linkCourse05) {
+    if (item.home === "linked" && !linkCourse05) {
       return { id: item.id, title: item.title, publication: "planned" };
     }
     return item;

@@ -1,0 +1,12 @@
+{
+  "rise_m": 1.2,
+  "half_x_m": 4.0,
+  "half_z_m": 3.0,
+  "divisions_x_coarse": 4,
+  "divisions_z_coarse": 3,
+  "divisions_x_fine": 8,
+  "divisions_z_fine": 6,
+  "units": "m",
+  "up": "+y",
+  "note": "Educational shell. Not a ShellForm model."
+}

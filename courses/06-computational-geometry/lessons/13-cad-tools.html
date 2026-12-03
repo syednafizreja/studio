@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 13. FreeCAD, Rhino and Grasshopper Workflows</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="13">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows" aria-current="page">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 13</p>
+      <h1>FreeCAD, Rhino and Grasshopper Workflows</h1>
+      <p class="stand">FreeCAD, Rhino, and Grasshopper do different jobs. This course completes its work in Python and in the browser.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Describe FreeCAD, Rhino, and Grasshopper by the jobs they are for.</li><li>Choose an open tool path that completes the course exercises.</li><li>Avoid claims about software that this repository does not execute.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 07 and lesson 12. Karamba3D is not part of this course. Structural analysis plugins belong to a later pathway.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>FreeCAD is an open-source parametric CAD program. A sketch carries dimensions and constraints. Features such as pads and pockets build solids from sketches. Surfaces exist as well. You can export geometry for another program. The constraint in a sketch is the CAD version of lesson 08: a dimension drives the shape, and an inconsistent set of constraints has no solution.</p><p>Rhino models curves and surfaces with NURBS. It is strong when the object is a freeform surface and you need to inspect curvature, continuity, and edges. Grasshopper adds visual programming: components pass data along wires, sliders are design variables, and lists and data trees organise more than one geometry at once. A tree is an introduction here, not a full data-structure course. It is a nested list with a path for each branch.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The three tools overlap and still differ. FreeCAD is the open parametric solid and sketch modeller. Rhino is the NURBS modeller. Grasshopper is a parametric graph that drives Rhino geometry. A shell surface can be built in any of them. The checked shell in this course is built in Python from an equation, because that path is open, scriptable, and tested without a paid licence.</p>
+<p>Appropriate use, stated modestly: use a sketch modeller when the object is prismatic and dimension-driven; use a NURBS modeller when the object is a designed surface; use a visual graph when you want to see the parameter flow; use a Python script when you want a test and a saved parameter file. One project can use more than one, provided the exported geometry is inspected rather than trusted.</p>
+<p>This repository does not launch FreeCAD, Rhino, or Grasshopper. It does not ship a Grasshopper definition. It does not claim that a file round-trip was tested. The sentences above are job descriptions, not a laboratory log.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The open path for the assessed project is Python, the browser laboratory, and, if you have it, Gmsh. FreeCAD can be used as an optional extra for the rectangle in panel.geo, and you would still check the exported coordinates against the script. Rhino and Grasshopper remain legitimate professional tools. They are not a requirement, and Karamba3D is intentionally absent. A structural plugin would imply loads and elements. This course stops at geometry and a mesh.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>The arch radius at span 8 m and rise 2 m is 5.000 m from the formula, whether or not a CAD model is drawn. If a CAD model disagrees, the formula and the CAD constraints are different models until you find which dimension moved. The number to defend in this course is the one from <code>circular_arch_radius</code>.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/tools.md">tools.md</a> records the same boundaries. <a href="../exercises/parameters.py">parameters.py</a> is the open-tool sweep.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/arch.html">The arch laboratory</a> is the visual parametric model you can complete in the browser. It does not call a CAD kernel.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Name one job for FreeCAD, one for Rhino, and one for Grasshopper.</li><li>Say which path this course actually executes.</li><li>Explain why Karamba3D is named only to be left out.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="choice" data-correct="python">
+        <fieldset>
+          <legend>Which toolchain does this course execute for the assessed shell?</legend>
+          <label><input type="radio" name="answer" value="python" data-why="The tests call geometry.py and geometry.js."> Python and the browser twin. Gmsh only if you install it. No claim about Rhino or FreeCAD having been run.</label><label><input type="radio" name="answer" value="rhino" data-why="There is no Grasshopper file."> A Grasshopper definition stored in this repository.</label><label><input type="radio" name="answer" value="karamba" data-why="Karamba3D is outside this course."> Karamba3D, because the object is a shell.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="arch_radius_m" data-tol="0.001" data-digits="1">
+        <label>Radius, in metres, of the circular arch with span 8 m and rise 2 m.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Claiming a workflow was verified because the software exists.</li><li>Requiring a paid modeller to finish an open course.</li><li>Treating a Grasshopper wire as a finite element.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can place each tool without inflating the evidence.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can place each tool without inflating the evidence.</p>
+        <p><strong>Prerequisites.</strong> The difference between a job description and a run log.</p>
+        <p><strong>Model answer.</strong> FreeCAD is the open sketch-and-feature modeller. Rhino is the NURBS modeller. Grasshopper is visual parameter flow for Rhino. This course builds the shell in Python and can mesh it with the structured mesher, or with Gmsh when installed. I have not run the three CAD tools inside this repository, so I do not report their menus as results.</p>
+        <p><strong>Mathematical justification.</strong> The arch radius formula does not depend on those programs.</p>
+        <p><strong>Common weak answer.</strong> Saying the shell was built in Grasshopper because the slide showed a slider.</p>
+        <p><strong>Challenging follow-up.</strong> What would you need before you reported a FreeCAD export as checked?</p>
+        <p><strong>Expected defence.</strong> The FreeCAD version, the file, the export format, and a comparison of coordinates or of a mesh count against an independent calculation. A screenshot is not that comparison.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Computational design teams do use these tools. A course earns the right to talk about a tool by saying what was run and what was not.</p>
+      <h2 id="summary">Summary</h2>
+      <p>FreeCAD, Rhino, and Grasshopper do different jobs. The exercises stay on open Python. Those three tools were not run in this repository.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 14 is about the files that leave the modeller: what they keep, and what they drop.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="12-gmsh.html">Previous lesson</a> <a href="14-export.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

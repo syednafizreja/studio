@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 03. Lines, Planes and Intersections</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="03">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections" aria-current="page">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 03</p>
+      <h1>Lines, Planes and Intersections</h1>
+      <p class="stand">The brace meets the floor at (5, 0, 0) m. The parameter t is 5, and it is not an arc length.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Write a line as a point plus a parameter times a direction.</li><li>Write a plane in point-normal form and intersect it with a line.</li><li>Test parallel and perpendicular relations with a dot product.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 01 and the dot product. A parameter here is a number along a line, not yet a design variable.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A line through a floor and a brace is the set of points you can reach by starting at one point and walking any distance along one direction. The distance you walk is the parameter. A plane, such as a floor, is the set of points whose vector from a known floor point is perpendicular to the normal. Parallel means a direction dots the normal to zero. Perpendicular lines have directions that dot to zero.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The line is r(t) = (0, 5, 0) + t (1, -1, 0), in metres. The floor is the plane through the origin with normal (0, 1, 0), so its equation is y = 0. Substitute the line:</p>
+<pre class="eq">5 + t (-1) = 0
+t = 5
+r(5) = (5, 0, 0) m</pre>
+<p>The same t is the general formula (p_plane - p_line) dot n, divided by (direction dot n). If the denominator is zero, the line is parallel to the plane and there is either no intersection or the whole line lies in the plane. The distance from (2, 4.5, 3) m to the floor is 4.500 m, as in lesson 01.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A geometric constraint is a sentence that the coordinates must keep true: a node stays on a floor, a member stays a given length, two members stay perpendicular. The intersection above is the constraint that the brace meets the floor. Solving it gives a point. It does not give the force in the brace.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Direction (1, -1, 0) dotted with the floor normal (0, 1, 0) is -1, not zero, so the line is not parallel to the floor. The hit is (5.000, 0, 0) m at t = 5.000. A horizontal direction (1, 0, 0) would make the denominator zero. The function refuses that case instead of returning a made-up point.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/intersections.py">intersections.py</a> prints t and the intersection, and it shows the parallel case failing on purpose.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/intersection.html">The intersection laboratory</a> changes the start height and the vertical part of the direction. The readout is <code>linePlaneIntersection</code>. The grey rectangle is the floor. The cyan segment is the line.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Solve 5 - t = 0 by hand and name the units of t. Here t is metres of parameter along a direction that is not a unit vector, so t is not an arc length.</li><li>Change the direction to (1, 0, 0) and say what the function should do.</li><li>Compute the distance from (2, 4.5, 3) to the floor without using the line.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="intersection_t" data-tol="0.001" data-digits="1">
+        <label>Parameter t where the line from (0, 5, 0) in direction (1, -1, 0) meets y = 0.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="intersection_x_m" data-tol="0.001" data-digits="1">
+        <label>X-coordinate of that intersection, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Assuming t is arc length when the direction vector is not a unit vector.</li><li>Dividing by a zero dot product and accepting infinity as a point.</li><li>Calling a parallel test a structural stability test.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can set up an intersection from a constraint.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can set up an intersection from a constraint.</p>
+        <p><strong>Prerequisites.</strong> A parametric line and a dot product.</p>
+        <p><strong>Model answer.</strong> The floor is y = 0. On the line, y = 5 - t. Setting y = 0 gives t = 5 and the point (5, 0, 0) m. The direction is not a unit vector, so t is not the distance travelled. The distance travelled is |t| times the length of (1, -1, 0), which is 5 sqrt(2) m.</p>
+        <p><strong>Mathematical justification.</strong> (plane point - line point) dot normal, divided by direction dot normal.</p>
+        <p><strong>Common weak answer.</strong> Reporting t = 5 and calling it 5 m of length along the brace.</p>
+        <p><strong>Challenging follow-up.</strong> How do you detect that a line lies inside the plane rather than missing it?</p>
+        <p><strong>Expected defence.</strong> The denominator is zero and the numerator is also zero. Parallel and not on the plane is a zero denominator with a nonzero numerator. The student should test both.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Constraints of this kind become the geometric part of a later parametric model. They are not equilibrium equations.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A line is a point plus a parameter times a direction. That parameter is a length only when the direction is a unit vector.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 04 lets the parameter trace a curve that is not straight.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="02-transformations.html">Previous lesson</a> <a href="04-curves.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

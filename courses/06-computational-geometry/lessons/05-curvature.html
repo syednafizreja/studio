@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 05. Tangents, Normals and Curvature</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="05">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature" aria-current="page">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 05</p>
+      <h1>Tangents, Normals and Curvature</h1>
+      <p class="stand">The parabola turns at 0.25 per metre at the crown. The circular arch of the same rise turns at 0.2 per metre everywhere.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Differentiate a planar parametric curve to obtain a tangent.</li><li>Compute curvature and radius of curvature for a circle and for a parabola at its crown.</li><li>Say why curvature is a geometric property of a shell or an arch, not a stress.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 04, and the derivative from Course 03. Differentiation here is with respect to the curve parameter or with respect to x, and the lesson says which.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The tangent is the direction you are walking. Curvature is how fast that direction turns. A large circle turns slowly: its curvature is small and its radius of curvature is large. A tight bend turns quickly. On an arch or a shell, curvature is part of the shape that later membrane theory cares about. The number you compute here is still only shape.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>For a planar curve (x(t), y(t)), with primes meaning derivatives with respect to t,</p>
+<pre class="eq">kappa = (x' y'' - y' x'') / (x'^2 + y'^2)^(3/2)</pre>
+<p>A circle of radius R, x = R cos t and y = R sin t, has speed R and curvature 1/R. For R = 5 m the curvature is 0.200 per metre. The radius of curvature is 1/kappa = 5 m. The sign of the formula above follows the orientation of t. The circle traversed anticlockwise has positive curvature in this expression.</p>
+<p>The parabola y = 4 h x (L - x) / L^2, with L = 8 m and h = 2 m, has crown height 2.000 m at x = 4 m. There y' = 0 and y'' = -8 h / L^2. With y upward, the signed curvature at the crown equals y'', which is negative: the centre of curvature lies below the curve. The magnitude is 8 h / L^2 = 0.250 per metre, so the radius of curvature is 4.000 m.</p>
+<p>A circular arch with the same span and rise has radius R = ((L/2)^2 + h^2) / (2 h) = 5.000 m. Its curvature magnitude is 1/R = 0.2 per metre everywhere, not only at the crown. The parabola and the circle meet at the supports and the crown and still differ in curvature.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Shell and arch geometry use curvature because the way a thin surface carries load depends on how it bends in space. That sentence is qualitative. This course does not derive membrane forces and does not reuse a thrust formula as if it were a curvature. Course 05 remains the place where equilibrium of a determinate arch would be discussed, and even there a thrust is not computed from curvature alone.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Circle: kappa = 1/5 = 0.200 per metre. Parabola at the crown: |y''| = 8 times 2 / 64 = 16/64 = 0.250 per metre. Radius of curvature 4 m. The circular arch radius is 5 m, from (16 + 4) / 4. Two arches, one span, one rise, two curvatures.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/curvature.py">curvature.py</a> prints both curvatures and the circular-arch radius.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/curvature.html">The curvature laboratory</a> changes the parabolic rise. The tangent and the normal at the crown are drawn from the derivative, not from a guessed arrow.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Differentiate y = 4 h x (L - x) / L^2 twice and evaluate at midspan.</li><li>Explain the sign: why the signed crown curvature is negative if y is upward.</li><li>Give one reason the circular arch and the parabola are not interchangeable even when span and rise match.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="parabola_kappa_per_m" data-tol="0.001" data-digits="2">
+        <label>Curvature magnitude of the parabola at the crown, in per metre.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="arch_radius_m" data-tol="0.001" data-digits="1">
+        <label>Radius of the circular arch of span 8 m and rise 2 m, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using 1/R for the parabola.</li><li>Dropping the slope term in the curvature formula at a point where the slope is not zero.</li><li>Treating a tighter curve as a larger stress without an analysis.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can derive the crown curvature of the parabola.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can derive the crown curvature of the parabola.</p>
+        <p><strong>Prerequisites.</strong> A second derivative and the meaning of a sign.</p>
+        <p><strong>Model answer.</strong> With L = 8 m and h = 2 m, y'' = -8 h / L^2 = -0.25 per metre at every x, and the slope is zero at the crown, so the curvature magnitude is 0.25 per metre. The centre of curvature is below the arch because y is upward and the second derivative is negative.</p>
+        <p><strong>Mathematical justification.</strong> kappa = y'' / (1 + y'^2)^(3/2), which equals y'' where y' = 0.</p>
+        <p><strong>Common weak answer.</strong> Quoting the circular radius 5 m as the parabolic radius of curvature.</p>
+        <p><strong>Challenging follow-up.</strong> Where would this shortcut fail on the same parabola?</p>
+        <p><strong>Expected defence.</strong> Away from the crown the slope is not zero, so the full denominator is required. The student should not keep 0.25 per metre as the curvature at the springing.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Curvature is one of the geometric ingredients of a later shell theory. Naming it is not a shell analysis, and this lesson does not quote a buckling load.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Curvature is the bending of a curve, read from its derivatives. It is a geometric property, not a stress.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 06 gives the surface two parameters and a normal.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="04-curves.html">Previous lesson</a> <a href="06-surfaces.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

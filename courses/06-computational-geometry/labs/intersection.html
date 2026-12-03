@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Line-plane intersection laboratory</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+  <script type="importmap">
+    { "imports": { "three": "../../../vendor/three/three.module.js", "three/addons/": "../../../vendor/three/addons/" } }
+  </script>
+</head>
+<body class="course lab wide" data-lab="intersection">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <nav aria-label="Laboratories"><ol class="path"><li><a href="coordinates.html">Coordinates</a></li><li><a href="transforms.html">Transforms</a></li><li><a href="intersection.html" aria-current="page">Intersection</a></li><li><a href="curves.html">Curves</a></li><li><a href="curvature.html">Curvature</a></li><li><a href="surfaces.html">Surfaces</a></li><li><a href="normals.html">Normals</a></li><li><a href="arch.html">Arch</a></li><li><a href="topology.html">Topology</a></li><li><a href="quality.html">Quality</a></li><li><a href="gmsh.html">Gmsh</a></li><li><a href="shell.html">Shell</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 06 laboratory</p>
+      <h1>Line-plane intersection laboratory</h1>
+      <p class="stand">The floor is y = 0. The line starts at a height you set and travels with direction (1, slope, 0). Units are metres.</p>
+      <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/geometry.py</code>. A picture is a sampling of that calculation. It is not a finite-element analysis and not a form-found shell.</p>
+      <form id="controls" class="controls"></form>
+      
+      <svg id="plot" class="svg-lab" viewBox="0 0 640 280" role="img" aria-label="Two-dimensional view of the same calculation. This drawing does not need WebGL."></svg>
+      <canvas id="gl" class="gl" width="640" height="384" aria-label="Solid view of the geometry. The numbers are in the readout."></canvas>
+      <pre id="readout" class="step-readout"></pre>
+      <p><a href="../index.html">Back to the course</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/labs.js"></script>
+</body>
+</html>

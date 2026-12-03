@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 11. Mesh Quality and Geometric Reliability</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="11">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability" aria-current="page">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 11</p>
+      <h1>Mesh Quality and Geometric Reliability</h1>
+      <p class="stand">The flat triangle has a positive Jacobian and a poor skewness. Those are mesh facts, not an analysis.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Compute an edge aspect ratio, an angle range, an equiangular skewness, and a Jacobian determinant for a linear triangle.</li><li>Recognise a degenerate element, an inverted element, and a duplicated node.</li><li>Keep geometry quality, mesh quality, solution accuracy, and mesh-convergence evidence as four different claims.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 10. The measures below are defined for a straight-sided triangle in the plane. They are not the definitions used for every element type.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A mesh can follow the right surface and still contain a useless triangle: one that is extremely flat, one whose nodes are ordered clockwise when the code expects anticlockwise, or one whose three nodes lie on a line. Those are mesh defects. They are not the same as a smooth surface that was the wrong surface, and they are not the same as a correct mesh run with too coarse a theory.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>For a triangle with vertices p, q, r in the plane, this course uses four definitions.</p>
+<p>Edge aspect ratio is the longest edge divided by the shortest edge. Equiangular skewness compares each corner with 60 degrees:</p>
+<pre class="eq">skew = max over corners of max( (theta - 60) / 120 , (60 - theta) / 60 )</pre>
+<p>The Jacobian determinant is det([q - p, r - p]). It equals twice the signed area. Anticlockwise order gives a positive value. Clockwise order gives a negative value, called inverted in this course. A zero value is degenerate.</p>
+<p>The right triangle (0, 0), (1, 0), (0, 1) has aspect ratio sqrt(2) = 1.4142, angles 45, 45, and 90 degrees, skewness 0.250, and Jacobian 1.000.</p>
+<p>The flat triangle (0, 0), (2, 0), (1, 0.05) has aspect ratio 1.9975, minimum angle 2.862 degrees, maximum angle 174.275 degrees, skewness 0.9523, and Jacobian 0.100. The Jacobian is positive. The triangle is still poor. A positive Jacobian is not a quality award.</p>
+<p>Swapping the last two vertices of the right triangle gives Jacobian -1.000. Three collinear points give Jacobian 0.000. Two nodes separated by 1e-12 m, with a tolerance of 1e-9 m, count as 1 duplicate pair. Duplication is a connectivity hazard: the geometry looks joined and the index list is not.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Four claims stay separate.</p>
+<ol>
+<li>Geometry quality: is this the surface, the boundary, and the detail you meant?</li>
+<li>Mesh quality: do the elements meet the definitions you stated, for this element type?</li>
+<li>Numerical solution accuracy: how close is a computed response to a known answer or to a finer analysis?</li>
+<li>Mesh-convergence evidence: did that response settle under refinement, for a stated quantity?</li>
+</ol>
+<p>A good-looking mesh is none of the last two. Surface normals on the smooth shell and normals of flat faces are different vectors. Boundary nodes should stay on the boundary curves you declared. That preservation is part of geometry quality. This course checks it by construction for the shell: the plan boundary is where the height formula is zero, and those nodes are included.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Right triangle: aspect 1.414, skewness 0.25, Jacobian 1. Flat triangle: Jacobian 0.1, skewness 0.952. Inverted Jacobian -1. Degenerate Jacobian 0. The flat triangle is the worked warning: the area test passes and the shape test does not.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/mesh_quality.py">mesh_quality.py</a> prints the four triangles and the duplicate count.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/quality.html">The quality laboratory</a> lets you drag the third vertex. The readout calls <code>triangleMetrics</code>. Sand means a negative Jacobian.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute the Jacobian of (0, 0), (1, 0), (0, 1) by the determinant.</li><li>Explain why the flat triangle is a mesh-quality problem and not yet a statement about solution accuracy.</li><li>Name the four claims in your own order and give one example that satisfies an earlier claim and fails a later one.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="right_jacobian" data-tol="0.001" data-digits="1">
+        <label>Jacobian determinant of the triangle (0, 0), (1, 0), (0, 1).
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="right_skew" data-tol="0.001" data-digits="2">
+        <label>Equiangular skewness of that right triangle.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using a quadrilateral skewness formula on a triangle without restating it.</li><li>Treating a positive Jacobian as a fine element.</li><li>Publishing a picture of a mesh as convergence evidence.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can state a quality measure precisely.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can state a quality measure precisely.</p>
+        <p><strong>Prerequisites.</strong> A determinant and the equilateral angle.</p>
+        <p><strong>Model answer.</strong> For this course, triangle skewness is the equiangular measure with a 60 degree ideal. The right triangle scores 0.25. Its Jacobian is 1, twice the area 1/2. The flat triangle has Jacobian 0.1 and skewness about 0.95. I would not call the flat triangle acceptable, and I still would not call either number an analysis error.</p>
+        <p><strong>Mathematical justification.</strong> det([q - p, r - p]) and the max of the two normalised angle errors.</p>
+        <p><strong>Common weak answer.</strong> Saying the mesh is good because the picture is symmetric.</p>
+        <p><strong>Challenging follow-up.</strong> Which of the four claims can this course actually support?</p>
+        <p><strong>Expected defence.</strong> Geometry of the stated surface, and mesh quality under the stated triangle definitions. Not solution accuracy, and not convergence of a response. The student should stop there.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Element quality gates appear in every serious mesh. They do not replace a verification case. This lesson does not invent an acceptance threshold from a code of practice.</p>
+      <h2 id="summary">Summary</h2>
+      <p>For the linear triangles defined here, quality means aspect ratio, angles, equiangular skewness, and the Jacobian. A tidy picture is not convergence evidence.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 12 introduces Gmsh as a mesher you can run where it is installed, and is honest about what this site itself runs.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="10-meshes.html">Previous lesson</a> <a href="12-gmsh.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Run the Course 06 files
+
+Educational text CC BY 4.0, Syed Nafiz Reja Hasib.
+
+From the repository root:
+
+```bash
+python -m pip install -r courses/06-computational-geometry/requirements.txt
+python -m pytest courses/06-computational-geometry
+python courses/06-computational-geometry/python/check_course.py
+python courses/06-computational-geometry/project/shell_study.py
+```
+
+On Windows PowerShell the same commands work if `python` is the interpreter that has NumPy, SciPy, and pytest.
+
+The pages in a browser do not run these files. They use `js/geometry.js`.
+
+`exercises/gmsh_panel.py` imports Gmsh only if it is installed. A missing import prints a sentence and exits without a number. That sentence is not a mesh.

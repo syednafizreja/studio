@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 12. Introduction to Gmsh</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="12">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh" aria-current="page">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 12</p>
+      <h1>Introduction to Gmsh</h1>
+      <p class="stand">Gmsh is a mesher you can run later. The checked file on this site is written by the course itself.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Describe Gmsh geometry entities: points, curves, curve loops, surfaces, and physical groups.</li><li>Read a small MSH 4.1 file for nodes, triangle elements, and a physical name.</li><li>Keep the course's own structured mesh distinct from a mesh Gmsh may generate on your machine.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 10 and lesson 11. Gmsh is not required to finish the checked numerical exercises. The checked mesh is the structured one in geometry.py.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Gmsh is an open-source geometry and mesh generator. You describe points, then curves between them, then a curve loop, then a surface bounded by that loop. A characteristic length, or a mesh-size field, tells the mesher how large an element may be. A physical group is a name and a number attached to entities you want a later program to find: a support edge, a loaded surface, a material region. The group is a label. It does not apply the load.</p><p>This website does not run Gmsh. The laboratory draws the structured triangulation and writes an MSH 4.1 text with the course's own writer. If you install Gmsh, the exercise can mesh a plane rectangle through the Python API. Node counts from that run depend on the Gmsh version and the algorithm. They are not the locked numbers in the lesson checks.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The teaching rectangle, in <a href="../exercises/panel.geo">panel.geo</a>, is 2 m by 1 m in the xy plane. Four points, four lines, one curve loop, one plane surface, and a physical surface named panel. The point definition in the built-in kernel carries a mesh size of 0.5 m. That file is a script for Gmsh. It has not been executed as part of the published checks.</p>
+<p>The locked surface mesh is still the educational shell. Coarse: 20 nodes and 24 triangles. The writer emits a MeshFormat 4.1 header, a physical name <code>shell</code> on dimension 2 with tag 1, a node block, and an element block of type 2. Type 2 means a three-node triangle. Tags in the file start at 1 even though the arrays in Python start at 0.</p>
+<p>A 3D volume mesh would add a surface loop and a volume, then generate in dimension 3. The shell project does not do that. A volume mesh of a thin shell solid is a different model from a surface mesh of the midsurface. The course keeps the surface mesh.</p>
+<p>Gmsh offers more than one 2D algorithm. Changing the algorithm can change element counts and element shapes while the geometry stays the same. That is why a mesh file should be saved with the script that made it, and why a count copied from someone else's screen is not a check of your file.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Inspect a mesh by reading counts, a few node coordinates, a few element connectivities, and the physical names. Confirm the boundary nodes lie on the boundary you intended. Confirm the triangle order matches the Jacobian sign your later code expects. The course writer uses the anticlockwise order of the structured split, so the planar Jacobians of those triangles are positive when the plan axes are x and z drawn in the usual way. The shell faces live in three dimensions. Their quality in the plane of each face is a further check. The lesson 11 definitions were stated for a planar triangle.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Open the coarse MSH text from the export exercise. You should find 20 nodes, 24 triangles, and the physical name shell. Those counts match <code>mesh_counts</code>. They are not a Gmsh log. A Gmsh log, if you produce one later, should be stored beside the script and labelled as a Gmsh run.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/panel.geo">panel.geo</a> is the rectangle script. <a href="../exercises/gmsh_panel.py">gmsh_panel.py</a> calls the Gmsh Python API if the module imports, and otherwise says that Gmsh is not installed. <a href="../exercises/export_mesh.py">export_mesh.py</a> writes the structured shell mesh.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/gmsh.html">The Gmsh laboratory</a> is named for the file you are learning to read. The page states that it does not run Gmsh. The picture and the MSH header come from <code>surfaceMesh</code> and <code>writeMsh</code>.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>List the entity types from point to physical surface for the rectangle.</li><li>Say what element type 2 means in the MSH file.</li><li>Explain why the lesson check does not use a node count printed by Gmsh.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="coarse_nodes" data-tol="0" data-digits="0">
+        <label>Number of nodes in the coarse structured shell mesh.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="script">
+        <fieldset>
+          <legend>The laboratory shows an MSH header and a mesh picture. Which statement is true on this site?</legend>
+          <label><input type="radio" name="answer" value="script" data-why="The page uses writeMsh on surfaceMesh."> The mesh is the course structured mesh. Gmsh is not executed in the browser.</label><label><input type="radio" name="answer" value="ran" data-why="The page does not run Gmsh."> The node count was produced by Gmsh inside the page.</label><label><input type="radio" name="answer" value="volume" data-why="Element type 2 is a triangle. The mesh is a surface."> The file is a volume mesh of a solid shell.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Treating a physical group as a load.</li><li>Quoting a Gmsh node count that you did not generate from a saved script.</li><li>Meshing a thin shell as a volume because a menu offered dimension 3.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can read a mesh file and name its limits.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can read a mesh file and name its limits.</p>
+        <p><strong>Prerequisites.</strong> Nodes, elements, and physical groups.</p>
+        <p><strong>Model answer.</strong> The course file is MSH 4.1. It lists 20 nodes and 24 triangles for the coarse shell, physical group shell, element type 2. I did not get those numbers from Gmsh. panel.geo is a separate rectangle script for when Gmsh is available. A physical group names entities. It does not define a pressure or a support condition by itself.</p>
+        <p><strong>Mathematical justification.</strong> Type 2 is the three-node triangle in the Gmsh element catalogue as used by this writer.</p>
+        <p><strong>Common weak answer.</strong> Saying the browser ran Gmsh because the heading includes the name.</p>
+        <p><strong>Challenging follow-up.</strong> What would you add to the file before it became an analysis input?</p>
+        <p><strong>Expected defence.</strong> Units, a coordinate description, materials, loads, and boundary conditions, in whatever format the solver reads. The mesh file alone is geometry and labels.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Gmsh is a standard route from CAD or scripted geometry into a solver. Using it well begins with reading one small file. It does not begin with trusting a default mesh.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Gmsh builds geometry from points, curves, loops, and surfaces, then writes a mesh. The checked file in this course comes from the course writer. A missing Gmsh install is stated and is not replaced by an invented count.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 13 places FreeCAD, Rhino, and Grasshopper beside that route without pretending they were run here.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="11-quality.html">Previous lesson</a> <a href="13-cad-tools.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

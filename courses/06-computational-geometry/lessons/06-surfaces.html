@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 06. Parametric Surfaces</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="06">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces" aria-current="page">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 06</p>
+      <h1>Parametric Surfaces</h1>
+      <p class="stand">A cylinder, a sphere, and a saddle do not share a curvature pair. The definition of mean curvature is part of the answer.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Write a surface as a position that depends on two parameters.</li><li>Compute a normal, and read Gaussian and mean curvature for a cylinder, a sphere, and a hyperbolic paraboloid.</li><li>Keep those exact curvatures apart from any number estimated on a mesh.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 05 and the cross product. Mean curvature in this course is H = (k1 + k2) / 2, not k1 + k2.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A surface is a sheet of points labelled by two coordinates, often called u and v, or x and z in plan. One parameter drew a curve. Two parameters fill a surface. The two partial derivatives are tangent vectors. Their cross product is normal to the sheet. Curvature now has two principal values, because the sheet can bend differently in two directions.</p><p>A cylinder bends in one direction and not along its axis. A sphere bends equally in every direction. A hyperbolic paraboloid bends up in one plan direction and down in the other. Those are geometric sentences. A mesh of the same shape only approximates them.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The vertical cylinder of radius R = 3 m is r(theta, y) = (R cos theta, y, R sin theta). The first fundamental form coefficients are the dot products of the partial derivatives: E = R^2 = 9.000, F = 0, G = 1. With the outward normal, the second fundamental form has e = -R = -3.000, f = 0, g = 0. Then</p>
+<pre class="eq">K = (e g - f^2) / (E G - F^2) = 0
+H = (e G - 2 f F + g E) / (2 (E G - F^2)) = -1/(2R) = -0.1667 per metre</pre>
+<p>K = 0 because one principal curvature is zero. H is negative because the outward normal makes the circular curvature negative: the centre of the circle lies opposite the outward normal.</p>
+<p>A sphere of radius 2 m, outward normal, has both principal curvatures equal to -1/R = -0.5 per metre. Gaussian curvature K = 1/R^2 = 0.250 per square metre. Mean curvature H = -1/R = -0.500 per metre.</p>
+<p>The hyperbolic paraboloid y = (x^2 - z^2) / 4 has zero slope at the origin. Its principal curvatures there are the second derivatives 1/2 and -1/2. K = -0.250 per square metre and H = 0.000 per metre. Negative Gaussian curvature is the saddle.</p>
+<p>The educational shell used later, y = h (1 - (x/a)^2) (1 - (z/b)^2), is an elliptic paraboloid-like product, not this saddle. At its crown both principal curvatures are negative when the normal points up. That calculation is in lesson 15. It is exact at the crown of the graph. It is not a curvature recovered by fitting a mesh.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A cylinder, a sphere, and a saddle are the three pictures worth keeping: one curvature zero, both curvatures equal, or opposite signs. Gaussian curvature is their product. Mean curvature is their average, with the factor 1/2 stated. Engineering papers sometimes define mean curvature without that factor. If you quote H, quote the definition. A discrete mesh has face normals and edge lengths. Those can estimate curvature, and the estimate changes with the mesh. The exact value and the estimate are different objects.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Cylinder: K = 0.000, H = -0.1667 per metre. Sphere: K = 0.250, H = -0.500 per metre. Hypar at the crown: K = -0.250, H = 0.000. Three surfaces, three different curvature pairs, one definition of H.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/surfaces.py">surfaces.py</a> prints the fundamental form of the cylinder and the three curvature pairs.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/surfaces.html">The surface laboratory</a> draws the educational shell and prints the crown curvatures from <code>shellCrownCurvature</code>. <a href="../labs/normals.html">The normal laboratory</a> moves a point and prints <code>shellNormal</code>.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Recompute H for the cylinder from e, G, and E, and state the factor 1/2.</li><li>Say which of the three surfaces has negative Gaussian curvature, and what that means for the two principal directions.</li><li>Explain why a mesh normal at a sample point can match the smooth normal there and still leave the faces flat in between.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="cylinder_H" data-tol="0.001" data-digits="4">
+        <label>Mean curvature of the outward cylinder of radius 3 m, in per metre. Use H = (k1 + k2) / 2.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="hypar_K" data-tol="0.001" data-digits="2">
+        <label>Gaussian curvature of y = (x^2 - z^2) / 4 at the origin, per square metre.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Defining H as k1 + k2 and still comparing it with the value in this lesson.</li><li>Saying a cylinder and a plane have the same curvature in every sense. Their Gaussian curvatures match. Their mean curvatures do not.</li><li>Reading a curvature off a shaded picture.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can connect the fundamental form to K and H.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can connect the fundamental form to K and H.</p>
+        <p><strong>Prerequisites.</strong> A cross product, a dot product, and the two-parameter surface.</p>
+        <p><strong>Model answer.</strong> For the cylinder, E = 9, e = -3, and the other second-form coefficients that enter are zero. K is zero. H = e / (2E) = -3 / 18 = -1/6 per metre, which is the average of -1/R and 0.</p>
+        <p><strong>Mathematical justification.</strong> H = (eG - 2fF + gE) / (2(EG - F^2)), with the outward normal.</p>
+        <p><strong>Common weak answer.</strong> Quoting H = -1/R for the cylinder.</p>
+        <p><strong>Challenging follow-up.</strong> What changes if the normal is flipped inward?</p>
+        <p><strong>Expected defence.</strong> The second fundamental form changes sign, so H changes sign and K, a product, does not. The student should say which normal was used before quoting -1/6.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>These curvatures are the geometric language of a later shell lecture. They are not membrane forces, and the educational shell is not a form-found surface from the Academy portfolio.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A surface is a position of two parameters. Gaussian and mean curvature come from the fundamental forms and a chosen normal. They are not estimates read off a mesh.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 07 names the CAD words for the same points, curves, and surfaces.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="05-curvature.html">Previous lesson</a> <a href="07-cad.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

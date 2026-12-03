@@ -33,6 +33,7 @@ const BANKS = {
   "03": () => import("./bank-03.js"),
   "04": () => import("./bank-04.js"),
   "05": () => import("./bank-05.js"),
+  "06": () => import("./bank-06.js"),
 };
 
 function browserStorage() {

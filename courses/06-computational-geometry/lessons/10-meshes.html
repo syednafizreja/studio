@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 10. From Continuous Geometry to Meshes</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="10">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes" aria-current="page">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 10</p>
+      <h1>From Continuous Geometry to Meshes</h1>
+      <p class="stand">Twenty nodes and twenty-four triangles describe a disk. A smaller chord gap is not a converged stress.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Explain why a solver later needs a discrete geometry even though the shape is continuous.</li><li>Count nodes, edges, and triangles, and check the Euler number of a disk.</li><li>Estimate one geometric approximation error and refuse to call it a solution error.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 06 and lesson 09. No finite-element shape function is required.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A continuous surface has infinitely many points. A mesh keeps a finite list. Nodes carry coordinates. Edges join nodes. Faces are the triangles or quadrilaterals. Connectivity is the list of node indices on each face, separate from the coordinates. Mesh density is how fine that list is. Geometric approximation error is the distance between the flat face and the curved surface. It can be small on a fine mesh and the structural answer can still be wrong, because the analysis has not been done, or because it was done with the wrong theory.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The educational shell is sampled on a grid with nu divisions in x and nv divisions in z. The coarse mesh uses nu = 4 and nv = 3. Nodes: (4+1) by (3+1) = 20. Each of the 4 times 3 rectangles becomes two triangles, so F = 24. Edges, counted once each, are 43. Then</p>
+<pre class="eq">V - E + F = 20 - 43 + 24 = 1</pre>
+<p>For a triangular mesh of a topological disk, with only the element faces counted, that alternating sum is 1. The fine mesh uses 8 by 6 divisions: V = 63, F = 96, E = 158, and the sum is again 1.</p>
+<p>On z = 0, the chord from x = 0 to x = 2 m (one coarse step across a half-span of 4 m) sits below the surface by 0.0750 m at the sample midpoint. The fine step of 1 m leaves a gap of 0.0187 m. The nodes themselves lie on the surface. The error is between them. Halving the step reduced this particular gap, from 0.075 m to 0.01875 m. That is a statement about the polyline, not about a stress.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Triangles and quadrilaterals are both used in surface meshes. This course splits each logical rectangle into two triangles so the connectivity is explicit. A volume mesh would fill a solid. The shell project does not need one. Surface versus volume is a modelling choice. A finer surface mesh is a closer geometric description. It is not an automatic improvement in a structural solution that has not been computed.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Coarse: 20 nodes, 43 edges, 24 triangles, Euler number 1. Fine: 63 nodes, 158 edges, 96 triangles, Euler number 1. Chord gaps 0.075 m and 0.01875 m. The topology of the disk is stable. The geometric gap shrinks. Nothing here has converged in the sense of an analysis.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/mesh_counts.py">mesh_counts.py</a> prints both meshes and both chord gaps.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/topology.html">The topology laboratory</a> rebuilds the count as you change the divisions. The cyan triangle is the first element in the connectivity list.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Recount V, E, and F for a 1 by 1 division: 4 nodes, 5 edges if you include the diagonal, 2 triangles, Euler number 1.</li><li>Explain why the nodes can be exact while the faces are still an approximation.</li><li>Write one sentence you would refuse: a sentence that treats the fine mesh as proof of an accurate shell analysis.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="coarse_triangles" data-tol="0" data-digits="0">
+        <label>Number of triangles in the coarse 4 by 3 shell mesh.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="chord_error_coarse_m" data-tol="0.001" data-digits="3">
+        <label>Chord gap, in metres, on the coarse crown edge of length 2 m.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Counting each shared edge twice.</li><li>Claiming that nodes on the surface mean the mesh has no geometric error.</li><li>Promising a better structural answer because the picture is denser.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can count a mesh and limit the claim.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can count a mesh and limit the claim.</p>
+        <p><strong>Prerequisites.</strong> Nodes, edges, faces, and the shell equation.</p>
+        <p><strong>Model answer.</strong> The coarse grid has 5 by 4 nodes, 20 in total, and 24 triangles. V - E + F = 1, so the connectivity is that of a disk. The 0.075 m gap is the surface rising above one straight edge. It is not a displacement and not a residual of equilibrium.</p>
+        <p><strong>Mathematical justification.</strong> Two triangles per rectangle, and a shared edge stored once.</p>
+        <p><strong>Common weak answer.</strong> Saying the fine mesh has converged.</p>
+        <p><strong>Challenging follow-up.</strong> What would you need before the word convergence was justified?</p>
+        <p><strong>Expected defence.</strong> A numerical problem, a quantity of interest, at least two analysis resolutions, and a comparison of that quantity. Geometry getting closer is only the first of those, and this course stops before the analysis.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Mesh generation is the bridge from this course to a later finite-element course. Crossing the bridge is not the same as finishing the analysis.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A mesh is a finite list of nodes, edges, and faces. A smaller chord gap is a closer geometric approximation. It is not a structural solution.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 11 measures the shape of an element without pretending the measure is an error estimate.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="09-python.html">Previous lesson</a> <a href="11-quality.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

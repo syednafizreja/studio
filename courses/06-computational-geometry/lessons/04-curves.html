@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. Parametric Curves</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves" aria-current="page">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>Parametric Curves</h1>
+      <p class="stand">The same three control points give a Bezier height of 2 m and a B-spline height of 3 m.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Describe a curve as a position that depends on one parameter.</li><li>Build a line, a circular arc, a quadratic Bezier curve, and one quadratic B-spline segment.</li><li>Separate interpolation, which passes through given points, from approximation, which is pulled toward control points.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 03. A parameter can now run along a curve rather than only along a straight line.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A parametric curve is a trip. The parameter tells you how far you are through the trip, and the function tells you the coordinates at that moment. The same shape can have many parameter speeds. An arch can be written as a circle, as a parabola, or as a spline. The picture may look similar while the equations differ, which is why the equation has to be named.</p><p>Control points steer a Bezier curve or a B-spline. The curve starts and ends at the outer points in the quadratic cases used here. It does not have to pass through the middle control point. That middle point is an approximation handle, not a surveyed point on the arch.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The straight trip from (0, 0) to (4, 0) is r(t) = (4t, 0), for t from 0 to 1. At t = 1/2 the point is (2, 0), and the y-coordinate stored for that chord is 0.000 m.</p>
+<p>A quadratic Bezier curve with control points P0, P1, P2 is</p>
+<pre class="eq">B(t) = (1-t)^2 P0 + 2(1-t)t P1 + t^2 P2</pre>
+<p>For P0 = (0, 0), P1 = (2, 4), P2 = (4, 0), at t = 1/2 the weights are 1/4, 1/2, and 1/4. The point is (2, 2) m. The y-coordinate is 2.000 m, while the control point is at 4 m. The curve is pulled toward P1 and does not reach it.</p>
+<p>One uniform quadratic B-spline segment uses the same three points with different weights:</p>
+<pre class="eq">S(t) = (1/2) [(1-t)^2 P0 + (1 + 2t - 2t^2) P1 + t^2 P2]</pre>
+<p>At t = 1/2 the y-coordinate is 3.000 m. Same control points, different construction, different curve. A circular arc of radius 5 m is a third construction, used in the next lesson for curvature.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Boundary curves of a shell, the centreline of a rib, and the axis of an arch are parametric curves before they are meshes. Interpolation is the right tool when the points are measured and the curve must pass through them. Approximation is the right tool when the points are handles that a designer moves. Mixing the two, and then reporting a control point as a point on the structure, is a modelling error.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>At t = 1/2 the chord is at y = 0.000 m, the Bezier curve is at y = 2.000 m, and the B-spline segment is at y = 3.000 m. The shared control point is at y = 4 m. Three different y-values are the worked evidence that a picture of a bump is not yet an equation.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/curves.py">curves.py</a> evaluates the chord, the Bezier curve, and the B-spline segment at t = 1/2.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/curves.html">The curve laboratory</a> moves one parameter on all four curves. The dots are the evaluated points, not free decorations.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Evaluate the Bezier weights at t = 1/2 and multiply them by the control points.</li><li>Explain why the B-spline result is not the Bezier result.</li><li>Say whether a surveyed point on an arch should be a control point or an interpolation point, and why.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="bezier_y_m" data-tol="0.001" data-digits="1">
+        <label>Y-coordinate, in metres, of the quadratic Bezier curve at t = 0.5.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="bspline_y_m" data-tol="0.001" data-digits="1">
+        <label>Y-coordinate, in metres, of the quadratic B-spline segment at t = 0.5.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Reporting the control point (2, 4) as a point on the Bezier curve.</li><li>Using one letter t for arc length, for a Bezier parameter, and for a design variable without saying which.</li><li>Assuming every spline passes through its control points.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can tell approximation from interpolation.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can tell approximation from interpolation.</p>
+        <p><strong>Prerequisites.</strong> A convex combination of points, and the meaning of a parameter.</p>
+        <p><strong>Model answer.</strong> At t = 1/2 the Bezier point is a weighted average of (0, 0), (2, 4), and (4, 0) with weights 1/4, 1/2, and 1/4, so y = 2 m. The middle control point is not on the curve. An interpolating curve through those three points would have to include y = 4 m, and this one does not.</p>
+        <p><strong>Mathematical justification.</strong> B(1/2) = (1/4) P0 + (1/2) P1 + (1/4) P2.</p>
+        <p><strong>Common weak answer.</strong> Saying the curve reaches 4 m because the control point is at 4 m.</p>
+        <p><strong>Challenging follow-up.</strong> What would you change if the arch must pass through a measured crown?</p>
+        <p><strong>Expected defence.</strong> The crown would become an interpolation condition, not a distant control point. The student should refuse to keep the Bezier handle and still claim the crown height is 4 m.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Ribs and arch centrelines in later work are curves with named equations. This lesson does not size a rib and does not claim a published arch.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A curve is a position of one parameter. A Bezier curve is pulled toward its control points and need not pass through them.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 05 differentiates a curve to get a tangent and a curvature.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="03-lines-planes.html">Previous lesson</a> <a href="05-curvature.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

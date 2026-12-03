@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 07. Engineering Geometry and CAD Concepts</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="07">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts" aria-current="page">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 07</p>
+      <h1>Engineering Geometry and CAD Concepts</h1>
+      <p class="stand">The educational shell is an open surface. A solid, a NURBS model, and a feature tree are different objects.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Name points, edges, wires, faces, and solids, and say what a boundary representation stores.</li><li>Separate a solid from a shell, and a closed boundary from an open one.</li><li>Recognise common modelling failures: gaps, duplicate nodes, and a Boolean that does not mean what the picture suggests.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 01 to 06. No CAD licence is required. FreeCAD is named as an open-source parametric modeller. Rhino and Grasshopper are named as other tools, not as software you must run.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A boundary representation describes a shape by its skin and by how that skin is connected. A vertex is a point. An edge is a piece of curve between vertices. A wire is a chain of edges. A face is a piece of surface bounded by wires. A solid is a volume whose boundary is closed and consistently oriented. A structural shell is often a surface with thickness in the theory, not a solid in the CAD file. Using the CAD word shell for an open surface, and the structural word shell for a thin body, without saying which, causes real confusion.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Topology, in this CAD sense, is the adjacency: which edges bound which face, and which faces bound which solid. Geometry is the equation or the coordinates of each of those entities. Two boxes can share topology and differ in size. Geometric continuity is about how smoothly two pieces meet. G0 means they meet. G1 means their tangents match. A gap smaller than a drawing tolerance can still break a mesh.</p>
+<p>A Boolean union, intersection, or difference combines solids. The picture of the result can hide a sliver face, a coincident surface, or a boundary that is no longer closed. The topological count of the result is part of the check. This course does not ask you to perform a Boolean in a commercial modeller.</p>
+<p>A geometric tolerance is the distance below which two points are treated as one. The duplicate-node example in the mesh lessons uses 1e-9 m. A tolerance is a decision. It is not a property of the material.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>FreeCAD is an open-source parametric CAD environment: sketches, constraints, features, and export. You can complete this course without opening it. Rhino is a NURBS modeller for curves and surfaces. Grasshopper is a visual programming environment attached to Rhino, with parameters, lists, and data trees. Both are widely used in computational design. This course describes their roles and does not require a paid licence. Lesson 13 says what this repository has and has not executed.</p><p>The educational shell in this course is an open surface on a rectangular plan, not a closed solid. Its boundary is the four plan edges, where the height is zero. It is a shell in the structural sense of a thin surface, represented here as a mathematical graph, not as a CAD solid.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>A closed triangular mesh of a box has an Euler characteristic of 2 when the outside is not counted as a face in the same way as a disk. The educational shell mesh is a disk: it has a boundary, and V - E + F = 1 in the count used in lesson 10. That single integer is the topological signature of an open patch. A solid box would be a different count. The crown height of 1.2 m is geometry sitting on that topology. Changing the rise does not change the disk topology if the connectivity pattern stays.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/cad_concepts.md">cad_concepts.md</a> is a short reading note with the same distinctions. It is not a FreeCAD script, and it does not claim a model was built in FreeCAD.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/topology.html">The topology laboratory</a> changes the division count. V, E, and F change. The Euler number of the disk stays 1. That is the geometric experiment attached to this vocabulary.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Define a face and a solid in one sentence each.</li><li>Give an example of two models with the same topology and different geometry.</li><li>Say why a gap that is invisible on screen can still matter to a mesher.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="choice" data-correct="surface">
+        <fieldset>
+          <legend>The educational shell is a height over a rectangular plan, with a boundary. Which description matches the model in this course?</legend>
+          <label><input type="radio" name="answer" value="surface" data-why="The mesh has a boundary and V - E + F = 1 in the course count."> An open surface, topologically a disk, not a closed solid.</label><label><input type="radio" name="answer" value="solid" data-why="The course builds a surface mesh. It does not fill a volume."> A closed solid ready for a volume mesh.</label><label><input type="radio" name="answer" value="nurbs" data-why="The site has not run Rhino."> A Rhino NURBS solid that this site has already built.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="shell_crown_m" data-tol="0.001" data-digits="1">
+        <label>Crown height of the educational shell, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling every closed wire a solid.</li><li>Assuming a Boolean picture has a valid closed boundary.</li><li>Quoting a CAD kernel tolerance as if it were a structural safety margin.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can separate the CAD object from the structural word.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can separate the CAD object from the structural word.</p>
+        <p><strong>Prerequisites.</strong> Boundary representation and the educational shell.</p>
+        <p><strong>Model answer.</strong> The course shell is a mathematical surface, open at the boundary, with an exact crown height of 1.2 m. It is not a solid, not a NURBS model built in Rhino, and not a FreeCAD feature tree. Those tools can represent similar ideas. This course does not claim to have driven them.</p>
+        <p><strong>Mathematical justification.</strong> The graph y = h (1 - (x/a)^2) (1 - (z/b)^2) is the geometry. The mesh connectivity is the topology.</p>
+        <p><strong>Common weak answer.</strong> Saying the model is a solid because it looks three-dimensional on the page.</p>
+        <p><strong>Challenging follow-up.</strong> What would you have to add before a volume mesher had a solid to fill?</p>
+        <p><strong>Expected defence.</strong> A closed boundary that separates inside from outside, with consistent face orientation. The student should not offer the open shell mesh as that solid.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>CAD models are one source of analysis geometry. A clean CAD solid is still not an analysis model until loads, materials, and a mesh with a purpose exist.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A boundary representation stores points, edges, faces, and solids. An open shell is not a solid, and naming a CAD kernel is not the same as running it.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 08 turns the fixed shell and the fixed arch into models with design variables.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="06-surfaces.html">Previous lesson</a> <a href="08-parameters.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

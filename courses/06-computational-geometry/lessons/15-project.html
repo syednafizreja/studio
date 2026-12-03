@@ -1,0 +1,135 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 15. Integrated Project: Parametric Shell</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="15">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell" aria-current="page">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 15</p>
+      <h1>Integrated Project: Parametric Shell</h1>
+      <p class="stand">An 8 m by 6 m educational shell rises 1.2 m. The project reports the geometry and stops before a solver.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Generate the educational shell from saved parameters and defend each modelling choice.</li><li>Report tangents, normals, crown curvatures, two meshes, and a geometric error.</li><li>State the limits: no solver, no form-finding claim, no convergence claim.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 01 to 14. The project script is the record. The oral defence is the assessment of judgment. The browser button is only a local note.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The project object is a shallow rectangular shell on an 8 m by 6 m plan, with a crown rise of 1.2 m. It is inspired by the idea that a shell study begins with a surface. It is not the ShellForm study, not a form-found network, and not a sized structure. The equation is chosen because its crown curvatures can be derived by hand. That is a teaching reason, not a claim that this is an efficient shell.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Plan coordinates x and z run from -4 m to 4 m and from -3 m to 3 m. Height is y, upward:</p>
+<pre class="eq">y = h (1 - (x/a)^2) (1 - (z/b)^2)
+h = 1.2 m, a = 4 m, b = 3 m</pre>
+<p>At the crown, y = 1.200 m. The slopes are zero. The second derivatives are k1 = y_xx = -2h/a^2 = -0.1500 per metre and k2 = y_zz = -2h/b^2 = -0.2667 per metre. Both are negative for an upward normal, so the crown is elliptic. Gaussian curvature K = k1 k2 = 0.0400 per square metre. Mean curvature H = (k1 + k2) / 2 = -0.2083 per metre. The upward unit normal is (0, 1, 0), so its y-component is 1.000.</p>
+<p>The boundary curves are the four edges of the rectangle, where y = 0. Surface points on the coarse and fine grids lie on the equation. Tangents in plan are the coordinate directions at the crown, and the normal is their cross product, flipped to point upward.</p>
+<p>Coarse mesh, 4 by 3: 20 nodes, 24 triangles, Euler number 1. Fine mesh, 8 by 6: 63 nodes, 96 triangles, Euler number 1. Chord gaps 0.0750 m and 0.0187 m. The Jacobian sign check from lesson 11 still applies in plan. A positive plan Jacobian is not a statement that a shell element would be accurate.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The report should contain the equation, the parameters, the crown curvatures with the definition of H, the two mesh counts, the two chord gaps, the physical group name, the units, and the axis convention. It should say that Gmsh was not required for these counts. It should say that no stiffness was formed and no load was applied.</p>
+<p>The oral defence asks you to change one assumption. A useful change is the rise, or the decision to use a surface mesh rather than a solid. You should recompute the crown height and say which claims survive. Performance claims do not survive, because they were never made.</p>
+<form class="check" data-tool="shell">
+        <label>Rise h, in metres.
+          <input name="rise" value="1.2" step="0.05">
+        </label>
+        <label>Equal divisions along x and along z.
+          <input name="divisions" value="4" step="1">
+        </label>
+        <button type="submit">Compute the shell</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="worked">Worked example</h2>
+      <p>Saved parameters: rise 1.2 m, half-spans 4 m and 3 m, coarse divisions 4 and 3. Crown 1.2 m. k1 = -0.15 per metre, k2 = -4/15 per metre, K = 0.04 per square metre, H = -5/24 per metre. Coarse chord gap 0.075 m. Fine chord gap 0.01875 m. Rebuilding from parameters.json reproduces those crowns and counts. That is the reproducibility check.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../project/shell_study.py">shell_study.py</a> reads <a href="../project/parameters.json">parameters.json</a> and prints the report numbers. <a href="../project/README.md">The project brief</a> lists the oral questions.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/shell.html">The integrated laboratory</a> changes the rise and the divisions. Normals, curvatures, counts, and chord gaps come from the same functions as the script.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Derive k1 and k2 at the crown from the equation.</li><li>Explain the two chord gaps without using the word convergence for a stress.</li><li>Write the limit paragraph of the report in four sentences or fewer.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="shell_crown_m" data-tol="0.001" data-digits="1">
+        <label>Crown height of the educational shell, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="shell_H" data-tol="0.001" data-digits="4">
+        <label>Mean curvature H = (k1 + k2) / 2 at the crown, per metre.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling the model a reproduction of ShellForm.</li><li>Reporting H without the factor 1/2.</li><li>Treating the fine mesh as an analysed shell.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can defend the shell as geometry.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can defend the shell as geometry.</p>
+        <p><strong>Prerequisites.</strong> The whole course, especially curvature, meshes, and file provenance.</p>
+        <p><strong>Model answer.</strong> The surface is an educational graph, y = 1.2 (1 - (x/4)^2) (1 - (z/3)^2) metres. The crown curvatures are -0.15 and -4/15 per metre, K = 0.04, H = -5/24, with H the average. Two surface meshes, 20 and 63 nodes, have chord gaps 0.075 m and 0.01875 m. I can rebuild them from parameters.json. I did not find forces, and I did not reproduce a portfolio shell study.</p>
+        <p><strong>Mathematical justification.</strong> y_xx = -2h/a^2 and y_zz = -2h/b^2 at the origin, where the slopes vanish.</p>
+        <p><strong>Common weak answer.</strong> A tour of software names with no equation and no count.</p>
+        <p><strong>Challenging follow-up.</strong> What would a one-line change to the rise do to your claims?</p>
+        <p><strong>Expected defence.</strong> The crown height and both curvatures scale with h. The topology of a given division pattern does not. Any sentence about strength would still be out of bounds. The student should recompute the crown before answering.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A later analysis course can take this mesh as an input. The mesh is not that analysis. ShellForm, rib studies, and other portfolio models remain separate research. They are not reproduced here.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The educational shell is a stated equation, two surface meshes, and a parameter file. It can be rebuilt. It is not a solved structure and not a ShellForm model.</p>
+      <h2 id="next">Next</h2>
+      <p>You can rebuild the shell from the parameter file and defend the limits. That is the end of this course.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="14-export.html">Previous lesson</a> </p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 09. Python Computational Geometry</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="09">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry" aria-current="page">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 09</p>
+      <h1>Python Computational Geometry</h1>
+      <p class="stand">The equation reaches 2 m. The straight interpolant reaches 1.5 m. The plot is not the equation.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Generate points, curves, and a surface grid with NumPy.</li><li>Use SciPy to interpolate sampled arch heights, and compare that polyline with the equation.</li><li>Validate inputs and save the coordinates so the picture is not the only record.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 02 for NumPy and plotting, and lesson 08 for the arch parameters. Matplotlib draws. It does not define the geometry.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A mathematical curve has a value at every parameter. A plot samples it and joins the samples with straight segments. If the samples are coarse, the drawing is a different curve. The crown of the teaching parabola is 2 m. A linear interpolant through the heights at 0, 2, 6, and 8 m passes through 1.5 m at the crown. The 0.5 m gap is the drawing being wrong, not the parabola being wrong.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The parabola is y = 4 h x (L - x) / L^2 with L = 8 m and h = 2 m. At x = 2 m and at x = 6 m the height is 1.5 m. The straight interpolant between those samples is flat at 1.5 m, so at x = 4 m</p>
+<pre class="eq">y_sampled = 1.500 m
+y_equation = 2.000 m
+gap = 0.500 m</pre>
+<p>SciPy's <code>interp1d</code> with <code>kind="linear"</code> reproduces that straight interpolant. It does not know the parabola. NumPy stores the coordinates as arrays. A guard rejects a non-positive span or rise before a division by zero can look like a mysterious plot.</p>
+<p>The browser does not run SciPy. Its JavaScript twin evaluates the same linear average, and the Python test checks that SciPy's linear interpolant agrees. A fancier spline interpolant would shrink the gap and would still be an approximation unless it was built to match the polynomial.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Saved geometry should include units, the origin, the axis convention, the parameter values, and the coordinates. A PNG of the plot includes none of those reliably. The exercise writes a small text table. The mesh lessons will write a mesh file with the same discipline.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Samples at 0, 2, 6, and 8 m. Linear value at 4 m: 1.500 m. Equation: 2.000 m. Gap: 0.500 m. The plot can be made to look closer by adding samples. Adding samples does not change the equation.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/scipy_curve.py">scipy_curve.py</a> builds the interpolant. <a href="../exercises/numpy_grid.py">numpy_grid.py</a> builds the 3 by 3 grid. <a href="../exercises/plot_shell.py">plot_shell.py</a> writes <a href="../samples/shell.svg">samples/shell.svg</a> from the shell equation.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/curves.html">The curve laboratory</a> shows the sampled idea on exact parametric curves. The straight chord at y = 0 is the coarsest possible drawing of a line, and it is exact only because that curve is already straight.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Compute the parabola at x = 2, 4, and 6 m by hand.</li><li>Explain the 0.5 m gap in one sentence that names both the equation and the interpolant.</li><li>Say which file you would commit if a classmate had to rebuild the coordinates: the SVG, or the parameter list and the script.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="interp_gap_m" data-tol="0.001" data-digits="1">
+        <label>Gap, in metres, between the parabola at x = 4 m and the linear interpolant of the samples at 0, 2, 6, and 8 m.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="interp_sampled_m" data-tol="0.001" data-digits="1">
+        <label>Height of that linear interpolant at x = 4 m, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Trusting the plotted polyline as the definition of the curve.</li><li>Letting an interpolant invent a crown that was never a sample and never the equation.</li><li>Saving only an image.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can catch a drawing that is not the equation.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can catch a drawing that is not the equation.</p>
+        <p><strong>Prerequisites.</strong> Linear interpolation and the parabola formula.</p>
+        <p><strong>Model answer.</strong> The samples at 2 m and 6 m are both 1.5 m high, so the straight connection is 1.5 m at 4 m. The parabola is 2 m there. The 0.5 m gap is geometric approximation by the drawing. SciPy reports the interpolant. It does not replace the formula.</p>
+        <p><strong>Mathematical justification.</strong> y = x (L - x) / 8 for h = 2 and L = 8, so y(4) = 2.</p>
+        <p><strong>Common weak answer.</strong> Saying the arch is 1.5 m high because the plot said so.</p>
+        <p><strong>Challenging follow-up.</strong> How would you make the plotted gap smaller without changing the arch?</p>
+        <p><strong>Expected defence.</strong> Add samples of the same equation. The crown height of the equation stays 2 m. The student should not change h in order to decorate the figure.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Every later figure in an analysis report has the same risk: the graphic is a sampling of a model. The model has to be named.</p>
+      <h2 id="summary">Summary</h2>
+      <p>NumPy builds the grid, SciPy interpolates the samples, and Matplotlib draws them. The equation remains the geometry. The drawing is a sampling of it.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 10 turns the continuous shell into nodes, edges, and faces.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="08-parameters.html">Previous lesson</a> <a href="10-meshes.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

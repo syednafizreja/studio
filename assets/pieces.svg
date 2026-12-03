@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img">
-  <title>Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Five taught courses are open. Two of twelve paths are open to begin, and one path is partly open.</title>
-  <desc>Engineering Mathematics and Computational Foundations, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, and Engineering Statics and Structural Mechanics I are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Pathway 04 is partly open. Nine paths are planned. No pathway is in development.</desc>
+  <title>Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Six taught courses are open. Two of twelve paths are open to begin, and two paths are partly open.</title>
+  <desc>Engineering Mathematics and Computational Foundations, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, Engineering Statics and Structural Mechanics I, and Computational Geometry and Parametric Modelling for Engineers are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Pathways 03 and 04 are partly open. Eight paths are planned. No pathway is in development.</desc>
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M24 0 H0 V24" fill="none" stroke="#121a26" stroke-width="1"/>
@@ -108,8 +108,8 @@
       <circle cx="228" cy="224" r="4" fill="#7f93a3"/>
       <circle cx="248" cy="224" r="4" fill="#7f93a3"/>
       <circle class="bead mover" r="3" cy="224"><animate attributeName="cx" values="28;28;248;248;28" keyTimes="0;0.35;0.5;0.85;1" dur="8s" repeatCount="indefinite"/></circle>
-      <text class="note" x="18.0" y="328.0">one path partly open</text>
-      <text class="note" x="18.0" y="356.0">nine paths planned</text>
+      <text class="note" x="18.0" y="328.0">two paths partly open</text>
+      <text class="note" x="18.0" y="356.0">eight paths planned</text>
       <text class="sandnote" x="18.0" y="384.0">a name is not a course</text>
     </g>
   </g>

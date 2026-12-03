@@ -1,0 +1,133 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computational Geometry and Parametric Modelling for Engineers</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide" data-lesson="index">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="lessons/00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="lessons/01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="lessons/02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="lessons/03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="lessons/04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="lessons/05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="lessons/06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="lessons/07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="lessons/08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="lessons/09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="lessons/10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="lessons/11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="lessons/12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="lessons/13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="lessons/14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
+<li><a href="lessons/15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 06</p>
+      <h1>Computational Geometry and Parametric Modelling for Engineers</h1>
+      <p class="stand">From coordinate systems and geometric equations to parametric structures and computational meshes.</p>
+      <p class="status" data-state="now">Available now</p>
+      <p>This course assumes Course 01, Course 02, Course 03, Course 04, and Course 05, and only the knowledge those courses teach. It does not assume Gmsh, FreeCAD, Rhino, or Grasshopper. Every lesson has an intuitive reading, a derivation with a worked number, and a computational check.</p>
+      <p>The running model is an educational shell on an 8 m by 6 m plan with a crown rise of 1.2 m, plus a member from (0, 0, 0) m to (6, 4, 0) m and an arch of span 8 m. They are teaching models. They are not ShellForm, not a finite-element model, and not a building.</p>
+      <h2>How a lesson is organised</h2>
+      <p>The page does not run Python. Browser checks use the JavaScript twin of <code>python/geometry.py</code>. A picture is a sampling of a named function. Tolerances are stated in <a href="tests/test_geometry.py">tests/test_geometry.py</a>. A passing test does not validate a structural model. Up is +y.</p>
+      <h2>Lessons</h2>
+      <ol>
+        <li><a href="lessons/00-what-is-geometry.html">00. What Is Computational Geometry?</a></li>
+        <li><a href="lessons/01-coordinates.html">01. Coordinates and Reference Frames</a></li>
+        <li><a href="lessons/02-transformations.html">02. Geometric Transformations</a></li>
+        <li><a href="lessons/03-lines-planes.html">03. Lines, Planes and Intersections</a></li>
+        <li><a href="lessons/04-curves.html">04. Parametric Curves</a></li>
+        <li><a href="lessons/05-curvature.html">05. Tangents, Normals and Curvature</a></li>
+        <li><a href="lessons/06-surfaces.html">06. Parametric Surfaces</a></li>
+        <li><a href="lessons/07-cad.html">07. Engineering Geometry and CAD Concepts</a></li>
+        <li><a href="lessons/08-parameters.html">08. Parametric Modelling and Design Variables</a></li>
+        <li><a href="lessons/09-python.html">09. Python Computational Geometry</a></li>
+        <li><a href="lessons/10-meshes.html">10. From Continuous Geometry to Meshes</a></li>
+        <li><a href="lessons/11-quality.html">11. Mesh Quality and Geometric Reliability</a></li>
+        <li><a href="lessons/12-gmsh.html">12. Introduction to Gmsh</a></li>
+        <li><a href="lessons/13-cad-tools.html">13. FreeCAD, Rhino and Grasshopper Workflows</a></li>
+        <li><a href="lessons/14-export.html">14. Geometry Export, Inspection and Reproducibility</a></li>
+        <li><a href="lessons/15-project.html">15. Integrated Project: Parametric Shell</a></li>
+      </ol>
+      <h2>Laboratories</h2>
+      <p>These pages are JavaScript. Three.js draws the solid views from the same functions. The page does not run Python and does not run Gmsh.</p>
+      <ul>
+        <li><a href="labs/coordinates.html">Coordinates laboratory</a></li>
+        <li><a href="labs/transforms.html">Transforms laboratory</a></li>
+        <li><a href="labs/intersection.html">Intersection laboratory</a></li>
+        <li><a href="labs/curves.html">Curves laboratory</a></li>
+        <li><a href="labs/curvature.html">Curvature laboratory</a></li>
+        <li><a href="labs/surfaces.html">Surfaces laboratory</a></li>
+        <li><a href="labs/normals.html">Normals laboratory</a></li>
+        <li><a href="labs/arch.html">Arch laboratory</a></li>
+        <li><a href="labs/topology.html">Topology laboratory</a></li>
+        <li><a href="labs/quality.html">Quality laboratory</a></li>
+        <li><a href="labs/gmsh.html">Gmsh laboratory</a></li>
+        <li><a href="labs/shell.html">Shell laboratory</a></li>
+      </ul>
+      <h2>Files on your computer</h2>
+      <p>Instructions: <a href="exercises/RUN.md">exercises/RUN.md</a>. Environment: <a href="requirements.txt">requirements.txt</a>.</p>
+      <ul>
+        <li><a href="exercises/coordinates.py">Coordinates</a></li>
+        <li><a href="exercises/transforms.py">Transformations</a></li>
+        <li><a href="exercises/intersections.py">Intersections</a></li>
+        <li><a href="exercises/curves.py">Curves</a></li>
+        <li><a href="exercises/curvature.py">Curvature</a></li>
+        <li><a href="exercises/surfaces.py">Surfaces</a></li>
+        <li><a href="exercises/parameters.py">Parameters</a></li>
+        <li><a href="exercises/numpy_grid.py">NumPy grid</a></li>
+        <li><a href="exercises/scipy_curve.py">SciPy interpolant</a></li>
+        <li><a href="exercises/mesh_counts.py">Mesh counts</a></li>
+        <li><a href="exercises/mesh_quality.py">Mesh quality</a></li>
+        <li><a href="exercises/panel.geo">Gmsh rectangle script</a></li>
+        <li><a href="exercises/gmsh_panel.py">Optional Gmsh run</a></li>
+        <li><a href="exercises/export_mesh.py">Mesh export</a></li>
+        <li><a href="exercises/plot_shell.py">Shell figure</a></li>
+        <li><a href="exercises/cad_concepts.md">CAD concepts</a> and <a href="exercises/tools.md">tool boundaries</a></li>
+        <li><a href="python/geometry.py">Shared calculations</a> and <a href="python/check_course.py">locked printout</a></li>
+        <li><a href="tests/test_geometry.py">pytest</a></li>
+        <li><a href="notebooks/shell_geometry.ipynb">Notebook</a></li>
+        <li><a href="project/README.md">Project brief</a> and <a href="project/shell_study.py">project script</a></li>
+        <li><a href="solutions/README.md">Worked hand checks</a> and <a href="solutions/hand_checks.py">hand_checks.py</a></li>
+        <li><a href="samples/shell.svg">Teaching plot</a>, <a href="samples/teaching_points.json">teaching points</a>, and <a href="project/parameters.json">shell parameters</a></li>
+      </ul>
+      <h2>Assessment</h2>
+      <p><a href="assessment.html">What is assessed</a>. <a href="oral.html">Oral examination</a>. <a href="applications.html">Where the geometry is used later</a>.</p>
+      <h2>What you should be able to do at the end</h2>
+      <ul>
+        <li>Write a point, a curve, and a surface as equations with units and axes.</li>
+        <li>Build a parametric arch and an educational shell from saved inputs.</li>
+        <li>Mesh that shell, read the connectivity, and compute the stated triangle measures.</li>
+        <li>Refuse a claim that a picture, a fine mesh, or an IFC export is a structural result.</li>
+      </ul>
+      <p>That is the geometry a later finite-element course can take as input. This course does not teach finite elements. Pathway 03 on the Academy homepage is partly open: this course is the geometry module, and force-density form-finding is not open. Pathways 05 to 12 stay planned.</p>
+      <h2>Marks</h2>
+      <p>Each lesson can be marked in this browser under <code>academy-course-06</code>. The mark is not a grade, not a certificate, and not an offer of admission or publication. Lesson 15 is assessed by the derivation and the oral defence, not by the browser check.</p>
+      <p>Code on this site is <a href="../../LICENSE">MIT</a>. The lesson text is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. three.js keeps its own licence.</p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/course.js"></script>
+</body>
+</html>

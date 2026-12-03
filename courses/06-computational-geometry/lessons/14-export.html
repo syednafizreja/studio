@@ -1,0 +1,121 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 14. Geometry Export, Inspection and Reproducibility</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="14">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 06</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-geometry.html" data-id="00" title="What Is Computational Geometry?">00</a></li>
+<li><a href="01-coordinates.html" data-id="01" title="Coordinates and Reference Frames">01</a></li>
+<li><a href="02-transformations.html" data-id="02" title="Geometric Transformations">02</a></li>
+<li><a href="03-lines-planes.html" data-id="03" title="Lines, Planes and Intersections">03</a></li>
+<li><a href="04-curves.html" data-id="04" title="Parametric Curves">04</a></li>
+<li><a href="05-curvature.html" data-id="05" title="Tangents, Normals and Curvature">05</a></li>
+<li><a href="06-surfaces.html" data-id="06" title="Parametric Surfaces">06</a></li>
+<li><a href="07-cad.html" data-id="07" title="Engineering Geometry and CAD Concepts">07</a></li>
+<li><a href="08-parameters.html" data-id="08" title="Parametric Modelling and Design Variables">08</a></li>
+<li><a href="09-python.html" data-id="09" title="Python Computational Geometry">09</a></li>
+<li><a href="10-meshes.html" data-id="10" title="From Continuous Geometry to Meshes">10</a></li>
+<li><a href="11-quality.html" data-id="11" title="Mesh Quality and Geometric Reliability">11</a></li>
+<li><a href="12-gmsh.html" data-id="12" title="Introduction to Gmsh">12</a></li>
+<li><a href="13-cad-tools.html" data-id="13" title="FreeCAD, Rhino and Grasshopper Workflows">13</a></li>
+<li><a href="14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility" aria-current="page">14</a></li>
+<li><a href="15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 14</p>
+      <h1>Geometry Export, Inspection and Reproducibility</h1>
+      <p class="stand">A mesh file, a drawing file, and a building-information file do not carry the same facts.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/geometry.py</code>. A mark stored under <code>academy-course-06</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Export a mesh with identifiers, units, axes, and physical groups.</li><li>Say what DXF, IFC, and a mesh file are each for.</li><li>Rebuild a geometry from a saved parameter file and notice a mismatch.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 12 and 13. No claim is made that an IFC file was produced or accepted by an analysis program.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>An export is a translation. Something is kept, and something is dropped. A DXF file is a drawing exchange: lines, polylines, and similar entities. It is a good way to move a plan curve. It is a poor place to store triangle connectivity and a physical group. IFC is a building-information format: objects, storeys, and relationships in a building model. An IFC shell object is not automatically a surface mesh with element indices, and it is not a structural analysis model. A mesh file stores nodes, elements, and, in formats that allow it, groups. The course uses a small MSH 4.1 text for that last job.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The coarse shell export contains 20 nodes and 24 triangles, physical name shell. The fine export contains 63 nodes and 96 triangles. Node tags and element tags start at 1 in the file. The units are metres. The axes are the Academy axes: y upward. A file that omits the units can be read as millimetres by the next program, which multiplies every length by 1000 without looking wrong in a normalised viewer.</p>
+<p>Consistency means the parameter file, the script, and the mesh describe one model. The crown height in the parameter file is 1.2 m. The highest node y-coordinate in the coarse mesh is that crown, because the grid includes the centre. If a regenerated mesh has a different crown, a parameter changed or the formula changed. Version control stores that difference. A mesh you cannot rebuild is a picture you cannot defend.</p>
+<p>Two resolutions belong in the record: the chord gap 0.0750 m on the coarse crown edge and 0.0187 m on the fine one. Reporting both is a geometric comparison. It is not an IFC deliverable and not a convergence plot of stress.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Before you hand a file onward, write down the format, the units, the axis direction, the physical groups, and the script commit that wrote it. Inspect a sample of node coordinates and one element. Do not claim that exporting IFC creates supports, loads, or members that an analysis program will understand. Those have to be mapped, and the mapping is a separate piece of work.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>parameters.json fixes the rise at 1.2 m and the coarse divisions at 4 and 3. export_mesh.py writes the MSH text. read_msh_counts recovers 20 nodes, 24 triangles, and the name shell. That round trip is the inspection. A DXF of the boundary would not have contained the triangle list. An IFC of a building element would not, by itself, have been this mesh.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/export_mesh.py">export_mesh.py</a> writes and reads the coarse file. <a href="../project/parameters.json">parameters.json</a> is the configuration.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/gmsh.html">The mesh-file laboratory</a> shows the header that export_mesh.py writes. Change the divisions and watch the counts change with the same writer.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Name one fact a mesh file should carry that a DXF of the outline does not.</li><li>Say why an IFC export is not yet an analysis model.</li><li>Regenerate the coarse crown height from parameters.json and compare it with 1.2 m.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="fine_nodes" data-tol="0" data-digits="0">
+        <label>Number of nodes in the fine 8 by 6 shell mesh.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="numeric" data-source="chord_error_fine_m" data-tol="0.0001" data-digits="5">
+        <label>Fine chord gap, in metres, on the 1 m crown edge.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Assuming every format carries nodes, elements, units, and groups.</li><li>Dropping the axis convention because the viewer looked upright.</li><li>Calling an exported file a validated analysis model.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the student can match a format to a purpose.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the student can match a format to a purpose.</p>
+        <p><strong>Prerequisites.</strong> The MSH counts and the meaning of IFC and DXF.</p>
+        <p><strong>Model answer.</strong> DXF moves drawing entities. IFC moves building objects and does not, by itself, produce a mesh with our physical group or a set of loads. The MSH file from this course stores 20 or 63 nodes, triangles of type 2, metres, y upward, and the group shell. I would ship the parameter file with it so the mesh can be rebuilt.</p>
+        <p><strong>Mathematical justification.</strong> Fine grid: (8+1) by (6+1) = 63 nodes.</p>
+        <p><strong>Common weak answer.</strong> Saying the IFC file is ready for a solver because the export button succeeded.</p>
+        <p><strong>Challenging follow-up.</strong> What would you check first if the next program reports a span of 8000?</p>
+        <p><strong>Expected defence.</strong> The units. A value of 8 m written as 8000 means millimetres were assumed, or the reverse. The student should open the node coordinates before scaling any load.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>File exchange is where geometric models become other people's inputs. The responsibility is to say what the file contains.</p>
+      <h2 id="summary">Summary</h2>
+      <p>An export is useful when it names nodes, elements, units, axes, and groups. DXF, IFC, and a mesh file do not carry the same information. An IFC file is not an analysis model.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 15 gathers the shell into one project and one defence.</p>
+
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-06</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="13-cad-tools.html">Previous lesson</a> <a href="15-project.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>
