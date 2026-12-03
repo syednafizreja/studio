@@ -688,10 +688,12 @@ function labShell() {
     }
     const gap = geo.chordError((geo.SHELL_HALF_X_M * 2) / divisions, rise);
     const coarseGap = geo.chordError((geo.SHELL_HALF_X_M * 2) / geo.COARSE_NU, rise);
+    const quality = geo.meshQualitySummary(mesh.nodes, mesh.triangles);
     say([
       `Crown y = ${geo.formatNumber(geo.shellHeight(0, 0, rise), 4)} m. Upward normal y-component = ${geo.formatNumber(geo.shellNormal(0, 0, rise)[1], 4)}.`,
       `k1 = ${geo.formatNumber(curve.k1, 4)} /m, k2 = ${geo.formatNumber(curve.k2, 4)} /m, K = ${geo.formatNumber(curve.K, 4)} /m^2, H = ${geo.formatNumber(curve.H, 4)} /m.`,
       `This mesh: ${counts.vertices} nodes, ${counts.faces} triangles. Chord gap = ${geo.formatNumber(gap, 4)} m.`,
+      `Smallest angle ${geo.formatNumber(quality.min_angle_deg, 2)} degrees. Largest edge aspect ${geo.formatNumber(quality.max_aspect, 4)}. Smallest plan Jacobian ${geo.formatNumber(quality.min_plan_jacobian, 4)} m^2.`,
       `The stored coarse division of ${geo.COARSE_NU} has chord gap ${geo.formatNumber(coarseGap, 4)} m at this rise.`,
       "The smaller gap is a closer geometric polyline. It is not evidence that a later stress analysis has converged.",
       "This shell is an educational surface. It is not a ShellForm model.",

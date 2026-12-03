@@ -1,0 +1,76 @@
+{
+  "H_per_m": -0.20833333333333331,
+  "K_per_m2": 0.04,
+  "bezier_centre_m": [
+    0.0,
+    4.8,
+    0.0
+  ],
+  "coarse": {
+    "chord_gap_m": 0.07500000000000018,
+    "counts": {
+      "edges": 43,
+      "euler": 1,
+      "faces": 24,
+      "vertices": 20
+    },
+    "divisions": [
+      4,
+      3
+    ],
+    "quality": {
+      "degenerate": 0,
+      "inverted": 0,
+      "max_angle_deg": 92.81345794031546,
+      "max_aspect": 1.5114378731672846,
+      "max_skew": 0.3096055729166224,
+      "min_angle_deg": 41.423665625002656,
+      "min_area_m2": 2.0,
+      "min_plan_jacobian": 4.0,
+      "triangles": 24
+    }
+  },
+  "crown_m": 1.2,
+  "element_type": 2,
+  "element_type_meaning": "three-node triangle",
+  "equation": "y = h (1 - (x/a)^2) (1 - (z/b)^2)",
+  "fine": {
+    "chord_gap_m": 0.018749999999999822,
+    "counts": {
+      "edges": 158,
+      "euler": 1,
+      "faces": 96,
+      "vertices": 63
+    },
+    "divisions": [
+      8,
+      6
+    ],
+    "quality": {
+      "degenerate": 0,
+      "inverted": 0,
+      "max_angle_deg": 93.35979150669354,
+      "max_aspect": 1.5634719199411433,
+      "max_skew": 0.3372973474699158,
+      "min_angle_deg": 39.76215915180505,
+      "min_area_m2": 0.5,
+      "min_plan_jacobian": 1.0,
+      "triangles": 96
+    }
+  },
+  "half_x_m": 4.0,
+  "half_z_m": 3.0,
+  "k1_per_m": -0.15,
+  "k2_per_m": -0.26666666666666666,
+  "limits": "Geometry for a later analysis. No material, no load, and no support. Not a structural result and not a ShellForm model.",
+  "normal": [
+    0.0,
+    1.0,
+    0.0
+  ],
+  "note": "Educational shell. Not a ShellForm model.",
+  "physical_group": "shell",
+  "rise_m": 1.2,
+  "units": "m",
+  "up": "+y"
+}

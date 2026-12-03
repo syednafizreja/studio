@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .venv/
+courses/06-computational-geometry/project/gmsh-shell.msh

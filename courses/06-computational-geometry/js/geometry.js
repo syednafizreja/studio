@@ -233,14 +233,14 @@ export function chordError(dx, rise = SHELL_RISE_M, halfX = SHELL_HALF_X_M) {
   return trueMid - 0.5 * (crown + end);
 }
 
-export function surfaceMesh(divisionsX, divisionsZ, rise = SHELL_RISE_M) {
+export function surfaceMesh(divisionsX, divisionsZ, rise = SHELL_RISE_M, halfX = SHELL_HALF_X_M, halfZ = SHELL_HALF_Z_M) {
   if (divisionsX < 1 || divisionsZ < 1) throw new Error("A mesh needs at least one division in each plan direction.");
   const nodes = [];
   for (let row = 0; row <= divisionsZ; row += 1) {
-    const zPosition = -SHELL_HALF_Z_M + ((2 * SHELL_HALF_Z_M) * row) / divisionsZ;
+    const zPosition = -halfZ + ((2 * halfZ) * row) / divisionsZ;
     for (let column = 0; column <= divisionsX; column += 1) {
-      const xPosition = -SHELL_HALF_X_M + ((2 * SHELL_HALF_X_M) * column) / divisionsX;
-      nodes.push(shellPoint(xPosition, zPosition, rise));
+      const xPosition = -halfX + ((2 * halfX) * column) / divisionsX;
+      nodes.push(shellPoint(xPosition, zPosition, rise, halfX, halfZ));
     }
   }
   const triangles = [];
@@ -299,6 +299,83 @@ export function triangleMetrics(first, second, third) {
   const jacobian = (points[1][0] - points[0][0]) * (points[2][1] - points[0][1])
     - (points[1][1] - points[0][1]) * (points[2][0] - points[0][0]);
   return { aspect, min_deg: Math.min(...angles), max_deg: Math.max(...angles), skew, jacobian };
+}
+
+function bernstein2(index, parameter) {
+  if (index === 0) return (1 - parameter) ** 2;
+  if (index === 1) return 2 * parameter * (1 - parameter);
+  if (index === 2) return parameter ** 2;
+  throw new Error("This patch uses Bernstein index 0, 1, or 2.");
+}
+
+export function shellBezierControls(rise = SHELL_RISE_M, halfX = SHELL_HALF_X_M, halfZ = SHELL_HALF_Z_M) {
+  const xs = [-halfX, 0, halfX];
+  const zs = [-halfZ, 0, halfZ];
+  return xs.map((xPosition, i) => zs.map((zPosition, j) => [xPosition, i === 1 && j === 1 ? 4 * rise : 0, zPosition]));
+}
+
+export function shellBezierPoint(uParameter, vParameter, rise = SHELL_RISE_M, halfX = SHELL_HALF_X_M, halfZ = SHELL_HALF_Z_M) {
+  const controls = shellBezierControls(rise, halfX, halfZ);
+  const point = [0, 0, 0];
+  for (let i = 0; i < 3; i += 1) {
+    for (let j = 0; j < 3; j += 1) {
+      const weight = bernstein2(i, uParameter) * bernstein2(j, vParameter);
+      point[0] += weight * controls[i][j][0];
+      point[1] += weight * controls[i][j][1];
+      point[2] += weight * controls[i][j][2];
+    }
+  }
+  return point;
+}
+
+export function faceMetrics(first, second, third) {
+  const points = [xyz(first), xyz(second), xyz(third)];
+  const lengths = [
+    distance(points[0], points[1]),
+    distance(points[1], points[2]),
+    distance(points[2], points[0]),
+  ];
+  if (Math.min(...lengths) === 0) throw new Error("A face with a zero edge has no angle.");
+  const aspect = Math.max(...lengths) / Math.min(...lengths);
+  const corner = (opposite, sideA, sideB) => {
+    let cosine = (sideA * sideA + sideB * sideB - opposite * opposite) / (2 * sideA * sideB);
+    cosine = Math.max(-1, Math.min(1, cosine));
+    return (Math.acos(cosine) * 180) / Math.PI;
+  };
+  const angles = [
+    corner(lengths[1], lengths[0], lengths[2]),
+    corner(lengths[2], lengths[0], lengths[1]),
+    corner(lengths[0], lengths[2], lengths[1]),
+  ];
+  let skew = 0;
+  for (const angle of angles) skew = Math.max(skew, (angle - 60) / 120, (60 - angle) / 60);
+  const edgeU = sub(points[1], points[0]);
+  const edgeV = sub(points[2], points[0]);
+  const planJacobian = edgeU[0] * edgeV[2] - edgeU[2] * edgeV[0];
+  return {
+    aspect,
+    min_deg: Math.min(...angles),
+    max_deg: Math.max(...angles),
+    skew,
+    plan_jacobian: planJacobian,
+    area_m2: 0.5 * norm(cross(edgeU, edgeV)),
+  };
+}
+
+export function meshQualitySummary(nodes, triangles) {
+  if (!triangles.length) throw new Error("A quality summary needs at least one triangle.");
+  const rows = triangles.map((triangle) => faceMetrics(nodes[triangle[0]], nodes[triangle[1]], nodes[triangle[2]]));
+  return {
+    triangles: rows.length,
+    min_plan_jacobian: Math.min(...rows.map((row) => row.plan_jacobian)),
+    max_aspect: Math.max(...rows.map((row) => row.aspect)),
+    min_angle_deg: Math.min(...rows.map((row) => row.min_deg)),
+    max_angle_deg: Math.max(...rows.map((row) => row.max_deg)),
+    max_skew: Math.max(...rows.map((row) => row.skew)),
+    min_area_m2: Math.min(...rows.map((row) => row.area_m2)),
+    inverted: rows.filter((row) => row.plan_jacobian < 0).length,
+    degenerate: rows.filter((row) => row.plan_jacobian === 0).length,
+  };
 }
 
 export function duplicatePairs(nodes, tolerance = 1e-9) {
@@ -388,6 +465,8 @@ export function snapshot() {
   const flat = triangleMetrics([0, 0], [2, 0], [1, 0.05]);
   const gap = parabolaInterpolationGap();
   const normal = shellNormal(0, 0);
+  const coarseQuality = meshQualitySummary(coarseMesh.nodes, coarseMesh.triangles);
+  const fineQuality = meshQualitySummary(fineMesh.nodes, fineMesh.triangles);
   return {
     member_length_m: length,
     member_lx: frame.x[0],
@@ -434,6 +513,12 @@ export function snapshot() {
     fine_triangles: fine.faces,
     fine_edges: fine.edges,
     fine_euler: fine.euler,
+    coarse_min_angle_deg: coarseQuality.min_angle_deg,
+    coarse_max_aspect: coarseQuality.max_aspect,
+    coarse_plan_jacobian: coarseQuality.min_plan_jacobian,
+    fine_min_angle_deg: fineQuality.min_angle_deg,
+    fine_max_aspect: fineQuality.max_aspect,
+    bezier_centre_y_m: shellBezierControls()[1][1][1],
     right_aspect: right.aspect,
     right_skew: right.skew,
     right_jacobian: right.jacobian,

@@ -145,6 +145,7 @@ test("course Python files run", { timeout: 180000 }, () => {
     "exercises/mesh_quality.py",
     "exercises/export_mesh.py",
     "exercises/gmsh_panel.py",
+    "exercises/gmsh_shell.py",
     "solutions/hand_checks.py",
     "project/shell_study.py",
     "python/check_course.py",

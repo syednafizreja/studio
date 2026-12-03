@@ -12,6 +12,8 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "project"))
+
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
@@ -100,6 +102,77 @@ def test_curve_values_and_planar_curvature():
     # y = 4 h x (L-x) / L^2, at the crown slope is zero and y'' = -8h/L^2.
     signed = g.planar_curvature(1.0, 0.0, 0.0, -8.0 * 2.0 / 64.0)
     assert signed == pytest.approx(-0.25, abs=ROUND)
+
+
+def test_bezier_patch_is_the_shell_equation():
+    centre = g.shell_bezier_controls()[1][1]
+    assert centre == pytest.approx((0.0, 4.8, 0.0), abs=ROUND)
+    for u_parameter, v_parameter in ((0.0, 0.0), (0.5, 0.5), (0.25, 0.5), (1.0, 0.2), (0.2, 0.8)):
+        point = g.shell_bezier_point(u_parameter, v_parameter)
+        assert point[1] == pytest.approx(g.shell_height(point[0], point[2]), abs=ROUND)
+
+
+def test_face_metrics_match_a_right_triangle_in_the_plan():
+    flat = g.face_metrics((0.0, 0.0, 0.0), (2.0, 0.0, 0.0), (0.0, 0.0, 2.0))
+    assert flat["aspect"] == pytest.approx(2.0 ** 0.5, abs=ROUND)
+    assert flat["min_deg"] == pytest.approx(45.0, abs=1e-9)
+    assert flat["max_deg"] == pytest.approx(90.0, abs=1e-9)
+    assert flat["skew"] == pytest.approx(0.25, abs=1e-9)
+    assert flat["plan_jacobian"] == pytest.approx(4.0, abs=ROUND)
+    assert flat["area_m2"] == pytest.approx(2.0, abs=ROUND)
+    planar = g.triangle_metrics((0.0, 0.0), (1.0, 0.0), (0.0, 1.0))
+    lifted = g.face_metrics((0.0, 0.0, 0.0), (1.0, 0.0, 0.0), (0.0, 1.0, 0.0))
+    assert lifted["aspect"] == pytest.approx(planar["aspect"], abs=ROUND)
+    assert lifted["plan_jacobian"] == pytest.approx(0.0, abs=ROUND)
+
+
+def test_shell_package_records_quality_and_files(tmp_path):
+    import json
+    import shell_study
+
+    params = json.loads((Path(__file__).resolve().parents[1] / "project" / "parameters.json").read_text(encoding="utf-8"))
+    report = shell_study.write_shell_package(tmp_path, params)
+    coarse = report["coarse"]["quality"]
+    fine = report["fine"]["quality"]
+    assert report["crown_m"] == pytest.approx(1.2, abs=ROUND)
+    assert report["bezier_centre_m"][1] == pytest.approx(4.8, abs=ROUND)
+    assert coarse["min_plan_jacobian"] == pytest.approx(4.0, abs=ROUND)
+    assert coarse["max_aspect"] == pytest.approx(1.5114378731672846, abs=1e-9)
+    assert coarse["min_angle_deg"] == pytest.approx(41.423665625002656, abs=1e-9)
+    assert coarse["inverted"] == 0
+    assert coarse["degenerate"] == 0
+    assert fine["min_plan_jacobian"] == pytest.approx(1.0, abs=ROUND)
+    assert fine["max_aspect"] == pytest.approx(1.5634719199411433, abs=1e-9)
+    assert fine["min_angle_deg"] == pytest.approx(39.76215915180505, abs=1e-9)
+    assert fine["max_aspect"] > coarse["max_aspect"]
+    saved = json.loads((tmp_path / "geometry_report.json").read_text(encoding="utf-8"))
+    assert saved["limits"].startswith("Geometry for a later analysis")
+    coarse_text = (tmp_path / "shell-coarse.msh").read_text(encoding="utf-8")
+    assert g.read_msh_counts(coarse_text) == {"nodes": 20, "triangles": 24, "physical": "shell"}
+    assert "4.1 0 8" in coarse_text
+
+
+def test_gmsh_shell_lies_on_the_equation():
+    import importlib.util
+
+    if importlib.util.find_spec("gmsh") is None:
+        pytest.skip("Gmsh is not installed. The structured mesh remains the checked mesh.")
+    import gmsh
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "exercises"))
+    import gmsh_shell
+
+    gmsh.initialize()
+    gmsh.option.setNumber("General.Terminal", 0)
+    try:
+        result = gmsh_shell.mesh_shell(gmsh)
+    finally:
+        gmsh.finalize()
+    assert result["element_type"] == 2
+    assert result["physical"] == "shell"
+    assert result["triangles"] > 0
+    assert result["max_height_error_m"] < 1.0e-8
+    assert result["highest_node_m"] > 0.9
 
 
 def test_gmsh_panel_is_optional():

@@ -315,16 +315,16 @@ def chord_error(dx, rise=SHELL_RISE_M, half_x=SHELL_HALF_X_M):
     return true_mid - 0.5 * (crown + end)
 
 
-def surface_mesh(divisions_x, divisions_z, rise=SHELL_RISE_M):
+def surface_mesh(divisions_x, divisions_z, rise=SHELL_RISE_M, half_x=SHELL_HALF_X_M, half_z=SHELL_HALF_Z_M):
     """Structured triangles on the educational shell. Nodes lie on the surface."""
     if divisions_x < 1 or divisions_z < 1:
         raise ValueError("A mesh needs at least one division in each plan direction.")
     nodes = []
     for row in range(divisions_z + 1):
-        z_position = -SHELL_HALF_Z_M + (2.0 * SHELL_HALF_Z_M) * row / divisions_z
+        z_position = -half_z + (2.0 * half_z) * row / divisions_z
         for column in range(divisions_x + 1):
-            x_position = -SHELL_HALF_X_M + (2.0 * SHELL_HALF_X_M) * column / divisions_x
-            nodes.append(shell_point(x_position, z_position, rise))
+            x_position = -half_x + (2.0 * half_x) * column / divisions_x
+            nodes.append(shell_point(x_position, z_position, rise, half_x, half_z))
     triangles = []
     width = divisions_x + 1
 
@@ -407,6 +407,152 @@ def triangle_metrics(first, second, third):
         "max_deg": max(angles),
         "skew": skew,
         "jacobian": jacobian,
+    }
+
+
+def _bernstein2(index, parameter):
+    if index == 0:
+        return (1.0 - parameter) ** 2
+    if index == 1:
+        return 2.0 * parameter * (1.0 - parameter)
+    if index == 2:
+        return parameter ** 2
+    raise ValueError("This patch uses Bernstein index 0, 1, or 2.")
+
+
+def shell_bezier_controls(rise=SHELL_RISE_M, half_x=SHELL_HALF_X_M, half_z=SHELL_HALF_Z_M):
+    """Nine control points of the exact degree-2 Bezier patch.
+
+    u = 0 at x = -half_x and u = 1 at x = half_x.
+    v = 0 at z = -half_z and v = 1 at z = half_z.
+    Only the centre control has height, and that height is 4 * rise.
+    The crown of the surface is rise. The centre control is not the crown.
+    """
+    xs = (-half_x, 0.0, half_x)
+    zs = (-half_z, 0.0, half_z)
+    controls = []
+    for i, x_position in enumerate(xs):
+        row = []
+        for j, z_position in enumerate(zs):
+            height = 4.0 * rise if i == 1 and j == 1 else 0.0
+            row.append((x_position, height, z_position))
+        controls.append(tuple(row))
+    return tuple(controls)
+
+
+def shell_bezier_point(u_parameter, v_parameter, rise=SHELL_RISE_M, half_x=SHELL_HALF_X_M, half_z=SHELL_HALF_Z_M):
+    """Point on the Bezier patch. u and v are the unit parameters, not metres."""
+    weights_u = [_bernstein2(i, u_parameter) for i in range(3)]
+    weights_v = [_bernstein2(j, v_parameter) for j in range(3)]
+    controls = shell_bezier_controls(rise, half_x, half_z)
+    point = [0.0, 0.0, 0.0]
+    for i in range(3):
+        for j in range(3):
+            weight = weights_u[i] * weights_v[j]
+            control = controls[i][j]
+            point[0] += weight * control[0]
+            point[1] += weight * control[1]
+            point[2] += weight * control[2]
+    return tuple(point)
+
+
+def face_metrics(first, second, third):
+    """One triangle in space.
+
+    Edge lengths are three-dimensional. Aspect ratio, corner angles, and
+    equiangular skewness use those lengths and the same formulae as
+    triangle_metrics. plan_jacobian is the determinant in the x-z plan,
+    (x2 - x1) * (z3 - z1) - (z2 - z1) * (x3 - x1). It is twice the signed
+    projected area. It is not the area of the sloping face. area_m2 is half
+    the length of the cross product of two edges.
+    """
+    points = (_xyz(first), _xyz(second), _xyz(third))
+    lengths = (
+        distance(points[0], points[1]),
+        distance(points[1], points[2]),
+        distance(points[2], points[0]),
+    )
+    if min(lengths) == 0.0:
+        raise ValueError("A face with a zero edge has no angle.")
+    aspect = max(lengths) / min(lengths)
+
+    def corner(opposite, side_a, side_b):
+        cosine = (side_a * side_a + side_b * side_b - opposite * opposite) / (2.0 * side_a * side_b)
+        cosine = max(-1.0, min(1.0, cosine))
+        return math.degrees(math.acos(cosine))
+
+    angles = (
+        corner(lengths[1], lengths[0], lengths[2]),
+        corner(lengths[2], lengths[0], lengths[1]),
+        corner(lengths[0], lengths[2], lengths[1]),
+    )
+    ideal = 60.0
+    skew = 0.0
+    for angle in angles:
+        skew = max(skew, (angle - ideal) / (180.0 - ideal), (ideal - angle) / ideal)
+    edge_u = sub(points[1], points[0])
+    edge_v = sub(points[2], points[0])
+    plan_jacobian = edge_u[0] * edge_v[2] - edge_u[2] * edge_v[0]
+    return {
+        "aspect": aspect,
+        "min_deg": min(angles),
+        "max_deg": max(angles),
+        "skew": skew,
+        "plan_jacobian": plan_jacobian,
+        "area_m2": 0.5 * norm(cross(edge_u, edge_v)),
+    }
+
+
+def mesh_quality_summary(nodes, triangles):
+    """Worst values of face_metrics over a triangle list. Not a convergence test."""
+    if not triangles:
+        raise ValueError("A quality summary needs at least one triangle.")
+    rows = [face_metrics(nodes[first], nodes[second], nodes[third]) for first, second, third in triangles]
+    return {
+        "triangles": len(rows),
+        "min_plan_jacobian": min(row["plan_jacobian"] for row in rows),
+        "max_aspect": max(row["aspect"] for row in rows),
+        "min_angle_deg": min(row["min_deg"] for row in rows),
+        "max_angle_deg": max(row["max_deg"] for row in rows),
+        "max_skew": max(row["skew"] for row in rows),
+        "min_area_m2": min(row["area_m2"] for row in rows),
+        "inverted": sum(row["plan_jacobian"] < 0.0 for row in rows),
+        "degenerate": sum(row["plan_jacobian"] == 0.0 for row in rows),
+    }
+
+
+def shell_report(rise, half_x, half_z, coarse_x, coarse_z, fine_x, fine_z):
+    """Numbers a later analysis course can read. No material, load, or support."""
+    crown = shell_crown_curvature(rise, half_x, half_z)
+    normal = shell_normal(0.0, 0.0, rise, half_x, half_z)
+    centre = shell_bezier_controls(rise, half_x, half_z)[1][1]
+
+    def one(divisions_x, divisions_z):
+        nodes, triangles = surface_mesh(divisions_x, divisions_z, rise, half_x, half_z)
+        return {
+            "divisions": [int(divisions_x), int(divisions_z)],
+            "counts": mesh_counts(nodes, triangles),
+            "quality": mesh_quality_summary(nodes, triangles),
+            "chord_gap_m": chord_error(2.0 * half_x / divisions_x, rise, half_x),
+        }
+
+    return {
+        "equation": "y = h (1 - (x/a)^2) (1 - (z/b)^2)",
+        "rise_m": rise,
+        "half_x_m": half_x,
+        "half_z_m": half_z,
+        "crown_m": shell_height(0.0, 0.0, rise, half_x, half_z),
+        "normal": [normal[0], normal[1], normal[2]],
+        "k1_per_m": crown["k1"],
+        "k2_per_m": crown["k2"],
+        "K_per_m2": crown["K"],
+        "H_per_m": crown["H"],
+        "bezier_centre_m": [centre[0], centre[1], centre[2]],
+        "coarse": one(coarse_x, coarse_z),
+        "fine": one(fine_x, fine_z),
+        "physical_group": "shell",
+        "element_type": 2,
+        "element_type_meaning": "three-node triangle",
     }
 
 
@@ -512,8 +658,12 @@ def snapshot():
     sphere = sphere_curvature(SPHERE_RADIUS_M)
     hypar = hypar_crown()
     crown = shell_crown_curvature()
-    coarse = mesh_counts(*surface_mesh(COARSE_NU, COARSE_NV))
-    fine = mesh_counts(*surface_mesh(FINE_NU, FINE_NV))
+    coarse_nodes, coarse_triangles = surface_mesh(COARSE_NU, COARSE_NV)
+    fine_nodes, fine_triangles = surface_mesh(FINE_NU, FINE_NV)
+    coarse = mesh_counts(coarse_nodes, coarse_triangles)
+    fine = mesh_counts(fine_nodes, fine_triangles)
+    coarse_quality = mesh_quality_summary(coarse_nodes, coarse_triangles)
+    fine_quality = mesh_quality_summary(fine_nodes, fine_triangles)
     right = triangle_metrics((0.0, 0.0), (1.0, 0.0), (0.0, 1.0))
     flat = triangle_metrics((0.0, 0.0), (2.0, 0.0), (1.0, 0.05))
     gap = parabola_interpolation_gap()
@@ -564,6 +714,12 @@ def snapshot():
         "fine_triangles": fine["faces"],
         "fine_edges": fine["edges"],
         "fine_euler": fine["euler"],
+        "coarse_min_angle_deg": coarse_quality["min_angle_deg"],
+        "coarse_max_aspect": coarse_quality["max_aspect"],
+        "coarse_plan_jacobian": coarse_quality["min_plan_jacobian"],
+        "fine_min_angle_deg": fine_quality["min_angle_deg"],
+        "fine_max_aspect": fine_quality["max_aspect"],
+        "bezier_centre_y_m": shell_bezier_controls()[1][1][1],
         "right_aspect": right["aspect"],
         "right_skew": right["skew"],
         "right_jacobian": right["jacobian"],
