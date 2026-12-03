@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 15. From a mesh to an analysis</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="15">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-prerequisites.html" data-id="01" title="What you need from Courses 01 to 06">01</a></li>
+<li><a href="02-strong-form.html" data-id="02" title="The strong form of a continuous bar">02</a></li>
+<li><a href="03-weak-form.html" data-id="03" title="The weak form">03</a></li>
+<li><a href="04-shape-functions.html" data-id="04" title="Interpolation and shape functions">04</a></li>
+<li><a href="05-bar-stiffness.html" data-id="05" title="Element stiffness">05</a></li>
+<li><a href="06-assembly.html" data-id="06" title="Assembly">06</a></li>
+<li><a href="07-boundary-conditions.html" data-id="07" title="Boundary conditions and reactions">07</a></li>
+<li><a href="08-quadrature.html" data-id="08" title="Numerical integration">08</a></li>
+<li><a href="09-recovery.html" data-id="09" title="Stress and strain recovery">09</a></li>
+<li><a href="10-beam-element.html" data-id="10" title="The beam element">10</a></li>
+<li><a href="11-equivalent-loads.html" data-id="11" title="A load between nodes">11</a></li>
+<li><a href="12-refinement.html" data-id="12" title="Mesh refinement">12</a></li>
+<li><a href="13-wrong-problem.html" data-id="13" title="A converged answer to the wrong problem">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification">14</a></li>
+<li><a href="15-from-mesh.html" data-id="15" title="From a mesh to an analysis" aria-current="page">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Your first finite element solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 15</p>
+      <h1>From a mesh to an analysis</h1>
+      <p class="stand">Plane stress uses D11 = E / (1 - nu squared), about 219.8 GPa. This course does not code that element.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>List the six items an analysis input must contain.</li><li>Write the uniaxial law and name the second elastic constant.</li><li>Connect a Course 06 mesh to this list without analysing the shell.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 06 mesh: nodes, connectivity, and the educational shell. Course 05 elasticity: E and nu = 0.30. The bar and beam checks. Eigenvalues remain a reminder, not a modal analysis.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A mesh is a geometric list. An analysis is that list plus a material, a load, a support, a theory, and a request for particular output. Leave one out and a solver either refuses or, worse, inserts a default you did not choose. The educational shell already has a mesh. It still lacks the other five items. This course stops before inventing them.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Uniaxial elasticity is sigma = E epsilon. Isotropic linear elasticity in more than one dimension needs a second constant. With nu = 0.30, G = E / (2 (1 + nu)) is about 76.92 GPa. In plane stress the stiffness that multiplies a strain vector uses</p>
+<pre class="eq">D11 = E / (1 - nu^2).</pre>
+<p>That entry is about 219.8 GPa. A plane element would form K from the integral of B transpose D B over the element area. B holds derivatives of the shape functions. D holds E and nu. You already trust that pattern, because the bar was B transpose E A B. The plane element is the same sentence with a wider B and a wider D. It is not coded here.</p>
+<p>The input list is geometry, material, loads, boundary conditions, analysis type, and output. Analysis type means static linear elasticity in this course, as opposed to buckling, dynamics, or a nonlinear material. A checklist that omits the analysis type is incomplete even if the mesh is beautiful.</p>
+<p>The inclined member of length sqrt(52) m shows the geometric part only. Its direction cosines are 6/sqrt(52) and 4/sqrt(52). A rigid shift of its bar stiffness produces no axial force. That check is not a truss solution.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>CalculiX and OpenSeesPy hide different parts of the same list. This course does not open either one. A later pathway can, after you can write the list for the bar by hand. Hidden defaults to look for, when that day comes, include linear geometry, isotropic elasticity, and a restraint you did not mean. They are names of risks, not instructions for those programs.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>For the classroom bar the six items are: the 2 m line, E = 200 GPa and A = 500 mm squared, 40 kN tension, u(0) = 0, static linear elasticity, and output of end displacement, reaction, and stress. The shell mesh from Course 06 has item one only.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/checklist.py">checklist.py</a> prints the six names and the plane-stress D11. <a href="../exercises/transform.py">transform.py</a> prints the rigid residual of the inclined member.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/wrong.html">The wrong-support laboratory</a> is what a boundary-condition item looks like when it is filled in incorrectly. The page does not run Python.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Write the six items for the classroom beam.</li><li>Compute D11 from E and nu without coding a plane element.</li><li>Say which of the six items the Course 06 shell mesh contains.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="plane_stress_d11_pa" data-tol="1e3" data-digits="4">
+        <label>Plane-stress D11 = E / (1 - nu squared), in pascals. nu = 0.30.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="five">
+        <fieldset>
+          <legend>The educational shell mesh arrives from Course 06. What is still missing?</legend>
+          <label><input type="radio" name="answer" value="five" data-why="Material, loads, supports, analysis type, and output. The mesh is only the geometry."> Five items. The mesh is the geometry.</label><label><input type="radio" name="answer" value="nothing" data-why="Nothing. A mesh is an analysis."> A mesh has no E and no load.</label><label><input type="radio" name="answer" value="colour" data-why="Only a colour scale."> A colour scale is not one of the six items.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Coding a 2D element in order to use the words B and D.</li><li>Treating a solver default as a decision you made.</li><li>Reporting G as if the Euler-Bernoulli beam had computed it.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether a mesh is being promoted into an analysis by vocabulary.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether a mesh is being promoted into an analysis by vocabulary.</p>
+        <p><strong>Prerequisites.</strong> The six-item list and uniaxial Hooke's law.</p>
+        <p><strong>Model answer.</strong> The shell mesh is geometry. D11 is about 219.8 GPa for E = 200 GPa and nu = 0.30. The bar was already integral of B transpose E A B. The plane element is the wider version and is not coded. The analysis type is part of the input.</p>
+        <p><strong>Mathematical justification.</strong> D11 = E / (1 - nu^2). G = E / (2 (1 + nu)).</p>
+        <p><strong>Common weak answer.</strong> Opening a solver because the mesh file exists.</p>
+        <p><strong>Challenging follow-up.</strong> Which item, if omitted, lets a program invent the theory?</p>
+        <p><strong>Expected defence.</strong> The analysis type, or a material default. Either way the omission is the modeller's, and the printout will not confess it unless you ask.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Input decks for frames and continua are this list in a dialect. The lesson does not write a deck.</p>
+      <h2 id="summary">Summary</h2>
+      <p>An analysis needs geometry, material, loads, supports, an analysis type, and an output request. Plane stress adds nu through D. The Course 06 shell has the geometry and not the rest. No plane element is coded.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 16 asks you to run the solver yourself and defend one result.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="14-verification.html">Previous lesson</a> <a href="16-project.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

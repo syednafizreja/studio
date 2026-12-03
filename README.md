@@ -6,11 +6,11 @@ Computational Engineering Academy. Studio is the laboratory that is open: forty 
 
 The count reads the ShellBench base case, stored in [`src/rooms.js`](src/rooms.js). It does not calculate a building. The boundary is A1-A3 material per square metre of floor, at screening level, on one code-checked slab per building. It is not a life-cycle total, and it is not a seismic-safety claim.
 
-The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <https://syednafizreja.github.io/studio/studio.html#/push>. [Course 01, Engineering Mathematics and Computational Foundations](https://syednafizreja.github.io/studio/courses/01-engineering-foundations/), [Course 02, Python for Engineering and Scientific Computing](https://syednafizreja.github.io/studio/courses/02-python-engineering/), [Course 03, Engineering Mathematics I](https://syednafizreja.github.io/studio/courses/03-calculus-differential-equations/), [Course 04, Linear Algebra and Numerical Methods for Engineers](https://syednafizreja.github.io/studio/courses/04-linear-algebra-numerical-methods/), [Course 05, Engineering Statics and Structural Mechanics I](https://syednafizreja.github.io/studio/courses/05-statics-structural-mechanics/), and [Course 06, Computational Geometry and Parametric Modelling for Engineers](https://syednafizreja.github.io/studio/courses/06-computational-geometry/), are open. Pathways 01 and 02 can be begun in full. Pathway 03 is partly open: Course 06 is the geometry course, and force-density form-finding is not open. Pathway 04 is partly open: Course 05 is the statics course, and the finite-element part of that path is not open. Course 04 is an open mathematics course and does not finish pathway 04. The other eight paths are planned.
+The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <https://syednafizreja.github.io/studio/studio.html#/push>. [Course 01, Engineering Mathematics and Computational Foundations](https://syednafizreja.github.io/studio/courses/01-engineering-foundations/), [Course 02, Python for Engineering and Scientific Computing](https://syednafizreja.github.io/studio/courses/02-python-engineering/), [Course 03, Engineering Mathematics I](https://syednafizreja.github.io/studio/courses/03-calculus-differential-equations/), [Course 04, Linear Algebra and Numerical Methods for Engineers](https://syednafizreja.github.io/studio/courses/04-linear-algebra-numerical-methods/), [Course 05, Engineering Statics and Structural Mechanics I](https://syednafizreja.github.io/studio/courses/05-statics-structural-mechanics/), [Course 06, Computational Geometry and Parametric Modelling for Engineers](https://syednafizreja.github.io/studio/courses/06-computational-geometry/), and [Course 07, Finite Element Methods from First Principles](https://syednafizreja.github.io/studio/courses/07-finite-element-methods/), are open. Pathways 01 and 02 can be begun in full. Pathway 03 is partly open: Course 06 is the geometry course, and force-density form-finding is not open. Pathway 04 is partly open: Course 05 is the statics course, and the remainder of that path is not open. Course 04 is an open mathematics course and does not finish pathway 04. Pathway 05 is partly open: Course 07 is a bar and a beam, and plates, shells, and nonlinear analysis are not open. The other seven paths are planned.
 
 ## The open work
 
-![Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Six taught courses are open. Two of twelve paths are open to begin, and two paths are partly open.](assets/pieces.svg)
+![Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Seven taught courses are open. Two of twelve paths are open to begin, and three paths are partly open.](assets/pieces.svg)
 
 | Piece | What is open |
 |---|---|
@@ -22,7 +22,8 @@ The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <h
 | Course 04 | Vectors, matrices, elimination, conditioning, and one pedagogical spring chain. |
 | Course 05 | Determinate statics: a beam, a truss, stress, and deflection. Teaching models, not a building. |
 | Course 06 | Coordinates, parametric surfaces, a mesh, and one educational shell. Not ShellForm, and not a finite-element model. |
-| Paths | Two of twelve are open to begin. Two paths are partly open. Eight are named, and none is in development. |
+| Course 07 | A bar and a beam from the strong form to a checked solver. Not a plate, a shell, or a design-code check. |
+| Paths | Two of twelve are open to begin. Three paths are partly open. Seven are named, and none is in development. |
 
 Drag the cyan tip. Drag empty space to look around. Try. A miss draws what is left, in sand, and keeps the lesson back. The next room stays shut until this one is done. Progress stays in this browser.
 
@@ -36,11 +37,11 @@ Drag the cyan tip. Drag empty space to look around. Try. A miss draws what is le
 
 **Count.** How to read one published result. These rooms do not yet teach the diagrid study, the ribs study, or ShellForm.
 
-The homepage names the other eight paths, the tool families, and the source studies. A name in that list is not a course, and it is not a claim that a learner has mastered the tool. The source count is [ShellBench](https://github.com/syednafizreja/ShellBench).
+The homepage names the other seven paths, the tool families, and the source studies. A name in that list is not a course, and it is not a claim that a learner has mastered the tool. The source count is [ShellBench](https://github.com/syednafizreja/ShellBench).
 
 ## Limits
 
-![Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. Eight paths have no open module.](assets/limits.svg)
+![Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. Seven paths have no open module.](assets/limits.svg)
 
 Clearing a room is a record in this browser. It is not a grade, a certificate, or research-grade practice. The Academy does not offer admission to a degree, and it does not offer publication.
 
@@ -68,6 +69,8 @@ courses/02-python-engineering/        the second taught course
 courses/03-calculus-differential-equations/   calculus and differential equations
 courses/04-linear-algebra-numerical-methods/   linear algebra and numerical methods
 courses/05-statics-structural-mechanics/      statics and structural mechanics I
+courses/06-computational-geometry/            geometry and parametric modelling
+courses/07-finite-element-methods/            a first finite element solver
 src/                balance.js, rooms.js, stage.js, app.js, style.css
 test/               node --test
 scripts/make_readme_boards.py         the three boards on this page
@@ -81,4 +84,4 @@ See [`CITATION.cff`](CITATION.cff), version 0.5.0. Syed Nafiz Reja Hasib, ORCID 
 
 ## Licence
 
-Code is [MIT](LICENSE). The lesson text in [`src/rooms.js`](src/rooms.js), and the educational prose on the homepage and in Courses 01, 02, 03, and 04, are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). three.js and Geist keep their own licences in [`vendor/`](vendor/).
+Code is [MIT](LICENSE). The lesson text in [`src/rooms.js`](src/rooms.js), and the educational prose on the homepage and in Courses 01 to 07, are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). three.js and Geist keep their own licences in [`vendor/`](vendor/).

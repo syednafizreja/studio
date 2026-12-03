@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 02. The strong form of a continuous bar</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="02">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-prerequisites.html" data-id="01" title="What you need from Courses 01 to 06">01</a></li>
+<li><a href="02-strong-form.html" data-id="02" title="The strong form of a continuous bar" aria-current="page">02</a></li>
+<li><a href="03-weak-form.html" data-id="03" title="The weak form">03</a></li>
+<li><a href="04-shape-functions.html" data-id="04" title="Interpolation and shape functions">04</a></li>
+<li><a href="05-bar-stiffness.html" data-id="05" title="Element stiffness">05</a></li>
+<li><a href="06-assembly.html" data-id="06" title="Assembly">06</a></li>
+<li><a href="07-boundary-conditions.html" data-id="07" title="Boundary conditions and reactions">07</a></li>
+<li><a href="08-quadrature.html" data-id="08" title="Numerical integration">08</a></li>
+<li><a href="09-recovery.html" data-id="09" title="Stress and strain recovery">09</a></li>
+<li><a href="10-beam-element.html" data-id="10" title="The beam element">10</a></li>
+<li><a href="11-equivalent-loads.html" data-id="11" title="A load between nodes">11</a></li>
+<li><a href="12-refinement.html" data-id="12" title="Mesh refinement">12</a></li>
+<li><a href="13-wrong-problem.html" data-id="13" title="A converged answer to the wrong problem">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification">14</a></li>
+<li><a href="15-from-mesh.html" data-id="15" title="From a mesh to an analysis">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Your first finite element solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 02</p>
+      <h1>The strong form of a continuous bar</h1>
+      <p class="stand">The analytical extension is 0.8 mm. The strong form is the differential equation behind that number.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Write equilibrium of a slice as a differential equation.</li><li>State the essential and natural boundary conditions for the pulled bar.</li><li>Solve the uniform bar in closed form and name the assumptions.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>A derivative from Course 03, axial stress from Course 05, and the 40 kN bar. Integration of u' = constant is reviewed here.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Cut the bar at a station x and at a station a small step further. If no distributed load acts along the bar, the internal force leaving one face equals the internal force entering the next. A constant force means a constant stress on a constant area, which means a constant strain, which means a straight displacement diagram. The 0.8 mm result is that sentence with numbers.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Assume a prismatic bar, linear elasticity, small strain, static loading, and no body force. Internal force N = E A du/dx. Equilibrium of a slice with no distributed axial load says dN/dx = 0. Therefore</p>
+<pre class="eq">d/dx (E A du/dx) = 0,    and for constant E A,    E A u'' = 0.</pre>
+<p>This is the strong form. It asks the second derivative to exist. The boundary conditions for the classroom bar are u(0) = 0 and N(L) = P, which is E A u'(L) = P. The first is an essential condition: the displacement is prescribed. The second is a natural condition: the force is prescribed.</p>
+<p>Integrate u'' = 0 twice. u' = C1 and u = C1 x + C2. u(0) = 0 gives C2 = 0. E A C1 = P gives C1 = P / (E A). So u(x) = P x / (E A). At x = 2 m, u = 0.0008 m. Strain is the constant P / (E A) = 0.0004. Stress is 80 MPa.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The strong form is what a hand solution attacks. It becomes awkward when E A changes with x, when the bar branches, or when the boundary statement is not a single end force. The finite element method does not throw this equation away. Lesson 03 rewrites it so that a kink in slope, which a linear element has at a node, is allowed.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>P = 40000 N, L = 2 m, A = 500e-6 m squared, E = 200e9 Pa. P L / (E A) = 80000 / 1e8 = 0.0008 m. If someone doubles E and changes nothing else, the extension halves to 0.0004 m. The equation says so before any matrix is built.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/strong_form.py">strong_form.py</a> prints u(L) from the closed form. Compare it later with the nodal value. They match on this bar. The match is the test of the element, not a gift from the mesh.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/recovery.html">The recovery laboratory</a> prints the same extension, strain, and stress. The page does not run Python.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Integrate E A u'' = 0 with the two boundary conditions and reach 0.0008 m.</li><li>Point to which boundary condition sets a displacement and which sets a force.</li><li>Say what fails in this derivation if a distributed axial load is added and then ignored.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="bar_extension_m" data-tol="1e-9" data-digits="4">
+        <label>Analytical extension of the 40 kN bar, in metres.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="both">
+        <fieldset>
+          <legend>Which statements are the boundary conditions of this bar?</legend>
+          <label><input type="radio" name="answer" value="both" data-why="u(0) = 0 and E A u'(L) = 40000 N."> Displacement at the fixed end, force at the pulled end.</label><label><input type="radio" name="answer" value="bothends" data-why="u(0) = 0 and u(L) = 0."> The pulled end is not fixed.</label><label><input type="radio" name="answer" value="forceonly" data-why="The force is known at both ends and the displacement is not prescribed."> One end is held.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Writing the equation and forgetting which end is fixed.</li><li>Differentiating stress with respect to time. This problem is static.</li><li>Quoting 0.8 mm for a bar whose length or area was changed.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether the closed form is tied to its assumptions.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether the closed form is tied to its assumptions.</p>
+        <p><strong>Prerequisites.</strong> One integration and the definition N = E A du/dx.</p>
+        <p><strong>Model answer.</strong> With constant E A and no body force, u(x) = P x / (E A). The extension is 0.8 mm. The fixed end is essential. The loaded end is natural.</p>
+        <p><strong>Mathematical justification.</strong> E A u'' = 0, u(0) = 0, E A u'(L) = P.</p>
+        <p><strong>Common weak answer.</strong> Reciting the formula with no boundary conditions.</p>
+        <p><strong>Challenging follow-up.</strong> Where does the derivation stop if E A jumps at midspan?</p>
+        <p><strong>Expected defence.</strong> u'' = 0 holds on each piece. At the jump, force balance and continuity of u are extra statements. One quadratic formula for the whole bar is no longer valid.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A strong form is the statement a paper should be able to show before a figure. This lesson's strong form is the prismatic bar only.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Equilibrium, elasticity, and kinematics produce E A u'' = 0 for this bar. The solution that satisfies the two boundary conditions is u = P x / (E A), and the end value is 0.8 mm.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 03 rewrites that statement so an approximate slope can be discontinuous at a node.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="01-prerequisites.html">Previous lesson</a> <a href="03-weak-form.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oral examination</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course" data-lesson="page">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 07</a>
+    
+    
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 07</p>
+      <h1>Oral examination</h1>
+      <p class="callout">This page does not run Python. It does not award a mark. Progress stored under academy-course-07 is a local note, not a certificate.</p>
+      <p>Each lesson page has one viva. Use those as practice. They are not a script to memorise.</p>
+      <h2>Beginner</h2>
+      <h3>Why replace a continuous bar by elements?</h3>
+      <p><strong>What the examiner tests.</strong> Whether the student can separate the body from the list of unknowns.</p>
+      <p><strong>Prerequisite knowledge.</strong> The Course 05 bar.</p>
+      <p><strong>Model answer.</strong> The bar occupies every point from 0 to 2 m. The model stores three nodal displacements and two elements. On this bar the nodal values match P x / (E A), and the end value is 0.8 mm.</p>
+      <p><strong>Relevant equation.</strong> u(L) = P L / (E A) = 0.0008 m.</p>
+      <p><strong>Common weak answer.</strong> Saying the computer calculates every point separately.</p>
+      <p><strong>Challenging follow-up.</strong> What does a Course 06 mesh still lack?</p>
+      <p><strong>Technical defence.</strong> Material, load, support, analysis type, and output. The mesh is geometry.</p>
+      <h2>Undergraduate</h2>
+      <h3>Where does the end force sit in the weak form?</h3>
+      <p><strong>What the examiner tests.</strong> Whether integration by parts is tied to the boundary term.</p>
+      <p><strong>Prerequisite knowledge.</strong> One integration by parts.</p>
+      <p><strong>Model answer.</strong> The natural condition E A u'(L) = P becomes the boundary term. The weight vanishes at the fixed end. The element stiffness is that weak form on the linear shape functions.</p>
+      <p><strong>Relevant equation.</strong> integral v' E A u' dx = P v(L).</p>
+      <p><strong>Common weak answer.</strong> Saying the weak form avoids equilibrium.</p>
+      <p><strong>Challenging follow-up.</strong> Why may the slope jump at a node?</p>
+      <p><strong>Technical defence.</strong> The integral uses first derivatives only. Assembly balances the node.</p>
+      <h3>Why is one beam element not enough for the 12 kN load?</h3>
+      <p><strong>What the examiner tests.</strong> Whether reactions are being used as a full check.</p>
+      <p><strong>Prerequisite knowledge.</strong> The Course 05 moment of 16 kN m.</p>
+      <p><strong>Model answer.</strong> The consistent load preserves 8 kN and 4 kN. The moment at 2 m is 8.889 kN m, not 16 kN m. A node at the load repairs it, and two elements then give 6.4 mm.</p>
+      <p><strong>Relevant equation.</strong> The nodal force is P times the Hermitian function. M = E I v''.</p>
+      <p><strong>Common weak answer.</strong> Saying matching reactions prove the moment.</p>
+      <p><strong>Challenging follow-up.</strong> What does refinement of the wrong support produce?</p>
+      <p><strong>Technical defence.</strong> Zero displacement and a 12 kN reaction under the load. Agreement supports the problem that was posed.</p>
+      <h2>Advanced</h2>
+      <h3>What does a converged residual fail to prove?</h3>
+      <p><strong>What the examiner tests.</strong> Whether verification is separated from the physical claim.</p>
+      <p><strong>Prerequisite knowledge.</strong> A residual and a closed form.</p>
+      <p><strong>Model answer.</strong> A numerical residual says the posed equations were solved. The wrong support has a clean residual and the wrong structure. Shear, plasticity, buckling, and dynamics were not in the file. The 48 MPa stress is a teaching value, not an allowable stress.</p>
+      <p><strong>Relevant equation.</strong> Support force = (K u - F) at a fixed degree of freedom.</p>
+      <p><strong>Common weak answer.</strong> Calling the residual a site tolerance or a code check.</p>
+      <p><strong>Challenging follow-up.</strong> What second constant enters plane stress, and did you code it?</p>
+      <p><strong>Technical defence.</strong> Poisson's ratio, through D11 = E / (1 - nu squared), about 219.8 GPa. The element was not coded.</p>
+
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

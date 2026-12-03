@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 03. The weak form</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="03">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-prerequisites.html" data-id="01" title="What you need from Courses 01 to 06">01</a></li>
+<li><a href="02-strong-form.html" data-id="02" title="The strong form of a continuous bar">02</a></li>
+<li><a href="03-weak-form.html" data-id="03" title="The weak form" aria-current="page">03</a></li>
+<li><a href="04-shape-functions.html" data-id="04" title="Interpolation and shape functions">04</a></li>
+<li><a href="05-bar-stiffness.html" data-id="05" title="Element stiffness">05</a></li>
+<li><a href="06-assembly.html" data-id="06" title="Assembly">06</a></li>
+<li><a href="07-boundary-conditions.html" data-id="07" title="Boundary conditions and reactions">07</a></li>
+<li><a href="08-quadrature.html" data-id="08" title="Numerical integration">08</a></li>
+<li><a href="09-recovery.html" data-id="09" title="Stress and strain recovery">09</a></li>
+<li><a href="10-beam-element.html" data-id="10" title="The beam element">10</a></li>
+<li><a href="11-equivalent-loads.html" data-id="11" title="A load between nodes">11</a></li>
+<li><a href="12-refinement.html" data-id="12" title="Mesh refinement">12</a></li>
+<li><a href="13-wrong-problem.html" data-id="13" title="A converged answer to the wrong problem">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification">14</a></li>
+<li><a href="15-from-mesh.html" data-id="15" title="From a mesh to an analysis">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Your first finite element solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 03</p>
+      <h1>The weak form</h1>
+      <p class="stand">Integration by parts moves one derivative off the displacement and onto the weight. The end force appears by itself.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Turn the strong form into a weighted residual.</li><li>Integrate by parts and identify the boundary term as the end force.</li><li>See that the weak form and the later stiffness matrix are the same statement.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Integration by parts from Course 03, reviewed on this one-dimensional integral. The strong form from Lesson 02. Virtual work from Course 05 is the same idea under another name. It is not repeated as a chapter.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The strong form asks the internal force to balance at every point. An approximate displacement made of straight pieces has a jump in slope at a node, so the second derivative is not an ordinary function there. The weak form asks for balance on average, against every admissible virtual displacement. The average is gentle enough to accept the kink.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Start from E A u'' = 0 on the open interval, multiply by a weight v(x), and integrate. Choose weights with v(0) = 0, so the weight respects the fixed end. Integration by parts gives</p>
+<pre class="eq">integral v E A u'' dx = [v E A u'] from 0 to L - integral v' E A u' dx = 0.</pre>
+<p>The term at x = 0 vanishes because v(0) = 0. The term at x = L is v(L) times the internal force. On the true solution that force equals P, so</p>
+<pre class="eq">integral (dv/dx) E A (du/dx) dx = P v(L).</pre>
+<p>The left side is internal virtual work. The right side is the virtual work of the end force. Derivatives are now first derivatives. A function whose slope jumps at a node is admissible. This is the weak form.</p>
+<p>Put in a two-node linear approximation later and the left side becomes the stiffness product v^T k u. Lesson 05 computes that product and finds (E A / L) [[1, -1], [-1, 1]]. The weak form is not a different method from the element stiffness. It is the reason the element stiffness looks like that.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Essential conditions are built into the trial functions: u(0) = 0 and v(0) = 0. Natural conditions enter the boundary term. You do not add the end force a second time inside the integral. In two and three dimensions the same split holds. Lesson 15 names the elasticity version, integral of B transpose D B, and does not ask you to code a plane element.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>On the true linear solution, u' = P / (E A) = 0.0004. The integral of E A (u') squared over 2 m equals P times u(L): 200e9 * 500e-6 * (0.0004) squared * 2 = 40000 * 0.0008 = 32 N m. Both sides match. The weak form is an energy balance on the real displacement as well as a statement about every weight v.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/weak_form.py">weak_form.py</a> prints both sides of that balance. If they differ, the stress or the length used in the integral is not the stress used in P u.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/shape.html">The shape-function laboratory</a> draws the weights you will use as v. The page does not run Python. The drawing is the linear trial space, not a stress plot.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Write the boundary term and say why it is zero at the fixed end.</li><li>Compute both sides of the energy balance, 32 N m.</li><li>Say which derivative the weak form no longer requires.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="bar_strain" data-tol="1e-9" data-digits="4">
+        <label>Constant strain P / (E A) of the classroom bar.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="natural">
+        <fieldset>
+          <legend>After integration by parts, where does the 40 kN appear?</legend>
+          <label><input type="radio" name="answer" value="natural" data-why="As the boundary term at the pulled end. It is the natural condition."> In the boundary term at x = L.</label><label><input type="radio" name="answer" value="inside" data-why="As a body force added at every point inside the integral."> There is no distributed load in this problem.</label><label><input type="radio" name="answer" value="fixed" data-why="As a displacement prescribed at x = 0."> The force is not a displacement.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Requiring the second derivative of a hat function.</li><li>Applying the end force both as a boundary term and again as a body force.</li><li>Letting the weight v move the fixed end.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether integration by parts is doing mechanical work.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether integration by parts is doing mechanical work.</p>
+        <p><strong>Prerequisites.</strong> The product rule and N = E A du/dx.</p>
+        <p><strong>Model answer.</strong> The weak form moves a derivative onto v. The boundary term at the free end is the end force. Both sides of the energy statement equal 32 N m on the classroom bar.</p>
+        <p><strong>Mathematical justification.</strong> integral v' E A u' dx = P v(L), for every v with v(0) = 0.</p>
+        <p><strong>Common weak answer.</strong> Saying the weak form avoids equilibrium.</p>
+        <p><strong>Challenging follow-up.</strong> Why may the slope jump at a node?</p>
+        <p><strong>Expected defence.</strong> The integral asks only for first derivatives. A jump in slope is a finite internal force balance between elements, which assembly will enforce.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Papers name a weak form before they name an element. The pavement and shell elements in later pathways use the same vocabulary. They are not derived here.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The weak form is the strong form tested against admissible weights, after one integration by parts. The end force is the boundary term. First derivatives are enough, which is what a linear element can supply.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 04 builds the linear functions that will be substituted into that integral.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="02-strong-form.html">Previous lesson</a> <a href="04-shape-functions.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 07. Boundary conditions and reactions</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="07">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-prerequisites.html" data-id="01" title="What you need from Courses 01 to 06">01</a></li>
+<li><a href="02-strong-form.html" data-id="02" title="The strong form of a continuous bar">02</a></li>
+<li><a href="03-weak-form.html" data-id="03" title="The weak form">03</a></li>
+<li><a href="04-shape-functions.html" data-id="04" title="Interpolation and shape functions">04</a></li>
+<li><a href="05-bar-stiffness.html" data-id="05" title="Element stiffness">05</a></li>
+<li><a href="06-assembly.html" data-id="06" title="Assembly">06</a></li>
+<li><a href="07-boundary-conditions.html" data-id="07" title="Boundary conditions and reactions" aria-current="page">07</a></li>
+<li><a href="08-quadrature.html" data-id="08" title="Numerical integration">08</a></li>
+<li><a href="09-recovery.html" data-id="09" title="Stress and strain recovery">09</a></li>
+<li><a href="10-beam-element.html" data-id="10" title="The beam element">10</a></li>
+<li><a href="11-equivalent-loads.html" data-id="11" title="A load between nodes">11</a></li>
+<li><a href="12-refinement.html" data-id="12" title="Mesh refinement">12</a></li>
+<li><a href="13-wrong-problem.html" data-id="13" title="A converged answer to the wrong problem">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification">14</a></li>
+<li><a href="15-from-mesh.html" data-id="15" title="From a mesh to an analysis">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Your first finite element solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 07</p>
+      <h1>Boundary conditions and reactions</h1>
+      <p class="stand">The support force on the fixed node is -40000 N. It balances the pull.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Impose a zero displacement by removing that unknown.</li><li>Recover the reaction from K u - F.</li><li>Keep the sign as the force on the structure.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>The assembled matrix. Equilibrium of the whole bar from Course 05: the support must balance 40 kN.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The fixed node is still in the drawing. Its displacement is known, so it is not an unknown. After the free displacements are found, the row that was set aside tells you the force required to hold that node. That force is the reaction.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>F = K u, with the applied force equal to 40000 N at node 2 and 0 at node 1. Node 0 is fixed, so u0 = 0. The reduced system is the 2 by 2 from Lesson 01. The solution is u = [0, 0.0004, 0.0008] m. Substitute the full u back into K u. The result is [-40000, 0, 40000] N. Subtract the applied force. The remainder at the fixed node is the support force on the bar, -40000 N. The free residuals are 0 N within roundoff. The bar is in equilibrium.</p>
+<p>A nonzero prescribed displacement would move to the right-hand side. This course's supports are homogeneous: the prescribed value is zero. Do not delete the reaction row if you still want the reaction. Remove it from the unknown list, then evaluate it.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A reaction is evidence about the model, not evidence that a foundation was designed. The balance 40 kN against 40 kN means the discrete equilibrium you posed was solved. Lesson 13 shows a different support that also balances and is the wrong structure.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Applied load +40000 N. Support force on the bar -40000 N. Sum is zero. The middle node sum is zero. Three checks, one bar.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/boundary.py">boundary.py</a> prints the displacement and the reaction.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/boundary.html">The boundary laboratory</a> labels the reaction. The page does not run Python.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Strike out the fixed unknown and solve the 2 by 2.</li><li>Compute K u and read the fixed-node entry.</li><li>State the sign in one sentence.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="bar_reaction_n" data-tol="1e-4" data-digits="4">
+        <label>Support force on the fixed node, in newtons. Positive is a pull toward +x.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="hold">
+        <fieldset>
+          <legend>What does a reaction of -40000 N mean?</legend>
+          <label><input type="radio" name="answer" value="hold" data-why="The support pulls the bar toward the left, balancing the +40000 N applied at the other end."> The support holds the bar against the pull.</label><label><input type="radio" name="answer" value="extra" data-why="An extra 40 kN load was applied at the fixed end."> The reaction is the force required by the support, not a second applied load.</label><label><input type="radio" name="answer" value="stress" data-why="The stress is 40 kN."> 40 kN is a force. The stress is 80 MPa.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Replacing the reaction with zero because the displacement is zero.</li><li>Flipping the sign and then saying equilibrium failed.</li><li>Calling the residual a measure of construction quality.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether a known displacement is confused with a zero force.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether a known displacement is confused with a zero force.</p>
+        <p><strong>Prerequisites.</strong> K u = F and a free-body diagram.</p>
+        <p><strong>Model answer.</strong> u0 is zero, so it leaves the unknown list. The support force on the bar is -40000 N. The applied load is +40000 N. They balance.</p>
+        <p><strong>Mathematical justification.</strong> (K u - F) at the fixed degree of freedom.</p>
+        <p><strong>Common weak answer.</strong> Saying a fixed node has no force.</p>
+        <p><strong>Challenging follow-up.</strong> How would a prescribed displacement of 1 mm change the steps?</p>
+        <p><strong>Expected defence.</strong> The unknown list stays the same. The prescribed value moves into the right-hand side. This classroom bar does not do that.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Solver output lists reactions next to displacements. The list is only as meaningful as the supports that were written in the input.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Essential boundary conditions remove unknowns. Reactions are recovered from the unused equilibrium rows. On this bar the support force is -40000 N.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 08 integrates the stiffness numerically and shows when one Gauss point is enough.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="06-assembly.html">Previous lesson</a> <a href="08-quadrature.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

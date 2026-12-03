@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 08. Numerical integration</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="08">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-prerequisites.html" data-id="01" title="What you need from Courses 01 to 06">01</a></li>
+<li><a href="02-strong-form.html" data-id="02" title="The strong form of a continuous bar">02</a></li>
+<li><a href="03-weak-form.html" data-id="03" title="The weak form">03</a></li>
+<li><a href="04-shape-functions.html" data-id="04" title="Interpolation and shape functions">04</a></li>
+<li><a href="05-bar-stiffness.html" data-id="05" title="Element stiffness">05</a></li>
+<li><a href="06-assembly.html" data-id="06" title="Assembly">06</a></li>
+<li><a href="07-boundary-conditions.html" data-id="07" title="Boundary conditions and reactions">07</a></li>
+<li><a href="08-quadrature.html" data-id="08" title="Numerical integration" aria-current="page">08</a></li>
+<li><a href="09-recovery.html" data-id="09" title="Stress and strain recovery">09</a></li>
+<li><a href="10-beam-element.html" data-id="10" title="The beam element">10</a></li>
+<li><a href="11-equivalent-loads.html" data-id="11" title="A load between nodes">11</a></li>
+<li><a href="12-refinement.html" data-id="12" title="Mesh refinement">12</a></li>
+<li><a href="13-wrong-problem.html" data-id="13" title="A converged answer to the wrong problem">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification">14</a></li>
+<li><a href="15-from-mesh.html" data-id="15" title="From a mesh to an analysis">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Your first finite element solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 08</p>
+      <h1>Numerical integration</h1>
+      <p class="stand">One Gauss point integrates the bar stiffness exactly. The same point misses the integral of xi squared by 2/3.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>State Gauss points and weights on [-1, 1].</li><li>See why one point is exact for the bar and two points are exact for the beam energy.</li><li>Include the Jacobian in the integral.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Quadrature from Course 04, reviewed on one parent interval. The Jacobian from Lesson 04.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Integration on the parent element is a weighted sum of a few samples. A sample that is exact for the polynomial you actually have is enough. A sample that is exact for a lower polynomial silently drops the higher part. The bar is the first case. A quadratic test function is the second.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>On [-1, 1], one point uses xi = 0 and weight 2. Two points use xi = plus or minus 1/sqrt(3) and weight 1. The physical integral picks up dx = (L/2) dxi.</p>
+<pre class="eq">integral f(x) dx = integral f(xi) (L/2) dxi, approximated by the weighted sum.</pre>
+<p>The bar integrand B^T E A B is constant. One point returns E A / L with a gap of 0 N/m against the closed form. The integral of xi squared on [-1, 1] is 2/3. One point returns 0, so the error is 2/3. Two points return 2/3, and the error is roundoff.</p>
+<p>The beam element energy uses second derivatives of cubics, which are linear, and the product is quadratic. Two Gauss points integrate that product exactly. The code compares the quadrature matrix with the closed 4 by 4 form and finds only roundoff.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Under-integrating can be a deliberate choice in some plate elements. It is not a choice you get for free. On this bar, one point is exact, so using three points changes nothing important and can add roundoff. Exactness follows the polynomial degree, not the prestige of the rule.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>L = 1 m. Jacobian L/2 = 0.5 m. Weight 2 times Jacobian 0.5 is 1, which is the element length. The constant integrand times the length is the hand stiffness. The factors are visible before any loop is trusted.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/quadrature.py">quadrature.py</a> prints the bar gap and the two errors on xi squared.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/quadrature.html">The quadrature laboratory</a> prints those three numbers. The page does not run Python.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Evaluate the one-point rule on the constant 1 and on xi squared.</li><li>Say why the beam stiffness needs two points for an exact integral.</li><li>Name the Jacobian of the 1 m element.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="quadratic_one_point_error" data-tol="1e-9" data-digits="4">
+        <label>Error of one-point Gauss on the integral of xi squared over [-1, 1].
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="degree">
+        <fieldset>
+          <legend>Why does one Gauss point integrate the linear bar stiffness exactly?</legend>
+          <label><input type="radio" name="answer" value="degree" data-why="The integrand is constant, and one point integrates constants exactly."> Because the integrand is constant.</label><label><input type="radio" name="answer" value="always" data-why="One point integrates every polynomial exactly."> The xi squared example shows that it does not.</label><label><input type="radio" name="answer" value="mesh" data-why="The mesh was refined."> No refinement was involved.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Forgetting dx/dxi.</li><li>Judging a rule by how many points it has, rather than by the polynomial it can integrate.</li><li>Treating a quadrature residual of 1e-15 as a modelling error.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether exactness is tied to polynomial degree.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether exactness is tied to polynomial degree.</p>
+        <p><strong>Prerequisites.</strong> A weighted sum and the Jacobian.</p>
+        <p><strong>Model answer.</strong> One point gives the bar stiffness with gap 0. The same point misses integral of xi squared by 2/3. Two points repair that quadratic. The beam stiffness, whose energy is quadratic in xi, matches the closed form under two-point Gauss.</p>
+        <p><strong>Mathematical justification.</strong> integral g(xi) (L/2) dxi.</p>
+        <p><strong>Common weak answer.</strong> Saying more points always mean a better structural model.</p>
+        <p><strong>Challenging follow-up.</strong> What would a non-constant cross-section change?</p>
+        <p><strong>Expected defence.</strong> B or E A would vary inside the element. The integrand would no longer be constant, and one point would stop being exact.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Solid elements in research codes live or die by this choice. The lesson stops at the bar and the beam, where the exact count of points is known.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Gauss quadrature samples the parent element. The Jacobian converts the sample to physical length. One point is exact for the bar stiffness and not for a quadratic.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 09 recovers strain and stress from the displacement solution.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="07-boundary-conditions.html">Previous lesson</a> <a href="09-recovery.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

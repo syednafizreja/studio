@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 00. What Is the Finite Element Method?</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="00">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?" aria-current="page">00</a></li>
+<li><a href="01-prerequisites.html" data-id="01" title="What you need from Courses 01 to 06">01</a></li>
+<li><a href="02-strong-form.html" data-id="02" title="The strong form of a continuous bar">02</a></li>
+<li><a href="03-weak-form.html" data-id="03" title="The weak form">03</a></li>
+<li><a href="04-shape-functions.html" data-id="04" title="Interpolation and shape functions">04</a></li>
+<li><a href="05-bar-stiffness.html" data-id="05" title="Element stiffness">05</a></li>
+<li><a href="06-assembly.html" data-id="06" title="Assembly">06</a></li>
+<li><a href="07-boundary-conditions.html" data-id="07" title="Boundary conditions and reactions">07</a></li>
+<li><a href="08-quadrature.html" data-id="08" title="Numerical integration">08</a></li>
+<li><a href="09-recovery.html" data-id="09" title="Stress and strain recovery">09</a></li>
+<li><a href="10-beam-element.html" data-id="10" title="The beam element">10</a></li>
+<li><a href="11-equivalent-loads.html" data-id="11" title="A load between nodes">11</a></li>
+<li><a href="12-refinement.html" data-id="12" title="Mesh refinement">12</a></li>
+<li><a href="13-wrong-problem.html" data-id="13" title="A converged answer to the wrong problem">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification">14</a></li>
+<li><a href="15-from-mesh.html" data-id="15" title="From a mesh to an analysis">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Your first finite element solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 00</p>
+      <h1>What Is the Finite Element Method?</h1>
+      <p class="stand">A structure fills a region. A computer works with a finite list of unknowns.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Separate a continuous body from a discrete model of that body.</li><li>Name an element, a node, a degree of freedom, a connectivity table, and a field.</li><li>Separate a geometric mesh from a finite element model.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 06, at the level those courses actually teach. You can read a force, a coordinate, a derivative, a matrix product, and a mesh. Lesson 01 says which of those are essential today and which are reviewed at the point of use. You do not need a commercial solver.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A steel bar occupies every point between its ends. The material is continuous. A person can ask for the displacement at any of those points. A computer does not store every point. It stores a finite list.</p>
+<p>The method cuts the bar into elements. Elements meet at nodes. Inside an element, a simple formula estimates the displacement from the nodal values. Those nodal values are the unknowns. The element calculations are added into one system, the supports are imposed, and the system is solved. The formula then estimates the displacement between the nodes. That estimate is an approximate solution of a chosen mathematical model. It is not the bar itself, and it is not automatically the right physical answer.</p>
+<p>Course 06 stopped when a mesh existed: nodes, faces, and measures of those faces. This course starts at the next decision. The mesh is given a theory, a material, loads, and supports.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Let the bar occupy the interval 0 to L. The unknown field is u(x), the axial displacement. A mesh replaces that function by values u0, u1, ..., un at nodes x0 to xn, and by a rule that builds u(x) inside each element from the values at that element's nodes. The rule is the interpolation. The list that says which nodes belong to which element is the connectivity.</p>
+<p>A node can carry more than one unknown. A bar node in this course carries one axial displacement. A beam node carries a transverse displacement and a rotation. Each of those unknowns is a degree of freedom. Before supports are imposed, the two-element bar has 3 nodes and 3 degrees of freedom. The fixed end removes one unknown from the list that is solved. It does not remove the node from the mesh.</p>
+<pre class="eq">continuous field u(x)  ->  nodal unknowns u_i  ->  u_h(x) inside each element</pre>
+<p>The subscript h marks the approximate field. The symbol h is a reminder of element size. Making h smaller changes the approximation of the discrete problem. It does not, by itself, repair a wrong support or a wrong theory.</p>
+<p>An analytical solution is a closed expression for u(x). The uniform bar fixed at one end and pulled at the other has one: u(x) = P x / (E A). Most structural shapes do not. A change of section, a frame, a shell, or a support that is not one of the textbook cases ends the closed form. The finite element method is a systematic way to build an approximate algebraic problem when that happens. The uniform bar is kept in this course because the closed form is the check.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Engineering idealisation chooses what the model is allowed to ignore. This course ignores temperature, plasticity, buckling, and dynamic effects. The bar is prismatic, linear elastic, and loaded statically along its axis. The beam is Euler-Bernoulli: plane sections stay plane, and shear deformation is omitted. Those are decisions. A later solver that hides them has still made them.</p>
+<p>Geometry generation and finite element modelling are different jobs. Course 06 can mesh the educational shell. That mesh has coordinates and triangles. It does not have E, a thickness that enters a stiffness, a load, or a support. Assigning those is the modelling step. A finer geometric mesh is still not that step.</p>
+<p>Nodal variables are the unknowns at nodes. Field variables are the estimated displacement, strain, and stress through the element. Stress in the linear bar is constant inside the element even though the displacement varies. The node does not "contain" the stress unless a recovery rule says so.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Take the Course 05 bar, because its answer is already known. Length 2 m, area 500 mm squared, tensile force 40 kN, modulus 200 GPa. The analytical extension is P L / (E A) = 0.8 mm. The stress is N/A = 80 MPa.</p>
+<p>Two elements of 1 m replace the interval. Nodes sit at 0 m, 1 m, and 2 m. Connectivity is (0, 1) and (1, 2). The field inside an element is a straight line between its nodal displacements. Lesson 05 derives the stiffness. Lesson 07 solves it. The nodal values come out 0, 0.4 mm, and 0.8 mm. The line between them matches P x / (E A). On this particular problem the approximation is exact. That is a property of a linear field and a constant strain element, not a property of every mesh.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/counts.py">counts.py</a> prints the node count, the analytical extension, and the stress. Read the units before you treat the printout as an answer. The file does not decide that a building was modelled.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/idealisation.html">The idealisation laboratory</a> draws the two elements and prints the extension from the same function. The page computes in JavaScript. It does not run Python. Dragging nothing on this page changes the model. The picture is the mesh. The number is the bar solution.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Sketch the 2 m bar, mark three nodes, and write the two connectivities.</li><li>Say which quantity is a nodal unknown and which is a field recovered afterwards.</li><li>Name one fact in the Course 06 shell mesh that is still missing before anyone can speak about stress.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="bar_nodes" data-tol="0" data-digits="0">
+        <label>How many nodes does the two-element bar use?
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="model">
+        <fieldset>
+          <legend>A Course 06 mesh of the educational shell is refined. Which reading is fair?</legend>
+          <label><input type="radio" name="answer" value="model" data-why="The mesh can become an input. It is not yet a finite element model, because material, load, support, and theory are still missing."> The finer mesh is an input to a later model. It is not yet an analysis.</label><label><input type="radio" name="answer" value="stress" data-why="A fine mesh already contains the stress."> Coordinates and triangles do not contain a material or a load.</label><label><input type="radio" name="answer" value="exact" data-why="Refinement makes the shell solution exact."> This course has not analysed that shell.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling a geometric mesh a finite element analysis.</li><li>Treating every point in the bar as an independent unknown.</li><li>Expecting a closed-form solution for a shape that does not have one, or expecting a mesh to create one.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether a mesh is being mistaken for an analysis.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether a mesh is being mistaken for an analysis.</p>
+        <p><strong>Prerequisites.</strong> A coordinate from Course 06 and the axial bar from Course 05.</p>
+        <p><strong>Model answer.</strong> The bar is continuous. The model stores three nodal displacements and two elements. The known extension is 0.8 mm. A shell mesh from Course 06 has nodes and triangles, and it still lacks a theory and a load.</p>
+        <p><strong>Mathematical justification.</strong> u(x) = P x / (E A) on this bar. The discrete model samples that line at the nodes.</p>
+        <p><strong>Common weak answer.</strong> Saying the picture of the mesh is the stress.</p>
+        <p><strong>Challenging follow-up.</strong> What changes if the same connectivity is kept and the node coordinates are edited?</p>
+        <p><strong>Expected defence.</strong> The joins stay. The lengths change, so the stiffness changes. The old 0.8 mm does not survive a change of length.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Later shell and frame studies start from a mesh and then choose a theory. This lesson does not run those studies. A node count here is not a result from them.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A finite element model replaces a field by nodal unknowns and an interpolation rule. Elements, connectivity, and degrees of freedom are the discrete objects. Geometry supplies the mesh. The theory, the material, the loads, and the supports still have to be chosen. The uniform bar is the case where the approximation can be checked against a closed form.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 01 names the pieces of Courses 01 to 06 that this argument uses, and it refreshes them on this bar.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="01-prerequisites.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 14. Verification</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="14">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 07</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what-is-fem.html" data-id="00" title="What Is the Finite Element Method?">00</a></li>
+<li><a href="01-prerequisites.html" data-id="01" title="What you need from Courses 01 to 06">01</a></li>
+<li><a href="02-strong-form.html" data-id="02" title="The strong form of a continuous bar">02</a></li>
+<li><a href="03-weak-form.html" data-id="03" title="The weak form">03</a></li>
+<li><a href="04-shape-functions.html" data-id="04" title="Interpolation and shape functions">04</a></li>
+<li><a href="05-bar-stiffness.html" data-id="05" title="Element stiffness">05</a></li>
+<li><a href="06-assembly.html" data-id="06" title="Assembly">06</a></li>
+<li><a href="07-boundary-conditions.html" data-id="07" title="Boundary conditions and reactions">07</a></li>
+<li><a href="08-quadrature.html" data-id="08" title="Numerical integration">08</a></li>
+<li><a href="09-recovery.html" data-id="09" title="Stress and strain recovery">09</a></li>
+<li><a href="10-beam-element.html" data-id="10" title="The beam element">10</a></li>
+<li><a href="11-equivalent-loads.html" data-id="11" title="A load between nodes">11</a></li>
+<li><a href="12-refinement.html" data-id="12" title="Mesh refinement">12</a></li>
+<li><a href="13-wrong-problem.html" data-id="13" title="A converged answer to the wrong problem">13</a></li>
+<li><a href="14-verification.html" data-id="14" title="Verification" aria-current="page">14</a></li>
+<li><a href="15-from-mesh.html" data-id="15" title="From a mesh to an analysis">15</a></li>
+<li><a href="16-project.html" data-id="16" title="Your first finite element solver">16</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 14</p>
+      <h1>Verification</h1>
+      <p class="stand">A rigid shift of the bar mesh produces no force. That check can pass on a model that is still the wrong structure.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/fem.py</code>. A mark stored under <code>academy-course-07</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Run a rigid-body check and a closed-form check.</li><li>Say what a residual of numerical zero does not prove.</li><li>Write a verification note a stranger can recompute.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>The bar patch, the beam hand solution, and the wrong support. Course 02's habit of a test that can fail.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Verification asks whether the discrete model was solved as specified, and whether that specification matches a case you can compute another way. Validation would ask whether the specification matches the physical bar. This course can verify. It cannot validate a building it never measured.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Patch and rigid-body checks on the bar: K times [c, c, c] is the zero force, and the manufactured end displacement P L / (E A) matches u2. The free residual after the solve is 0 N. Those checks say the element, the assembly, and the solver agree with the linear theory.</p>
+<p>The beam checks are the reactions, the moment, and the deflection against Course 05. The one-element model passes the reaction check and fails the moment check. The wrong-support model passes equilibrium and fails the comparison with 6.4 mm. A verification note names the comparator and the tolerance. A residual below 1e-9 N is an algebraic check. It is not a construction tolerance.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Order the checks. First, the free-body reactions. Second, a case with a closed form. Third, refinement of a quantity that is not already exact at the nodes. Fourth, a sentence about what was not tested: shear, plasticity, buckling, dynamics, and any geometry that was not in the input. Skipping to a coloured plot reverses the order.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Bar: rigid residual 0 N, end displacement 0.8 mm against P L / (E A). Beam: 6.4 mm against P a^2 b^2 / (3 E I L). Wrong support: excluded because its comparator is a different structure. Three lines a reader can recompute from python/fem.py.</p>
+      <h2 id="python">Python</h2>
+      <p><a href="../exercises/patch.py">patch.py</a> prints the rigid residual and the closed-form extension. <a href="../tests/test_fem.py">tests/test_fem.py</a> locks the same comparisons.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/idealisation.html">The idealisation laboratory</a> is the picture. The check is the number beside it. The page does not run Python.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Write the four checks in the order above for the classroom beam.</li><li>Give one check the wrong-support model passes and one it fails.</li><li>Say why 1e-9 N is not a site tolerance.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="patch_rigid_n" data-tol="1e-9" data-digits="4">
+        <label>Force residual of a rigid shift of the two-element bar, in newtons.
+          <input name="answer" inputmode="decimal">
+        </label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="algebra">
+        <fieldset>
+          <legend>A free residual of numerical zero means</legend>
+          <label><input type="radio" name="answer" value="algebra" data-why="The discrete equations that were posed were solved. It does not by itself mean the structure is the intended one."> The algebra of the posed system was solved.</label><label><input type="radio" name="answer" value="safe" data-why="The member is safe."> Safety was not in the residual.</label><label><input type="radio" name="answer" value="site" data-why="The site deflection has been measured."> No measurement was used.</label>
+        </fieldset>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Stopping after the residual.</li><li>Using the same model as its own only comparator.</li><li>Calling verification a validation.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>To see whether a green test is being read honestly.</summary>
+        <p><strong>Examiner's intention.</strong> To see whether a green test is being read honestly.</p>
+        <p><strong>Prerequisites.</strong> A residual and a closed form.</p>
+        <p><strong>Model answer.</strong> The bar's rigid residual is 0 N and the end displacement matches 0.8 mm. The beam matches 6.4 mm only when the node and the supports are the Course 05 ones. A zero residual does not identify which problem was posed.</p>
+        <p><strong>Mathematical justification.</strong> K c = 0 for a rigid nodal vector c. u(L) = P L / (E A).</p>
+        <p><strong>Common weak answer.</strong> Saying the tests prove a building.</p>
+        <p><strong>Challenging follow-up.</strong> What extra evidence would validation need?</p>
+        <p><strong>Expected defence.</strong> A measurement, or a physical argument tied to a measurement. This course does not have one for these teaching models.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A paper's verification section is this note, written for the case the paper actually ran. The classroom note is not that section.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Verify the algebra, then verify against a closed form, then refine a quantity that can still move. A zero residual is the first of those and not the last. The teaching models are not a measured structure.</p>
+      <h2 id="next">Next</h2>
+      <p>Lesson 15 lists what a mesh still needs before it is an analysis, including the words of linear elasticity.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-07</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="13-wrong-problem.html">Previous lesson</a> <a href="15-from-mesh.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>
