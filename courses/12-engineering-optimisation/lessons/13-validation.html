@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 13. Surrogate validation and data leakage</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="13">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage" aria-current="page">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 13</p>
+      <h1>Surrogate validation and data leakage</h1>
+      <p class="stand">A random split of related designs can hide in the training set the very thing the test should have held out.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Compute the sibling-table scores for a random split and a grouped split.</li><li>Report the train and test counts.</li><li>Keep that demonstration distinct from the beam's own cross-validation.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 12. The idea of a test set. R2 as a comparison with the test mean.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Four students share a solution, and the exam randomly picks one of them for the test. The marker still saw the solution. Holding out the whole group is a harder and fairer exam. Designs that share a span, a grid, or a depth family can cheat in the same way.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The table has four groups with centres 100, 220, 310, and 430, plus a within-group offset of 0, 1, 2, and 3. Sixteen rows. The random test indices are 3, 7, 11, and 15, so each test row still has three siblings in the twelve training rows. The predictor that sees a sibling returns that group's training mean. The random-split R2 is 0.999726.</p>
+<p>The grouped split holds out group 3, indices 12 to 15, and trains on the twelve rows of groups 0 to 2. No sibling is available, so the predictor returns the mean of those twelve training rows, near the middle of 100, 220, and 310. The test values sit near 430. Their own variance is only the within-group scatter. R2 = 1 - SS_res / SS_tot becomes -38720. The huge negative value is the lesson, not a numerical accident to be clipped in the report. The picture clips the bar at -2 so the other bar remains visible. The readout keeps the real value.</p>
+<p>Both tests have 4 rows. Both training sets have 12 rows. A pretty score with a sibling in training is not evidence that a new group will be predicted.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The beam project uses GroupKFold on depth quartiles, four folds, and reports fold sizes in results.json. That split asks a different question from this synthetic table. A strong beam R2 would not cancel the negative score on the sibling table, and the sibling table does not describe the beam.</p>
+<p>The diagrid split is GroupKFold by span quartile, four folds of 20. Related spans stay together. A random split of that CSV would be a weaker claim.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Random R2 0.999726 on 4 test rows. Grouped R2 -38720 on 4 test rows. The training count is 12 in both splits. Quote both scores or do not quote the flattering one.</p>
+      <h2 id="python">Python</h2>
+      <p>split_scores and sibling_table in academy_opt.classroom. grouped_holdout_metrics in academy_opt.validation is the beam-project scorer and needs a caller-supplied predictor. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/grouped.html">Random versus grouped cross-validation</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Hold out group 0 in the laboratory and say whether the grouped score stays flattering.</li><li>Explain why a training R2 is not either of these two numbers.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="grouped_r2" data-tol="1e-6" data-digits="1">
+        <label>Grouped R2 when group 3 is held out. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="group"><fieldset><legend>Related geometries should be split so that the test set contains which rows?</legend><label><input type="radio" name="answer" value="group" data-why="The held-out family is the real test."> A whole group unseen in training.</label><label><input type="radio" name="answer" value="random" data-why="A random row can leave its siblings in training."> One random row from each group, with siblings left in training.</label><label><input type="radio" name="answer" value="all" data-why="Then there is no training set."> Every row.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Publishing the random R2 and omitting the grouped R2.</li><li>Clipping the reported score at zero to make the table look calmer.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>When is grouped cross-validation more appropriate than random cross-validation?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants dependence between rows.</p>
+        <p><strong>Prerequisites.</strong> A group label that is not the target.</p>
+        <p><strong>Technically sound model answer.</strong> Use a grouped split when rows share a configuration, a geometry family, or a repeated analysis, so that a random split would put a sibling in the training set. The classroom table has four groups of four. A random test of indices 3, 7, 11, and 15 leaves siblings in training and produces an R2 near 1. Holding out group 3, whose values sit near 430, produces a large negative R2 because the predictor can only offer the mean of the other groups. The beam's own GroupKFold is a separate report and is not this table.</p>
+        <p><strong>Mathematical or computational justification.</strong> R2 = 1 - SS_res / SS_tot on the test rows only. The grouped test has four rows. The train has twelve. A negative R2 means the predictions are worse than predicting the test mean. It is the right warning, not a bug to hide.</p>
+        <p><strong>Common weak answer.</strong> Choosing the split that gives the prettier score.</p>
+        <p><strong>Challenging follow-up.</strong> The groups are actually independent repeats. What might a grouped split then cost you, and how would you know?</p>
+        <p><strong>Expected defence.</strong> Give both scores, both test counts, and the reason the rows are related.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid search model is refit on all 80 rows after the out-of-fold scores are stored. The validation number and the search model are different objects. Say which one you are quoting.</p>
+      <h2 id="summary">Summary</h2>
+      <p>If designs share a family, test a held-out family. A negative R2 on that test is a result. A training score is not a substitute.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson uses the predictive spread to decide where to look, and refuses to call that rule a calibrated guarantee.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="14-acquisition.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

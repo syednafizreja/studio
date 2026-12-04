@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 01. Design variables, objectives, and constraints</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="01">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints" aria-current="page">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 01</p>
+      <h1>Design variables, objectives, and constraints</h1>
+      <p class="stand">A design variable is a choice. An objective is what the choice tries to improve. A constraint can reject the choice.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Write minimise f(x) with inequalities and equalities.</li><li>Compute the reference stress from moment, section modulus, and the closed form.</li><li>Mark one infeasible section.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 00 and the bending formula sigma = M y / I.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Breadth and depth are choices a fabricator could make. The live load is not, unless the brief really lets you change the use of the room. Stress can be something you minimise, or a wall the design may not cross. Those are different problems.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The problem is minimise f(x) subject to g_i(x) at most 0 and h_j(x) = 0. For this beam, x = (b, d) in metres. There is no equality. Two inequalities use classroom limits, not code allowables.</p>
+<p>The line load is w = q + rho g b d. rho is 7850 kg/m3, g is 9.80665 m/s2, and q is 40000 N/m. The peak moment on a simple span is M = w L^2 / 8. The second moment is I = b d^3 / 12. The peak stress uses y = d/2, so sigma = M y / I = 0.75 w L^2 / (b d^2). Deflection is 5 w L^4 / (384 E I), positive downward, with E = 200 GPa.</p>
+<p>g1 = sigma - 120 MPa. g2 = delta - L/250. L/250 is 24 mm. Feasible means both g values are at most zero. Carbon C = rho b d L times 1.55 kgCO2e/kg. The 1.55 is the steel factor shared with the diagrid carbon module. The boundary here is this beam only.</p><table><thead><tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr></thead><tbody><tr><td>b, d</td><td>Breadth and depth</td><td>m</td></tr><tr><td>w</td><td>Live load plus self-weight</td><td>N/m</td></tr><tr><td>sigma</td><td>Peak bending stress</td><td>MPa</td></tr><tr><td>delta</td><td>Midspan deflection</td><td>mm</td></tr><tr><td>C</td><td>A1-A3 fossil carbon of the beam steel</td><td>kgCO2e</td></tr></tbody></table>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>At b = 0.12 m and d = 0.30 m, sigma = 106.928398 MPa and delta = 13.36605 mm. Both classroom limits hold. At b = 0.08 m and d = 0.16 m the stress limit does not.</p>
+<p>Carbon and stress are both minimised in the later project. They are not collinear: the absolute cosine of their finite-difference gradients at the reference section is below 0.98.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Self-weight is rho g b d = 2771.35929 N/m. Moment is 192.471117 kNm. The closed form and M y / I agree to the unit-test tolerance of 1e-9 MPa. Carbon is mass 1695.6 kg times 1.55 = 2628.18 kgCO2e.</p>
+      <h2 id="python">Python</h2>
+      <p>peak_stress_MPa, deflection_m, and carbon_kgco2e live in academy_opt.beam. inequality in academy_opt.constraints returns the two g values. The page does not run them.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/feasible.html">Feasible-region visualiser</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Write g1 and g2 for the reference section and say which sign means feasible.</li><li>Explain why the live load is a parameter in this course rather than a design variable.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="stress_MPa" data-tol="1e-3" data-digits="3">
+        <label>Reference peak stress, in MPa. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="constraint"><fieldset><legend>A classroom stress limit is which object?</legend><label><input type="radio" name="answer" value="constraint" data-why="It can reject a section."> A constraint, once you write it as g at most 0.</label><label><input type="radio" name="answer" value="variable" data-why="Breadth and depth are the variables."> A design variable.</label><label><input type="radio" name="answer" value="code" data-why="The number 120 was chosen for the classroom."> A confirmed code allowable.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Dropping self-weight and still calling w the total line load.</li><li>Treating 120 MPa or L/250 as a clause you have confirmed. You have not.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>What is a constraint?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a requirement that can reject a design.</p>
+        <p><strong>Prerequisites.</strong> A limit and a computed response.</p>
+        <p><strong>Technically sound model answer.</strong> A constraint is a requirement the design must meet. Here g1 is stress minus 120 MPa and g2 is deflection minus L/250. Feasible means both are at most zero. The limits are classroom limits, not code allowables.</p>
+        <p><strong>Mathematical or computational justification.</strong> For inequalities written as g at most 0, a positive g is a violation. The reference section passes both. The section 0.08 m by 0.16 m fails stress.</p>
+        <p><strong>Common weak answer.</strong> Calling every output an objective, including a limit that was meant to reject designs.</p>
+        <p><strong>Challenging follow-up.</strong> Raise the stress limit to 200 MPa. Which previously rejected section becomes feasible, and does that make it acceptable?</p>
+        <p><strong>Expected defence.</strong> Write g, its unit, and one point that violates it.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid problem has five design variables and two inequalities written on upper confidence bounds, not on the raw OpenSees output. Lesson 19 returns to that file.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Write x, f, and g before you run a search. Keep the units on every term.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson maps the box of breadth and depth onto a unit square, and puts the metres back afterwards.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="02-scaling.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

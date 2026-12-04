@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 10. Monte Carlo simulation and uncertainty propagation</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="10">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation" aria-current="page">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 10</p>
+      <h1>Monte Carlo simulation and uncertainty propagation</h1>
+      <p class="stand">Monte Carlo pushes input draws through the model. The output is a sample, not a reliability index, until the distribution and the sample size can carry that claim.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Propagate a uniform live-load box through the beam stress.</li><li>Compute a mean, an empirical quantile, and an exceedance fraction.</li><li>Keep the seed and the sample size next to the fraction.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 09. The stress formula. A sorted list.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Shake the load, recompute the stress, and look at the pile of answers. The pile remembers the shake you chose. A different box, or a different seed, makes a different pile. Sixty-four shakes can show that the limit is not rare under this box. They cannot price a one-in-a-million event.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The classroom draw uses the shared linear congruential generator: next = (1664525 * state + 1013904223) mod 2^32, then a unit value next / 2^32. Seed 7. The live load is 20000 + 40000 * unit, in N/m, so the box is 20 kN/m to 60 kN/m. The section stays at 0.12 m by 0.30 m. Self-weight stays in the formula.</p>
+<p>With 64 samples the snapshot mean stress is 106.481533 MPa. The empirical 0.9 quantile, at index floor(0.9 * (n - 1)) of the ascending sample, is 148.277725 MPa. The fraction above 120 MPa is 0.296875.</p>
+<p>That fraction estimates an exceedance only inside the box. It is not a code reliability. The JavaScript laboratory uses the same generator, so the 64-sample numbers match. Changing the sample count in the laboratory changes the estimate on purpose.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Report seed, n, the box, and the limit with any fraction. A reproducible sample can still be the wrong distribution.</p>
+<p>The nominal reference stress is 106.928398 MPa, below 120. The sampled mean is a different question from the nominal check. Both can be true.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>n = 64, seed 7, limit 120 MPa, exceedance 0.296875. Index for the 0.9 quantile: floor(0.9 * 63) = 56, using a zero-based sort. A different plotting position would move the reported quantile. The course keeps this one rule.</p>
+      <h2 id="python">Python</h2>
+      <p>monte_carlo in academy_opt.classroom and propagate in academy_opt.monte_carlo. The page does not draw its own random numbers from Math.random.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/monte-carlo.html">Monte Carlo uncertainty propagation</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Explain why the nominal stress and the Monte Carlo mean are allowed to differ.</li><li>Say what you would need before treating the exceedance as a design probability.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="mc_mean_MPa" data-tol="1e-4" data-digits="3">
+        <label>Mean stress from 64 draws, seed 7, in MPa. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="box"><fieldset><legend>The classroom exceedance is conditioned on which assumption?</legend><label><input type="radio" name="answer" value="box" data-why="The live load is uniform on a chosen interval."> The uniform live-load box and the fixed section.</label><label><input type="radio" name="answer" value="site" data-why="No site survey is in the course."> A measured site distribution.</label><label><input type="radio" name="answer" value="code" data-why="No code combination was evaluated."> A code load combination.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Hiding the sample size behind a smooth histogram.</li><li>Using a fresh uncontrolled random stream and then failing to match the twin.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>What does a Monte Carlo exceedance rate mean at 64 samples?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a fraction with a sample size.</p>
+        <p><strong>Prerequisites.</strong> The uniform box and the stress limit.</p>
+        <p><strong>Technically sound model answer.</strong> The exceedance rate is the fraction of the 64 draws whose stress exceeds 120 MPa. At the reference section and seed 7 that fraction is about 0.297. It is an estimate under the box assumption. It is not P[failure] in a code sense, and it is not stable in the last digit if the sample grows.</p>
+        <p><strong>Mathematical or computational justification.</strong> The empirical 0.9 quantile uses the sorted sample at index floor(0.9 * (n - 1)). With n = 64 that index is fixed by the rule. A different quantile rule would move it. The course keeps one rule so the twin matches.</p>
+        <p><strong>Common weak answer.</strong> Quoting 0.297 as a reliability index.</p>
+        <p><strong>Challenging follow-up.</strong> You may draw only 16 samples. Could the exceedance fall below 0.1 by luck?</p>
+        <p><strong>Expected defence.</strong> Give the fraction, the sample size, the seed, and the limit in MPa.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid motion is one generated record, seed 101, PGA 0.40 g. It is not a Monte Carlo over records. Do not describe that study as a sampled seismic hazard.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A Monte Carlo answer carries its generator, seed, sample size, and input distribution. The fraction is only as meaningful as that list.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson explains why a cheap stand-in exists at all, and what it is not allowed to replace.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="11-surrogates.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

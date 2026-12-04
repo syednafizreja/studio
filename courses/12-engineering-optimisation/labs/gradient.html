@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gradient and line-search laboratory</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course lab wide" data-lab="gradient">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 12 laboratory</p>
+      <h1>Gradient and line-search laboratory</h1>
+      <p class="stand">One step on f(x) = (x - 0.4)^2. Sand is the start. Cyan is the next point.</p>
+      <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/check_course.py</code>, except the NSGA-II page, which only reads a stored file. This page does not run OpenSees. It does not run scikit-learn, CalculiX, or pymoo. The picture is SVG. A result here is not a certificate.</p>
+      <div class="controls"><label>Start <input id="start" type="range" min="-0.2" max="1" value="0.1" step="0.01"></label><label>Step size <input id="rate" type="range" min="0.05" max="1" value="0.2" step="0.05"></label></div>
+      <svg id="plot" class="svg-lab" viewBox="0 0 640 320" role="img" aria-label="Gradient and line-search laboratory"></svg>
+      <pre id="readout" class="step-readout" aria-live="polite"></pre>
+      <p>From 0.1 with step size 0.2 the next point is 0.22. The minimum of this quadratic is 0.4. This picture is not NSGA-II.</p>
+      <p><a href="../index.html">Back to the course</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/labs.js"></script>
+</body>
+</html>

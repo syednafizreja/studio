@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 07. Design of experiments</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="07">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments" aria-current="page">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 07</p>
+      <h1>Design of experiments</h1>
+      <p class="stand">A design of experiments spends evaluations on purpose. Four corners show extremes. A space-filling sample looks inside the box. Neither is free.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Count a two-level factorial.</li><li>State what a Latin hypercube guarantees and what it does not.</li><li>Record the seed and the count with the table.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>The design box from lesson 02. The cost of one structural evaluation.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>If each analysis takes hours, you cannot try every depth. You choose a small set that will still teach the model. Corners are honest about extremes and blind to a bend in the middle. A stratified sample fills the margins and can still cluster in the square.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>A full factorial at two levels of k variables has 2^k runs. For breadth and depth, k = 2, so the count is 4. The classroom corners are (0.10 m, 0.20 m), (0.10 m, 0.45 m), (0.18 m, 0.20 m), and (0.18 m, 0.45 m). The snapshot factorial_count is 4.</p>
+<p>A Latin hypercube in d = 2 places one point in each equal stratum of each variable. The project draws 32 points with SciPy, seed 12, then maps the unit square onto the beam bounds. A different seed is a different design. The construction does not maximise the minimum distance.</p>
+<p>The browser sampler is a smaller classroom stratified generator with its own recurrence. The page says it is not SciPy. Do not quote a browser spacing as the project hypercube.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Each project row stores the beam response, not a surrogate prediction. The surrogate is trained afterwards. Generating the table by querying the surrogate would be circular.</p>
+<p>The diagrid study uses a five-dimensional Latin hypercube of 80 designs, seed 42, then two fuse analyses each. That is a different design. The number 80 in the classroom snapshot cites that row count. It is not the beam table.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Four factorial runs cannot see a response that peaks in the centre of the box. Thirty-two hypercube runs can see more and can still miss a thin ridge. The seed 12 table is reproducible only if the SciPy version and the mapping stay the same. The results file is the record of the run you actually did.</p>
+      <h2 id="python">Python</h2>
+      <p>factorial_corners and latin_hypercube live in academy_opt.sampling. build_dataset writes data/beam_doe.csv. The page does not run SciPy.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/sampling.html">Design-of-experiments sampling explorer</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Add a third two-level factor and give the new factorial count.</li><li>Explain why a hypercube seed belongs in the report next to the figure.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="factorial_count" data-tol="1e-12" data-digits="0">
+        <label>Number of runs in the two-variable, two-level factorial. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="margins"><fieldset><legend>A Latin hypercube guarantees which property?</legend><label><input type="radio" name="answer" value="margins" data-why="Each variable is stratified."> One point in each one-dimensional stratum.</label><label><input type="radio" name="answer" value="distance" data-why="Minimum distance is a different design criterion."> A maximum minimum distance.</label><label><input type="radio" name="answer" value="optimum" data-why="The sample is not an optimisation."> That the best point in the sample is optimal.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling four corners a space-filling design.</li><li>Quoting the browser sample as the SciPy hypercube.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>What does a factorial design buy, and what does it miss?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the corner count and the hole in the middle.</p>
+        <p><strong>Prerequisites.</strong> Two variables at two levels.</p>
+        <p><strong>Technically sound model answer.</strong> Two variables at two levels give four corners. The classroom factorial uses breadth 0.10 m and 0.18 m with depth 0.20 m and 0.45 m. Those four runs show the extremes and the interaction of the two switches. They do not fill the interior, so a curve that bends between the corners is invisible.</p>
+        <p><strong>Mathematical or computational justification.</strong> The count is 2^2 = 4. Adding a third two-level factor doubles it to 8. The cost is the point of the later surrogate: each new structural evaluation may be expensive.</p>
+        <p><strong>Common weak answer.</strong> Treating four corners as a space-filling design.</p>
+        <p><strong>Challenging follow-up.</strong> The interaction changes sign inside the box. Can the factorial see that sign change?</p>
+        <p><strong>Expected defence.</strong> State the four points and the region they do not cover.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>dataset.py builds the 80 diagrid designs with qmc.LatinHypercube of dimension 5. Divisions are then snapped to a discrete set. The continuous draw is not the built division.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Write the design, the count, and the seed. Say which feature of the response the design cannot see.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson asks which variable moves the response, locally and then across the box.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="08-sensitivity.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

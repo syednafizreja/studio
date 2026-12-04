@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 02. Design spaces, units, and scaling</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="02">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling" aria-current="page">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 02</p>
+      <h1>Design spaces, units, and scaling</h1>
+      <p class="stand">A numerical method sees numbers. If one variable is in metres and another is in millimetres, a step of 0.1 is not the same kind of move.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Map a bound interval onto the unit interval and invert the map.</li><li>Say why a poor scale hurts a step or a kernel length.</li><li>Keep the beam formula in physical units.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 01 and the bounds 0.08 m to 0.24 m and 0.16 m to 0.55 m.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Depth spans more than twice the range of breadth. A Gaussian-process length of 1, applied to raw metres, means something different for each variable. Scaling first makes the length a fraction of each range. The beam still wants metres.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>For a variable with lower bound L and upper bound U, the unit coordinate is u = (x - L) / (U - L). The inverse is x = L + u (U - L). Breadth 0.12 m sits at u = (0.12 - 0.08) / (0.24 - 0.08) = 0.25. Depth 0.30 m sits at (0.30 - 0.16) / (0.55 - 0.16) = 0.14 / 0.39.</p>
+<p>The snapshot stores those two coordinates as scaled_b = 0.25 and scaled_d = 0.358974. Any stress calculation must invert them first. A coordinate of 0.25 is not a breadth of 0.25 m.</p>
+<p>Nondimensional stress, sigma divided by 120 MPa, is a second and separate scaling. It changes the objective seen by a weighted sum. It does not change the physical stress. Report the physical value next to any scaled objective.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The project standardises the scaled inputs again inside scikit-learn's StandardScaler, fit on the training rows of each fold. That second scaling is statistical. It is not a unit conversion, and it must be refit inside each fold rather than on the whole table before the split.</p>
+<p>The browser design explorer draws the physical box. It does not draw the unit square as if it were metres.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Forward: b = 0.12 m gives u_b = 0.25. Inverse: 0.08 + 0.25 * 0.16 = 0.12 m. The stress at that restored section is 106.928398 MPa.</p>
+      <h2 id="python">Python</h2>
+      <p>scale_unit, to_unit_square, and from_unit_square live in academy_opt.design_space and academy_opt.classroom. require_inside raises BeamInputError outside the box.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/design.html">Design-space explorer</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Convert depth 0.55 m to the unit interval and back.</li><li>Say what a kernel length of 1 means if you forget to scale depth from millimetres.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="scaled_b" data-tol="1e-9" data-digits="4">
+        <label>Unit-interval coordinate of breadth 0.12 m. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="metres"><fieldset><legend>After scaling, which numbers enter the beam formula?</legend><label><input type="radio" name="answer" value="metres" data-why="The formula is written in metres and newtons."> The physical breadth and depth, in metres.</label><label><input type="radio" name="answer" value="unit" data-why="The unit interval is an optimiser coordinate."> The unit-interval coordinates.</label><label><input type="radio" name="answer" value="either" data-why="The formula is not invariant to that substitution."> Either, because scaling is only cosmetic.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Reporting an optimum in unit coordinates with no inverse map.</li><li>Fitting a scaler on the full dataset and then claiming a fair holdout.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Why scale the design variables?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the numerical reason, not a slogan about normalisation.</p>
+        <p><strong>Prerequisites.</strong> Bounds in different units.</p>
+        <p><strong>Technically sound model answer.</strong> Optimisers and surrogates see numbers, not unit labels. Breadth spans 0.16 m and depth spans 0.39 m. A step of 0.1 is a large move in one variable and a smaller move in the other. Mapping each variable onto the unit interval makes a step mean a comparable fraction of its own range.</p>
+        <p><strong>Mathematical or computational justification.</strong> The map is (value - lower) / (upper - lower). Breadth 0.12 m becomes 0.25. Depth 0.30 m becomes 0.14 / 0.39. The inverse map returns the physical unit before any beam formula is evaluated.</p>
+        <p><strong>Common weak answer.</strong> Saying that scaling is optional because the beam formula is analytical.</p>
+        <p><strong>Challenging follow-up.</strong> Depth is now in millimetres while breadth stays in metres. What does an unscaled gradient step do?</p>
+        <p><strong>Expected defence.</strong> Show one forward map and the inverse that recovers the metres.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid surrogate standardises features inside each GroupKFold fold and again for the full-data refit. The search sees scaled features. The OpenSees model sees metres and square millimetres.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Scale for the numerical method. Invert the scale before a physical formula or a reported dimension.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson finds a minimum of a function of one variable, and says when a stationary point is not enough.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="03-single.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monte Carlo uncertainty propagation</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course lab wide" data-lab="monte-carlo">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 12 laboratory</p>
+      <h1>Monte Carlo uncertainty propagation</h1>
+      <p class="stand">Live load is drawn from a uniform box. The section stays at the reference size.</p>
+      <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/check_course.py</code>, except the NSGA-II page, which only reads a stored file. This page does not run OpenSees. It does not run scikit-learn, CalculiX, or pymoo. The picture is SVG. A result here is not a certificate.</p>
+      <div class="controls"><label>Samples <input id="samples" type="range" min="8" max="256" value="64" step="8"></label></div>
+      <svg id="plot" class="svg-lab" viewBox="0 0 640 320" role="img" aria-label="Monte Carlo uncertainty propagation"></svg>
+      <pre id="readout" class="step-readout" aria-live="polite"></pre>
+      <p>Seed 7 and the same linear congruential generator as the Python check. The box is an assumption, not site data.</p>
+      <p><a href="../index.html">Back to the course</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/labs.js"></script>
+</body>
+</html>

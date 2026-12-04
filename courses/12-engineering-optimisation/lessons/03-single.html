@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 03. Single-variable optimisation</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="03">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation" aria-current="page">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 03</p>
+      <h1>Single-variable optimisation</h1>
+      <p class="stand">A stationary point is where the slope is zero. It is a minimum only when the function turns upwards, and only for the function you actually wrote.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Differentiate a quadratic and apply the second-derivative test.</li><li>Locate the minimum of (x - 0.4)^2.</li><li>Keep this coordinate distinct from a beam dimension.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>A first derivative and the idea of a local bowl. Lesson 02 is useful, not required, for this one-variable picture.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>On a smooth hill, a ball stops where the ground is level. It stays only if the ground curves up. A level ledge on the side of a constraint is a different story, saved for the KKT lesson.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Let f(x) = (x - 0.4)^2. Then f'(x) = 2(x - 0.4) and f''(x) = 2. Set the first derivative to zero: x = 0.4. Because f'' is positive, the stationary point is a local minimum. The second derivative never changes sign, so there is no other stationary point and the local minimum is global for this unconstrained quadratic.</p>
+<p>This x is a teaching coordinate. It is not a depth in metres. The snapshot name quadratic_minimizer is 0.4 for that reason.</p>
+<p>A structural objective is rarely this kind. Beam stress falls as depth grows, then self-weight pushes back, and constraints cut the box. A zero slope inside the box would still have to be checked against the bounds.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Use the quadratic to learn the test. Do not publish its minimiser as a section size. The beam objectives are carbon and stress, evaluated in academy_opt.objectives.</p>
+<p>If a constraint removes x = 0.4, the second-derivative test at 0.4 no longer describes the constrained problem.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>f(0.4) = 0. f(0.1) = 0.09. f'(0.1) = -0.6, so the function is still decreasing at 0.1 and the minimum is to the right. That fact is reused by the gradient lesson.</p>
+      <h2 id="python">Python</h2>
+      <p>The snapshot key quadratic_minimizer is the constant 0.4. gradient_step in academy_opt.classroom takes one step on the same function. The page does not run it.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/gradient.html">Gradient and line-search laboratory</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Repeat the test for f(x) = -(x - 0.4)^2 and say what the stationary point is.</li><li>Explain why a zero derivative at a bound needs a different argument.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="quadratic_minimizer" data-tol="1e-12" data-digits="2">
+        <label>Unconstrained minimiser of (x - 0.4)^2. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="min"><fieldset><legend>A positive second derivative at a stationary point supports which conclusion?</legend><label><input type="radio" name="answer" value="min" data-why="The slope is increasing, so the graph turns up."> A local minimum.</label><label><input type="radio" name="answer" value="max" data-why="A maximum needs the opposite curvature."> A local maximum.</label><label><input type="radio" name="answer" value="global" data-why="The test is local unless you add a further argument, as on this quadratic."> Automatically the global minimum of every engineering function.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling every stationary point a minimum.</li><li>Giving the answer 0.4 m. This coordinate has no metre unit.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>When is a stationary point a minimum?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the second-derivative test on a simple function.</p>
+        <p><strong>Prerequisites.</strong> A derivative and a sign.</p>
+        <p><strong>Technically sound model answer.</strong> For f(x) = (x - 0.4)^2 the first derivative is 2(x - 0.4). It is zero at x = 0.4. The second derivative is 2, which is positive, so the stationary point is a local minimum. On this quadratic it is also the only minimum.</p>
+        <p><strong>Mathematical or computational justification.</strong> f'(x) = 0 is necessary for an interior unconstrained stationary point. The sign of f''(x) distinguishes a minimum from a maximum. A zero second derivative would need a further test. This example does not.</p>
+        <p><strong>Common weak answer.</strong> Saying every stationary point is the global minimum.</p>
+        <p><strong>Challenging follow-up.</strong> Replace the function with -(x - 0.4)^2. Where is the stationary point, and why is it no longer a minimum?</p>
+        <p><strong>Expected defence.</strong> Give f' and f'' at the claimed point, with no units because this x is a teaching coordinate.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A Gaussian-process mean can have many basins. One stationary point of that mean is not the diagrid Pareto set, which is a set of compromises rather than a single bowl.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Set the first derivative to zero, then use the second derivative, and say whether a constraint has already cut that point away.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson approximates a slope when the closed form is inconvenient, and checks the step size.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="04-derivatives.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

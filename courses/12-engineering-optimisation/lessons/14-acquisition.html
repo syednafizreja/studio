@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 14. Acquisition functions and active learning</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="14">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning" aria-current="page">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 14</p>
+      <h1>Acquisition functions and active learning</h1>
+      <p class="stand">An acquisition function scores where to evaluate next. An upper confidence bound can explore or can screen. The same arithmetic is not a calibrated probability.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Write UCB = mu + kappa sigma and change kappa.</li><li>Use the upper side for a harmful response and the same expression differently for a benefit.</li><li>Count false-safe and false-conservative calls on the classroom table.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 12 and 13. A limit of 120 MPa.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>If you are looking for a high benefit, an uncertain point might be worth a try. If you are trying not to break a beam, an uncertain point is a reason to be careful. Exploration and caution use the spread in opposite decisions.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Define UCB(x) = mu(x) + kappa sigma(x). Larger kappa trusts the mean less and walks further into the spread. For the teaching process at depth 0.36 m, kappa 1.96 gives UCB = 105.363102 MPa. That number is below 120, so this particular inside query is not a false-safe example. Do not use it as one.</p>
+<p>The coverage table has 20 rows. A row is inside the band when the absolute gap from truth to mean is at most kappa times sigma. At kappa 1.96, 15 of 20 rows are inside, coverage 0.75. False-safe means mu + kappa sigma is at most 120 while the truth is above 120. There are 3 such rows. One of them is truth 140 MPa, mean 110 MPa, sigma 5 MPa, because 110 + 1.96 * 5 = 119.8. False-conservative means the screen calls the row unsafe while the truth is at most 120. There are 3 of those.</p>
+<p>The classroom gate accepts a calibration-style claim only for at least 200 samples and coverage within 0.02 of the claim. This 20-row table fails. Passing the gate would still be a classroom rule, not a proof. A count of zero false-safe rows would not be zero risk.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Harmful stress: call the design safe on the surrogate only if the upper side clears the limit, and then check the beam anyway. Beneficial capacity, if you were maximising it, would use the upper side as an optimistic acquisition. The diagrid search uses the upper side on drift and gravity deflection, and the mean on carbon.</p>
+<p>mu + 1.96 sigma is not labelled a 95 percent bound in this course. The diagrid artifact key ucb_95 is their label for the same arithmetic. The label is not a calibration.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Inside-query UCB 105.363102 MPa at kappa 1.96. Table coverage 0.75, false-safe count 3, false-conservative count 3, n = 20. The gate returns false for this table.</p>
+      <h2 id="python">Python</h2>
+      <p>upper_confidence_bound and coverage_report in academy_opt.classroom. harmful_screen in academy_opt.acquisition. accepts_classroom_calibration is the gate. The page does not run them.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/acquisition.html">Upper-confidence-bound explorer</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Lower kappa in the coverage laboratory until a new false-safe row appears, and describe that row.</li><li>Write the screen you would use if carbon were the harmful uncertain quantity.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="ucb_MPa" data-tol="1e-4" data-digits="3">
+        <label>Teaching UCB at the inside query, kappa 1.96, in MPa. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="arithmetic"><fieldset><legend>mu + 1.96 sigma, with no coverage study, is which object?</legend><label><input type="radio" name="answer" value="arithmetic" data-why="It is a formula. Calibration is extra evidence."> An arithmetic upper side, not yet a calibrated guarantee.</label><label><input type="radio" name="answer" value="guarantee" data-why="The 20-row table already misses 0.95."> A guaranteed 95 percent upper bound.</label><label><input type="radio" name="answer" value="zero" data-why="A zero count is not a proof, and this table is not even zero."> Proof that false-safe calls cannot occur.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Using the inside-query UCB as the false-safe example. The false-safe rows are in the 20-row table.</li><li>Treating a zero false-safe count as a zero probability.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Why is an upper-confidence-bound calculation not automatically a calibrated safety guarantee?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants coverage evidence before the 95 percent word.</p>
+        <p><strong>Prerequisites.</strong> Mean, sigma, and kappa.</p>
+        <p><strong>Technically sound model answer.</strong> mu + 1.96 sigma is an upper confidence bound only as arithmetic. It is a calibrated 95 percent upper bound if the predictive distribution is right and the coverage has been checked. The classroom 20-row table has coverage 0.75 at kappa 1.96, with 3 false-safe rows. The calibration gate rejects that table. The diagrid artifact labels the same arithmetic ucb_95 and records a UCB false-safe rate of 0 on 160 held-out rows. Zero observed false-safe rows is not a proof of zero risk.</p>
+        <p><strong>Mathematical or computational justification.</strong> False-safe means the screen calls the response safe while the truth exceeds the limit. One teaching row is truth 140 MPa, mean 110 MPa, standard deviation 5 MPa: 110 + 1.96 * 5 = 119.8, which is at most 120, so the screen is false-safe. False-conservative is the opposite mistake.</p>
+        <p><strong>Common weak answer.</strong> Saying 1.96 means 95 percent because a normal table says so.</p>
+        <p><strong>Challenging follow-up.</strong> Kappa is raised until the false-safe count on this table is zero. Have you calibrated the interval?</p>
+        <p><strong>Expected defence.</strong> Quote coverage, the false-safe count, and the sample size before you use the word calibrated.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Pooled diagrid held-out count 160, actual unsafe 72, mean false-safe rate 0.05, UCB false-safe rate 0.0, from pareto_canopies.json at the inspected commit. That zero is not a warranty.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Write kappa, the decision the upper side is serving, the coverage, and the false-safe count. Do not promote the formula to a guarantee.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson compares two objectives at once and reads a non-dominated set as a property of that set only.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="15-pareto.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 16. NSGA-II</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="16">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II" aria-current="page">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 16</p>
+      <h1>NSGA-II</h1>
+      <p class="stand">NSGA-II keeps a population, sorts it into non-dominated layers, and uses crowding to avoid a collapsed front. One seed is one run.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Describe non-dominated sorting, crowding, and elitism in words.</li><li>Report population, generations, seeds, and the software version.</li><li>Re-evaluate the teaching candidates on the beam.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 15. A random seed. The difference between a surrogate and the beam.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Instead of one point walking downhill, a population of designs competes. The better layer survives. Within a layer, crowded designs give way so the front does not clump. Mutation and crossover invent new designs from old ones. A different seed invents different ones.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Non-dominated sorting assigns rank 1 to the current non-dominated set, removes it, and repeats. Crowding distance prefers designs with more space to their neighbours on a front. Elitism keeps the best layer. Selection, crossover, and mutation are stochastic. A seed fixes them only for a stated software version.</p>
+<p>The teaching call is pymoo NSGA2 with population 16, 12 generations, eliminate_duplicates true, seeds 7, 19, and 42. Crossover and mutation are not arguments, so they are the library defaults. The results file records the imported version. The course does not invent SBX or polynomial-mutation numbers the call never set.</p>
+<p>The teaching problem minimises surrogate means of carbon and stress. It does not pass inequality constraints into pymoo. Feasibility is judged afterwards on the beam, when the candidate is re-evaluated. A non-dominated surrogate point can fail the 120 MPa or the L/250 check. The beam values, not the surrogate means, decide the verified front.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Compare the three seeds on the verified beam objectives. Agreement is reassuring and still not a global proof. Disagreement means one seed was a weak basis for a recommendation.</p>
+<p>The laboratory reads project/results.json. If the file is absent, it draws no pymoo front and says so. Absence is not a result. The page does not run pymoo.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Population 16 and 12 generations are teaching sizes so the script finishes in a test. They are not the diagrid sizes, which are population 60 and 60 generations, seed 42, one run per fuse. Do not mix the two settings in one sentence.</p>
+      <h2 id="python">Python</h2>
+      <p>run_nsga in academy_opt.multiobjective. engineering_case.run_case writes the three fronts after beam re-evaluation. The analytical grid of lesson 15 remains a separate, smaller picture.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/nsga.html">NSGA-II population and seed comparison</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Read two seeds from the results file and say whether the verified minimum carbon matches.</li><li>State one claim you will not make even if the three seeds agree.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="teaching_population" data-tol="1e-12" data-digits="0">
+        <label>Teaching NSGA-II population size. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="one-run"><fieldset><legend>One NSGA-II seed establishes which statement?</legend><label><input type="radio" name="answer" value="one-run" data-why="It is one stochastic run at the recorded settings."> The outcome of that run.</label><label><input type="radio" name="answer" value="global" data-why="A population method with a finite budget is not an enumeration."> The global Pareto front.</label><label><input type="radio" name="answer" value="safe" data-why="The beam check is a separate step, and it is still not a code check."> That the design is safe to build.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Reporting surrogate objectives as if they were beam stresses.</li><li>Filling in crossover parameters that the call left at the library default.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>What does an NSGA-II seed comparison reveal?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants stability across runs, not a new optimum.</p>
+        <p><strong>Prerequisites.</strong> Population, generations, and seeds.</p>
+        <p><strong>Technically sound model answer.</strong> NSGA-II sorts a population into non-dominated fronts and uses crowding distance to spread a front. Selection, crossover, mutation, and elitism are stochastic unless a seed fixes them. Comparing seeds 7, 19, and 42 on the teaching problem shows whether the re-evaluated front jumps around. Agreement does not prove the global front. Disagreement warns that one seed was a thin basis for a decision.</p>
+        <p><strong>Mathematical or computational justification.</strong> The teaching call uses pymoo NSGA2 with population 16, 12 generations, and eliminate_duplicates true. Crossover and mutation are not arguments of that call, so they are pymoo's defaults for the installed version. The version is recorded in the results file. One seed is not a certificate.</p>
+        <p><strong>Common weak answer.</strong> Publishing the prettiest of three seeds as the answer.</p>
+        <p><strong>Challenging follow-up.</strong> All three seeds agree to three significant figures. What do you still refuse to claim?</p>
+        <p><strong>Expected defence.</strong> Give the population, the generations, the seeds, and the version you actually imported.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid call also uses NSGA2 with eliminate_duplicates true and does not pass crossover or mutation. Its meta records algorithm, population, generations, and seed. It does not record a pymoo version. The course therefore does not invent one.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Record the algorithm, the budget, the seeds, the version, and the original-model check. A non-dominated set is not the global front.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson asks when a single nominal constraint is the wrong requirement.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="17-reliability.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

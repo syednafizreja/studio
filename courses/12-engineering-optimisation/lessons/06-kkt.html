@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 06. Constrained optimisation and KKT conditions</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="06">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions" aria-current="page">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 06</p>
+      <h1>Constrained optimisation and KKT conditions</h1>
+      <p class="stand">At a constrained minimum the objective's desire to improve is balanced by the constraints that are actually holding the design.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Draw a bound and see why the unconstrained minimum can be illegal.</li><li>Compute one multiplier from stationarity.</li><li>Say what complementary slackness adds.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 03. A feasible set from lesson 01 helps, but the worked example is one-dimensional on purpose.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>You want to walk left, and a wall stops you. The push from the wall is the multiplier. If you are standing away from the wall, the wall pushes nothing. That is the geometry behind complementary slackness. Memorising four lines without the wall does not teach the condition.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Minimise f(x) = (x + 1)^2 subject to x at least 0. Write the inequality as g(x) = -x at most 0. Stationarity is written as 2(x + 1) - lambda = 0, so lambda is the push of the bound.</p>
+<p>The unconstrained minimum is x = -1, where f' = 0, and it is infeasible. On x at least 0 the best point is the bound x = 0. Stationarity then gives lambda = 2. The snapshot stores kkt_multiplier = 2. The constraint value is zero, so the product lambda times g is zero.</p>
+<p>If the minimum were at x = 1 for a different objective, the bound would be inactive, lambda would be zero, and the ordinary derivative would vanish by itself. A nonzero multiplier on a loose constraint is not a KKT point.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>For the beam, an active stress constraint means the design wants lower stress and the 120 MPa wall is what stops it. The multiplier would say how much the objective cares about loosening that wall. The course does not solve the full beam KKT system. The one-dimensional wall is the idea.</p>
+<p>A feasible beam that sits comfortably inside both limits has inactive constraints. Its multipliers, in this sense, are zero. Improving it further is then about the objective, not about the wall.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>At x = 0, f = 1. At the infeasible point x = -1, f = 0. The wall costs 1 in objective value relative to the illegal point. lambda = 2 matches 2(x + 1) at x = 0. This lambda is not a stress and not a carbon.</p>
+      <h2 id="python">Python</h2>
+      <p>kkt_bound_multiplier in academy_opt.classroom returns 2. It does not call a constrained solver. The feasible-region laboratory shows the beam box, which is a different geometry with two inequalities.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/feasible.html">Feasible-region visualiser</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Change the objective to (x - 1)^2 with the same bound and give the new lambda.</li><li>Explain complementary slackness for a beam that uses only 80 MPa of a 120 MPa limit.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="kkt_multiplier" data-tol="1e-12" data-digits="1">
+        <label>Multiplier at the bound for the worked example. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="zero"><fieldset><legend>An inactive inequality at a KKT point has which multiplier?</legend><label><input type="radio" name="answer" value="zero" data-why="The constraint is not pushing."> Zero.</label><label><input type="radio" name="answer" value="any" data-why="A nonzero multiplier on a loose constraint breaks the condition."> Whatever the solver prints.</label><label><input type="radio" name="answer" value="two" data-why="Two belongs to the active example, not to every constraint."> Always 2.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Reciting stationarity, primal feasibility, dual feasibility, and slackness with no picture.</li><li>Treating lambda = 2 as a property of the beam.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>What does a Lagrange multiplier mean on a bound?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the geometry, not a memorised KKT list.</p>
+        <p><strong>Prerequisites.</strong> A bound x at least 0.</p>
+        <p><strong>Technically sound model answer.</strong> Minimise (x + 1)^2 subject to x at least 0. The unconstrained minimum is x = -1, which is infeasible. The constrained minimum is the bound x = 0. Stationarity of the Lagrangian, written so the inequality is -x at most 0, gives 2(x + 1) - lambda = 0. At x = 0, lambda = 2. The multiplier is the rate at which the optimal value would improve if the bound were loosened. It is not a stress.</p>
+        <p><strong>Mathematical or computational justification.</strong> At the bound the constraint is active, so the multiplier may be nonzero. Inside the feasible region an inactive inequality has multiplier zero: that is complementary slackness. Here the constraint is active, and slackness holds because the constraint value is zero.</p>
+        <p><strong>Common weak answer.</strong> Reciting all four KKT lines with no picture of the bound.</p>
+        <p><strong>Challenging follow-up.</strong> Change the objective to (x - 1)^2 with the same bound. Where is the minimum, and what is lambda?</p>
+        <p><strong>Expected defence.</strong> Draw the feasible side, mark the active bound, and give lambda = 2 for this example only.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid search enforces screens inside the optimiser as inequalities on upper confidence bounds. A later OpenSees check can still reject the point. KKT on the surrogate problem is not KKT on the OpenSees problem.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The multiplier belongs to an active wall. A loose constraint contributes nothing. The conditions describe the written problem only.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson asks where to spend expensive evaluations before any optimum is claimed.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="07-experiments.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

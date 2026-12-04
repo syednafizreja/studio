@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 08. Sensitivity analysis</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="08">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis" aria-current="page">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 08</p>
+      <h1>Sensitivity analysis</h1>
+      <p class="stand">A local slope is a tangent at one design. A global sensitivity is a statement about variation across a range, and it needs a distribution before it becomes a percentage.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Read the sign of a local stress slope.</li><li>Refuse to call that slope a global index.</li><li>State the assumption a variance-based index needs.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 04 for the derivative. Lesson 07 for the idea of a range.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>At a stocky beam, depth may dominate stress. At a very shallow beam, breadth and depth can trade differently because self-weight and section modulus do not scale the same way. One arrow at one point is not a ranking for the whole catalogue.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The local sensitivity of stress to depth at the reference section is the derivative computed in lesson 04: -689.761327 MPa per metre. The breadth derivative is a different number, shown as the cyan bar in the laboratory. Both are partial derivatives with the other variable held fixed.</p>
+<p>A variance-based index writes the output variance as a sum of contributions from each input, under a stated input distribution. Without that distribution the percentage is undefined. The course does not compute a Sobol index. The uniform live-load box in the next lessons is a distribution for a load, not a distribution for breadth and depth.</p>
+<p>Interaction means the depth slope itself depends on breadth. A factorial can see a two-level interaction. It cannot see a slope that changes sign between the corners.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Use the local slope to decide a finite-difference step and to understand one section. Use a designed sample, not a single derivative, before you claim that depth matters more than breadth everywhere.</p>
+<p>Screening a surrogate on the wrong output is the same mistake at one remove. A sensitive carbon model does not certify a drift model.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Reference slopes use h = 1e-4 m. Depth slope -689.761327 MPa per metre. The negative sign means stress falls as depth grows at this point. The laboratory recomputes both bars when you move the section, which is the demonstration that the ranking is local.</p>
+      <h2 id="python">Python</h2>
+      <p>depth_sensitivity in academy_opt.sensitivity returns the analytical slope, the central difference, and the gaps. The laboratory differentiates numerically in JavaScript at the section you set.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/sensitivity.html">Sensitivity analysis explorer</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Move the laboratory to a shallow depth and say whether the depth bar remains the larger one.</li><li>Write the sentence that would be required before you reported a variance percentage.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="slope_MPa_per_m" data-tol="1e-3" data-digits="3">
+        <label>Analytical depth slope of stress at the reference section, in MPa per metre. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="distribution"><fieldset><legend>A variance-based sensitivity percentage requires which extra object?</legend><label><input type="radio" name="answer" value="distribution" data-why="Variance is taken under a distribution."> A stated distribution of the inputs.</label><label><input type="radio" name="answer" value="slope" data-why="A slope is local and has no percentage by itself."> Only the local derivative.</label><label><input type="radio" name="answer" value="seed" data-why="A seed repeats a sample. It does not define a variance decomposition."> Only a random seed.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Ranking variables for the whole box from one reference section.</li><li>Publishing a Sobol percentage you did not compute.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>What is the difference between a local slope and a global sensitivity?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the locality of the derivative.</p>
+        <p><strong>Prerequisites.</strong> A derivative at one section.</p>
+        <p><strong>Technically sound model answer.</strong> The depth slope at one section says how stress changes for a small move at that section. A global sensitivity asks how the output varies across the design box, often by attributing variance. The classroom bars are local. They are not Sobol indices. A variance-based index needs a stated input distribution; without that distribution the percentage is not defined.</p>
+        <p><strong>Mathematical or computational justification.</strong> At the reference section the analytical depth slope is negative and large in MPa per metre. Moving to a shallow section can change both the value and the ranking of breadth versus depth. One point does not rank the variables for the whole box.</p>
+        <p><strong>Common weak answer.</strong> Calling the larger bar the global driver of the design.</p>
+        <p><strong>Challenging follow-up.</strong> The live load is now uncertain too. Does the local geometric slope answer that question?</p>
+        <p><strong>Expected defence.</strong> Say the point at which the slope was taken, and refuse a global percentage you did not compute.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid features include span, rise ratio, divisions, glulam depth, and fuse area. A strong carbon fit does not rank those variables for residual drift. The residual target is the one with a negative NiTi R2 in the artifact.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Say where the slope was taken. Do not promote it to a global index without a distribution and a sample.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson names the kinds of uncertainty before any random number is drawn.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="09-uncertainty.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

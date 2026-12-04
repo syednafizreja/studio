@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 00. What is engineering optimisation?</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="00">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?" aria-current="page">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 00</p>
+      <h1>What is engineering optimisation?</h1>
+      <p class="stand">Optimisation is a decision with an objective, a feasible set, and a check. A folder of plots is not yet that decision.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Separate a parametric study from an optimisation.</li><li>Name the objective, the variables, and the evidence.</li><li>Refuse a claim that the best of a handful of runs is the optimum.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 11. A beam stress and a carbon factor are enough to begin. No optimality theory is assumed yet.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A designer changes a beam until it looks acceptable. That search becomes an optimisation when the improvement is named, the limits are named, and the chosen beam is checked on the model that will be believed.</p>
+<p>The classroom beam is deliberately simple so the decision is visible. The diagrid canopy is the later case where the believable model is expensive and a surrogate only proposes.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Write the decision as minimise f(x), with x the design variables. A constraint g(x) at most 0 rejects a point. An equality h(x) = 0 pins a point to a surface. If you have not written f, you have a survey.</p>
+<p>For the reference steel beam, breadth 0.12 m and depth 0.30 m, span 6 m, the snapshot carbon is 2628.18 kgCO2e and the peak stress is 106.928398 MPa. Those two numbers can be objectives or checks. The role is a choice. The number is not.</p>
+<p>Evidence is the independent evaluation that the chosen x really has the f you claimed. In this course that evaluation is the beam formula. In the diagrid study it is an OpenSees analysis. A plot of surrogate means is not that evidence.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The beam is simply supported, rectangular, and elastic. Live load is 40 kN/m. Self-weight is added. Nothing here is a code combination.</p>
+<p>Pathway 08 opens with this course and is not finished. The course does not claim a completed optimisation programme.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Reference section: mass 1695.6 kg, self-weight 2771.35929 N/m, peak moment 192.471117 kNm, stress 106.928398 MPa, deflection 13.36605 mm, A1-A3 carbon 2628.18 kgCO2e. The carbon boundary is the steel of this one beam.</p>
+      <h2 id="python">Python</h2>
+      <p>response in academy_opt.beam returns the same dictionary. The page does not run that file. The JavaScript twin is js/opt.js.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/design.html">Design-space explorer</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Say whether carbon is your objective or your reported consequence, and why.</li><li>Name one output you would not optimise even though the beam formula can compute it.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="carbon_kgco2e" data-tol="1e-2" data-digits="2">
+        <label>Reference A1-A3 beam carbon, in kgCO2e. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="survey"><fieldset><legend>A table of twenty stresses, with no stated objective, is which object?</legend><label><input type="radio" name="answer" value="survey" data-why="A survey has results and no decision rule."> A parametric survey.</label><label><input type="radio" name="answer" value="optimum" data-why="An optimum needs an objective and a feasible set."> The optimum.</label><label><input type="radio" name="answer" value="proof" data-why="A table is not a proof of safety."> A safety proof.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling the smallest stress in an unsorted batch the optimum.</li><li>Treating a browser mark as evidence that a design was checked.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>What is engineering optimisation?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a decision, not a pile of runs.</p>
+        <p><strong>Prerequisites.</strong> An objective, a variable, and a constraint.</p>
+        <p><strong>Technically sound model answer.</strong> Optimisation chooses design variables to improve a stated objective while respecting constraints, and it keeps the evidence that the chosen point was checked. Running many simulations is a survey until an objective and a feasible set exist.</p>
+        <p><strong>Mathematical or computational justification.</strong> The statement is minimise f(x) subject to g_i(x) at most 0 and h_j(x) = 0. Without f, g, or h, a table of stresses is not an optimisation.</p>
+        <p><strong>Common weak answer.</strong> Saying that the best of 20 plots is the optimum.</p>
+        <p><strong>Challenging follow-up.</strong> Remove the constraint. Which of your plotted designs would you now refuse, and why?</p>
+        <p><strong>Expected defence.</strong> Name f, the unit of x, and the check that is not the optimiser.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid search minimises a predicted carbon intensity and negative span, then re-runs OpenSees on shortlisted points. Course 12 teaches the distinction. It does not rerun that search.</p>
+      <h2 id="summary">Summary</h2>
+      <p>An optimisation names the decision, the objective, the constraints, and the model that will check the winner.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson writes the variables, the objectives, and the constraints for this beam.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="01-variables.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

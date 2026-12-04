@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. Numerical derivatives and sensitivity</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity" aria-current="page">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>Numerical derivatives and sensitivity</h1>
+      <p class="stand">A finite difference audits a derivative. The step is part of the answer. A noisy structural solver can make a tiny step meaningless.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Write a central difference and its leading truncation.</li><li>Compare it with the analytical depth slope of the beam.</li><li>Choose a step for a smooth function and refuse it for a noisy one.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 03 and the stress formula from lesson 01.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Rise over run is a slope if the run is small enough for the curve you have, and large enough that you are not subtracting two almost equal noisy numbers. The beam formula is smooth. A contact solver may not be.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The central difference is (f(x+h) - f(x-h)) / (2h). The Taylor series cancels the odd terms, so the leading error is proportional to h^2 f''' if that derivative exists. A forward difference keeps an error proportional to h. Halving h does not help if roundoff already dominates the subtraction.</p>
+<p>At the reference section the analytical depth slope of stress is -689.761327 MPa per metre. The central difference at h = 1e-4 m is -689.761478 MPa per metre. The absolute gap is 0.00015071 MPa per metre, and the unit test requires the relative gap to stay below 1e-6.</p>
+<p>The negative sign is the engineering content: a small increase in depth reduces bending stress at this section, even after self-weight increases. The same sign need not hold in a different regime, for example if self-weight dominated a very deep solid.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Prefer the analytical slope as the reference when you have it, and let the difference audit the implementation. When the only model is a solver, the difference is the slope, and the step must be chosen against that solver's noise.</p>
+<p>The sensitivity laboratory draws absolute slopes so the larger bar is visible. The readout keeps the sign.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>h = 0.0001 m, reference depth 0.30 m. Both neighbouring depths stay positive, which the function requires. Gap 0.00015071 MPa per metre. That gap is a check of the derivative, not a new load effect.</p>
+      <h2 id="python">Python</h2>
+      <p>stress_depth_slope_MPa_per_m and central_difference_MPa_per_m live in academy_opt. sensitivity.depth_sensitivity returns both and the relative gap.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/sensitivity.html">Sensitivity analysis explorer</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Recompute the central difference with h = 0.05 m in the laboratory's spirit and say whether you still trust it.</li><li>Explain the failure mode if the solver stress jitters by 1 MPa.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="finite_difference_MPa_per_m" data-tol="1e-3" data-digits="3">
+        <label>Central-difference depth slope at the reference section, in MPa per metre. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="numerical"><fieldset><legend>The step h in a finite difference is which kind of choice?</legend><label><input type="radio" name="answer" value="numerical" data-why="It controls truncation and roundoff."> A numerical choice that can ruin the slope.</label><label><input type="radio" name="answer" value="physical" data-why="The beam depth is physical. h is not a design change you would build."> A physical design variable.</label><label><input type="radio" name="answer" value="free" data-why="Too large and too small both fail, for different reasons."> A free parameter with no consequence.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Reporting a slope without h.</li><li>Taking a forward difference through a kink, such as a constraint that switches on, and calling it the derivative.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Why does the finite-difference step matter?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants truncation and noise, not a magic step.</p>
+        <p><strong>Prerequisites.</strong> A derivative and a calculator.</p>
+        <p><strong>Technically sound model answer.</strong> A central difference (f(x+h) - f(x-h)) / (2h) approximates the slope. Too large an h truncates the Taylor series. Too small an h can amplify roundoff or solver noise. For this smooth beam, h = 1e-4 m keeps the relative gap below 1e-6. That success does not travel to a noisy finite-element residual.</p>
+        <p><strong>Mathematical or computational justification.</strong> The analytical depth slope at the reference section is negative: a deeper beam reduces stress. The central difference matches it closely at this h. The gap is the check, not a new physical constant.</p>
+        <p><strong>Common weak answer.</strong> Using h = 0.1 m on a 0.30 m depth and calling the result the sensitivity.</p>
+        <p><strong>Challenging follow-up.</strong> The stress now comes from a solver that jitters by 0.5 MPa. What happens to the difference as h shrinks?</p>
+        <p><strong>Expected defence.</strong> Quote h, the analytical slope, and the gap, each with MPa per metre.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid optimiser records a constitutive tangent check of niti_update with step 1e-7. That check is not the frame analysis and not this beam slope.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Match an analytical slope when you have one. Publish the step. Do not export a smooth-function step into a noisy solver without a new check.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson takes one gradient step and shows why a short step is not a minimum.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="05-gradient.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

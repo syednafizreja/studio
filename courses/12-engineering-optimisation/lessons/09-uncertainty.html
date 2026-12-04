@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 09. Engineering uncertainty</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="09">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty" aria-current="page">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 09</p>
+      <h1>Engineering uncertainty</h1>
+      <p class="stand">Uncertainty is not one thing. A load that varies, a constant you do not know, a wrong equation, and a noisy solver ask for different remedies.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Separate aleatory variability from epistemic uncertainty.</li><li>Place parameter error, measurement error, model-form error, and numerical error.</li><li>Match the classroom live-load box to the right label.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>A beam response from lesson 01. No probability course is assumed.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>If you weighed the same steel bar tomorrow and the reading scattered, that is one kind of trouble. If the formula ignores shear deflection, more weighings of the bar will not fix the formula. Sampling and modelling answer different complaints.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Aleatory variability is scatter treated as inherent in the phenomenon, given the model. Epistemic uncertainty is a lack of knowledge, and in principle more information could shrink it. The split is a modelling choice, not a property you can see in one number.</p>
+<p>Parameter uncertainty leaves the equation fixed and scatters an input. Measurement error scatters the observation you compare against. Model-form uncertainty means a different equation might be the right one. Numerical error is the gap between the mathematical model and the computed number: a finite-difference step, a solver tolerance, a unit mistake.</p>
+<p>The classroom Monte Carlo scatters the live load and keeps the beam equation. That is an assumed parameter uncertainty. It does not quantify model form. The self-weight at the reference section, 2771.35929 N/m, is deterministic in that study. It is not the uncertain input.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>A Gaussian-process predictive variance is uncertainty about the surrogate's latent function. It is not, by itself, any of the six labels until you say which error it is standing in for. In this course it stands in for not having evaluated the beam everywhere. It is not material variability.</p>
+<p>The diagrid seismic input is a generated motion at 0.40 g with seed 101. Changing the seed would be a different demand. The stored campaign does not sample that seed.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Label the classroom pieces: the uniform live-load box is parameter uncertainty under an assumption; the choice of Euler-Bernoulli beam theory instead of a shear-deformable beam is model form; the gap between the analytical slope and the central difference is numerical error; a real coupon of E would bring measurement error, and this course has no coupon.</p>
+      <h2 id="python">Python</h2>
+      <p>KINDS in academy_opt.uncertainty lists the six names. The Monte Carlo function does not claim to cover all six.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/monte-carlo.html">Monte Carlo uncertainty propagation</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Give one change that reduces epistemic uncertainty and one change that only redraws aleatory scatter.</li><li>Say which label a mesh-convergence study belongs to.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="self_weight_N_per_m" data-tol="1e-3" data-digits="3">
+        <label>Reference self-weight, in N/m. It is not the random input. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="model"><fieldset><legend>Ignoring shear deflection in the beam formula is which uncertainty?</legend><label><input type="radio" name="answer" value="model" data-why="The equation itself is the choice."> Model-form uncertainty.</label><label><input type="radio" name="answer" value="aleatory" data-why="Aleatory scatter would remain inside one equation."> Aleatory variability of depth.</label><label><input type="radio" name="answer" value="measurement" data-why="No deflection was measured."> Measurement error.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling every band of a Gaussian process a material safety factor.</li><li>Drawing more live-load samples to repair a wrong equation.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Name the uncertainty before you sample it</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the six-way split, not the word uncertainty.</p>
+        <p><strong>Prerequisites.</strong> A measurement and a model.</p>
+        <p><strong>Technically sound model answer.</strong> Aleatory variability would still be there with a perfect model, such as a load that truly varies. Epistemic uncertainty is lack of knowledge. Parameter uncertainty, measurement error, model-form error, and numerical error are different members of that family. Sampling a uniform live-load box studies one assumed parameter uncertainty. It does not measure model-form error.</p>
+        <p><strong>Mathematical or computational justification.</strong> The classroom box draws live load from 20 kN/m to 60 kN/m around the nominal 40 kN/m. The section stays fixed. The histogram is the push-forward of that box through the stress formula.</p>
+        <p><strong>Common weak answer.</strong> Calling every scatter epistemic, or calling every scatter a code safety factor.</p>
+        <p><strong>Challenging follow-up.</strong> The beam formula itself is wrong by 10 percent because shear deflection was ignored. Which uncertainty is that, and does a larger Monte Carlo fix it?</p>
+        <p><strong>Expected defence.</strong> Name one aleatory candidate and one model-form candidate in the beam study.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>OpenSees numerical convergence, the 1800-step seismic requirement, is a numerical check. It is not a statement that the ground motion is the site motion.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Name the uncertainty before you sample. A sample answers only the uncertainty you put into the draw.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson pushes the live-load box through the stress formula and reads a quantile with its sample size.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="10-monte-carlo.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

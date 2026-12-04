@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 15. Multi-objective optimisation</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="15">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation" aria-current="page">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 15</p>
+      <h1>Multi-objective optimisation</h1>
+      <p class="stand">Two objectives compete when improving one hurts the other. The Pareto front is the set of compromises inside the set you actually searched.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Apply Pareto dominance for two minimised objectives.</li><li>Count the non-dominated designs on the classroom grid.</li><li>Give one way a plotted front can mislead.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Carbon and stress from lesson 01. The fact that their gradients are not parallel.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A heavier beam can be calmer. A lighter beam can be more highly stressed. If one design is worse in both, it is dominated and you need a reason to keep it. If every remaining design sacrifices something, the choice is a trade, not a single winner.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Both carbon and stress are minimised. Design A dominates design B if carbon_A is at most carbon_B, stress_A is at most stress_B, and at least one inequality is strict. The non-dominated set is what remains. On the grid b in {0.08, 0.14, 0.22} m and d in {0.18, 0.32, 0.50} m, the snapshot count is 6 non-dominated designs out of 9.</p>
+<p>That count is not 1 and not 9. A single winner would mean the objectives agreed. A full set of 9 would mean the grid had no dominated point. The actual count shows a real trade on this grid and nothing more. It is not a pymoo run and not the global front of the continuous box.</p>
+<p>A front misleads when the plotted set is small, when a constraint was forgotten, when the axes mix units so a small carbon change looks dramatic, or when a third requirement such as fabrication would delete the apparent compromise. Dominance does not know about a requirement you did not encode.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The reference section can be feasible and still be dominated by another feasible section. Feasibility and non-dominance are different tests. The laboratory ring lets you inspect one index at a time.</p>
+<p>The diagrid objectives are predicted carbon intensity and negative span. A long span is a benefit written as a minimisation of its negative. Quoting the front without that sign will reverse the storey.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Grid count 9, non-dominated count 6. Carbon unit kgCO2e for one beam. Stress unit MPa. The picture does not normalise those axes into a weighted sum.</p>
+      <h2 id="python">Python</h2>
+      <p>pareto_count and the grid in academy_opt.classroom. dominates and nondominated in academy_opt.multiobjective. The page uses gridPoints in js/opt.js.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/pareto.html">Pareto-front visualiser</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Pick a dominated index in the laboratory and name the objective on which it loses.</li><li>Add a fabrication rule in words and say whether the cyan set would survive it.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="nondominated_count" data-tol="1e-12" data-digits="0">
+        <label>Non-dominated count on the 3 by 3 classroom grid. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="searched"><fieldset><legend>A non-dominated set is the front of which collection?</legend><label><input type="radio" name="answer" value="searched" data-why="Dominance is only relative to the points in hand."> The set that was evaluated.</label><label><input type="radio" name="answer" value="global" data-why="The continuous box was not enumerated."> Automatically the global Pareto front.</label><label><input type="radio" name="answer" value="feasible" data-why="A non-dominated point can still violate a constraint you forgot."> Automatically every practical design.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Collapsing carbon and stress into one sum and still calling the result a Pareto front.</li><li>Treating the grid count as the diagrid front.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>How can a Pareto front be misleading?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a front that is only non-dominated inside a bad set.</p>
+        <p><strong>Prerequisites.</strong> Dominance for two minimised objectives.</p>
+        <p><strong>Technically sound model answer.</strong> A point is dominated if another point is no worse in every objective and better in one. The non-dominated set of a grid, a population, or one seed is the front of that set. It can miss the true trade-off, hide an unstated constraint, or compare objectives whose units make the picture look decisive. The classroom 3 by 3 grid has 6 non-dominated designs out of 9. That count is not the global front.</p>
+        <p><strong>Mathematical or computational justification.</strong> Both carbon and stress are minimised. A point with slightly higher carbon and much lower stress can be non-dominated and still be impractical if the stress is already far below the limit. Dominance does not know about the limit unless the limit is in the problem.</p>
+        <p><strong>Common weak answer.</strong> Calling the plotted curve the optimal trade-off of the structure.</p>
+        <p><strong>Challenging follow-up.</strong> A third objective, constructability, would reject half of the cyan points. What is the plotted front then?</p>
+        <p><strong>Expected defence.</strong> State the set the front belongs to, and one objective the picture omitted.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The stored diagrid optimisation meta is one NSGA-II run per fuse, population 60, generations 60, seed 42. The certified points are a checked subset, not a proof that the front is complete.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Dominance removes designs that lose on every objective. The remaining set belongs to the points you evaluated. Say so on the figure.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson runs NSGA-II as a population method and compares seeds without crowning one of them.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="16-nsga.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

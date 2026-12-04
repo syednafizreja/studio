@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 20. Integrated project</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="20">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project" aria-current="page">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 20</p>
+      <h1>Integrated project</h1>
+      <p class="stand">Build one chain: a model, a sample, a surrogate, a split, a search, a reanalysis, and a report that knows its limits.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Run the classroom project and read results.json.</li><li>Separate out-of-fold scores from the full-data search model.</li><li>Defend the decision in four sentences and name one sentence you will not say.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 00 to 19. The rubric on the assessment page.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A professor will not be persuaded by the name of an algorithm. They will ask what was minimised, what was held out, what the spread means, and whether the beam was asked again. This project is small enough that you can answer each of those questions by recomputing.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The original model is the analytical beam. The sample is a 32-point Latin hypercube, seed 12. Groups are depth quartiles formed with qcut on the whole depth column, four labels. That uses every depth to place the quartile edges. It is a grouping on a design variable, not a peek at the stress target, and it is still a choice to declare. GroupKFold then holds groups out. The search model is refit on all 32 rows after the out-of-fold scores are stored.</p>
+<p>NSGA-II uses population 16 and 12 generations, seeds 7, 19, and 42, on surrogate means, without putting the classroom inequalities inside pymoo. Each candidate is passed back through response(). The verified front uses the beam carbon and the beam stress. The report states the carbon boundary and refuses a whole-life claim.</p>
+<p>The reference deflection 13.36605 mm is a beam number, not a surrogate number. The project script does not start CalculiX. A missing solver number is not a deflection.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Your oral defence should include: the decision, the split and the counts, one uncertainty number and one error number, the seeds and the version, the beam reanalysis, and the carbon boundary. It should refuse global optimality, a calibrated 95 percent safety claim, and any statement that the diagrid campaign was reproduced.</p>
+<p>A mark under academy-course-12 means you pressed a button in this browser. It is not the defence.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Run python -I project/run_project.py from the course directory. Then open project/REPORT.md and project/results.json. Quote the grouped stress R2, the fold sizes, the pymoo version, and one verified candidate with its beam stress. If you cannot run the file, say that the run is missing. Do not invent the front.</p>
+      <h2 id="python">Python</h2>
+      <p>engineering_case.main is the entry point. The notebooks beam_checks.ipynb and surrogate_case.ipynb repeat the chain on your machine. Read <a href="../applications.html">applications.html</a> before you defend a research number. The Academy page does not run Python, scikit-learn, or pymoo.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/nsga.html">NSGA-II population and seed comparison</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Write four sentences a professor could attack, and the file each sentence rests on.</li><li>Change the functional unit to one metre and say which stored objective would have to be rebuilt.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="deflection_mm" data-tol="1e-4" data-digits="3">
+        <label>Reference beam deflection, in mm. This is the original model, not the surrogate. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="beam"><fieldset><legend>The number you design with, after the search, is which number?</legend><label><input type="radio" name="answer" value="beam" data-why="The candidate is accepted only after the original model."> The beam reanalysis.</label><label><input type="radio" name="answer" value="surrogate" data-why="The surrogate proposed the candidate."> The surrogate mean alone.</label><label><input type="radio" name="answer" value="mark" data-why="A browser mark is not an analysis."> The lesson-complete mark.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Submitting the surrogate front as the structural result.</li><li>Claiming the tests prove mastery or experimental validation.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>How would you defend a surrogate-assisted design decision to a structural engineering professor?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a defence with limits, not a tour of the software.</p>
+        <p><strong>Prerequisites.</strong> The whole course.</p>
+        <p><strong>Technically sound model answer.</strong> State the decision, the original model, the training design and its seed, the split and the out-of-fold errors, the difference between predictive spread and observed error, the search settings and the version, the candidates re-analysed on the original model, the carbon boundary and functional unit, and the decision you still would not sign. Offer the source file for every research number. Do not offer a training score as validation or a browser picture as a solver run.</p>
+        <p><strong>Mathematical or computational justification.</strong> The professor can change one assumption: the group label, kappa, the functional unit, or the seed. A defence that collapses under one of those changes was a fitted story. The classroom tools exist so each of those changes can be recomputed.</p>
+        <p><strong>Common weak answer.</strong> Leading with the algorithm name and a plot of the front.</p>
+        <p><strong>Challenging follow-up.</strong> The professor asks you to double the live load. Which objects must be rebuilt, and which sentences survive untouched?</p>
+        <p><strong>Expected defence.</strong> Give a four-sentence defence and one sentence you refuse to say.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Use the diagrid source map as the standard of citation, and keep its numbers out of the beam results file. The two studies meet in the oral, not in a shared output table.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A trustworthy result shows the model, the split, the uncertainty, the search, and the check, and it stops before the claims those objects cannot support.</p>
+      <h2 id="next">Next</h2>
+      <p>Use the assessment rubric and the oral bank. Then stop where the evidence stops.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="../assessment.html">Assessment</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

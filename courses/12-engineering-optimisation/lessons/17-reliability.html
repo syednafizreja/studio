@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 17. Robust optimisation and reliability constraints</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="17">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints" aria-current="page">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 17</p>
+      <h1>Robust optimisation and reliability constraints</h1>
+      <p class="stand">A deterministic constraint polices one number. A chance constraint polices a fraction of outcomes. A small sample can satisfy either statement by luck.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Write g(x) at most 0 next to a chance constraint.</li><li>Compare the classroom exceedance with alpha = 0.1.</li><li>Refuse a rare-event claim from 64 draws.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 10 for the sample. Lesson 06 for a deterministic wall.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A beam that passes at the nominal load can fail in a third of the loads inside a wide box. The nominal pass is not a lie. It is a different question. Robust design then asks how far you must move the section before the bad fraction shrinks, and it asks whether the box was ever the right description of the load.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The deterministic statement is g(x) at most 0. For stress, g = sigma - 120 MPa. The chance statement is P[g(x, xi) at most 0] at least 1 - alpha, where xi is the uncertain input. Here xi is the live load. With alpha = 0.1 the requirement is an exceedance of at most 0.1.</p>
+<p>The 64-draw exceedance at the reference section is 0.296875, which is greater than 0.1. The chance requirement is missed even though the nominal stress 106.928398 MPa passes. A smaller sample can land below 0.1 without the beam having changed. That is luck, not a new design.</p>
+<p>Robustness here means the design still passes when the input moves inside a stated set. A chance constraint replaces the set with a probability. Both need the set or the distribution written down. Neither is implied by a factor of safety unless that factor was derived for this distribution.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The laboratory compares the estimated rate with the alpha you set. Passing alpha at 16 samples is not a result you should defend. The classroom calibration gate, at least 200 samples, is still only a gate.</p>
+<p>No code reliability index is computed. If you cite a code clause later, cite the clause and let the author confirm it. Do not invent one in this course.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Nominal stress 106.928398 MPa, limit 120 MPa, deterministic pass. Exceedance 0.296875 against alpha 0.1, chance miss. Seed 7, n = 64, uniform box 20 kN/m to 60 kN/m.</p>
+      <h2 id="python">Python</h2>
+      <p>exceedance and chance_gap in academy_opt.reliability. The custom-limit path redraws with the same generator. The page uses monteCarloSeries in JavaScript.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/reliability.html">Robust and chance-constrained design explorer</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Raise alpha in the laboratory until the estimate passes, and say whether the beam got safer.</li><li>Write a robust statement that does not use a probability.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="mc_exceedance" data-tol="1e-6" data-digits="4">
+        <label>Exceedance fraction for 64 draws at the reference section. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="different"><fieldset><legend>A deterministic pass and a chance-constraint miss can occur together because:</legend><label><input type="radio" name="answer" value="different" data-why="One uses the nominal load. The other uses the box."> They ask different questions.</label><label><input type="radio" name="answer" value="bug" data-why="The nominal stress really is below 120 MPa."> The stress formula has failed.</label><label><input type="radio" name="answer" value="safe" data-why="The chance requirement was missed."> The design is therefore reliable.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Turning a factor of safety into a probability without a distribution.</li><li>Claiming a very small alpha from a sample that never saw a rare event.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>When would a deterministic constraint be inadequate?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a requirement that is genuinely probabilistic.</p>
+        <p><strong>Prerequisites.</strong> g(x) at most 0, and a random xi.</p>
+        <p><strong>Technically sound model answer.</strong> A deterministic constraint treats the response as a single number. It is inadequate when the decision must survive a stated scatter in loads, materials, or model error, and when being safe at the nominal point does not imply being safe often enough. The chance form is P[g(x, xi) at most 0] at least 1 - alpha. That statement still needs a distribution for xi and a sample large enough for the probability you claim.</p>
+        <p><strong>Mathematical or computational justification.</strong> The classroom exceedance near 0.3 at alpha 0.1 misses a chance requirement even though the nominal reference stress is below 120 MPa. The nominal check and the chance check answer different questions.</p>
+        <p><strong>Common weak answer.</strong> Adding a factor of safety and calling it a probability.</p>
+        <p><strong>Challenging follow-up.</strong> Alpha is 1 in a million. What sample, or what tail model, would you need before you would say the requirement was checked?</p>
+        <p><strong>Expected defence.</strong> Write both the deterministic g and the chance statement, and say which one you actually evaluated.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid drift screen is a deterministic inequality on an upper confidence bound, not a chance constraint on a distribution of records. Do not rename it.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Write the nominal check and the probabilistic check as different sentences. Match the sample size to the strength of the sentence.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson puts a carbon objective under a stated boundary and a stated functional unit.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="18-carbon.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

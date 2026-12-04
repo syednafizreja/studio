@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 19. Reading a real surrogate-assisted seismic optimisation study</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="19">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study" aria-current="page">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 19</p>
+      <h1>Reading a real surrogate-assisted seismic optimisation study</h1>
+      <p class="stand">Read the expensive model, the surrogate, and the check as three different objects. Cite the file for each number.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Name the OpenSees model and the model it is not.</li><li>State the design variables, objectives, constraints, split, and verification step from the source.</li><li>Mark one claim the source does not support.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 12 to 18. The source map in verification/SOURCE_MAP.md.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A research repository is a chain: designs, analyses, a fitted stand-in, a search, and a return to the analysis. The chain breaks if you quote the stand-in as the analysis. Your job in this lesson is to walk the chain with a file path in your hand.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The checkout is commit 1f648409c1c8fdbcbcff52dff9a0b28097072113, branch main, working tree clean when read. dataset.py draws 80 Latin-hypercube designs, seed 42. Span runs from 14 m to 28 m, rise ratio from 0.08 to 0.22, divisions snap to 6, 8, 10, or 12, glulam depth from 0.22 m to 0.48 m, and NiTi fuse area from 60 mm2 to 260 mm2. Branch spread is 0.17 times the span and is not a free variable. The snapshot key dataset_rows is 80 because that file says so. Course 12 did not recount the campaign by rerunning it.</p>
+<p>solver_opensees.py builds elasticBeamColumn members and a corotTruss fuse with SelfCentering or Steel02. OpenSeesPy 3.8.0.0 is the solver name in pareto_canopies.json. niti_update is called from _constitutive_metadata in the optimiser file for a tangent and dissipation record. It is not the frame fuse and not a fibre section.</p>
+<p>The Gaussian process uses a Matérn 5/2 kernel. Validation is 4-fold GroupKFold by span quartile, fold sizes 20, 20, 20, and 20. NiTi residual-drift out-of-fold R2 is -0.1542986705252969. Steel peak-drift out-of-fold R2 is 0.37915444109508134. The search minimises predicted total carbon intensity and negative span, with UCB screens on peak drift and gravity deflection. NSGA-II uses population 60, 60 generations, seed 42. Certification attempted 8 exact front points and recorded 0 false-safe rejections. None of these sentences was recomputed here.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The UCB false-safe rate of 0.0 on 160 held-out rows is an observed count. It does not calibrate a 95 percent bound and it does not prove the next design is safe. The mean false-safe rate on the same rows is 0.05.</p>
+<p>The classroom beam is not this canopy. Similar words, Gaussian process and NSGA-II, hide different variables, kernels, populations, and original models.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Question: what is verified? Answer from the meta: exact OpenSees checks on 8 attempted points, 4 accepted per fuse, 0 rejections in that stored file. Question: what is not verified? A new span, a new motion, a calibrated interval, and any geometry this course did not paste.</p>
+      <h2 id="python">Python</h2>
+      <p>The course package does not import diagrid_opt. SOURCE_MAP.md is the trace. The page does not open the research repository.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/coverage.html">Prediction error and empirical coverage</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Answer, with a path, whether the fuse in the frame is niti_update.</li><li>Say which stored R2 would stop you from trusting the NiTi residual surrogate.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="dataset_rows" data-tol="1e-12" data-digits="0">
+        <label>Number of diagrid Latin-hypercube designs cited from dataset.py. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="opensees"><fieldset><legend>The diagrid frame analysis is which model?</legend><label><input type="radio" name="answer" value="opensees" data-why="elasticBeamColumn members and a corotational truss fuse."> OpenSeesPy, as recorded in the solver file and the meta.</label><label><input type="radio" name="answer" value="niti" data-why="niti_update is a constitutive check, not the frame."> The standalone niti_update function.</label><label><input type="radio" name="answer" value="gp" data-why="The Gaussian process proposes. It does not run the frame."> The Gaussian process.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Quoting a diagrid number with no file.</li><li>Describing one NSGA-II seed as the global canopy front.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>What is the expensive model in the diagrid study?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the solver, not the surrogate.</p>
+        <p><strong>Prerequisites.</strong> The source map.</p>
+        <p><strong>Technically sound model answer.</strong> The expensive model is OpenSeesPy 3.8.0.0: elastic beam-column members and a corotational truss fuse using SelfCentering or Steel02. It is not the standalone niti_update, which the optimiser calls only for a constitutive metadata check, and it is not a fibre section. Each of 80 designs, seed 42, is analysed for two fuse types, with a static equilibrium gate and a seismic run at 0.40 g, seed 101, for 1800 steps.</p>
+        <p><strong>Mathematical or computational justification.</strong> The surrogate is trained on those outputs. Predicting from the Gaussian process does not execute OpenSees. Certification of a shortlisted point runs OpenSees again. The course did not repeat that campaign.</p>
+        <p><strong>Common weak answer.</strong> Saying the Gaussian process is the structural model.</p>
+        <p><strong>Challenging follow-up.</strong> The fuse material is changed but the surrogate is not retrained. Which object is now wrong?</p>
+        <p><strong>Expected defence.</strong> Name the element types and the file that builds them.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Every source-derived number used in this lesson is listed in verification/SOURCE_MAP.md. If a number is not there, it is not a course claim.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The expensive model, the surrogate, the search, and the verification are four sentences. Each sentence needs a path. A zero count needs its sample size.</p>
+      <h2 id="next">Next</h2>
+      <p>The last lesson asks you to run the teaching chain yourself and to defend it without overclaiming.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="20-project.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

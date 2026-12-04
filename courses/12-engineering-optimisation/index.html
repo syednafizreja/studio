@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering Optimisation and Uncertainty Quantification</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide" data-lesson="index">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser. A mark is not a certificate.</p>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 12</p>
+      <h1>Engineering Optimisation and Uncertainty Quantification</h1>
+      <p class="stand">From design variables and constraints to surrogate-assisted, multi-objective engineering decisions under uncertainty.</p>
+      <p class="status" data-state="now">Available now</p>
+      <p>This course assumes Courses 01 to 11. The browser pages compute the teaching beam in JavaScript. This page does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. A script runs only when you execute it. The classroom beam is not the diagrid canopy, and a surrogate prediction is not a solver result.</p>
+      <p>Course 12 opens Pathway 08, Optimisation and Uncertainty. The pathway is partly open and is not finished. Pathways 09, 10, 11, and 12 stay planned. It is not open as a completed optimisation programme, and it is not a completed carbon, reproducibility, publication, or advanced-specialisation programme.</p>
+      <h2>How a lesson is organised</h2>
+      <p>Intuition, then a derivation with units, then a numerical check. The evidence standard is <a href="verification/EVIDENCE.md">verification/EVIDENCE.md</a>. The matrix is <a href="verification/MATRIX.md">verification/MATRIX.md</a>. The diagrid source map is <a href="verification/SOURCE_MAP.md">verification/SOURCE_MAP.md</a>. A passing check is not experimental validation and not a certificate.</p>
+      <h2>Lessons</h2>
+      <ol>
+        <li><a href="lessons/00-what.html">00. What is engineering optimisation?</a></li>
+        <li><a href="lessons/01-variables.html">01. Design variables, objectives, and constraints</a></li>
+        <li><a href="lessons/02-scaling.html">02. Design spaces, units, and scaling</a></li>
+        <li><a href="lessons/03-single.html">03. Single-variable optimisation</a></li>
+        <li><a href="lessons/04-derivatives.html">04. Numerical derivatives and sensitivity</a></li>
+        <li><a href="lessons/05-gradient.html">05. Gradient-based optimisation</a></li>
+        <li><a href="lessons/06-kkt.html">06. Constrained optimisation and KKT conditions</a></li>
+        <li><a href="lessons/07-experiments.html">07. Design of experiments</a></li>
+        <li><a href="lessons/08-sensitivity.html">08. Sensitivity analysis</a></li>
+        <li><a href="lessons/09-uncertainty.html">09. Engineering uncertainty</a></li>
+        <li><a href="lessons/10-monte-carlo.html">10. Monte Carlo simulation and uncertainty propagation</a></li>
+        <li><a href="lessons/11-surrogates.html">11. Why surrogate models are needed</a></li>
+        <li><a href="lessons/12-gaussian.html">12. Gaussian-process regression</a></li>
+        <li><a href="lessons/13-validation.html">13. Surrogate validation and data leakage</a></li>
+        <li><a href="lessons/14-acquisition.html">14. Acquisition functions and active learning</a></li>
+        <li><a href="lessons/15-pareto.html">15. Multi-objective optimisation</a></li>
+        <li><a href="lessons/16-nsga.html">16. NSGA-II</a></li>
+        <li><a href="lessons/17-reliability.html">17. Robust optimisation and reliability constraints</a></li>
+        <li><a href="lessons/18-carbon.html">18. Optimisation with embodied carbon</a></li>
+        <li><a href="lessons/19-diagrid.html">19. Reading a real surrogate-assisted seismic optimisation study</a></li>
+        <li><a href="lessons/20-project.html">20. Integrated project</a></li>
+      </ol>
+      <h2>Laboratories</h2>
+      <p>These pages are JavaScript. The page does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. A drawn curve is not a solver contour.</p>
+      <ul>
+        <li><a href="labs/design.html">Design-space explorer</a></li>
+        <li><a href="labs/feasible.html">Feasible-region visualiser</a></li>
+        <li><a href="labs/gradient.html">Gradient and line-search laboratory</a></li>
+        <li><a href="labs/sampling.html">Design-of-experiments sampling explorer</a></li>
+        <li><a href="labs/sensitivity.html">Sensitivity analysis explorer</a></li>
+        <li><a href="labs/monte-carlo.html">Monte Carlo uncertainty propagation</a></li>
+        <li><a href="labs/gaussian.html">Gaussian-process prediction and uncertainty</a></li>
+        <li><a href="labs/grouped.html">Random versus grouped cross-validation</a></li>
+        <li><a href="labs/coverage.html">Prediction error and empirical coverage</a></li>
+        <li><a href="labs/acquisition.html">Upper-confidence-bound explorer</a></li>
+        <li><a href="labs/pareto.html">Pareto-front visualiser</a></li>
+        <li><a href="labs/nsga.html">NSGA-II population and seed comparison</a></li>
+        <li><a href="labs/reliability.html">Robust and chance-constrained design explorer</a></li>
+        <li><a href="labs/carbon.html">Carbon-versus-response case</a></li>
+      </ul>
+      <h2>Files you can run</h2>
+      <ul>
+        <li><a href="exercises/RUN.md">How to run the files</a></li>
+        <li><a href="ENVIRONMENT.md">Installation notes</a></li>
+        <li><a href="requirements.txt">Python requirements</a></li>
+        <li><a href="prerequisites.html">Prerequisite map</a></li>
+        <li><a href="data/README.md">Classroom data</a></li>
+        <li><a href="data/beam_doe.csv">Beam design-of-experiments table</a></li>
+        <li><a href="solutions/hand_checks.py">Worked solution checks</a></li>
+        <li><a href="notebooks/beam_checks.ipynb">Beam checks</a></li>
+        <li><a href="notebooks/surrogate_case.ipynb">Surrogate case</a></li>
+        <li><a href="project/run_project.py">Project script</a></li>
+        <li><a href="project/REPORT.md">Project report</a></li>
+        <li><a href="project/results.json">Project results</a></li>
+        <li><a href="project/carbon_stress.png">Carbon and stress plot</a></li>
+        <li><a href="questions.html">Oral questions</a></li>
+        <li><a href="oral.html">How the oral works</a></li>
+        <li><a href="assessment.html">Assessment</a></li>
+        <li><a href="applications.html">Research connections</a></li>
+        <li><a href="python/SOURCE.md">Source note</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="index.html">Course index</a>
+      <a href="exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="js/course.js"></script>
+</body>
+</html>

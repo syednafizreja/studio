@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 12. Gaussian-process regression</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="12">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression" aria-current="page">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 12</p>
+      <h1>Gaussian-process regression</h1>
+      <p class="stand">A Gaussian process is a distribution over functions, set by a mean and a kernel. The predictive variance is that distribution's spread, not a measured frequency.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Condition a squared-exponential process on five depths.</li><li>Separate the mean prediction from the predictive standard deviation.</li><li>Say how a Matérn 5/2 kernel differs, without pretending the browser ran one.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 11. A covariance that falls with distance. A linear solve.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Nearby depths should have related stresses. The kernel says how fast that relation dies. Where the process has seen data, it stays close to those stresses and the band tightens. Where it has seen nothing, it falls back to the prior and the band opens. The open band is honesty, not a safety factor.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The teaching kernel is k(a, b) = s exp(-0.5 ((a - b) / length)^2), with length 0.08 m. The signal s is the population variance of the five training stresses, divided by the count, not by the count minus one. Training depths are 0.16, 0.24, 0.32, 0.40, and 0.48 m at breadth 0.12 m. The prior mean is the mean of those five stresses. A noise of 1e-6 is added only on the diagonal of K.</p>
+<p>The joint covariance of training points is K. For a query x, k_star holds the covariances with the training points. The latent mean shift is k_star transposed times K inverse times the centred observations. The latent variance is k(x, x) minus k_star transposed times K inverse times k_star. A tiny negative from roundoff, above -1e-8, is clipped to zero. A larger negative is an error, not a silent zero.</p>
+<p>At depth 0.36 m the snapshot mean is 84.71177 MPa and the standard deviation is 10.536394 MPa. At depth 0.08 m the standard deviation is 83.272087 MPa. The Matérn family changes the smoothness. nu = 1/2 is rough. nu = 5/2, used by the research code and by the project script, is smoother than that and rougher than this squared exponential. The browser does not evaluate the Matérn kernel.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Cholesky factorisation of K, then forward and back substitution, is the solve. The JavaScript twin uses the same loops. Agreement checks the arithmetic. It does not calibrate the band.</p>
+<p>The project Gaussian process is a different object: StandardScaler on the inputs, ConstantKernel times Matern(nu=2.5) plus WhiteKernel, normalize_y true, n_restarts_optimizer = 2, one process for carbon and one for stress. normalize_y is on because those targets are not order-1. Do not quote the teaching standard deviation as that model's standard deviation.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Inside: mean 84.71177 MPa, std 10.536394 MPa, absolute error 9.493661 MPa. Outside std 83.272087 MPa. The error and the standard deviation differ. Both belong in the report, in different columns.</p>
+      <h2 id="python">Python</h2>
+      <p>teaching_gp in academy_opt.classroom. matern_regressor in academy_opt.surrogates builds the project model and is not called by the page.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/gaussian.html">Gaussian-process prediction and uncertainty</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Explain why the outside standard deviation is larger, in terms of the kernel rather than as a slogan.</li><li>Say what would be illegal about quoting this band as a 95 percent beam probability.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="gp_std_MPa" data-tol="1e-4" data-digits="3">
+        <label>Teaching GP standard deviation at depth 0.36 m, in MPa. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="process"><fieldset><legend>The predictive standard deviation is which object?</legend><label><input type="radio" name="answer" value="process" data-why="It comes from the conditioned kernel."> The process's own spread at that input.</label><label><input type="radio" name="answer" value="frequency" data-why="No repeated experiments produced it."> A measured failure frequency.</label><label><input type="radio" name="answer" value="error" data-why="The error is the gap to the beam, a different number."> The same number as the absolute error.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Calling the squared-exponential picture the diagrid Matérn model.</li><li>Clipping a large negative variance to zero and continuing.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>What does predictive variance in a Gaussian process actually mean?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the formula's meaning, not a probability slogan.</p>
+        <p><strong>Prerequisites.</strong> A kernel and a fitted process.</p>
+        <p><strong>Technically sound model answer.</strong> The predictive variance is the process's own uncertainty about the latent function at x, after conditioning on the training pairs and the kernel. In the teaching model it is k(x,x) minus the quadratic form of the cross-covariance with the inverse kernel matrix. It grows when x leaves the training depths. It is not a calibrated probability that the beam stress falls inside a band, and it is not the error of a future OpenSees run unless that coverage has been measured.</p>
+        <p><strong>Mathematical or computational justification.</strong> The teaching kernel is a squared exponential with length 0.08 m and a noise of 1e-6 on the diagonal. The prior mean is the training mean. At depth 0.36 m the standard deviation is about 10.5 MPa. At depth 0.08 m, outside the training depths, it is about 83 MPa. The Matérn 5/2 kernel in the research code is a different kernel.</p>
+        <p><strong>Common weak answer.</strong> Calling one standard deviation a 68 percent chance.</p>
+        <p><strong>Challenging follow-up.</strong> The noise term is increased by several orders of magnitude. Does the predictive variance away from the data have to shrink?</p>
+        <p><strong>Expected defence.</strong> Write the band as mean plus and minus kappa sigma, then say what was not calibrated.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>surrogate_gp.py names ConstantKernel * Matern(nu=2.5) + WhiteKernel. The artifact gp_surrogate.json repeats that kernel string. Length-scale bounds in that file are the research bounds, not the classroom bounds.</p>
+      <h2 id="summary">Summary</h2>
+      <p>The mean is a prediction. The variance is the kernel's remaining uncertainty. Calibration is a later measurement, not a property of the formula.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson shows a split that flatters a model by leaving siblings in the training set.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="13-validation.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

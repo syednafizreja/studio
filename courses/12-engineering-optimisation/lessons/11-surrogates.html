@@ -1,0 +1,117 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 11. Why surrogate models are needed</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="11">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 12</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-what.html" data-id="00" title="What is engineering optimisation?">00</a></li>
+<li><a href="01-variables.html" data-id="01" title="Design variables, objectives, and constraints">01</a></li>
+<li><a href="02-scaling.html" data-id="02" title="Design spaces, units, and scaling">02</a></li>
+<li><a href="03-single.html" data-id="03" title="Single-variable optimisation">03</a></li>
+<li><a href="04-derivatives.html" data-id="04" title="Numerical derivatives and sensitivity">04</a></li>
+<li><a href="05-gradient.html" data-id="05" title="Gradient-based optimisation">05</a></li>
+<li><a href="06-kkt.html" data-id="06" title="Constrained optimisation and KKT conditions">06</a></li>
+<li><a href="07-experiments.html" data-id="07" title="Design of experiments">07</a></li>
+<li><a href="08-sensitivity.html" data-id="08" title="Sensitivity analysis">08</a></li>
+<li><a href="09-uncertainty.html" data-id="09" title="Engineering uncertainty">09</a></li>
+<li><a href="10-monte-carlo.html" data-id="10" title="Monte Carlo simulation and uncertainty propagation">10</a></li>
+<li><a href="11-surrogates.html" data-id="11" title="Why surrogate models are needed" aria-current="page">11</a></li>
+<li><a href="12-gaussian.html" data-id="12" title="Gaussian-process regression">12</a></li>
+<li><a href="13-validation.html" data-id="13" title="Surrogate validation and data leakage">13</a></li>
+<li><a href="14-acquisition.html" data-id="14" title="Acquisition functions and active learning">14</a></li>
+<li><a href="15-pareto.html" data-id="15" title="Multi-objective optimisation">15</a></li>
+<li><a href="16-nsga.html" data-id="16" title="NSGA-II">16</a></li>
+<li><a href="17-reliability.html" data-id="17" title="Robust optimisation and reliability constraints">17</a></li>
+<li><a href="18-carbon.html" data-id="18" title="Optimisation with embodied carbon">18</a></li>
+<li><a href="19-diagrid.html" data-id="19" title="Reading a real surrogate-assisted seismic optimisation study">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 11</p>
+      <h1>Why surrogate models are needed</h1>
+      <p class="stand">A surrogate is a cheap model trained on expensive truths. It proposes. The original model still has to accept.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run scikit-learn, OpenSees, CalculiX, or pymoo. A mark stored under <code>academy-course-12</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Separate training data, prediction, interpolation, and extrapolation.</li><li>Give one reason the beam does not need a surrogate, and one reason the canopy does.</li><li>Keep a surrogate stress distinct from a beam stress.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lessons 07 and 10. The cost of one evaluation.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>If the beam formula takes a millisecond, call it. If the OpenSees canopy takes a serious analysis, you may train a stand-in to suggest where to spend the next serious analysis. The stand-in is a map of the analyses you already ran. It is not a new theory of the structure.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Training data are pairs (x, y) with y computed by the original model. A prediction at a new x is a function of those pairs and of the assumptions of the approximator. Interpolation stays among the data. Extrapolation leaves them. The teaching process makes that departure visible: at depth 0.36 m, inside the training depths, the absolute error is 9.493661 MPa, while the standard deviation outside, at 0.08 m, rises to 83.272087 MPa.</p>
+<p>Those two numbers are not the same kind. The error compares the prediction with the beam. The standard deviation is the process talking about its own spread. Lesson 12 derives the spread. This lesson only insists that they stay in separate sentences.</p>
+<p>The original model for the teaching project is the analytical beam. The surrogate is a scikit-learn Gaussian process used only in the project script. The browser draws a smaller squared-exponential process and does not run scikit-learn.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Do not train the surrogate on its own predictions. The design-of-experiments table stores beam responses. The search may use the surrogate. Every shortlisted candidate is evaluated with the beam again.</p>
+<p>A high training score is the model remembering its homework. It is not an independent check. The validation lesson separates the homework from the holdout.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Inside query, depth 0.36 m, breadth 0.12 m: GP mean 84.71177 MPa, absolute error 9.493661 MPa. The beam truth is not the mean. The difference is the error.</p>
+      <h2 id="python">Python</h2>
+      <p>The project function run_case fits the surrogate after build_dataset. teaching_gp is the browser-matched process and is not the project model. The page does not run either one.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/gaussian.html">Gaussian-process prediction and uncertainty</a> computes the same relations in JavaScript. It does not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>Say which model you would quote in a design calculation for this beam, and why the answer is not the surrogate.</li><li>Give an example of extrapolation on the depth axis.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="gp_abs_error_MPa" data-tol="1e-4" data-digits="3">
+        <label>Absolute error of the teaching GP at depth 0.36 m, in MPa. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form><form class="check" data-check="choice" data-correct="proposal"><fieldset><legend>A surrogate prediction is which object?</legend><label><input type="radio" name="answer" value="proposal" data-why="The original model still has to be evaluated."> A proposal to be checked.</label><label><input type="radio" name="answer" value="solver" data-why="The solver, here, is the beam formula or OpenSees."> A solver result.</label><label><input type="radio" name="answer" value="measurement" data-why="No experiment was run."> A measurement.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Replacing the beam check with the surrogate mean because the curve looks smooth.</li><li>Calling a training residual an independent validation error.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+<details>
+        <summary>Why build a surrogate?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the cost of the original model.</p>
+        <p><strong>Prerequisites.</strong> An expensive analysis and a cheap formula.</p>
+        <p><strong>Technically sound model answer.</strong> A surrogate is a cheap approximation trained on expensive evaluations, used to propose candidates. It does not replace the model that will accept the design. The classroom beam is cheap, so the surrogate is pedagogical. In the diagrid study the expensive model is the OpenSees analysis, and the Gaussian process is the stand-in used during search.</p>
+        <p><strong>Mathematical or computational justification.</strong> Training data are pairs (x, y) from the original model. Prediction interpolates or smooths those pairs. Extrapolation leaves the convex hull or the sampled range and the uncertainty should grow. A prediction outside that range is a proposal, not a result.</p>
+        <p><strong>Common weak answer.</strong> Saying the surrogate is the analysis because the plot looks smooth.</p>
+        <p><strong>Challenging follow-up.</strong> The original model is now cheap enough to run for every candidate. What remains the reason to keep the surrogate?</p>
+        <p><strong>Expected defence.</strong> Name the original model and the approximation in one sentence each.</p>
+      </details>
+<p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>In the diagrid study the expensive model is OpenSeesPy and the stand-in is the Matérn Gaussian process. Certification runs OpenSees again. Course 12 does not.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Train on the original model. Predict only as a proposal. Check shortlisted designs on the original model again.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson derives the teaching Gaussian process and says what its variance is.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-12</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="12-gaussian.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>
