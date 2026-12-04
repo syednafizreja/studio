@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 00. What does sustainable engineering mean?</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="00">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 13</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-meaning.html" data-id="00" title="What does sustainable engineering mean?" aria-current="page">00</a></li>
+<li><a href="01-lifecycle.html" data-id="01" title="Life-cycle thinking">01</a></li>
+<li><a href="02-functional-unit.html" data-id="02" title="Functional units and reference study periods">02</a></li>
+<li><a href="03-boundaries.html" data-id="03" title="Goal, scope, and system boundaries">03</a></li>
+<li><a href="04-epd.html" data-id="04" title="Environmental Product Declarations">04</a></li>
+<li><a href="05-metrics.html" data-id="05" title="Carbon metrics and units">05</a></li>
+<li><a href="06-a1a3.html" data-id="06" title="Product-stage carbon: A1-A3">06</a></li>
+<li><a href="07-a4a5.html" data-id="07" title="Transport and construction: A4-A5">07</a></li>
+<li><a href="08-use.html" data-id="08" title="Use stage: B modules">08</a></li>
+<li><a href="09-end-of-life.html" data-id="09" title="End-of-life and Module D">09</a></li>
+<li><a href="10-quantities.html" data-id="10" title="Structural quantities and bill of materials">10</a></li>
+<li><a href="11-concrete.html" data-id="11" title="Reinforced-concrete structures">11</a></li>
+<li><a href="12-steel.html" data-id="12" title="Steel and composite structures">12</a></li>
+<li><a href="13-timber.html" data-id="13" title="Timber, FRP, and alternative materials">13</a></li>
+<li><a href="14-equivalence.html" data-id="14" title="Structural systems and functional equivalence">14</a></li>
+<li><a href="15-quality.html" data-id="15" title="Environmental data quality and uncertainty">15</a></li>
+<li><a href="16-monte-carlo.html" data-id="16" title="Uncertainty propagation and Monte Carlo LCA">16</a></li>
+<li><a href="17-sensitivity.html" data-id="17" title="Sensitivity and scenario analysis">17</a></li>
+<li><a href="18-optimisation.html" data-id="18" title="Carbon and structural optimisation">18</a></li>
+<li><a href="19-studies.html" data-id="19" title="Reading real structural-carbon studies">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: life-cycle carbon assessment of a structural system">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 00</p>
+      <h1>What does sustainable engineering mean?</h1>
+      <p class="stand">A low-carbon kilogram is not yet a low-carbon structure. Safety, durability, and function stay in the decision.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees, OpenLCA, or Brightway. A mark stored under <code>academy-course-13</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Separate environmental impact, carbon, resource use, durability, and structural safety.</li><li>Refuse a material ranking that has no functional unit.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 12, especially statics and the idea from Course 12 that a lower objective outside the feasible set is not a design.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A kilogram of the teaching concrete carries 0.1458 kgCO2e. A kilogram of the teaching steel carries 2.0. The concrete kilogram looks better. The members that do the same job do not follow that order.</p><p>Durability and safety are not carbon. A section that fails a stress check is not a sustainable design, however small its inventory.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Impact is not one number. For this course the reported indicator is a teaching fossil GWP, written kgCO2e, and it is not EN 15804 GWP-total. Resource use, toxicity, and land use are outside the sum.</p><p>The comparison that matches the question is member A-to-C, after a pass-fail structural check. Per-kilogram GWP is a different question.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The functional unit is one simply supported member, span 6 m, live load 20 kN/m plus self-weight, classroom stress and deflection limits, study period 50 years. Nothing here is a code combination.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Synthetic concrete per kilogram 0.1458. Synthetic steel per kilogram 2.0. Member A-to-C: steel 470.69 kgCO2e, reinforced concrete 610.95 kgCO2e. The per-kilogram order and the member order disagree. Both factors are synthetic.</p>
+      <h2 id="python">Python</h2>
+      <p>academy_lca.classroom.snapshot returns the same dictionary the check uses. The page does not run that file. The JavaScript twin is <code>js/lca.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/functional.html">Functional-unit explorer</a> computes the same class of relation in JavaScript. It does not run Python, OpenSees, OpenLCA, or Brightway. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>State the functional unit in one sentence that includes span, load, and period.</li><li>Say which ranking would change if the steel member needed fire protection that the inventory omits.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="concrete_per_kg" data-tol="1e-6" data-digits="4">
+        <label>Synthetic concrete factor in kgCO2e per kg. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="member"><fieldset><legend>Choose the statement the calculation supports.</legend><label><input type="radio" name="answer" value="member" data-why="The functional unit is the member, and the two rankings disagree."> The member ranking.</label><label><input type="radio" name="answer" value="kilogram" data-why="That ranking answers a different question."> The per-kilogram ranking.</label><label><input type="radio" name="answer" value="either" data-why="They disagree for these synthetic factors."> Either ranking, they always agree.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Treating kgCO2e/kg as a structural result.</li><li>Calling a synthetic factor an industry average.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is carbon per kilogram not enough to compare two structural systems?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the functional unit, not a material slogan.</p>
+        <p><strong>Prerequisites.</strong> A functional unit, a boundary, and a factor with a source.</p>
+        <p><strong>Technically sound model answer.</strong> Concrete at 0.1458 kgCO2e/kg is lower than steel at 2.0 kgCO2e/kg, and the steel member A-to-C of 470.69 kgCO2e is lower than the concrete member at 610.95 kgCO2e. Both statements use synthetic factors. Only the second answers the member.</p>
+        <p><strong>Mathematical or computational justification.</strong> The classroom numbers are in the snapshot. Repeat the formula before you repeat the total.</p>
+        <p><strong>Common weak answer.</strong> Naming a material as always lower carbon.</p>
+        <p><strong>Challenging follow-up.</strong> Halve the steel span and keep the concrete span. Which comparison did you just break?</p>
+        <p><strong>Expected defence.</strong> State the functional unit, the modules, and the check that can reject a lower number.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>ShellBench reports an A1-A3 screening count per square metre of floor. That is not this member, and this course does not rerun it. See <a href="../applications.html">applications.html</a>.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Sustainable structural design keeps function and safety in the same sentence as carbon. Here the member order is not the kilogram order, and the light section at 188.4 kgCO2e of A1-A3 is not acceptable.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Life-cycle thinking.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-13</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="01-lifecycle.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

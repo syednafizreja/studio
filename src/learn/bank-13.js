@@ -1,0 +1,145 @@
+/* MIT. Copyright 2026 Syed Nafiz Reja Hasib. */
+
+import { snapshot } from "../../courses/13-sustainable-engineering/js/lca.js";
+import { choice, numeric, option, pair } from "./bank.js";
+
+const opt = option;
+const values = () => snapshot();
+
+export const problems = [
+  pair("00",
+    numeric("What is the synthetic concrete factor per kilogram, in kgCO2e/kg?", "350 kgCO2e/m3 divided by 2400 kg/m3.", "The snapshot per-kilogram concrete factor.", "A per-kilogram factor is not a member result.", () => values().concrete_per_kg, 1e-6, 4, "kgCO2e/kg"),
+    choice("A low factor per kilogram establishes which claim?", "The job is still missing.", "Nothing about a structural alternative.", "That concrete is the lower-carbon structure.", "A whole-life building result.", "nothing", [
+      opt("nothing", "The comparison has no functional unit yet.", "Mass and performance still have to be named."),
+      opt("structure", "The member order can reverse the kilogram order.", "This course's snapshot does reverse them."),
+      opt("building", "A product factor is not a building assessment.", "Operational energy is not in the factor."),
+    ])),
+  pair("01",
+    numeric("What is the steel Module D value for the reference member, in kgCO2e?", "It is reported beside A to C. The sign is part of the answer.", "The snapshot steel D.", "Do not add it into the reported total.", () => values().steel_d, 1e-4, 2, "kgCO2e"),
+    choice("Where does Module D sit in the reported result?", "A credit beyond the boundary stays visible.", "Beside A to C, not inside it.", "Inside the A-to-C sum.", "Instead of A1-A3.", "beside", [
+      opt("beside", "The reader can see the credit and the sum.", "Folding it is a different question."),
+      opt("inside", "That can manufacture a low total.", "The course refuses the silent subtraction."),
+      opt("instead", "A1-A3 is still the product stage.", "D does not replace it."),
+    ])),
+  pair("02",
+    numeric("What is the shared span, in m?", "Both reference members use the same span.", "6 m.", "A declared unit of 1 kg is not this span.", () => values().span_m, 1e-9, 0, "m"),
+    choice("Which comparison is a structural alternative?", "The job has to match.", "One 6 m member against another 6 m member.", "1 kg of steel against 1 kg of concrete.", "1 m3 of concrete against 1 kg of steel.", "member", [
+      opt("member", "Span, load, and study period are shared.", "The kilogram comparison answers a different question."),
+      opt("kilogram", "Those are declared units, not the function.", "The ranking can reverse."),
+      opt("mixed", "The units do not describe the same job.", "Convert only after the function is fixed."),
+    ])),
+  pair("03",
+    numeric("Does the per-kilogram order disagree with the member A-to-C order? Answer 1 for yes.", "Concrete is lower per kilogram. Steel is lower per member.", "The snapshot flag.", "A boundary change can reverse a ranking.", () => values().ranking_reversed, 1e-9, 0, "1"),
+    choice("A boundary that stops at A1-A3 answers which question?", "Later modules are outside it.", "Product-stage carbon of the placed materials.", "The whole life of the building.", "A RICS whole-life carbon assessment.", "product", [
+      opt("product", "Name the modules you actually summed.", "A1-A3 is not the life."),
+      opt("life", "Use, end of life, and energy are missing.", "Do not promote the gate total."),
+      opt("rics", "This course does not perform that assessment.", "The second edition is a different document."),
+    ])),
+  pair("04",
+    numeric("What is the synthetic steel factor, in kgCO2e/kg?", "It is labelled synthetic. It is not 1.55.", "2.", "Do not borrow the diagrid assignment.", () => values().steel_per_kg, 1e-9, 1, "kgCO2e/kg"),
+    choice("The capstone steel factor is which kind of number?", "Read the source field.", "A synthetic teaching factor.", "An EPD for a named mill.", "An industry average.", "synthetic", [
+      opt("synthetic", "The record says synthetic.", "No product EPD was opened."),
+      opt("epd", "An EPD has an operator, a PCR, and a date.", "Those fields are absent."),
+      opt("average", "An average needs a population.", "A round teaching number is not one."),
+    ])),
+  pair("05",
+    numeric("What is the reference steel A1-A3 total, in kgCO2e?", "Placed mass times 2.0.", "The snapshot A1-A3.", "Waste is A5, not this line.", () => values().steel_a1a3, 1e-3, 1, "kgCO2e"),
+    choice("A1-A3 includes which processes in this course's language?", "Stop at the factory gate.", "Supply, transport to manufacture, and manufacture.", "Site haulage and coating replacement.", "Module D.", "gate", [
+      opt("gate", "The product stage ends at the gate.", "A4 and B4 are later."),
+      opt("site", "Site haulage is A4.", "Do not hide it inside A1-A3."),
+      opt("module-d", "D is beyond the boundary.", "It is stored separately."),
+    ])),
+  pair("06",
+    numeric("What is the reference steel A1-A3 total, in kgCO2e?", "The gate total, before haulage.", "The snapshot A1-A3.", "A to C is larger.", () => values().steel_a1a3, 1e-3, 1, "kgCO2e"),
+    numeric("What is the reference steel A-to-C total, in kgCO2e?", "A1-A3, A4, A5, B4, and C. Not D.", "The snapshot A-to-C.", "Folding D would make a different number.", () => values().steel_a_to_c, 1e-3, 1, "kgCO2e")),
+  pair("07",
+    numeric("What is the reference steel A4 at 80 km, in kgCO2e?", "Hauled mass includes the waste fraction.", "The snapshot A4.", "800 km is a different scenario.", () => values().steel_a4, 1e-4, 3, "kgCO2e"),
+    choice("The transport factor 0.00012 kgCO2e per kilogram-kilometre is which number?", "120 gCO2e per tonne-kilometre, labelled synthetic.", "A synthetic teaching factor.", "A measured fleet factor for this site.", "An EPD module.", "synthetic", [
+      opt("synthetic", "No fleet inventory was opened.", "State the distance with the factor."),
+      opt("fleet", "There is no fuel bill in the course.", "Do not promote the round number."),
+      opt("epd", "An EPD would name the product and the modules.", "This factor is a teaching assumption."),
+    ])),
+  pair("08",
+    numeric("How many coating replacements occur in 50 years when the coating life is 25 years?", "ceil(study / service) minus 1. The member is not replaced.", "1.", "Do not replace the beam because the coating expired.", () => values().replacements_coating, 1e-12, 0, "1"),
+    choice("B4 in this inventory replaces which thing?", "Name the product that is bought again.", "The coating.", "The beam.", "The building's operational energy.", "coating", [
+      opt("coating", "8 kg is bought once more.", "The member stays."),
+      opt("beam", "The structural service life is the study period.", "A coating life is not a beam life."),
+      opt("energy", "Operational energy is B6.", "This inventory has no energy bill."),
+    ])),
+  pair("09",
+    numeric("What is the steel Module D value, in kgCO2e?", "Negative means a credit, reported apart.", "The snapshot steel D.", "The folded total is not the result.", () => values().steel_d, 1e-4, 2, "kgCO2e"),
+    choice("A negative Module D may be subtracted silently when?", "The credit can be counted twice.", "Never, in this course.", "Whenever the cell is negative.", "Only for concrete.", "never", [
+      opt("never", "Show D beside the sum.", "Recycled content and D can double-count."),
+      opt("always", "The sign is not an instruction to fold.", "Label the folded number if you compute it."),
+      opt("concrete", "Concrete has no D factor here.", "Do not invent one."),
+    ])),
+  pair("10",
+    numeric("What is the reference steel mass, in kg?", "Area times length times 7850. Waste is not in the placed mass.", "The snapshot mass.", "The light section is a different mass.", () => values().steel_mass_kg, 1e-3, 2, "kg"),
+    choice("Placed mass and wasted mass are which lines?", "Keep the site loss visible.", "Placed mass in the member, waste as A5.", "Both inside A1-A3 with no label.", "Waste ignored and also added.", "split", [
+      opt("split", "A5 is the waste fraction times A1-A3.", "The reader can see the assumption."),
+      opt("hidden", "Hiding waste changes the boundary.", "Say the fraction."),
+      opt("twice", "That double-counts the loss.", "Use one convention and name it."),
+    ])),
+  pair("11",
+    numeric("What is the reference bar stress, in MPa?", "Cracked transformed section. Not a code allowable.", "The snapshot bar stress.", "220 MPa is the classroom limit, not the stress.", () => values().rc_bar_stress_MPa, 1e-3, 2, "MPa"),
+    choice("The concrete deflection uses which inertia?", "Tension stiffening is ignored.", "The cracked transformed inertia.", "The gross uncracked inertia.", "A code effective inertia.", "cracked", [
+      opt("cracked", "Concrete in tension is omitted.", "The check is still not a code check."),
+      opt("gross", "Gross inertia would understate the deflection.", "Do not swap it in silently."),
+      opt("code", "No code formula was applied.", "The author has not confirmed a clause."),
+    ])),
+  pair("12",
+    numeric("What is the reference steel stress, in MPa?", "M y / I, with self-weight in the load.", "The snapshot stress.", "120 MPa is the limit.", () => values().steel_stress_MPa, 1e-3, 2, "MPa"),
+    choice("The reference steel section is which object?", "It is defined by area, inertia, and fibre distance.", "A teaching section, not a catalogue beam.", "A rolled section from a handbook.", "A code-compliant design.", "teaching", [
+      opt("teaching", "No serial size was selected.", "The stress is a classroom check."),
+      opt("catalogue", "A catalogue section has a published name.", "This one does not."),
+      opt("code", "The limits were chosen for the classroom.", "No clause was confirmed."),
+    ])),
+  pair("13",
+    numeric("What is the reference study period, in years?", "Both members use the same clock.", "50.", "The coating life is 25 years, not the study period.", () => values().study_years, 1e-12, 0, "years"),
+    choice("Biogenic carbon in the diagrid assignment is handled how, in the lines that were read?", "Do not net it into the fossil factor.", "Kept separate from the fossil factor.", "Added into the steel factor.", "Used as this course's timber result.", "separate", [
+      opt("separate", "The fossil and biogenic values are different assignments.", "This course does not net them."),
+      opt("added", "Netting needs an accounting rule you can state.", "The lines that were read keep them apart."),
+      opt("timber", "This course has no timber EPD.", "A separate quote is not a hierarchy."),
+    ])),
+  pair("14",
+    numeric("Is the light steel section feasible? Answer 1 for yes and 0 for no.", "Stress and deflection both have to pass.", "0.", "Its carbon is lower and still not a design.", () => values().light_feasible, 1e-12, 0, "1"),
+    choice("A lighter infeasible section may win the comparison when?", "Feasibility is not the objective.", "Never, in this course.", "When its A-to-C is smaller.", "When the factor is synthetic.", "never", [
+      opt("never", "prefer() keeps only feasible members.", "Report the infeasible carbon as a refusal."),
+      opt("lower", "A lower objective outside the set is not a solution.", "Course 12 made the same distinction."),
+      opt("synthetic", "The label does not waive the stress check.", "Both rules apply."),
+    ])),
+  pair("15",
+    numeric("What steel A1-A3 factor, in kgCO2e/kg, ties the concrete member A-to-C at 80 km?", "Only A1-A3 and the waste allowance scale.", "The snapshot break-even.", "2.0 is the teaching factor, not the tie.", () => values().break_even_steel_factor, 1e-4, 3, "kgCO2e/kg"),
+    choice("A generic factor is acceptable for which decision?", "The decision has to match the data.", "A method lesson, or a screen larger than the uncertainty.", "A claim that one market product is lower carbon.", "A building LCA with no further data.", "screen", [
+      opt("screen", "Say generic, and show the range.", "A product claim needs a product."),
+      opt("market", "No population was measured.", "Do not drop the label."),
+      opt("building", "A building needs a building model.", "One factor does not supply it."),
+    ])),
+  pair("16",
+    numeric("What is the base transport distance, in km?", "The reference scenario.", "80.", "800 km is the long scenario.", () => values().distance_km, 1e-9, 0, "km"),
+    numeric("What is the long transport distance, in km?", "The scenario that raises A4.", "800.", "It does not reverse this pair.", () => values().long_distance_km, 1e-9, 0, "km")),
+  pair("17",
+    numeric("What steel factor ties the two feasible members at 80 km, in kgCO2e/kg?", "The break-even, not the teaching value.", "The snapshot break-even.", "Distance is not the binding change for this pair.", () => values().break_even_steel_factor, 1e-4, 3, "kgCO2e/kg"),
+    numeric("What is the teaching steel factor, in kgCO2e/kg?", "The labelled synthetic value.", "2.", "The winner changes past the break-even.", () => values().steel_per_kg, 1e-9, 1, "kgCO2e/kg")),
+  pair("18",
+    numeric("What is the light-section stress, in MPa?", "The same beam formula on a smaller section.", "The snapshot light stress.", "It fails 120 MPa.", () => values().light_stress_MPa, 1e-2, 1, "MPa"),
+    choice("A carbon minimum outside the feasible set is which object?", "Write the inequalities.", "Not an engineering solution of this problem.", "The optimum the client should build.", "Proof that steel is always lower carbon.", "not-a-solution", [
+      opt("not-a-solution", "The constraints are part of the problem.", "Report it as infeasible."),
+      opt("optimum", "An optimum of a constrained problem is feasible.", "This point fails."),
+      opt("proof", "One infeasible point proves a refusal.", "It does not prove a market ranking."),
+    ])),
+  pair("19",
+    numeric("Does the per-kilogram ranking reverse the member ranking? Answer 1 for yes.", "Read the two orders before you answer.", "The snapshot flag.", "The research quotes are not in this ranking.", () => values().ranking_reversed, 1e-9, 0, "1"),
+    choice("An A1-A3 optimisation establishes which whole-life claim?", "Later modules were not in the objective.", "None, until those modules are in the model.", "That the same design minimises the life.", "That Module D has been checked.", "none", [
+      opt("none", "Replacement and end of life can reorder the options.", "Say the boundary you minimised."),
+      opt("life", "The life includes modules the search never saw.", "The coating is one example."),
+      opt("module-d", "D was not the objective.", "Keep it out until it is modelled."),
+    ])),
+  pair("20",
+    numeric("What is the reference steel A-to-C total, in kgCO2e?", "The reported sum, with D excluded.", "The snapshot A-to-C.", "This is not a building LCA.", () => values().steel_a_to_c, 1e-3, 1, "kgCO2e"),
+    choice("Which sentence survives if the steel factor moves past the break-even?", "Separate the fragile ranking from the method.", "The light section is still not a design, and D is still separate.", "Steel is universally lower carbon.", "The Academy has completed a building LCA.", "method", [
+      opt("method", "Feasibility and the boundary do not depend on 2.0.", "The winner does depend on the factor."),
+      opt("universal", "The ranking is a teaching result under stated factors.", "Delete it when the factor crosses the tie."),
+      opt("building", "One member is not a building.", "That refusal does not depend on the factor."),
+    ])),
+];

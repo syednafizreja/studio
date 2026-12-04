@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 19. Reading real structural-carbon studies</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="19">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 13</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-meaning.html" data-id="00" title="What does sustainable engineering mean?">00</a></li>
+<li><a href="01-lifecycle.html" data-id="01" title="Life-cycle thinking">01</a></li>
+<li><a href="02-functional-unit.html" data-id="02" title="Functional units and reference study periods">02</a></li>
+<li><a href="03-boundaries.html" data-id="03" title="Goal, scope, and system boundaries">03</a></li>
+<li><a href="04-epd.html" data-id="04" title="Environmental Product Declarations">04</a></li>
+<li><a href="05-metrics.html" data-id="05" title="Carbon metrics and units">05</a></li>
+<li><a href="06-a1a3.html" data-id="06" title="Product-stage carbon: A1-A3">06</a></li>
+<li><a href="07-a4a5.html" data-id="07" title="Transport and construction: A4-A5">07</a></li>
+<li><a href="08-use.html" data-id="08" title="Use stage: B modules">08</a></li>
+<li><a href="09-end-of-life.html" data-id="09" title="End-of-life and Module D">09</a></li>
+<li><a href="10-quantities.html" data-id="10" title="Structural quantities and bill of materials">10</a></li>
+<li><a href="11-concrete.html" data-id="11" title="Reinforced-concrete structures">11</a></li>
+<li><a href="12-steel.html" data-id="12" title="Steel and composite structures">12</a></li>
+<li><a href="13-timber.html" data-id="13" title="Timber, FRP, and alternative materials">13</a></li>
+<li><a href="14-equivalence.html" data-id="14" title="Structural systems and functional equivalence">14</a></li>
+<li><a href="15-quality.html" data-id="15" title="Environmental data quality and uncertainty">15</a></li>
+<li><a href="16-monte-carlo.html" data-id="16" title="Uncertainty propagation and Monte Carlo LCA">16</a></li>
+<li><a href="17-sensitivity.html" data-id="17" title="Sensitivity and scenario analysis">17</a></li>
+<li><a href="18-optimisation.html" data-id="18" title="Carbon and structural optimisation">18</a></li>
+<li><a href="19-studies.html" data-id="19" title="Reading real structural-carbon studies" aria-current="page">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: life-cycle carbon assessment of a structural system">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 19</p>
+      <h1>Reading real structural-carbon studies</h1>
+      <p class="stand">A research carbon number is only as large as its file, its boundary, and its factor source.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees, OpenLCA, or Brightway. A mark stored under <code>academy-course-13</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Read a study for function, quantities, factor, boundary, and exclusions.</li><li>Refuse to treat an A1-A3 optimisation as a whole-life result.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 12, especially statics and the idea from Course 12 that a lower objective outside the feasible set is not a design.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A README total is a claim about a script. Open the script. If the factor has no citation, the citation is missing. Do not repair it from memory.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>ShellBench at e3a724f69782 stores C30 295, an interpolated C40 340, and HRB400 2340 kgCO2e/t for an A1-A3 screening count. ShellForm at 063352b3a0a0 reads those factors and does not copy them. Diagrid at 1f648409c1c8 assigns steel 1.55, glulam fossil 0.512, biogenic -0.98, and NiTi 28, and the function that was read covers A1-A3 plus a single-event repair. The diaphragm brief at 32c8121eb29e says the whole-building carbon search is not that repository. The ribs report at d2f850ea59ec uses 0.120 kgCO2e/kg, A1-A3, reinforcement excluded, and asks the author to confirm.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Minimising A1-A3 material carbon does not minimise whole-life impact. Replacements, transport, operational energy, and end of life can reorder the designs. Uncertainty in the factor can make two A1-A3 optima indistinguishable.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>None of those values enters the capstone. The capstone ranking_reversed flag is 1 on synthetic factors only.</p>
+      <h2 id="python">Python</h2>
+      <p>research_quotes records the file, the commit, and used_in_capstone false. The page does not run that file. The JavaScript twin is <code>js/lca.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/boundary.html">Boundary explorer</a> computes the same class of relation in JavaScript. It does not run Python, OpenSees, OpenLCA, or Brightway. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>For one study, name the functional unit and one exclusion.</li><li>Explain why a lower A1-A3 optimum can lose once B and C are added.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="ranking_reversed" data-tol="1e-9" data-digits="0">
+        <label>1 if the teaching per-kilogram order disagrees with the member order. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="file"><fieldset><legend>Choose the statement the calculation supports.</legend><label><input type="radio" name="answer" value="file" data-why="The tables are separate."> Quote a research number only with its file, and do not mix it into this ranking.</label><label><input type="radio" name="answer" value="import" data-why="The products, boundaries, and sources differ."> Replace 2.0 with 1.55 because both are steel.</label><label><input type="radio" name="answer" value="whole" data-why="The homepage already says it is not a life-cycle total."> Call the ShellBench count a whole-life building LCA.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Averaging research factors into the teaching set.</li><li>Rerunning a campaign in order to decorate a lesson.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What would you check before quoting a carbon result from a repository?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the file, not the abstract.</p>
+        <p><strong>Prerequisites.</strong> A functional unit, a boundary, and a factor with a source.</p>
+        <p><strong>Technically sound model answer.</strong> File, commit, formula, factor source, unit, functional unit, modules, and exclusions. A number without those is a rumour.</p>
+        <p><strong>Mathematical or computational justification.</strong> The classroom numbers are in the snapshot. Repeat the formula before you repeat the total.</p>
+        <p><strong>Common weak answer.</strong> Naming a material as always lower carbon.</p>
+        <p><strong>Challenging follow-up.</strong> The README and the function disagree. Which one do you cite, and what do you say about the other?</p>
+        <p><strong>Expected defence.</strong> State the functional unit, the modules, and the check that can reject a lower number.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The source map is <a href="../verification/SOURCE_MAP.md">verification/SOURCE_MAP.md</a>. This course does not rerun ShellBench, ShellForm, the diagrid search, the diaphragm model, or the ribs study.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Read the boundary that produced the number. An A1-A3 optimum is allowed to be a good A1-A3 result and a poor whole-life result.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Integrated project: life-cycle carbon assessment of a structural system.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-13</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="20-project.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

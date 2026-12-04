@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course 13 sources</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course wide">
+  <main id="main"><article class="sheet">
+    <p class="kicker">Sources</p>
+    <h1>Research readings</h1>
+    <p>This page does not run Python. This course does not rerun the research repositories. Pathway 09 is partly open and is not finished. It is not open as a completed carbon-assessment programme.</p>
+    <h2>Classroom model</h2>
+    <p>One simply supported member, span 6 m, live load 20 kN/m plus self-weight, 50 years, synthetic factors, classroom stress and deflection checks. Not a code check. Not a catalogue section.</p>
+    <h2>Source implementation</h2>
+    <p>ShellBench at e3a724f69782, file data/carbon_factors.csv. C30 is 295 kgCO2e/m3. C40 is 340 and is an interpolation. HRB400 is 2340 kgCO2e/t. The CSV cites GB/T 51366-2019 Appendix D from a third-party copy. That PDF was not opened here. The count is an A1-A3 screen, not a life-cycle total.</p>
+    <p>ShellForm at 063352b3a0a0 reads those factors and does not copy them. This course does not rerun the form-finding.</p>
+    <p>Diagrid at 1f648409c1c8, file src/diagrid_opt/carbon_lca.py. The function docstring that was read assesses A1-A3 and a specified single-event repair. Assigned values include steel 1.55, glulam fossil 0.512, a separate biogenic value, and NiTi 28. The lines read do not name an EPD.</p>
+    <p>Diaphragm at 32c8121eb29e says the whole-building carbon search is not that repository. No inventory was taken from it.</p>
+    <p>Ribs at d2f850ea59ec, file report/report.md. The report uses 0.120 kgCO2e/kg for an A1-A3 statement, reinforcement excluded, and names IStructE (2022) Table 2.3. The book was not opened. The report asks the author to confirm. Equal volume is equal carbon only inside that stated boundary.</p>
+    <p>ShellLab at 1375fb3b4bce was recorded and was not used as a carbon inventory.</p>
+    <p>None of these numbers is a capstone factor. The capstone uses only the synthetic teaching set.</p>
+    <p><a href="verification/SOURCE_MAP.md">Source map</a></p>
+  </article></main>
+</body>
+</html>

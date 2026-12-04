@@ -1,0 +1,103 @@
+{
+  "functional_unit": "one simply supported member, span 6 m, live load 20 kN/m plus self-weight, classroom stress and deflection checks, reference study period 50 years",
+  "boundary": "A1-A3, A4, A5 waste allowance, B4 coating replacement for steel, and one C term. Module D is beside that sum.",
+  "factors": "synthetic teaching factors only",
+  "snapshot": {
+    "span_m": 6.0,
+    "distance_km": 80.0,
+    "long_distance_km": 800.0,
+    "study_years": 50.0,
+    "steel_mass_kg": 211.95,
+    "steel_stress_MPa": 114.44861200078124,
+    "steel_deflection_m": 0.014306076500097657,
+    "steel_feasible": 1.0,
+    "rc_volume_m3": 1.08,
+    "rc_bar_kg": 84.78,
+    "rc_concrete_stress_MPa": 8.82364430946177,
+    "rc_bar_stress_MPa": 126.22230896930141,
+    "rc_deflection_m": 0.00642522931825393,
+    "rc_feasible": 1.0,
+    "steel_a1a3": 423.9,
+    "rc_a1a3": 505.17,
+    "steel_a4": 2.0754144,
+    "rc_a4": 26.9819424,
+    "steel_a5": 8.478,
+    "rc_a5": 25.2585,
+    "steel_b4": 32.0,
+    "rc_b4": 0.0,
+    "steel_c": 4.239,
+    "rc_c": 53.5356,
+    "steel_d": -84.78,
+    "rc_d": -16.956,
+    "steel_a_to_c": 470.69241439999996,
+    "rc_a_to_c": 610.9460424000001,
+    "steel_if_d_folded": 385.9124144,
+    "rc_if_d_folded": 593.9900424000001,
+    "steel_a_to_c_800km": 489.37114399999996,
+    "rc_a_to_c_800km": 853.7835240000002,
+    "concrete_per_kg": 0.14583333333333334,
+    "steel_per_kg": 2.0,
+    "ranking_reversed": 1.0,
+    "break_even_steel_factor": 2.6487546914967925,
+    "replacements_coating": 1.0,
+    "light_stress_MPa": 340.09814933437497,
+    "light_deflection_m": 0.04251226866679687,
+    "light_feasible": 0.0,
+    "light_a1a3": 188.4,
+    "light_a_to_c": 226.9744064,
+    "chosen_is_steel": 1.0,
+    "deflection_limit_m": 0.024
+  },
+  "steel_modules": {
+    "A1A3": 423.9,
+    "A4": 2.0754144,
+    "A5": 8.478,
+    "B4": 32.0,
+    "C": 4.239,
+    "D": -84.78,
+    "a_to_c_kgco2e": 470.69241439999996
+  },
+  "rc_modules": {
+    "A1A3": 505.17,
+    "A4": 26.9819424,
+    "A5": 25.2585,
+    "B4": 0.0,
+    "C": 53.5356,
+    "D": -16.956,
+    "a_to_c_kgco2e": 610.9460424000001
+  },
+  "monte_carlo": {
+    "seed": 13,
+    "draws": 4000,
+    "sigma": 0.15,
+    "rho_assumption": 0.6,
+    "steel_and_bar_correlated": {
+      "p05": 446.01637995544087,
+      "p50": 552.6051781742318,
+      "p95": 681.3447600808362,
+      "mean": 557.9238408378985
+    },
+    "steel_and_bar_rho0": {
+      "p05": 452.5789286440822,
+      "p50": 552.5312985291353,
+      "p95": 677.1720646334135,
+      "mean": 556.62480235687
+    },
+    "concrete_a1a3_independent": {
+      "p05": 294.78470676519026,
+      "p50": 379.5647865368916,
+      "p95": 483.3267039456328,
+      "mean": 383.7093209647136
+    },
+    "concrete_is_separate": true,
+    "analytical_steel_factor": {
+      "indicator": "lognormal median 2.0 kgCO2e/kg, sigma 0.15, not the member total",
+      "p05": 1.5627063165713475,
+      "p50": 2.0,
+      "p95": 2.5596620155578504
+    },
+    "note": "rho is assumed. The concrete draw is not mixed into the correlated total."
+  },
+  "not_a_building_lca": true,
+  "not_a_universal_ranking": true
+}

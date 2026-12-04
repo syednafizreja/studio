@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maintenance and replacement calculator</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lab="replacement">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 13</a>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Laboratory</p>
+      <h1>Maintenance and replacement calculator</h1>
+      <p class="stand">Change the study period and the coating life. The replacement count and B4 change.</p>
+      <p class="callout">This page does not run Python. The page does not run OpenSees. The page does not run OpenLCA or Brightway. The factors are synthetic teaching values unless a control says you typed them.</p>
+      <div class="controls">
+        <label>Study period, years <input id="study" type="number" min="1" max="200" value="50" step="1"></label>
+        <label>Coating service life, years <input id="service" type="number" min="1" max="100" value="25" step="1"></label>
+        <label>Coating mass, kg <input id="coating" type="number" min="0" max="100" value="8" step="0.1"></label></div>
+      <svg id="plot" class="svg-lab" viewBox="0 0 640 280" role="img" aria-label="Calculated bars"></svg>
+      <p id="readout" class="step-readout" aria-live="polite"></p>
+      <p><a href="../index.html">Back to the course</a></p>
+    </article>
+  </main>
+  <script type="module" src="../js/labs.js"></script>
+</body>
+
+</html>

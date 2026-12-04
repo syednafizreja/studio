@@ -1,0 +1,86 @@
+[
+  {
+    "repo": "ShellBench",
+    "commit": "e3a724f69782",
+    "file": "data/carbon_factors.csv",
+    "material": "C30",
+    "value": 295.0,
+    "unit": "kgCO2e/m3",
+    "modules": "as recorded for the ShellBench A1-A3 screening count, not a whole-life total",
+    "source": "GB/T 51366-2019 Appendix D row cited in that CSV; third-party copy, official PDF not opened here",
+    "synthetic": false,
+    "used_in_capstone": false
+  },
+  {
+    "repo": "ShellBench",
+    "commit": "e3a724f69782",
+    "file": "data/carbon_factors.csv",
+    "material": "C40",
+    "value": 340.0,
+    "unit": "kgCO2e/m3",
+    "modules": "interpolated in that CSV from C30 295 and C50 385; not a table row",
+    "source": "GB/T 51366-2019 Appendix D as cited in the CSV; linear interpolation by the study, not an EPD",
+    "synthetic": false,
+    "used_in_capstone": false
+  },
+  {
+    "repo": "ShellBench",
+    "commit": "e3a724f69782",
+    "file": "data/carbon_factors.csv",
+    "material": "HRB400",
+    "value": 2340.0,
+    "unit": "kgCO2e/t",
+    "modules": "as recorded for the ShellBench A1-A3 screening count",
+    "source": "GB/T 51366-2019 Appendix D hot-rolled carbon steel bar, as cited in the CSV",
+    "synthetic": false,
+    "used_in_capstone": false
+  },
+  {
+    "repo": "diagrid-seismic-opt",
+    "commit": "1f648409c1c8",
+    "file": "src/diagrid_opt/carbon_lca.py",
+    "material": "STEEL_FACTOR",
+    "value": 1.55,
+    "unit": "kgCO2e/kg",
+    "modules": "the function docstring says A1-A3 and a specified single-event repair",
+    "source": "assigned in that file; the lines read do not name an EPD",
+    "synthetic": false,
+    "used_in_capstone": false
+  },
+  {
+    "repo": "diagrid-seismic-opt",
+    "commit": "1f648409c1c8",
+    "file": "src/diagrid_opt/carbon_lca.py",
+    "material": "GLULAM_FOSSIL_FACTOR",
+    "value": 0.512,
+    "unit": "kgCO2e/kg",
+    "modules": "fossil term in that module; biogenic is a separate assigned value -0.98",
+    "source": "assigned in that file; the lines read do not name an EPD",
+    "synthetic": false,
+    "used_in_capstone": false
+  },
+  {
+    "repo": "diagrid-seismic-opt",
+    "commit": "1f648409c1c8",
+    "file": "src/diagrid_opt/carbon_lca.py",
+    "material": "NITI_FACTOR",
+    "value": 28.0,
+    "unit": "kgCO2e/kg",
+    "modules": "assigned next to the steel factor; not a whole-life fuse LCA by itself",
+    "source": "assigned in that file; the lines read do not name an EPD",
+    "synthetic": false,
+    "used_in_capstone": false
+  },
+  {
+    "repo": "P2_ribs_vs_thickness",
+    "commit": "d2f850ea59ec",
+    "file": "report/report.md",
+    "material": "in-situ C32/40 with 25 percent GGBS, reinforcement excluded",
+    "value": 0.12,
+    "unit": "kgCO2e/kg",
+    "modules": "the report says A1-A3 only, so equal volume is equal carbon in that study",
+    "source": "report names IStructE (2022), How to calculate embodied carbon, 2nd ed., Table 2.3, ICE database (2020); the book was not opened here; the report asks the author to confirm",
+    "synthetic": false,
+    "used_in_capstone": false
+  }
+]

@@ -1,0 +1,116 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. Environmental Product Declarations</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 13</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-meaning.html" data-id="00" title="What does sustainable engineering mean?">00</a></li>
+<li><a href="01-lifecycle.html" data-id="01" title="Life-cycle thinking">01</a></li>
+<li><a href="02-functional-unit.html" data-id="02" title="Functional units and reference study periods">02</a></li>
+<li><a href="03-boundaries.html" data-id="03" title="Goal, scope, and system boundaries">03</a></li>
+<li><a href="04-epd.html" data-id="04" title="Environmental Product Declarations" aria-current="page">04</a></li>
+<li><a href="05-metrics.html" data-id="05" title="Carbon metrics and units">05</a></li>
+<li><a href="06-a1a3.html" data-id="06" title="Product-stage carbon: A1-A3">06</a></li>
+<li><a href="07-a4a5.html" data-id="07" title="Transport and construction: A4-A5">07</a></li>
+<li><a href="08-use.html" data-id="08" title="Use stage: B modules">08</a></li>
+<li><a href="09-end-of-life.html" data-id="09" title="End-of-life and Module D">09</a></li>
+<li><a href="10-quantities.html" data-id="10" title="Structural quantities and bill of materials">10</a></li>
+<li><a href="11-concrete.html" data-id="11" title="Reinforced-concrete structures">11</a></li>
+<li><a href="12-steel.html" data-id="12" title="Steel and composite structures">12</a></li>
+<li><a href="13-timber.html" data-id="13" title="Timber, FRP, and alternative materials">13</a></li>
+<li><a href="14-equivalence.html" data-id="14" title="Structural systems and functional equivalence">14</a></li>
+<li><a href="15-quality.html" data-id="15" title="Environmental data quality and uncertainty">15</a></li>
+<li><a href="16-monte-carlo.html" data-id="16" title="Uncertainty propagation and Monte Carlo LCA">16</a></li>
+<li><a href="17-sensitivity.html" data-id="17" title="Sensitivity and scenario analysis">17</a></li>
+<li><a href="18-optimisation.html" data-id="18" title="Carbon and structural optimisation">18</a></li>
+<li><a href="19-studies.html" data-id="19" title="Reading real structural-carbon studies">19</a></li>
+<li><a href="20-project.html" data-id="20" title="Integrated project: life-cycle carbon assessment of a structural system">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>Environmental Product Declarations</h1>
+      <p class="stand">An EPD is a product declaration under stated rules. It is not a building result.</p>
+      <p class="callout">This page does not run Python. Checks use the JavaScript twin of <code>python/check_course.py</code>. The page does not run OpenSees, OpenLCA, or Brightway. A mark stored under <code>academy-course-13</code> is not a certificate.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul><li>Read the identifier, operator, PCR, declared unit, geography, validity, indicator, and modules.</li><li>Refuse to treat a missing EPD as a generic truth.</li></ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 12, especially statics and the idea from Course 12 that a lower objective outside the feasible set is not a design.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Two steel EPDs can differ because the mill, the scrap share, the electricity, and the year differ. A single steel factor is a claim that those differences do not matter. This course does not make that claim.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>EN 15804:2012+A2:2019 is the core PCR still cited by public abstracts of EN 15978:2026. The full text was not read. It is paywalled. An EPD that covers A1-A3 cannot be added to a whole-life total without the missing modules.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>No product EPD PDF was opened for the capstone. The factors are synthetic and labelled. A programme operator, a validity date, and a geography are therefore unspecified on purpose.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>SYN-STEEL-A1A3 is 2.0 kgCO2e/kg, modules A1-A3, synthetic, geography unspecified. That sentence is the EPD-shaped record. It is not an EPD.</p>
+      <h2 id="python">Python</h2>
+      <p>academy_lca.epd lists the fields and converts a per-tonne factor by dividing by 1000. The page does not run that file. The JavaScript twin is <code>js/lca.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/epd.html">Declared-unit converter</a> computes the same class of relation in JavaScript. It does not run Python, OpenSees, OpenLCA, or Brightway. Change a number with the keyboard or a pointer. The readout states the unit.</p>
+      <h2 id="practice">Practice</h2>
+      <ol><li>List six fields you would refuse to skip on a real EPD.</li><li>Say what you do if the validity date has passed.</li></ol>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="steel_per_kg" data-tol="1e-9" data-digits="1">
+        <label>Teaching steel factor in kgCO2e/kg. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="notepd"><fieldset><legend>Choose the statement the calculation supports.</legend><label><input type="radio" name="answer" value="notepd" data-why="The source text says synthetic."> A synthetic factor, not an EPD.</label><label><input type="radio" name="answer" value="epd" data-why="No such document was opened."> A current EPD for all structural steel.</label><label><input type="radio" name="answer" value="building" data-why="A product factor is not a building."> A building LCA result.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul><li>Mixing GWP-total with a fossil-only indicator and not saying so.</li><li>Using an EPD from another country as if the grid were the same.</li></ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What makes an EPD suitable or unsuitable for a particular project?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants representativeness.</p>
+        <p><strong>Prerequisites.</strong> A functional unit, a boundary, and a factor with a source.</p>
+        <p><strong>Technically sound model answer.</strong> Geography, technology, date, PCR, declared unit, and modules have to match the project question. A mismatch can still be used as a sensitivity, if it is labelled.</p>
+        <p><strong>Mathematical or computational justification.</strong> The classroom numbers are in the snapshot. Repeat the formula before you repeat the total.</p>
+        <p><strong>Common weak answer.</strong> Naming a material as always lower carbon.</p>
+        <p><strong>Challenging follow-up.</strong> Two EPDs for reinforcement differ by a factor of two. Which number do you put in the base case?</p>
+        <p><strong>Expected defence.</strong> State the functional unit, the modules, and the check that can reject a lower number.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Forty-six questions use the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid file assigns 1.55 kgCO2e/kg. The lines read do not name an EPD. That absence is part of the reading.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Read the EPD as a bounded product statement. Do not promote it to a building, and do not invent one when the PDF was not opened.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Carbon metrics and units.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-13</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="05-metrics.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>
