@@ -16,7 +16,7 @@ The Turing Way. Reproducible research. `https://book.the-turing-way.org/reproduc
 
 ## Tools
 
-Git. `https://git-scm.com/doc`. The laboratory does not run Git.
+Git. `https://git-scm.com/docs`. The shorter address `https://git-scm.com/doc` redirects there. The laboratory does not run Git.
 
 Python packaging. `https://packaging.python.org/`. A specification such as `pytest>=8.3` is not a lock.
 
@@ -28,7 +28,7 @@ GitHub Actions. `https://docs.github.com/en/actions`. The live workflow is `.git
 
 Python venv. `https://docs.python.org/3/library/venv.html`.
 
-SHA-256. FIPS 180-4, the Secure Hash Standard, from NIST. The empty-string and "abc" test vectors are the ones the hash laboratory checks when `crypto.subtle` is available. A match with the published vector checks the browser hash function. It does not check the beam.
+SHA-256. FIPS 180-4, the Secure Hash Standard, from NIST. The hash laboratory checks the published digest of the three characters abc when `crypto.subtle` is available. It does not run a separate empty-string vector. A match checks the browser hash function. It does not check the beam.
 
 Citation File Format. `https://citation-file-format.github.io/`. Lesson 19 names `CITATION.cff` as a format. This course does not add a DOI to the Academy citation file.
 

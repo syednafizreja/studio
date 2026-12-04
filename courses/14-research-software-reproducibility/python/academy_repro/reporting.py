@@ -44,13 +44,13 @@ Experiment identifier `{identifier}`. That identifier is the SHA-256 of the cano
 
 ## What another person runs
 
-From the course directory, with `python` on `PATH` and this package on `PYTHONPATH`:
+From the course directory, `python -I` ignores `PYTHONPATH` and does not add the current directory to the path. `python/run_cli.py` inserts its own directory and then runs:
 
 ```
 python -I python/run_cli.py --config data/beam.json --outdir project/run
 ```
 
-`project/run_project.py` inserts the package path and calls that command.
+`project/run_project.py` inserts `python/` and calls the experiment function into a temporary directory. It does not write `project/run`.
 
 ## What this bundle does not show
 

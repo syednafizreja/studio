@@ -39,32 +39,35 @@ def experiment_id(config: BeamConfig) -> str:
     return sha256_text(canonical_json(config))
 
 
+def _git(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["git", "-C", str(root), *args],
+        check=True,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+
+
 def source_state(root: Path) -> dict:
     """Return the repository HEAD and whether the worktree is dirty.
 
     File names from `git status` are not stored. A SHA names a commit. It
     does not, by itself, prove that the working tree matches that commit.
+    A failed status check keeps a valid SHA and records the dirty flag as
+    unknown. The caller that writes outputs reads this before those writes.
     """
     try:
-        head = subprocess.run(
-            ["git", "-C", str(root), "rev-parse", "HEAD"],
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=5,
-        )
-        status = subprocess.run(
-            ["git", "-C", str(root), "status", "--porcelain"],
-            check=True,
-            capture_output=True,
-            text=True,
-            timeout=5,
-        )
+        head = _git(root, "rev-parse", "HEAD")
     except (OSError, subprocess.SubprocessError):
         return {"source_revision": "unavailable", "worktree_dirty": None}
     sha = head.stdout.strip()
     if len(sha) != 40 or any(char not in "0123456789abcdef" for char in sha):
         return {"source_revision": "unavailable", "worktree_dirty": None}
+    try:
+        status = _git(root, "status", "--porcelain")
+    except (OSError, subprocess.SubprocessError):
+        return {"source_revision": sha, "worktree_dirty": None}
     return {
         "source_revision": sha,
         "worktree_dirty": bool(status.stdout.strip()),
@@ -79,8 +82,9 @@ def build_manifest(
     repo_root: Path,
     entry_point: str,
     started_utc: str | None = None,
+    source: dict | None = None,
 ) -> dict:
-    state = source_state(repo_root)
+    state = source if source is not None else source_state(repo_root)
     clock = started_utc or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
     return {
         "kind": "academy_repro.manifest.v1",

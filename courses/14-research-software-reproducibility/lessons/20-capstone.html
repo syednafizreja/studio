@@ -96,7 +96,7 @@
         <p><strong>Examiner's intention.</strong> The examiner wants the privacy choice and the scientific limit.</p>
         <p><strong>Prerequisites.</strong> git status.</p>
         <p><strong>Technically sound model answer.</strong> A dirty tree means the commit identifier is not a complete description of the files that ran. The boolean says that. The file names can include private notes, data files, and local paths, so the manifest does not copy the status text. A clean flag is still not a promise about another machine.</p>
-        <p><strong>Mathematical or computational justification.</strong> source_state runs git status --porcelain and stores only whether the output was non-empty. On failure it stores unavailable and null.</p>
+        <p><strong>Mathematical or computational justification.</strong> source_state stores the revision and whether git status --porcelain printed anything. It does not store file names. If the revision cannot be read, the revision is unavailable and the flag is null. If only the status check fails, the revision is kept and the flag is null. The experiment reads the flag before writing output files, so those files do not mark the source tree dirty.</p>
         <p><strong>Common weak answer.</strong> Pasting the full status into the manifest.</p>
         <p><strong>Challenging follow-up.</strong> What should you do before a run you intend to cite?</p>
         <p><strong>Expected defence.</strong> Commit the files you want cited, or say plainly that the tree was dirty.</p>

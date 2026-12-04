@@ -155,3 +155,21 @@ Course 14 lives under `courses/14-research-software-reproducibility/`. It is the
 The teaching model is a simply supported Euler-Bernoulli beam, span 8 m, uniform load 12000 N/m, modulus 2.1e11 Pa, second moment 0.0002 m^4, depth 0.3 m. Self-weight and shear deformation are omitted. An independent fraction check gives reactions of 48000 N, a midspan moment of 96000 N m, a stress of 72 MPa, and a downward deflection of 8/525 m. The package is `academy_repro`. It imports the standard library only. The browser laboratories calculate in JavaScript and do not run pytest, Git, Docker, or GitHub Actions.
 
 `python -m pytest -q` reported 12 passed. Two temporary runs wrote identical `results.json`, `samples.csv`, and `REPORT.md`. Their manifest clocks differed. The experiment identifier of that configuration was `5881fd0e278626789ac1b56d9a2b39a77ccfea3dce3d3735acec3378695c26f0`. A hash identifies bytes. It does not validate the beam. No measurement is in the course.
+
+## 2026-12-04 - Course 14 audit corrected input checks, provenance, and narrow pages
+
+The commit `3bb96231e1c979ee0da2a43f5f2f403fa11455f8` was left in history. This note records the follow-up.
+
+`config.validate` accepted `14.9` as the seed 14, because `int()` truncates. The seed and the sample count now have to be real integers. A Boolean is refused.
+
+The experiment read `git status` after writing its output directory. A clean tree that wrote `project/run` recorded `worktree_dirty: true`, so the instruction to rebuild that directory for a clean manifest could not succeed. The status is read before the writes. A later `git status` can still list the generated files. The manifest still does not store those file names. A revision that cannot be read is `unavailable` with a null flag. A status failure after a valid revision keeps the revision and stores a null flag.
+
+The manifest command always said `--outdir project/run`, even when the directory was elsewhere. A path outside the working directory is recorded by its name only, so an absolute home path is not stored. A call that is not the command-line program records `academy_repro.experiment.execute`.
+
+The generated report told a reader to put the package on `PYTHONPATH`, and it said `project/run_project.py` called the command-line program. `python -I` ignores `PYTHONPATH`. `python/run_cli.py` inserts its own directory. `project/run_project.py` calls the experiment function into a temporary directory.
+
+Five lesson pages overflowed a 390 px wide viewport because a long address or the SHA-256 digest of `abc` could not break. The course stylesheet now allows those tokens to break. Courses 01 to 13 were not restyled.
+
+On Python 3.15.0, `python -m pytest -q` in the course directory reported 18 passed. The closed form remains 8/525 m. The 800-panel integral is not bitwise equal to it. The same configuration identifier is `5881fd0e278626789ac1b56d9a2b39a77ccfea3dce3d3735acec3378695c26f0`. A matching hash still does not validate the beam.
+
+`node --test` on this machine, with `python` at 3.15.0, reported 155 passed and 2 failed out of 157. Both failures are `test/course12.test.js` importing pymoo. The same two tests fail on the parent commit `e5e588b9bc6d59cbb6bd3ad074068c1ada5aff36`. PyPI lists a Windows wheel of pymoo 0.6.1.5 and of pymoo 0.6.2 for Python 3.12, and no Python 3.15 wheel. The GitHub workflow already selects Python 3.12. Course 12's scientific code was not changed to hide the local failure. A local Python 3.12.15 virtual environment resolved `pymoo-0.6.2-cp312-cp312-win_amd64.whl` and then stalled while downloading SciPy, so the Course 12 tests were not re-run under 3.12 on this machine. The workflow itself was not executed, because these commits were not pushed.

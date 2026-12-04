@@ -17,6 +17,7 @@ import * as bank12 from "../src/learn/bank-12.js";
 import * as bank13 from "../src/learn/bank-13.js";
 import * as bank14 from "../src/learn/bank-14.js";
 import {
+  LEGACY_COURSE_KEYS,
   LEARN_KEY,
   REVIEW_INTERVALS_MS,
   REVIEW_RETRY_MS,
@@ -99,6 +100,10 @@ test("legacy progress is read and the original keys are not rewritten", () => {
   assert.equal(storage.getItem("academy-course-01"), beforeCourse);
   assert.equal(storage.getItem(STUDIO_KEY), beforeStudio);
   assert.equal(storage.getItem(LEARN_KEY), null);
+  assert.equal(storage.getItem("academy-course-14"), null);
+  assert.equal(LEGACY_COURSE_KEYS["01"], "academy-course-01");
+  assert.equal(LEGACY_COURSE_KEYS["13"], "academy-course-13");
+  assert.equal(LEGACY_COURSE_KEYS["14"], "academy-course-14");
 });
 
 test("a new learning record is stored only under academy-learn-v1", () => {

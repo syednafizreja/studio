@@ -28,6 +28,18 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def command_text(config: Path, outdir: Path, cwd: Path) -> str:
+    """Command recorded in the manifest. Paths outside the work directory keep only the file name."""
+
+    def shown(path: Path) -> str:
+        try:
+            return path.resolve().relative_to(cwd.resolve()).as_posix()
+        except ValueError:
+            return path.name
+
+    return f"python -I python/run_cli.py --config {shown(config)} --outdir {shown(outdir)}"
+
+
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     parser = build_parser()
@@ -36,9 +48,12 @@ def main(argv: list[str] | None = None) -> int:
     except SystemExit as error:
         code = error.code
         return int(code) if isinstance(code, int) else 2
-    repo = Path(args.repo_root).resolve() if args.repo_root else Path.cwd()
+    cwd = Path.cwd()
+    config = Path(args.config)
+    outdir = Path(args.outdir)
+    repo = Path(args.repo_root).resolve() if args.repo_root else cwd
     try:
-        execute(Path(args.config), Path(args.outdir), repo)
+        execute(config, outdir, repo, command_text(config, outdir, cwd))
     except ConfigError as error:
         LOG.error("%s", error)
         return 2

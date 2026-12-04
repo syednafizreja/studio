@@ -16,6 +16,10 @@ body.course .svg-lab {
   border: 1px solid var(--rule);
 }
 
+body.course .sheet {
+  overflow-wrap: anywhere;
+}
+
 body.course .step-readout,
 body.course pre {
   font-family: ui-monospace, Consolas, monospace;

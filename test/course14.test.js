@@ -109,6 +109,28 @@ test("labs disclaim the programs they do not run", () => {
   assert.match(home, /Research software and reproducibility/);
   assert.equal(home.includes('data-state="development"'), false);
   assert.equal(home.includes("The other three paths are planned"), false);
+  for (const folder of [
+    "01-engineering-foundations",
+    "02-python-engineering",
+    "03-calculus-differential-equations",
+    "04-linear-algebra-numerical-methods",
+    "05-statics-structural-mechanics",
+    "06-computational-geometry",
+    "07-finite-element-methods",
+    "08-structural-simulation",
+    "09-structural-dynamics",
+    "10-shell-mechanics",
+    "11-computational-materials",
+    "12-engineering-optimisation",
+    "13-sustainable-engineering",
+    "14-research-software-reproducibility",
+  ]) {
+    assert.match(home, new RegExp(folder), folder);
+  }
+  assert.match(home, /<span class="idx">09<\/span>[\s\S]{0,400}data-state="partial"/);
+  assert.match(home, /<span class="idx">10<\/span>[\s\S]{0,500}data-state="partial"/);
+  assert.match(home, /<span class="idx">11<\/span>[\s\S]{0,400}data-state="planned"/);
+  assert.match(home, /<span class="idx">12<\/span>[\s\S]{0,400}data-state="planned"/);
 });
 
 test("the oral bank has seven parts and the applications stay separate", () => {
@@ -116,7 +138,7 @@ test("the oral bank has seven parts and the applications stay separate", () => {
   const applications = read(path.join(course, "applications.html"));
   const project = read(path.join(course, "lessons", "20-capstone.html"));
   const asked = questions.match(/<h2>Question /g) || [];
-  assert.ok(asked.length >= 50);
+  assert.equal(asked.length, 83);
   for (const label of [
     "Examiner's intention.",
     "Prerequisites.",
@@ -127,7 +149,7 @@ test("the oral bank has seven parts and the applications stay separate", () => {
     "Expected defence.",
   ]) {
     const found = questions.split(label).length - 1;
-    assert.ok(found >= 50, `${label} ${found}`);
+    assert.equal(found, 83, `${label} ${found}`);
   }
   for (const phrase of [
     "Does a passing test suite prove a model is valid?",

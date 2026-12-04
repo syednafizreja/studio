@@ -13,14 +13,12 @@ from academy_repro.model import (
     midspan_stress_Pa,
     reactions_N,
 )
-from academy_repro.provenance import build_manifest, experiment_id, file_sha256, manifest_text
+from academy_repro.provenance import build_manifest, experiment_id, file_sha256, manifest_text, source_state
 from academy_repro.reporting import render_report
 from academy_repro.sampling import iter_samples
 from academy_repro.validation import invariant_report
 
 LOG = logging.getLogger("academy_repro")
-
-ENTRY_POINT = "python -I python/run_cli.py --config data/beam.json --outdir project/run"
 
 
 def _mean(values: list[float]) -> float:
@@ -103,10 +101,20 @@ def result_text(result: dict) -> str:
     return json.dumps(public, sort_keys=True, indent=2) + "\n"
 
 
-def execute(config_path: Path, outdir: Path, repo_root: Path) -> dict:
-    """Write results, samples, the report, and the manifest. Return the manifest."""
+def execute(
+    config_path: Path,
+    outdir: Path,
+    repo_root: Path,
+    entry_point: str | None = None,
+) -> dict:
+    """Write results, samples, the report, and the manifest. Return the manifest.
+
+    The source revision is read before the output files exist, so a run that
+    writes inside the repository does not mark itself dirty.
+    """
     LOG.info("loading %s", config_path.name)
     config = load_config(config_path)
+    observed = source_state(repo_root)
     LOG.info("experiment %s", experiment_id(config)[:12])
     result = scientific_result(config)
     outdir.mkdir(parents=True, exist_ok=True)
@@ -136,7 +144,8 @@ def execute(config_path: Path, outdir: Path, repo_root: Path) -> dict:
         file_sha256(config_path),
         digests,
         repo_root,
-        ENTRY_POINT,
+        entry_point or "academy_repro.experiment.execute",
+        source=observed,
     )
     manifest_path.write_text(manifest_text(manifest), encoding="utf-8", newline="\n")
     LOG.info("wrote %s", outdir.name)

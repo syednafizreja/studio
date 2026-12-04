@@ -86,6 +86,13 @@ def _positive(field: str, value: object) -> float:
     return number
 
 
+def _integer(field: str, value: object) -> int:
+    """Reject bools and non-integral numbers. int(14.9) must not become 14."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ConfigError(field, "must be an integer")
+    return value
+
+
 def validate(raw: dict) -> BeamConfig:
     """Reject unknown keys, non-SI units, and values that are not the stated unit."""
     if not isinstance(raw, dict):
@@ -137,17 +144,11 @@ def validate(raw: dict) -> BeamConfig:
             "section_depth_m",
             f"{depth} m is outside the classroom gate. A depth in millimetres must be converted.",
         )
-    try:
-        seed = int(raw["seed"])
-    except (TypeError, ValueError) as error:
-        raise ConfigError("seed", "must be an integer") from error
-    if seed < 0 or isinstance(raw["seed"], bool):
+    seed = _integer("seed", raw["seed"])
+    if seed < 0:
         raise ConfigError("seed", "must be an integer greater than or equal to 0")
-    try:
-        count = int(raw["sample_count"])
-    except (TypeError, ValueError) as error:
-        raise ConfigError("sample_count", "must be an integer") from error
-    if isinstance(raw["sample_count"], bool) or count < 1 or count > 10000:
+    count = _integer("sample_count", raw["sample_count"])
+    if count < 1 or count > 10000:
         raise ConfigError("sample_count", "must be an integer from 1 to 10000")
     load_sigma = _finite("load_log_sigma", raw["load_log_sigma"])
     modulus_sigma = _finite("modulus_log_sigma", raw["modulus_log_sigma"])
