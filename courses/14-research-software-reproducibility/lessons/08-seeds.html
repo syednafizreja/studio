@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deterministic computation, random seeds, and stochastic studies</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="08">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies" aria-current="page">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 08</p>
+      <h1>Deterministic computation, random seeds, and stochastic studies</h1>
+      <p class="stand">A seed repeats a sequence. It does not make an uncertain load certain, and it does not name the generator.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>State the generator this course uses.</p>
+<p>Show that the same seed repeats and a different seed moves.</p>
+<p>Keep the nominal beam separate from the sample mean.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Without a seed, 'the mean deflection' is a number you cannot show again.</p>
+<p>With only a seed, a classmate using another library will generate a different file and think your result is wrong.</p>
+<p>The nominal 8 m beam is still there. The samples are a second question.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The course generator is the recurrence next = (1664525 * state + 1013904223) modulo 2^32, then Box-Muller from two uniform draws on (0, 1) using (state + 1/2) / 2^32. A factor is exp(sigma * z). Sigma is a log-standard deviation, not a coefficient of variation. The sequence is not <code>numpy.random</code> and not <code>random.Random</code>.</p>
+<p>Sandve and colleagues, rule on randomness in the 2013 paper (doi 10.1371/journal.pcbi.1003285), tell you to note the seeds. The generator has to travel with the seed. Both are in the manifest under the name <code>lcg-1664525-box-muller</code>.</p>
+<p>The same seed and count repeat <code>samples.csv</code> byte for byte, including the twelve-digit formatting. A different seed is a different draw from the same model, not a second physical beam.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The deterministic deflection uses the nominal load and does not read the seed. Quoting the sample mean in place of 8/525 m answers a different question.</p>
+<p>The JavaScript twin uses the same integers so the page can show the same first load. The page still does not run the package. The first classroom load is 11072.768 N/m to three decimals.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Seed 14, 24 samples, load sigma 0.05, modulus sigma 0.03. The first load factor scales 12000 N/m down to about 11072.768 N/m. Run the command twice and the CSV matches. Change the seed to 15 and the first row moves.</p>
+<p>An unseeded counter in the laboratory changes because nothing was stored. That is the failure mode the JSON seed exists to prevent.</p>
+      <h2 id="python">Python</h2>
+      <p><code>academy_repro.sampling.iter_samples</code> is the sequence. The test calls it twice and compares loads. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/seed.html">Random-seed laboratory</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>Set both seeds to 14 and read the two loads. Then press the unseeded button twice and explain why that column is not the package.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="first_load_N_per_m" data-tol="0.01" data-digits="3">
+        <label>First sampled load for seed 14, in N/m. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="never"><fieldset><legend>A seed is enough when?</legend><label><input type="radio" name="answer" value="never" data-why="Seed 14 in another library is a different sequence."> Never by itself. The generator and the count matter too.</label><label><input type="radio" name="answer" value="always" data-why="The algorithm is part of the method."> Always, for any library.</label><label><input type="radio" name="answer" value="valid" data-why="Tests do not turn a seed into a measurement."> When the tests pass.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Writing 'we set a seed' and not the algorithm.</p>
+<p>Treating the sample mean as a measured mean or as a confidence interval.</p>
+<p>Using NumPy's seed and expecting this CSV.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What does SHA-256 prove?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants byte identity, not truth.</p>
+        <p><strong>Prerequisites.</strong> A digest and a file.</p>
+        <p><strong>Technically sound model answer.</strong> Under the SHA-256 specification, the digest identifies a sequence of bytes. If the digest matches, you have the same bytes that were hashed, for any purpose that does not involve a deliberate collision. The digest does not say whether those bytes are the correct load, the correct program, or a complete record. Hashing a report that forgets the seed faithfully preserves an incomplete report.</p>
+        <p><strong>Mathematical or computational justification.</strong> The classroom test hashes two JSON texts with the same values and different whitespace. The raw file hashes differ. The experiment identifier, which hashes the canonical configuration, matches.</p>
+        <p><strong>Common weak answer.</strong> Saying the hash proves the paper.</p>
+        <p><strong>Challenging follow-up.</strong> What if you hash the file and then change one space?</p>
+        <p><strong>Expected defence.</strong> The raw digest changes. Say whether your identifier uses the raw bytes or the canonical values.</p>
+      </details>
+<details>
+        <summary>Why can a timestamp make two equal runs look different?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants metadata separated from the result.</p>
+        <p><strong>Prerequisites.</strong> The manifest run object.</p>
+        <p><strong>Technically sound model answer.</strong> The clock reads a different time on the second run. If that time is inside the file you compare, the bytes differ even when every scientific output matches. We store the time under run and keep it out of the experiment identifier and out of results.json. A comparison of science uses the result file. A comparison of provenance may include the clock and should say so.</p>
+        <p><strong>Mathematical or computational justification.</strong> The test runs the experiment twice and requires results.json to match byte for byte while the two timestamps differ. The other manifest fields match.</p>
+        <p><strong>Common weak answer.</strong> Forcing the result file to contain the clock and then calling the science unstable.</p>
+        <p><strong>Challenging follow-up.</strong> Which field would you strip before a scientific diff?</p>
+        <p><strong>Expected defence.</strong> run.started_utc, and any path that contains a home directory.</p>
+      </details>
+<details>
+        <summary>What is the difference between a unit test, an integration test, and a regression test?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the question each one asks.</p>
+        <p><strong>Prerequisites.</strong> pytest collecting test_ functions.</p>
+        <p><strong>Technically sound model answer.</strong> A unit test checks one behaviour of a small unit, such as the refusal of a negative span. An integration test checks that several units together do the job, such as the command writing all four files. A regression test checks that a result stays at a previously accepted value. A regression test does not, by itself, explain why that value was accepted. A verification test carries an independent reason.</p>
+        <p><strong>Mathematical or computational justification.</strong> Our CLI test is an integration check: status 0 and four files, or status 2 and no results file. The fraction 8/525 is not a regression against a previous accident. It is the closed form.</p>
+        <p><strong>Common weak answer.</strong> Calling every test a unit test.</p>
+        <p><strong>Challenging follow-up.</strong> Which of the three can freeze a wrong answer?</p>
+        <p><strong>Expected defence.</strong> The regression test, if the saved answer was wrong.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A seismic study with a random ground-motion suite has the same duty: the suite, the seed, and the selection rule. The beam is the small version.</p>
+<p>Further reading: Sandve et al. (2013), doi 10.1371/journal.pcbi.1003285, and Python's <code>random</code> documentation only as a contrast: https://docs.python.org/3/library/random.html .</p>
+      <h2 id="summary">Summary</h2>
+      <p>Record the seed, the generator, the distribution, and the count. Repeat the file. Do not promote the sample to a physical truth.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Data provenance, file integrity, and cryptographic hashes.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="07-lockfiles.html">Previous lesson</a> <a href="09-hashes.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

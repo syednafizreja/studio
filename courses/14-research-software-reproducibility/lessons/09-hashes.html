@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data provenance, file integrity, and cryptographic hashes</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="09">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes" aria-current="page">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 09</p>
+      <h1>Data provenance, file integrity, and cryptographic hashes</h1>
+      <p class="stand">A hash names bytes. It does not know whether the bytes are the right science.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>Use SHA-256 as an identity check.</p>
+<p>Separate a raw file hash from a canonical value hash.</p>
+<p>Keep the clock out of the scientific file.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Copying a file through email can corrupt it. A digest tells you whether the bytes survived.</p>
+<p>The same tool cannot tell you whether the file was the right file to send.</p>
+<p>If the digest is stored inside the file it hashes, the act of storing it changes the file. Order matters.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>SHA-256 is specified in FIPS 180-4, https://csrc.nist.gov/publications/detail/fips/180/4/final . The digest of the three characters abc is ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad. The laboratory checks that vector. One changed character changes the digest.</p>
+<p>We hash the raw input file, the canonical configuration, and each output file. The experiment identifier is the canonical hash. Whitespace-only edits move the raw hash and not the identifier. The manifest is written after the outputs, and it is not an input to its own output hashes.</p>
+<p>A timestamp in the result file would make two equal runs look different. The timestamp lives under <code>run</code>. A hash is not a signature and not an author.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The stress 72 MPa can be hashed after it is written. The hash will not notice if 72 MPa was the wrong question. Verification notices that, by comparing M c / I with 96000 times 0.15 divided by 0.0002.</p>
+<p>Do not hash a directory listing that includes the home path. Hash the named files.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Take the text abc. Confirm the digest above. Add a newline. The digest changes. The beam did not become more true.</p>
+<p>Take two JSON files with the same classroom values and different indentation. Expect different raw hashes and one experiment identifier.</p>
+      <h2 id="python">Python</h2>
+      <p><code>academy_repro.provenance.sha256_bytes</code> wraps <code>hashlib.sha256</code>. The browser laboratory uses the browser's SHA-256. They implement the same function. The page does not call hashlib. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/hash.html">File-integrity laboratory</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>Change one character in the laboratory and confirm the digest moves. Put the text back to abc and confirm the known vector.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="stress_Pa" data-tol="1" data-digits="0">
+        <label>Classroom extreme-fibre stress, in Pa. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="bytes"><fieldset><legend>A matching SHA-256 proves what?</legend><label><input type="radio" name="answer" value="bytes" data-why="It does not prove the formula."> The bytes match under that hash.</label><label><input type="radio" name="answer" value="safe" data-why="Safety is not a property of a digest."> The beam is safe.</label><label><input type="radio" name="answer" value="author" data-why="A hash is not a signature."> Who wrote the file.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Saying the hash proves the paper.</p>
+<p>Hashing the manifest into the manifest.</p>
+<p>Calling a hash a signature.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is 'assert result is not None' a weak test?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a scientific expectation.</p>
+        <p><strong>Prerequisites.</strong> The moment function.</p>
+        <p><strong>Technically sound model answer.</strong> Almost any bug that still returns a number will pass. A wrong factor of 8, a wrong unit, and a flipped sign can all return a number. The test should state the quantity, the unit, and the expected value or the relation. A failure message should make the bad value visible.</p>
+        <p><strong>Mathematical or computational justification.</strong> The laboratory switches the moment to w L / 8, which is 12000 N m instead of 96000 N m. The type check still passes. The formula check fails.</p>
+        <p><strong>Common weak answer.</strong> Counting the number of tests instead of reading them.</p>
+        <p><strong>Challenging follow-up.</strong> Rewrite the weak assertion as a beam assertion.</p>
+        <p><strong>Expected defence.</strong> Expect 96000 N m for the classroom load and span, from w L^2 / 8.</p>
+      </details>
+<details>
+        <summary>What is an independent analytical benchmark?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the expectation written from outside the code under test.</p>
+        <p><strong>Prerequisites.</strong> Equilibrium and the elastic curve.</p>
+        <p><strong>Technically sound model answer.</strong> It is a value derived from the governing relations without calling the function you are checking. For this beam, equilibrium gives the reactions and the moment. Integrating EI v'' = -M with v(0) = v(L) = 0 gives 5 w L^4 / (384 EI). The test writes that expression with fractions. If the program and the test shared one buggy helper, the test would not be independent.</p>
+        <p><strong>Mathematical or computational justification.</strong> With w = 12000 N/m, L = 8 m, E = 2.1e11 Pa, and I = 0.0002 m^4, the fraction is exactly 8/525 m. The numerical integrator, which does not paste that formula, agrees within a millionth of a metre at 800 panels.</p>
+        <p><strong>Common weak answer.</strong> Copying the return line into the test.</p>
+        <p><strong>Challenging follow-up.</strong> Why do we still keep an integrator in the package?</p>
+        <p><strong>Expected defence.</strong> So a second method can disagree. Agreement is evidence about the arithmetic, not about the soil.</p>
+      </details>
+<details>
+        <summary>What is an engineering invariant?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a property that must hold even when the case changes.</p>
+        <p><strong>Prerequisites.</strong> Equilibrium, symmetry, and scaling.</p>
+        <p><strong>Technically sound model answer.</strong> An invariant is a relation the model must satisfy for a class of inputs, not a single stored number. Vertical equilibrium, zero end moments, symmetry of the moment about midspan, moment proportional to load, and deflection inversely proportional to EI are invariants of this beam. They are cheap to break with a sign error or a unit error, and they do not require a new closed form for every span.</p>
+        <p><strong>Mathematical or computational justification.</strong> The residual left + right - w L is zero for any positive span and load in this model, because both reactions are defined as w L / 2. A test can draw a few spans and check the residual.</p>
+        <p><strong>Common weak answer.</strong> Checking only the classroom 8 m case and calling that an invariant.</p>
+        <p><strong>Challenging follow-up.</strong> Name an invariant that would fail if shear deformation were added.</p>
+        <p><strong>Expected defence.</strong> The deflection would exceed 5 w L^4 / (384 EI). The moment equilibrium could still hold.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Integrity checks are what let a supplement and a repository claim to be the same bytes. They are the first step, not the last.</p>
+<p>Further reading: FIPS 180-4 as above, and Sandve et al. on keeping track of how a result was produced.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Hash the inputs and the outputs. Know which bytes you hashed. Do not promote the digest into a proof of the beam.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Testing fundamentals: unit, integration, and regression tests.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="08-seeds.html">Previous lesson</a> <a href="10-tests.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

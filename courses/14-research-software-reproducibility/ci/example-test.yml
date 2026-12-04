@@ -1,0 +1,19 @@
+# Teaching example. GitHub Actions does not run this file.
+# The live workflow is .github/workflows/test.yml at the repository root.
+# A green job is evidence that the named commands exited 0 on that runner.
+# It is not evidence that the beam model is physically valid.
+name: course-14-example
+on: [push]
+jobs:
+  repro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r courses/14-research-software-reproducibility/requirements.txt
+      - run: python -m pytest -q
+        working-directory: courses/14-research-software-reproducibility
+      - run: python -I python/run_cli.py --config data/beam.json --outdir project/run
+        working-directory: courses/14-research-software-reproducibility

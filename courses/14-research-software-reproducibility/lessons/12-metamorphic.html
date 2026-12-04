@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Property-based and metamorphic testing for numerical models</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="12">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models" aria-current="page">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 12</p>
+      <h1>Property-based and metamorphic testing for numerical models</h1>
+      <p class="stand">You do not need a new closed form for every input if you know a relation between two runs.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>State a metamorphic relation for this beam.</p>
+<p>Say which bugs a relation cannot see.</p>
+<p>Run a property over several spans without a new library.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>If everything doubles when the load doubles, you have learned something even when you do not know the deflection of either case.</p>
+<p>If both cases are wrong by the same factor, the relation still holds. That is the hole in the method.</p>
+<p>A benchmark plugs the hole. The relation covers the cases you did not benchmark.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>A metamorphic test compares two executions. For this linear beam: doubling w doubles M and v; doubling EI halves v and leaves M; M(x) = M(L - x); the shear at the two ends sums to zero because they are equal and opposite. Chen and colleagues introduced metamorphic testing for programs where an oracle is hard. This course uses the idea and does not cite a page we did not open. The relations above are derived from the previous lesson.</p>
+<p>A property-based test draws many admissible inputs and checks one property. A loop over spans of 4, 6, 8, and 10 m can check zero end moments. Hypothesis, documented at https://hypothesis.readthedocs.io/en/latest/ , is a library that generates those inputs. It is not imported here, so the loop stays visible and the course stays on the standard library.</p>
+<p>A property that is a copy of the buggy line will not save you. Prefer relations that come from equilibrium or from linearity, not from the same helper the code uses.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The package test doubles the modulus through the validator, so the doubled value still has to pass the unit gate. A test that bypasses validation can check a beam the program would refuse.</p>
+<p>The residual left + right - w L is zero for every positive span in this model because of how the reactions are defined. That makes it a weak invariant against a bug in the reaction formula if the test uses the same formula. Compute the total load as w times L in the test, and the reactions from the function, so the two sides are not the same expression typed twice. The course test also checks the numbers 48000 and 48000 for the classroom case.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Base deflection 8/525 m. At twice the modulus the closed form gives 4/525 m. Moment stays 96000 N m.</p>
+<p>At twice the load, moment is 192000 N m and deflection is 16/525 m. A code change that adds a constant to the moment fails the second check and might pass a test that only looks at the shape of a plot.</p>
+      <h2 id="python">Python</h2>
+      <p>See <code>test_doubling_modulus_halves_deflection_and_doubling_load_doubles_moment</code> in the test file. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/invariants.html">Engineering-invariant laboratory</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>Set the two reactions equal but not equal to 48000 N. The symmetry line can pass while equilibrium fails. Write that down as the reason you want more than one property.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="equilibrium_residual_N" data-tol="1e-6" data-digits="1">
+        <label>Vertical equilibrium residual, in N. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="half"><fieldset><legend>Doubling the modulus should do what?</legend><label><input type="radio" name="answer" value="half" data-why="Moment is statics. Deflection uses EI."> Halve the deflection and leave the moment.</label><label><input type="radio" name="answer" value="both" data-why="E is not in the moment."> Halve both the moment and the deflection.</label><label><input type="radio" name="answer" value="none" data-why="The deflection depends on E."> Change nothing.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>One example called a property.</p>
+<p>A relation copied from the implementation.</p>
+<p>Dropping the analytical benchmark because the relations passed.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What does a green continuous-integration badge mean?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the command, not the colour.</p>
+        <p><strong>Prerequisites.</strong> A workflow file.</p>
+        <p><strong>Technically sound model answer.</strong> It means the commands in that workflow exited successfully on that runner, for that commit. It does not mean the checks were the right checks, that a reviewer agreed, or that the model is valid. A workflow that only installs the package will be green while the beam formula is wrong. Read the workflow.</p>
+        <p><strong>Mathematical or computational justification.</strong> The Academy workflow runs node --test, and that suite runs this course's pytest. A green run of that file is evidence about those tests. The badge is not a structural certificate.</p>
+        <p><strong>Common weak answer.</strong> Putting the badge on a slide as proof of correctness.</p>
+        <p><strong>Challenging follow-up.</strong> What would a failed invariant stage tell you that a failed install does not?</p>
+        <p><strong>Expected defence.</strong> The code ran and an expectation failed. An install failure never reached the expectation.</p>
+      </details>
+<details>
+        <summary>Why should the continuous-integration command match the README?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants one path.</p>
+        <p><strong>Prerequisites.</strong> The workflow and RUN.md.</p>
+        <p><strong>Technically sound model answer.</strong> If the paper says one command and the workflow runs another, you have two experiments. A fix can land in one of them. The reader who follows the README is the person you owe the same command to. Differences belong in writing, for example a note that CI also runs the site tests.</p>
+        <p><strong>Mathematical or computational justification.</strong> The course command is python -I python/run_cli.py with the classroom JSON. The site workflow installs dependencies and runs the whole Academy suite, which includes that course's tests.</p>
+        <p><strong>Common weak answer.</strong> A workflow that calls a script the README never mentions.</p>
+        <p><strong>Challenging follow-up.</strong> What do you do if CI needs an extra system library?</p>
+        <p><strong>Expected defence.</strong> Write it in the environment notes and in the workflow, and say the local command assumes it is present.</p>
+      </details>
+<details>
+        <summary>What is a command-line interface for, in a small study?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a single entry.</p>
+        <p><strong>Prerequisites.</strong> argparse and a status code.</p>
+        <p><strong>Technically sound model answer.</strong> It is the documented way to run the experiment without opening a notebook and without remembering a sequence of function calls. Arguments name the configuration and the output directory. The process returns 0 only after the files exist, and a configuration error returns 2 before those files are written. A person and a workflow can share that entry.</p>
+        <p><strong>Mathematical or computational justification.</strong> run_cli.py inserts the package directory and calls the same parser as python -m academy_repro. Isolated Python does not put the current directory on the path, so the launcher is the command we publish.</p>
+        <p><strong>Common weak answer.</strong> Documenting a twelve-step REPL session as the method.</p>
+        <p><strong>Challenging follow-up.</strong> Why not put the output path inside the code only?</p>
+        <p><strong>Expected defence.</strong> The caller, including CI, must be able to choose a clean directory.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Contact, plasticity, and optimisation are where oracles get scarce and these relations earn their place. They still do not validate the constitutive model.</p>
+<p>Further reading: https://hypothesis.readthedocs.io/en/latest/ and the invariants in the previous lesson.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Check relations across runs, and keep one benchmark that a shared factor cannot satisfy by accident.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Reproducible notebooks and separation of exploration from production code.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="11-invariants.html">Previous lesson</a> <a href="13-notebooks.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

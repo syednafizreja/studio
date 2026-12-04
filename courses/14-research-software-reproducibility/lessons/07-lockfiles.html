@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lockfiles, dependency drift, and environment provenance</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="07">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance" aria-current="page">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 07</p>
+      <h1>Lockfiles, dependency drift, and environment provenance</h1>
+      <p class="stand">A constraint says what you would accept. A lock says what you actually ran. Drift is the gap between them.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>Read a lower bound and a pinned version as different sentences.</p>
+<p>Give one mechanism for a numerical change with no commit in your own formula.</p>
+<p>Say what this course locks and what it deliberately does not.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>'At least version 2' is a promise about the future that the future can keep in many ways.</p>
+<p>The install you did on Tuesday is a fact. Write the fact down if Tuesday's numbers are the ones in the paper.</p>
+<p>A library can change a default inside a version range you already accepted.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>A specification such as <code>pytest&gt;=8.3</code> admits many releases. A lockfile from a resolver, such as those produced by tools described in the Python packaging guides, names the chosen versions, including dependencies of dependencies. The official packaging discussion starts at https://packaging.python.org/ .</p>
+<p>Dependency drift means the code that runs is not the code you think you reviewed, because a dependency moved. Unlocked installs, a lock that no longer satisfies the specification, and a system numerical library are three routes.</p>
+<p>This course does not pretend that <code>requirements.txt</code> is a lock of a numerical stack. There is no numerical stack on the execution path. The lesson is the distinction, practised on a picture of NumPy versions in the laboratory, which does not install NumPy.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The laboratory starts from a request of numpy at or above 2.3 and a lock of 2.1.0. The lock does not satisfy the request. That is the picture of drift. Changing the locked text to 2.3.1 makes the picture agree. Nothing is installed.</p>
+<p>If your own study uses a solver, the continuous-integration job should install from the lock and fail when the lock and the specification disagree.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Suppose a finite-element library changes the default quadrature between two versions that both satisfy <code>&gt;=1</code>. Moments can move slightly with no change to your element routine. The honest record is the resolved version plus a test with a tolerance you can justify. The dishonest record is the range alone and a claim of bit identity.</p>
+<p>For this beam the analogue is already closed: there is no such library, and the manifest says so.</p>
+      <h2 id="python">Python</h2>
+      <p>The manifest field <code>dependencies</code> is hand-built. It is not the output of an installer command that might include local paths. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/dependencies.html">Dependency and environment explorer</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>Change the locked version in the laboratory until the readout says the constraint is satisfied. Then set it back and write one sentence defining drift.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="elastic_modulus_Pa" data-tol="1" data-digits="0">
+        <label>Classroom elastic modulus, in Pa. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="chosen"><fieldset><legend>A lockfile differs from a constraint how?</legend><label><input type="radio" name="answer" value="chosen" data-why="A constraint such as &gt;= names a range."> The lock names the version that was selected.</label><label><input type="radio" name="answer" value="same" data-why="A range can be satisfied by many versions."> They are two names for one file.</label><label><input type="radio" name="answer" value="proof" data-why="It identifies a build, not a beam."> The lock proves scientific correctness.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Calling every requirements file a lock.</p>
+<p>Ignoring a system BLAS because it is not in <code>pip freeze</code>.</p>
+<p>Updating a lock and not saying that results may move.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why can two runs with the same repository commit still differ?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants causes other than the formula.</p>
+        <p><strong>Prerequisites.</strong> A dirty tree, a library, a seed.</p>
+        <p><strong>Technically sound model answer.</strong> The commit names tracked files at that snapshot. Uncommitted edits, an unrecorded seed, a different Python build, a different BLAS, or a parallel reduction order can still move a number. Our manifest records worktree_dirty as a boolean and does not list the file names. A false value means Git reported a clean tree. It does not by itself prove bit-identity on another CPU.</p>
+        <p><strong>Mathematical or computational justification.</strong> The sample path uses a named linear congruential generator. It will not follow a change in numpy.random because it does not call numpy.random.</p>
+        <p><strong>Common weak answer.</strong> Saying the commit hash is a complete environment.</p>
+        <p><strong>Challenging follow-up.</strong> What extra record would you add for a compiled extension?</p>
+        <p><strong>Expected defence.</strong> The extension version, the compiler if it matters, and a test with a tolerance you can justify.</p>
+      </details>
+<details>
+        <summary>Why is a random seed necessary but insufficient?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants both halves.</p>
+        <p><strong>Prerequisites.</strong> The sampling module.</p>
+        <p><strong>Technically sound model answer.</strong> A seed is necessary when the result depends on a pseudo-random sequence, because without it the next run draws a different sequence and the sample file cannot be repeated. A seed is insufficient because the generator algorithm, the order of draws, the distribution, and the count all sit outside the integer. Seed 14 in our generator is not seed 14 in NumPy. Publishing the integer and not the generator names a different sequence.</p>
+        <p><strong>Mathematical or computational justification.</strong> Each sample draws two standard normals by Box-Muller from the linear congruential step used in the course. The load factor is exp(0.05 z). The same seed repeats the first load, 11072.768 N/m for the classroom file.</p>
+        <p><strong>Common weak answer.</strong> Writing 'we set a seed' and not the algorithm.</p>
+        <p><strong>Challenging follow-up.</strong> What else must stay fixed for samples.csv to match byte for byte?</p>
+        <p><strong>Expected defence.</strong> The formatting of the CSV and the sample count.</p>
+      </details>
+<details>
+        <summary>Does the same seed make the physical load certain?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants uncertainty kept in view.</p>
+        <p><strong>Prerequisites.</strong> A log-standard deviation.</p>
+        <p><strong>Technically sound model answer.</strong> No. The seed makes the draws repeatable. The log-standard deviation still says that the load was treated as uncertain. Repeating the draws does not shrink that uncertainty. It lets someone else see the same uncertain sample. Quoting one sample as the true load is a misuse of the file.</p>
+        <p><strong>Mathematical or computational justification.</strong> The deterministic deflection uses the nominal 12000 N/m and does not read the seed. The mean of 24 draws is a property of that sample, not a measured mean.</p>
+        <p><strong>Common weak answer.</strong> Averaging the samples and calling the average a test.</p>
+        <p><strong>Challenging follow-up.</strong> How would you report the spread?</p>
+        <p><strong>Expected defence.</strong> Give the sample standard deviation and the generator, and do not call it a confidence interval unless you built one.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Drift is one reason two clones of the same commit can disagree. The dirty flag and the seed are the other reasons this course can demonstrate without a large solver.</p>
+<p>Further reading: https://packaging.python.org/en/latest/guides/writing-pyproject-toml/ .</p>
+      <h2 id="summary">Summary</h2>
+      <p>Write the range and the resolved version as different facts. This course has a range for pytest and no numerical lock, because the beam does not import a numerical library.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Deterministic computation, random seeds, and stochastic studies.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="06-environments.html">Previous lesson</a> <a href="08-seeds.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python environments, dependencies, and version control</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="06">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control" aria-current="page">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 06</p>
+      <h1>Python environments, dependencies, and version control</h1>
+      <p class="stand">An environment is where code runs. A commit is which code you meant. You need both sentences.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>Explain a virtual environment without claiming it pins the world.</p>
+<p>Record the Python version on purpose.</p>
+<p>Keep a test tool off the scientific execution path when it is not part of the result.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Two projects can both say they use Python and still import different libraries.</p>
+<p>A virtual environment is a wall between installers. It is not a photograph of the processor.</p>
+<p>The temptation is to export every installed package, including ones the beam never imports, and call that rigour. It is noise, and it can leak paths.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Python's <code>venv</code> module creates an isolated install location. The official description is at https://docs.python.org/3/library/venv.html . Packages you install there are the ones import will find when that environment is active. The beam calculation imports the standard library only. pytest is installed to run tests. The manifest says <code>third_party_on_execution_path</code> is none, and names the package version of <code>academy_repro</code>.</p>
+<p>The Python version is recorded because formatting and floating-point details can move between versions, and because a later addition of a library will need a place to be written down. Recording it does not freeze bit identity on every machine.</p>
+<p>Isolated mode, <code>python -I</code>, ignores <code>PYTHONPATH</code> and does not add the current directory to the path. That is why the published command is <code>python -I python/run_cli.py</code>, which inserts its own directory and then parses arguments. The choice is documented so a reader is not surprised.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Do not instruct a reader to <code>pip install</code> the world. The requirements file lists pytest. The scientific command runs without NumPy.</p>
+<p>If you later import NumPy, you add its version to the manifest on purpose. You do not dump <code>pip freeze</code> from a laptop that also has unrelated tools.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>The classroom deflection does not change if a classmate has NumPy 2 installed, because the code does not import NumPy. That is a feature of a small teaching model. It would be a bug in a study that pretended to use NumPy and did not record it.</p>
+<p>The span in the snapshot is 8 m. That check does not need a third-party array library.</p>
+      <h2 id="python">Python</h2>
+      <p><code>academy_repro.provenance.build_manifest</code> writes the Python version from <code>sys.version</code> and the package version constant. It does not call the installer. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/dependencies.html">Dependency and environment explorer</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>List what the beam imports. Then list what the test run installs. Keep the two lists separate.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="span_m" data-tol="0" data-digits="0">
+        <label>Classroom span, in m. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="place"><fieldset><legend>A virtual environment guarantees what?</legend><label><input type="radio" name="answer" value="place" data-why="Versions still need a lock if you care which build ran."> A separate install location for this project.</label><label><input type="radio" name="answer" value="bits" data-why="The environment does not freeze the processor."> Bit-identical results on every computer.</label><label><input type="radio" name="answer" value="valid" data-why="Installation is not validation."> A validated model.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Equating a virtual environment with a reproducible paper.</p>
+<p>Freezing the entire machine image into the methods section when the code uses the standard library.</p>
+<p>Relying on a global <code>pip install</code> that the reader does not have.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why record the Python version if the code is simple?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a real source of numerical difference.</p>
+        <p><strong>Prerequisites.</strong> Floating point and the language runtime.</p>
+        <p><strong>Technically sound model answer.</strong> Integer formulae can still pass through floating-point division. Later Python versions can change formatting, the default error messages, or a library you later add. Recording the version does not freeze the machine. It tells the next person what ran. If they need bit-identical JSON, they need the same serialisation rules as well.</p>
+        <p><strong>Mathematical or computational justification.</strong> json.dumps of a float is stable for a given Python implementation of the same operations. We still compare the deflection numerically with a tolerance in the verification test, and we compare file bytes only for two runs of the same process family.</p>
+        <p><strong>Common weak answer.</strong> Saying the language does not matter.</p>
+        <p><strong>Challenging follow-up.</strong> What would you record if you added NumPy later?</p>
+        <p><strong>Expected defence.</strong> The NumPy version, on purpose, in the dependency list. Not the whole environment block from a secret-bearing shell.</p>
+      </details>
+<details>
+        <summary>What is the difference between an environment specification and a lockfile?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the range versus the choice.</p>
+        <p><strong>Prerequisites.</strong> A constraint such as pytest>=8.3.</p>
+        <p><strong>Technically sound model answer.</strong> A specification says what is allowed, often as a range. A lockfile says what was selected, including dependencies of dependencies, at one resolution. The range can be satisfied by many futures. The lock names one of them. Neither file proves the model. The lock can go stale when you edit the range and do not resolve again. That stale state is dependency drift.</p>
+        <p><strong>Mathematical or computational justification.</strong> The laboratory compares a request numpy>=2.3 with a lock of 2.1.0 and reports that the lock does not satisfy the request. Those numbers are a picture, not an installation.</p>
+        <p><strong>Common weak answer.</strong> Calling requirements.txt with >= a lock.</p>
+        <p><strong>Challenging follow-up.</strong> Give a case where the range is satisfied and the science still changes.</p>
+        <p><strong>Expected defence.</strong> A solver library changes a default inside a compatible version number.</p>
+      </details>
+<details>
+        <summary>What is dependency drift?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a mechanism.</p>
+        <p><strong>Prerequisites.</strong> A lock and a constraint.</p>
+        <p><strong>Technically sound model answer.</strong> Drift is a change in the code you actually run, coming from a dependency, when you did not intend to change the method. It can come from an unlocked install on a later day, from a lock that no longer matches the stated range, or from a system package such as BLAS. The symptom is a numerical difference with no matching commit in your own formula.</p>
+        <p><strong>Mathematical or computational justification.</strong> Our beam path has no third-party numerical library, so this particular deflection cannot drift through NumPy. The lesson still stands for the next study that imports one.</p>
+        <p><strong>Common weak answer.</strong> Blaming the compiler without looking at the lock.</p>
+        <p><strong>Challenging follow-up.</strong> How would you detect drift before a paper is sent?</p>
+        <p><strong>Expected defence.</strong> Resolve in CI from the lock, and fail if the lock does not match the specification.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Environment records matter more as soon as a solver library enters. The habit is cheaper to learn on a beam that does not need one.</p>
+<p>Further reading: https://docs.python.org/3/tutorial/venv.html and https://packaging.python.org/en/latest/tutorials/installing-packages/ .</p>
+      <h2 id="summary">Summary</h2>
+      <p>Say which Python you ran and which libraries the result imports. Do not confuse an install location with a proof.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Lockfiles, dependency drift, and environment provenance.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="05-configuration.html">Previous lesson</a> <a href="07-lockfiles.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

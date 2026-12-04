@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Separating scientific inputs, configuration, and code</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="05">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code" aria-current="page">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 05</p>
+      <h1>Separating scientific inputs, configuration, and code</h1>
+      <p class="stand">The load is a decision about the question. The formula is a decision about the model. They do not belong on the same line.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>Validate units at the boundary.</p>
+<p>Hash the parsed configuration separately from the raw file.</p>
+<p>Refuse a typo instead of running a default.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A constant in the source feels convenient until two papers cite two different constants and the function looks the same.</p>
+<p>A default that fills in for a missing key feels kind until you analyse the wrong building.</p>
+<p>The configuration file is the place a non-programmer collaborator can read the case.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The schema <code>academy_repro.beam.v1</code> requires SI units and a fixed set of fields. Span must be positive and at most 200 m, because a number near 8000 was probably typed in millimetres. Modulus must lie between 1e9 and 1e12 Pa, because 210 was probably typed in gigapascals. Unknown keys are errors. Missing keys are errors.</p>
+<p>Canonical JSON sorts keys and uses a compact separator. Its SHA-256 is the experiment identifier. The raw file has its own SHA-256. Different whitespace, same values: the raw hashes differ and the identifier matches. That is intentional.</p>
+<p>The identifier does not include the clock, the path, or the source code. Those have their own fields or are omitted on purpose.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p><code>BeamConfig</code> is frozen. Callers cannot quietly change the span after validation.</p>
+<p>The CLI logs the field and returns status 2 before any results file is written. A bad file does not look like a successful beam.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Classroom load 12000 N/m, span 8 m, modulus 210000000000 Pa, second moment 0.0002 m^4, depth 0.3 m, seed 14, 24 samples, load log-standard deviation 0.05, modulus log-standard deviation 0.03.</p>
+<p>A file with modulus 210 fails. No deflection is produced. The correct repair is to write 210000000000, not to widen the gate until 210 fits.</p>
+      <h2 id="python">Python</h2>
+      <p><code>academy_repro.config.validate</code> is the gate. <code>canonical_json</code> is the text that is hashed. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/config.html">Configuration laboratory</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>In the laboratory, move the load and watch the moment. Then explain why the source token in the readout stays put.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="load_N_per_m" data-tol="0.1" data-digits="1">
+        <label>Classroom uniform load, in N/m. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="unit"><fieldset><legend>Why refuse a modulus of 210?</legend><label><input type="radio" name="answer" value="unit" data-why="Steel is near 2.1e11 Pa."> The field is in pascals, and 210 was probably gigapascals.</label><label><input type="radio" name="answer" value="steel" data-why="The gate is about the unit, not the grade."> 210 GPa is not a real steel.</label><label><input type="radio" name="answer" value="hash" data-why="The loader never hashes a single number that way."> 210 has a bad hash.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Keeping a second copy of the span in a plot script.</p>
+<p>Accepting extra JSON keys.</p>
+<p>Storing the only copy of the seed in a shell variable you do not record.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why does this package reject a modulus of 210?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the unit gate.</p>
+        <p><strong>Prerequisites.</strong> Pascals and gigapascals.</p>
+        <p><strong>Technically sound model answer.</strong> The field is elastic_modulus_Pa. Steel is near 2.1e11 Pa. The value 210 is what people type when they are thinking in gigapascals. The gate refuses values outside 1e9 to 1e12 Pa and says so. The refusal is a unit check, not a claim that every material in that range is steel.</p>
+        <p><strong>Mathematical or computational justification.</strong> Stress for the classroom case is M c / I = 96000 times 0.15 divided by 0.0002 = 7.2e7 Pa. That arithmetic uses the modulus only in the deflection.</p>
+        <p><strong>Common weak answer.</strong> Letting 210 through and reporting a tiny deflection as if it were metres of a steel beam.</p>
+        <p><strong>Challenging follow-up.</strong> What other field has a similar gate, and why?</p>
+        <p><strong>Expected defence.</strong> span_m above 200 m, because 8000 was probably millimetres.</p>
+      </details>
+<details>
+        <summary>Why are unknown JSON keys an error?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants typos to fail loudly.</p>
+        <p><strong>Prerequisites.</strong> A schema.</p>
+        <p><strong>Technically sound model answer.</strong> If the loader ignores load_N_per_M, the run proceeds with the default load and the file looks as if it had specified one. Refusing unknown keys turns a typo into a configuration error before any result file is written. The error names the field.</p>
+        <p><strong>Mathematical or computational justification.</strong> The CLI returns status 2 and writes no results.json. A later reader cannot mistake a missing file for a zero deflection.</p>
+        <p><strong>Common weak answer.</strong> Ignoring extra keys in the name of flexibility.</p>
+        <p><strong>Challenging follow-up.</strong> When would a default be legitimate?</p>
+        <p><strong>Expected defence.</strong> Only when the report states the default and the identifier includes the value that was actually used.</p>
+      </details>
+<details>
+        <summary>What is a virtual environment for, and what is it not?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants isolation without mythology.</p>
+        <p><strong>Prerequisites.</strong> venv, as documented for Python.</p>
+        <p><strong>Technically sound model answer.</strong> A virtual environment gives a project its own installer location so that one project's packages do not silently satisfy another. It does not pin transitive versions unless you also lock them. It does not record the operating system or the compiler. Creating the environment and forgetting to write down the versions leaves the next person with a name and no reconstruction.</p>
+        <p><strong>Mathematical or computational justification.</strong> This experiment's execution path uses the standard library only. The manifest says third_party_on_execution_path is none. pytest is a test tool, not an import of the beam calculation.</p>
+        <p><strong>Common weak answer.</strong> Equating 'I made a venv' with a reproducible run.</p>
+        <p><strong>Challenging follow-up.</strong> What extra file turns an environment into something a later installer can aim at?</p>
+        <p><strong>Expected defence.</strong> A lock, or an explicit version list, plus the Python version.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The same gate is what you want on a ground-motion scale factor or a carbon emission factor: a unit error should stop the study.</p>
+<p>Further reading: the course file <code>data/DICTIONARY.md</code> and https://docs.python.org/3/library/json.html .</p>
+      <h2 id="summary">Summary</h2>
+      <p>Parse inputs at the boundary, name their units, and hash the values you actually used. Do not hash the accident of whitespace and call it a new study.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Python environments, dependencies, and version control.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="04-commits.html">Previous lesson</a> <a href="06-environments.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

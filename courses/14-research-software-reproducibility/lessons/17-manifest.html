@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experiment metadata, provenance manifests, and result traceability</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="17">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability" aria-current="page">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 17</p>
+      <h1>Experiment metadata, provenance manifests, and result traceability</h1>
+      <p class="stand">The manifest is the index of a run. The report is the prose. The result file is the science. They are not one blob.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>List what the manifest records and what it refuses.</p>
+<p>Explain why the clock changes the manifest and not the result.</p>
+<p>Trace a number from the report back to a configuration hash.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A folder of plots without a note is a puzzle.</p>
+<p>Putting everything in one JSON, including the time and the home path, makes every rerun look like new science.</p>
+<p>A reviewer should be able to start from a sentence in the report and land on the input file.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The manifest kind is <code>academy_repro.manifest.v1</code>. It stores the experiment identifier, the canonical configuration hash, the raw input hash under the file name only, the source revision, the dirty flag, the Python version, the dependency note, the entry point, the seed, the sample count, the generator name, and the output hashes. The clock is under <code>run.started_utc</code> with microseconds so two real runs differ.</p>
+<p>Limits are written in the file: a hash proves byte identity under SHA-256 and does not prove correctness, validity, or identical results on every processor. The timestamp is not part of the identifier.</p>
+<p>Privacy: the builder fills a dictionary. It does not read environment variables. A test sets a sentinel token and a check against the home directory string. Absolute paths are not stored.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>results.json has no clock. REPORT.md has no clock. Two immediate runs match on those bytes and differ in the manifest timestamp. The other manifest fields match, including hashes of those stable files.</p>
+<p>If the input hash changes and the identifier does not, the bytes changed and the parsed values did not. If the identifier changes, the case changed. If the output hash changes and the identifier does not, look at code, formatting, or environment.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Classroom identifier is the SHA-256 of the canonical classroom JSON. You do not need to memorise the hex. You need to know which function computes it and that the load is inside it.</p>
+<p>First sampled load 11072.768 N/m is in the sample file and is not a separate hidden state. The seed 14 is both in the JSON and in the manifest.</p>
+      <h2 id="python">Python</h2>
+      <p><code>academy_repro.experiment.execute</code> writes the four files in order and hashes the first three into the fourth. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/manifest.html">Provenance-manifest builder</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>Tick the clock and read the warning. Tick the token and read the refusal. Untick it.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="first_load_N_per_m" data-tol="0.01" data-digits="3">
+        <label>First sampled load, in N/m. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="run"><fieldset><legend>The clock belongs where?</legend><label><input type="radio" name="answer" value="run" data-why="Two equal runs happen at different times."> In the run metadata, not in the experiment identifier.</label><label><input type="radio" name="answer" value="id" data-why="The identifier would change every second."> Inside the experiment identifier.</label><label><input type="radio" name="answer" value="home" data-why="The home directory is not recorded."> Beside the home directory.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Dumping the environment.</p>
+<p>Hashing the manifest into the experiment identifier.</p>
+<p>Storing a home path so you can find the file on one laptop.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What should the report say that the manifest does not?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants prose a person can refuse.</p>
+        <p><strong>Prerequisites.</strong> REPORT.md.</p>
+        <p><strong>Technically sound model answer.</strong> The report states the question, the assumptions, the units, what another person runs, and what is not shown. The manifest is a machine-readable list of identifiers and hashes. A hash cannot say 'self-weight is omitted'. The report must. The report in this course deliberately has no clock, so two equal runs share one report text.</p>
+        <p><strong>Mathematical or computational justification.</strong> The deterministic numbers in the report are the reactions, the moment, the stress, and the closed-form deflection. They are the same quantities as in results.json.</p>
+        <p><strong>Common weak answer.</strong> Pasting the manifest into the paper and stopping.</p>
+        <p><strong>Challenging follow-up.</strong> Which sentence is the validation boundary?</p>
+        <p><strong>Expected defence.</strong> The sentence that says there is no laboratory measurement and no design-code check.</p>
+      </details>
+<details>
+        <summary>Why is the second moment an input rather than b d^3 / 12?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the model boundary.</p>
+        <p><strong>Prerequisites.</strong> Course 12's rectangle and this course.</p>
+        <p><strong>Technically sound model answer.</strong> Course 12 optimises a rectangular cross-section and computes I from breadth and depth. This course fixes I so that the lesson can be about the research record rather than about section design. Using b d^3 / 12 here would pretend we had derived the section. The depth is used only to place the extreme fibre at mid-depth for a stress estimate, and that estimate is not a capacity.</p>
+        <p><strong>Mathematical or computational justification.</strong> I = 0.0002 m^4 is not equal to a unique rectangle. Many sections share a second moment. The stress formula still assumes the fibre distance is half the stated depth.</p>
+        <p><strong>Common weak answer.</strong> Computing a rectangle anyway because it feels more complete.</p>
+        <p><strong>Challenging follow-up.</strong> What would you have to add before the stress was a section check?</p>
+        <p><strong>Expected defence.</strong> A real section, a neutral-axis calculation, and a code or an experiment. None of those is in the file.</p>
+      </details>
+<details>
+        <summary>How does vertical equilibrium produce the two reactions?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the free body, not the memorised formula.</p>
+        <p><strong>Prerequisites.</strong> A simply supported span and a uniform load.</p>
+        <p><strong>Technically sound model answer.</strong> The total downward force is w L. The two supports provide the only upward forces. Symmetry, or a moment balance about one support, gives equal reactions w L / 2. Moment along the span is M(x) = (w L / 2) x - w x^2 / 2, which is zero at both ends and w L^2 / 8 at midspan. Those are statics. Elasticity has not entered yet.</p>
+        <p><strong>Mathematical or computational justification.</strong> For w = 12000 N/m and L = 8 m, each reaction is 48000 N and the midspan moment is 96000 N m. The residual 48000 + 48000 - 12000 times 8 is zero.</p>
+        <p><strong>Common weak answer.</strong> Starting from the deflection formula and working backwards without a free body.</p>
+        <p><strong>Challenging follow-up.</strong> Where does E first appear?</p>
+        <p><strong>Expected defence.</strong> In the curvature, not in the reactions or the moment.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Traceability is what a methods section promises. The manifest is the machine-readable part of that promise for this beam.</p>
+<p>Further reading: Sandve et al. (2013) and The Turing Way section on capturing computational environments, linked from https://book.the-turing-way.org/reproducible-research/reproducible-research .</p>
+      <h2 id="summary">Summary</h2>
+      <p>Record the case, the code revision, the generator, the command, and the output identities. Keep the clock and the secrets out of the scientific identity.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Containers and portable computational environments.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="16-packaging.html">Previous lesson</a> <a href="18-containers.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

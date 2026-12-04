@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Software and Reproducibility</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../index.html">Academy</a>
+    <a class="mark" href="index.html">Course 14</a>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Course 14</p>
+      <h1>Research Software and Reproducibility</h1>
+      <p class="stand">A script that runs and draws a plausible curve is not yet a research result. Another person should be able to see the question, the inputs, the method, the environment, the command, the outputs, and the limits.</p>
+      <p>Course 14 opens the first part of Pathway 10, Research software and reproducibility. The pathway is partly open and is not finished. The course introduces practices for a small computational experiment. It does not certify that every later project is reproducible, and it does not make you a professional software engineer. Pathway 09 stays partly open. Pathways 11 and 12 stay planned. Publication is not offered here.</p>
+      <svg class="flow" viewBox="0 0 920 72" role="img" aria-label="Research question, inputs, configuration, code, tests, execution, results, provenance, report">
+        <title>Workflow</title>
+        <rect x="4" y="16" width="90" height="40" fill="none" stroke="#22d3ee"></rect>
+        <text x="49" y="40" fill="#ecebe8" font-size="11" text-anchor="middle">Question</text>
+        <rect x="106" y="16" width="70" height="40" fill="none" stroke="#ecebe8"></rect>
+        <text x="141" y="40" fill="#ecebe8" font-size="11" text-anchor="middle">Inputs</text>
+        <rect x="188" y="16" width="100" height="40" fill="none" stroke="#ecebe8"></rect>
+        <text x="238" y="40" fill="#ecebe8" font-size="11" text-anchor="middle">Configuration</text>
+        <rect x="300" y="16" width="60" height="40" fill="none" stroke="#ecebe8"></rect>
+        <text x="330" y="40" fill="#ecebe8" font-size="11" text-anchor="middle">Code</text>
+        <rect x="372" y="16" width="60" height="40" fill="none" stroke="#ecebe8"></rect>
+        <text x="402" y="40" fill="#ecebe8" font-size="11" text-anchor="middle">Tests</text>
+        <rect x="444" y="16" width="80" height="40" fill="none" stroke="#ecebe8"></rect>
+        <text x="484" y="40" fill="#ecebe8" font-size="11" text-anchor="middle">Execution</text>
+        <rect x="536" y="16" width="70" height="40" fill="none" stroke="#ecebe8"></rect>
+        <text x="571" y="40" fill="#ecebe8" font-size="11" text-anchor="middle">Results</text>
+        <rect x="618" y="16" width="90" height="40" fill="none" stroke="#ecebe8"></rect>
+        <text x="663" y="40" fill="#ecebe8" font-size="11" text-anchor="middle">Provenance</text>
+        <rect x="720" y="16" width="70" height="40" fill="none" stroke="#ecebe8"></rect>
+        <text x="755" y="40" fill="#ecebe8" font-size="11" text-anchor="middle">Report</text>
+      </svg>
+      <h2>The classroom experiment</h2>
+      <p>The model is a simply supported Euler-Bernoulli beam, span 8 m, uniform load 12000 N/m downward, modulus 210 GPa, second moment 0.0002 m^4 given as an input, depth 0.3 m. Self-weight is omitted. Each reaction is 48000 N. The midspan moment is 96000 N m. The extreme-fibre stress is 72 MPa. The downward midspan deflection is 8/525 m. A seeded sample varies the load and the modulus. This is not the Course 12 rectangular beam, not a finite-element model, and not a measured structure.</p>
+      <h2>Lessons</h2>
+      <ol><li><a href="lessons/00-reproducible.html">00 What makes computational research reproducible?</a></li>
+<li><a href="lessons/01-script.html">01 From a script to a research software project</a></li>
+<li><a href="lessons/02-anatomy.html">02 Anatomy of a well-structured engineering repository</a></li>
+<li><a href="lessons/03-git.html">03 Git fundamentals: commits, branches, diffs, and history</a></li>
+<li><a href="lessons/04-commits.html">04 Writing meaningful commits and reviewing changes</a></li>
+<li><a href="lessons/05-configuration.html">05 Separating scientific inputs, configuration, and code</a></li>
+<li><a href="lessons/06-environments.html">06 Python environments, dependencies, and version control</a></li>
+<li><a href="lessons/07-lockfiles.html">07 Lockfiles, dependency drift, and environment provenance</a></li>
+<li><a href="lessons/08-seeds.html">08 Deterministic computation, random seeds, and stochastic studies</a></li>
+<li><a href="lessons/09-hashes.html">09 Data provenance, file integrity, and cryptographic hashes</a></li>
+<li><a href="lessons/10-tests.html">10 Testing fundamentals: unit, integration, and regression tests</a></li>
+<li><a href="lessons/11-invariants.html">11 Engineering tests: analytical benchmarks and numerical invariants</a></li>
+<li><a href="lessons/12-metamorphic.html">12 Property-based and metamorphic testing for numerical models</a></li>
+<li><a href="lessons/13-notebooks.html">13 Reproducible notebooks and separation of exploration from production code</a></li>
+<li><a href="lessons/14-logging.html">14 Logging, diagnostics, exceptions, and failure transparency</a></li>
+<li><a href="lessons/15-ci.html">15 Continuous integration with GitHub Actions</a></li>
+<li><a href="lessons/16-packaging.html">16 Packaging Python research software and building a command-line interface</a></li>
+<li><a href="lessons/17-manifest.html">17 Experiment metadata, provenance manifests, and result traceability</a></li>
+<li><a href="lessons/18-containers.html">18 Containers and portable computational environments</a></li>
+<li><a href="lessons/19-archive.html">19 Releases, archival, licensing, citation, and long-term preservation</a></li>
+<li><a href="lessons/20-capstone.html">20 Integrated capstone: build and audit a reproducible engineering experiment</a></li></ol>
+      <h2>Laboratories</h2>
+      <ol><li><a href="labs/repository.html">Repository anatomy explorer</a></li>
+<li><a href="labs/git.html">Git change inspector</a></li>
+<li><a href="labs/config.html">Configuration laboratory</a></li>
+<li><a href="labs/dependencies.html">Dependency and environment explorer</a></li>
+<li><a href="labs/seed.html">Random-seed laboratory</a></li>
+<li><a href="labs/hash.html">File-integrity laboratory</a></li>
+<li><a href="labs/tests.html">Test-design laboratory</a></li>
+<li><a href="labs/invariants.html">Engineering-invariant laboratory</a></li>
+<li><a href="labs/notebook.html">Notebook-to-module workflow</a></li>
+<li><a href="labs/ci.html">Continuous-integration visualiser</a></li>
+<li><a href="labs/logging.html">Logging and failure laboratory</a></li>
+<li><a href="labs/manifest.html">Provenance-manifest builder</a></li>
+<li><a href="labs/audit.html">Reproducibility audit laboratory</a></li>
+<li><a href="labs/capstone.html">Capstone reproducibility audit</a></li></ol>
+      <h2>Also in this course</h2>
+      <ul>
+        <li><a href="assessment.html">Assessment</a></li>
+        <li><a href="questions.html">Oral questions</a></li>
+        <li><a href="applications.html">What this course does not rerun</a></li>
+        <li><a href="project/RUBRIC.md">Capstone rubric</a></li>
+        <li><a href="project/CHECKLIST.md">Reproducibility checklist</a></li>
+        <li><a href="project/REPORT.md">Technical report</a></li>
+        <li><a href="exercises/RUN.md">How to run the package</a></li>
+        <li><a href="ENVIRONMENT.md">Environment</a></li>
+        <li><a href="verification/SOURCE_MAP.md">References</a></li>
+      </ul>
+    </article>
+  </main>
+</body>
+
+</html>

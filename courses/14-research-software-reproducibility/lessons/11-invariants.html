@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engineering tests: analytical benchmarks and numerical invariants</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="11">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants" aria-current="page">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 11</p>
+      <h1>Engineering tests: analytical benchmarks and numerical invariants</h1>
+      <p class="stand">The benchmark is a number you can derive. The invariant is a relation that survives a change of span.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>Derive the reactions, the moment, and the midspan deflection.</p>
+<p>State the sign convention once and use it.</p>
+<p>Compare a second numerical method without pretending it is a measurement.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>If you only test the 8 m case, a formula that secretly contains the number 8 can pass.</p>
+<p>An invariant such as 'both reactions sum to the total load' is harder to fake for every span.</p>
+<p>Two methods that share a bug will agree. Independence is the care you take with the second method.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The beam is simply supported. x starts at the left support. w is positive downward, in N/m. A reaction is positive upward. Moment is positive when it sags. Deflection v is positive downward.</p>
+<p>Vertical equilibrium and symmetry give reactions w L / 2 each. Then M(x) = (w L / 2) x - w x^2 / 2. So M(0) = M(L) = 0 and M(L/2) = w L^2 / 8. Elasticity has not been used.</p>
+<p>With v positive downward, a sagging shape has negative curvature, as with the second derivative of sin(pi x / L). The equation is EI v'' = -M. Integrate twice and choose the two constants so that v(0) = v(L) = 0. The midspan value is 5 w L^4 / (384 EI), positive downward. Substitute w = 12000, L = 8, E = 210000000000, I = 2/10000 as exact fractions. The value is 8/525 m.</p>
+<p>The integrator accumulates -M/EI with the trapezoidal rule from a zero left slope, then adds the straight line that makes v(L) zero. It does not contain the text 5/384. At 800 panels it is within 1e-6 m of 8/525 m and it is not the same float as the closed form. Agreement is a check of the arithmetic. It is not a dial-gauge reading.</p>
+<p><svg class="flow" viewBox="0 0 640 160" role="img" aria-label="Simply supported beam with a uniform downward load, span L, reactions w L over 2">
+<line x1="40" y1="70" x2="600" y2="70" stroke="#ecebe8" stroke-width="3"></line>
+<polygon points="40,70 28,98 52,98" fill="none" stroke="#22d3ee"></polygon>
+<circle cx="600" cy="86" r="10" fill="none" stroke="#22d3ee"></circle>
+<line x1="580" y1="98" x2="620" y2="98" stroke="#22d3ee"></line>
+<path d="M80 40 l20 16 M140 40 l20 16 M200 40 l20 16 M260 40 l20 16 M320 40 l20 16 M380 40 l20 16 M440 40 l20 16 M500 40 l20 16" fill="none" stroke="#c6b59a"></path>
+<text x="320" y="130" fill="#ecebe8" font-size="14" text-anchor="middle">L = 8 m, w = 12000 N/m, reactions 48000 N</text>
+</svg></p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Stress uses a further assumption: the extreme fibre is at half of the stated depth, and I is an input rather than b d^3 / 12. Sigma = 96000 times 0.15 / 0.0002 = 72000000 Pa = 72 MPa. That is not an allowable stress and not a capacity.</p>
+<p>Self-weight is omitted. Shear deformation is omitted. Small slopes are assumed. The report says these sentences so a reader does not invent a richer model.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Reactions 48000 N and 48000 N. Residual 0 N. Moment 96000 N m. Deflection 8/525 m, which is 0.015238095 m to the digits of that float. Stress 72 MPa.</p>
+<p>Double the modulus in a second configuration. The moment stays 96000 N m. The deflection halves. That is linearity, and it is the metamorphic check in the next lesson.</p>
+      <h2 id="python">Python</h2>
+      <p><code>midspan_deflection_closed_m</code> is the closed form. <code>midspan_deflection_integrated_m</code> is the trapezoidal check. The fraction is in the test, not imported from the model. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/invariants.html">Engineering-invariant laboratory</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>Move one reaction away from 48000 N and read the residual. Put it back. Then compute w L^2 / 8 by hand for a 4 m span at the same load and compare the idea with the code later.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="integrated_deflection_m" data-tol="1e-6" data-digits="6">
+        <label>Integrated midspan deflection, in m. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="closed"><fieldset><legend>The fraction 8/525 m is what?</legend><label><input type="radio" name="answer" value="closed" data-why="The integrator is a second method and is not bit-identical."> The closed form for these inputs.</label><label><input type="radio" name="answer" value="measure" data-why="No dial gauge is in the course."> A laboratory measurement.</label><label><input type="radio" name="answer" value="code" data-why="No code clause is applied."> An allowable deflection.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Testing only the classroom numbers and missing a hard-coded span.</p>
+<p>Taking the absolute value of deflection so that a sign error passes.</p>
+<p>Calling 72 MPa a pass against a code you did not open.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>How should exploration and production code relate?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants one implementation.</p>
+        <p><strong>Prerequisites.</strong> A module and a notebook.</p>
+        <p><strong>Technically sound model answer.</strong> Explore in the notebook if that helps you think. When a formula is the one you will report, put it in the module and call it. Two copies will diverge. The production path is the command that writes results.json. The notebook is a view onto that path, not a second model.</p>
+        <p><strong>Mathematical or computational justification.</strong> midspan_deflection_closed_m is the reported closed form. The notebook imports it. A cell that pastes 0.015238 as a literal is a stored output, not a calculation.</p>
+        <p><strong>Common weak answer.</strong> Maintaining the formula in both places 'so the notebook stands alone'.</p>
+        <p><strong>Challenging follow-up.</strong> How do you test the notebook path?</p>
+        <p><strong>Expected defence.</strong> Execute the cells in a clean process and assert against the independent fraction.</p>
+      </details>
+<details>
+        <summary>How should a failed run be represented?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants an absence that cannot be read as zero.</p>
+        <p><strong>Prerequisites.</strong> The CLI status.</p>
+        <p><strong>Technically sound model answer.</strong> Stop before writing a success file. Return a non-zero status. Log the field, the value, and the rule. Do not write a deflection of 0 to mean 'we refused the span'. A later average over a directory of JSON files would treat that zero as a beam. The failure can be recorded as an error object if the study needs a row for it, and that object must not use the same fields as a success.</p>
+        <p><strong>Mathematical or computational justification.</strong> A negative span returns status 2 and does not create results.json. The log line starts with the field name span_m.</p>
+        <p><strong>Common weak answer.</strong> Catching every exception and printing 'error'.</p>
+        <p><strong>Challenging follow-up.</strong> What would you store in a campaign of 1000 analyses when 3 fail?</p>
+        <p><strong>Expected defence.</strong> Three explicit failure records, with the input and the reason, excluded from the mean of the deflections.</p>
+      </details>
+<details>
+        <summary>Why is a silent return of zero dangerous in structural work?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a plausible wrong number.</p>
+        <p><strong>Prerequisites.</strong> A span check.</p>
+        <p><strong>Technically sound model answer.</strong> Zero can be a legitimate numerical result in another problem, so a downstream plot will draw it. For a span, zero metres is not a recovered beam. The person reading the table cannot see that the solver never ran. Silence also removes the chance for a test to assert on the message.</p>
+        <p><strong>Mathematical or computational justification.</strong> The logging laboratory shows the same negative span under three styles. Only the traceable style names the field and withholds a deflection.</p>
+        <p><strong>Common weak answer.</strong> Preferring a clean log.</p>
+        <p><strong>Challenging follow-up.</strong> What should the test assert besides the status code?</p>
+        <p><strong>Expected defence.</strong> That results.json is absent, and that the message names span_m.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Every later finite-element course in this Academy is doing a harder version of this page: an independent solution, an invariant, and a frank list of what was not modelled.</p>
+<p>Further reading: the derivation above is the reference used here. A structural-analysis text states the same simply supported uniform-load results. No page number is cited because a specific edition was not opened for this lesson.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Derive the statics, integrate the curvature, and keep a second method. Write the assumptions that the numbers do not check.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Property-based and metamorphic testing for numerical models.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="10-tests.html">Previous lesson</a> <a href="12-metamorphic.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

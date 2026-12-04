@@ -197,7 +197,7 @@ def load() -> dict[str, str]:
     open_paths = len(re.findall(r'data-state="now"', block_html))
     partial_paths = len(re.findall(r'data-state="partial"', block_html))
     planned_paths = len(re.findall(r'data-state="planned"', block_html))
-    if open_paths != 2 or partial_paths != 7 or planned_paths != 3:
+    if open_paths != 2 or partial_paths != 8 or planned_paths != 2:
         raise SystemExit(
             f"path counts changed: {open_paths} open, {partial_paths} partial, {planned_paths} planned"
         )
@@ -327,7 +327,7 @@ def hero(facts: dict[str, str]) -> str:
     assert_clear("hero")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">
   <title>Forty rooms. The whole-building median is {facts["building"]} percent. The floor median is {facts["floor"]} percent, and 32 of 33 buildings are lighter.</title>
-  <desc>Five chapters: arrows, members, shape, thickness, and a count. {facts["quoted"]} percent is the whole-building median to one decimal place. The count is the ShellBench base case. It is not a life-cycle total. Thirteen taught courses are open, including {COURSE_TITLE}, linear algebra, statics, computational geometry, finite elements, structural simulation, structural dynamics, shell mechanics, computational materials, engineering optimisation, and sustainable engineering. Three paths are planned.</desc>
+  <desc>Five chapters: arrows, members, shape, thickness, and a count. {facts["quoted"]} percent is the whole-building median to one decimal place. The count is the ShellBench base case. It is not a life-cycle total. Fourteen taught courses are open, including {COURSE_TITLE}, linear algebra, statics, computational geometry, finite elements, structural simulation, structural dynamics, shell mechanics, computational materials, engineering optimisation, sustainable engineering, and research software. Two paths are planned.</desc>
   {defs(width, height)}
   <style>{style()}</style>
   {chrome(width, height)}
@@ -465,12 +465,12 @@ def pieces(facts: dict[str, str]) -> str:
                 2,
                 "03",
                 "Courses",
-                "13",
+                "14",
                 "taught",
                 joint(),
                 [
                     ("note", "foundations and Python"),
-                    ("note", "through carbon"),
+                    ("note", "through reproducibility"),
                     ("sandnote", "not a certificate"),
                 ],
             ),
@@ -482,8 +482,8 @@ def pieces(facts: dict[str, str]) -> str:
                 "open to begin",
                 path_dots(),
                 [
-                    ("note", "seven paths partly open"),
-                    ("note", "three paths planned"),
+                    ("note", "eight paths partly open"),
+                    ("note", "two paths planned"),
                     ("sandnote", "a name is not a course"),
                 ],
             ),
@@ -497,8 +497,8 @@ def pieces(facts: dict[str, str]) -> str:
         "</circle>"
     )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">
-  <title>Four pieces. Forty rooms in five chapters. The whole-building median is {facts["building"]} percent and the floor median is {facts["floor"]} percent. Thirteen taught courses are open. Two of twelve paths are open to begin, and seven paths are partly open.</title>
-  <desc>{COURSE_TITLE}, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, Engineering Statics and Structural Mechanics I, Computational Geometry and Parametric Modelling for Engineers, Finite Element Methods from First Principles, Computational Structural Simulation with CalculiX and OpenSeesPy, Structural Dynamics and Earthquake Engineering, Shell Mechanics, Form-Finding and Structural Stability, Computational Materials and Constitutive Modelling, and Engineering Optimisation and Uncertainty Quantification are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Pathways 03, 04, 05, 06, 07, 08, and 09 are partly open. Three paths are planned. No pathway is in development.</desc>
+  <title>Four pieces. Forty rooms in five chapters. The whole-building median is {facts["building"]} percent and the floor median is {facts["floor"]} percent. Fourteen taught courses are open. Two of twelve paths are open to begin, and eight paths are partly open.</title>
+  <desc>{COURSE_TITLE}, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, Engineering Statics and Structural Mechanics I, Computational Geometry and Parametric Modelling for Engineers, Finite Element Methods from First Principles, Computational Structural Simulation with CalculiX and OpenSeesPy, Structural Dynamics and Earthquake Engineering, Shell Mechanics, Form-Finding and Structural Stability, Computational Materials and Constitutive Modelling, Engineering Optimisation and Uncertainty Quantification, Sustainable Engineering and Carbon Assessment, and Research Software and Reproducibility are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Pathways 03, 04, 05, 06, 07, 08, 09, and 10 are partly open. Two paths are planned. No pathway is in development.</desc>
   {defs(width, height)}
   <style>{style()}</style>
   {chrome(width, height)}
@@ -521,7 +521,7 @@ def limits(facts: dict[str, str]) -> str:
         "The count reads stored marks. It does not calculate.",
         "Not a life-cycle total. Not a seismic-safety claim.",
         "Diagrid, ribs, and ShellForm are not lessons yet.",
-        "Three paths are named. No module of theirs is open.",
+        "Two paths are named. No module of theirs is open.",
     ]
     left = "\n      ".join(text(56, 118 + 42 * i, line, "sandnote", 16, "serif") for i, line in enumerate(lines))
     checks = [
@@ -538,7 +538,7 @@ def limits(facts: dict[str, str]) -> str:
     building = facts["building"]
     floor = facts["floor"]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">
-  <title>Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. Three paths have no open module.</title>
+  <title>Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. Two paths have no open module.</title>
   <desc>The quoted count remains {building} percent for the whole building and {floor} percent for the floor, in 32 of 33 buildings. The count is A1-A3 material at screening level. It is not a seismic-safety claim.</desc>
   {defs(width, height)}
   <style>{style()}</style>

@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git fundamentals: commits, branches, diffs, and history</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="03">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history" aria-current="page">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 03</p>
+      <h1>Git fundamentals: commits, branches, diffs, and history</h1>
+      <p class="stand">Git stores snapshots. The working tree, the staging area, and the commit are three different places.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>Say what a commit contains.</p>
+<p>Read a diff as a set of changed lines, with a limit.</p>
+<p>Explain why a branch name is not a result.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Saving a file in an editor updates the working tree. It does not write history.</p>
+<p>Staging is you pointing at the changes you mean to record. The commit is the record.</p>
+<p>A branch is a movable name for a commit, like a bookmark. Bookmarks are not the pages.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>A commit has a tree of tracked files, a parent (or none, for the first commit), metadata, a message, and an identifier. <code>git status</code> tells you how the working tree and the index differ from that commit. <code>git diff</code> shows the line changes. <code>git log</code> shows the messages you will wish you had written carefully.</p>
+<p>The identifier is a hash of the commit object. It is not a hash of the scientific inputs alone. Our manifest stores it as <code>source_revision</code> when the command can see a repository, and stores the word unavailable otherwise. It stores <code>worktree_dirty</code> as a boolean and does not copy the file names from <code>git status</code>, because those names can be private.</p>
+<p>Official reference: https://git-scm.com/docs and the Pro Git book at https://git-scm.com/book/en/v2 .</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The laboratory is a picture of the three places. The buttons do not run Git. The package runs Git only for the revision and the dirty flag.</p>
+<p>A one-line change from 12000 to 12001 in the JSON is a small diff and an 8 N m change in midspan moment, because the derivative of w L^2 / 8 with respect to w is L^2 / 8 = 8 m^2. Review the number, not the size of the diff.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Suppose the working tree says <code>M = w*L/8</code> and the last commit says <code>M = w*L*L/8</code>. The history still contains the right formula. The file you would run does not, until you commit or you discard the edit.</p>
+<p>That is why a paper must say the revision that was run, and why a dirty tree needs to be admitted.</p>
+      <h2 id="python">Python</h2>
+      <p>See <code>academy_repro.provenance.source_state</code>. It does not record the status text. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/git.html">Git change inspector</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>In the laboratory, change the text, stage it, and commit it. Then change the text again and do not stage it. Say which version a new clone would have.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="seed" data-tol="0" data-digits="0">
+        <label>Classroom seed. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="snapshot"><fieldset><legend>A commit identifier names what?</legend><label><input type="radio" name="answer" value="snapshot" data-why="The working tree can still differ."> One recorded snapshot of tracked files.</label><label><input type="radio" name="answer" value="branch" data-why="Names move."> The branch name forever.</label><label><input type="radio" name="answer" value="laptop" data-why="The manifest does not store the machine."> The laptop that created it.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Calling every save a commit.</p>
+<p>Trusting a branch named final.</p>
+<p>Reviewing a notebook diff as if it were only the formula, when it also stores outputs.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What does a diff show, and what does it hide?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the limit of a line comparison.</p>
+        <p><strong>Prerequisites.</strong> Two versions of a function.</p>
+        <p><strong>Technically sound model answer.</strong> A diff shows the lines that differ between two snapshots. It does not show why the change was made, whether the tests were run, or whether a binary output changed, unless that output is text and is included. A one-character change in a load can be a large change in a deflection and a tiny diff.</p>
+        <p><strong>Mathematical or computational justification.</strong> Changing 12000 to 12001 in the JSON is a one-line diff. The moment changes by 8 N m because d/dw of w L^2 / 8 is L^2 / 8 = 8 m^2.</p>
+        <p><strong>Common weak answer.</strong> Reviewing only the number of lines.</p>
+        <p><strong>Challenging follow-up.</strong> Why might a notebook diff be hard to review?</p>
+        <p><strong>Expected defence.</strong> Mention outputs and execution counts stored in the file.</p>
+      </details>
+<details>
+        <summary>Why can two branches with the same files still confuse a reviewer?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants history, not only the end tree.</p>
+        <p><strong>Prerequisites.</strong> A branch name.</p>
+        <p><strong>Technically sound model answer.</strong> A branch name points at a commit. Two branches can point at the same commit, or at different commits with the same tree. The reviewer needs the commit and the diff from a base, not the name. A name such as final2 is not a result.</p>
+        <p><strong>Mathematical or computational justification.</strong> The manifest records the revision identifier, not the branch name. Branch names move. The identifier names one commit.</p>
+        <p><strong>Common weak answer.</strong> Trusting the branch name final.</p>
+        <p><strong>Challenging follow-up.</strong> What else would you read before merging?</p>
+        <p><strong>Expected defence.</strong> The test command and the message that states the scientific change.</p>
+      </details>
+<details>
+        <summary>What makes a commit message useful in a computational paper?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the scientific change.</p>
+        <p><strong>Prerequisites.</strong> A one-line message.</p>
+        <p><strong>Technically sound model answer.</strong> The message should say what changed in the calculation or the inputs, and why. 'Update files' does not tell a later reader whether the modulus moved or a typo was fixed. The message is not a paper. It is the index to the diff. It should not claim validation the diff does not contain.</p>
+        <p><strong>Mathematical or computational justification.</strong> A message such as 'Record the seed on the beam configuration' points at a reproducibility change. A message such as 'Fix beam' does not say which equation.</p>
+        <p><strong>Common weak answer.</strong> Writing 'misc fixes' after a change of E.</p>
+        <p><strong>Challenging follow-up.</strong> What would you put in the message if the only change is a comment?</p>
+        <p><strong>Expected defence.</strong> Say that behaviour is unchanged, and do not imply a new result.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>History is what lets a methods section say that the load changed on a given commit and the curvature equation did not.</p>
+<p>Further reading: https://git-scm.com/docs/git-commit and https://git-scm.com/docs/git-diff .</p>
+      <h2 id="summary">Summary</h2>
+      <p>A commit is a snapshot with an identity. A dirty tree means the snapshot is not the whole story. Say so.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Writing meaningful commits and reviewing changes.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="02-anatomy.html">Previous lesson</a> <a href="04-commits.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

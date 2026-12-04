@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logging, diagnostics, exceptions, and failure transparency</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="14">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency" aria-current="page">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 14</p>
+      <h1>Logging, diagnostics, exceptions, and failure transparency</h1>
+      <p class="stand">A failed analysis is a result about the input. It is not a deflection of zero.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>Name the field, the value, and the rule when you refuse an input.</p>
+<p>Keep success files from appearing after a refusal.</p>
+<p>See why a vague message cannot be tested or debugged.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Zero is a normal number in a table. A reader will average it.</p>
+<p>The word 'error' tells you that the author noticed and does not tell you what to fix.</p>
+<p>A good message is the one you want at midnight when the span was in millimetres.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p><code>ConfigError</code> carries the field name. The CLI logs <code>level field: message</code> and returns 2. The logger format does not include the path of the source file, so a home directory does not leak through the log prefix. The scientific values in the message, such as a negative span, are not secrets.</p>
+<p>Logging is not a second hidden return channel. The test reads the status and the log text. If you catch every exception and print 'error', the test can only check that some failure happened.</p>
+<p>In a campaign, store an explicit failure record with the input and the reason, and exclude it from means. Do not drop the row and do not store a zero displacement. The same rule is what you would want for a nonlinear analysis that did not converge.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The laboratory offers a negative span under three styles. Only the traceable style names <code>span_m</code> and withholds a deflection.</p>
+<p>A previous success file in the output directory is a trap. The careful pattern is a fresh directory per run, or writing the success files only at the end. The test points a failure at a new directory and expects no <code>results.json</code>.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Span -8 m. Message begins with <code>span_m</code> and says the value must be positive. Status 2. No results file.</p>
+<p>Span 8 m. Status 0. Files appear. The contrast is the test.</p>
+      <h2 id="python">Python</h2>
+      <p><code>academy_repro.cli.main</code> is the branch. <code>ConfigError</code> is the type. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/logging.html">Logging and failure laboratory</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>Select each style for span -8. Write the one you would want in a paper's supplement, and the one you would refuse to average.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="reaction_N" data-tol="0.1" data-digits="1">
+        <label>Left reaction, in N. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="no-file"><fieldset><legend>A refused negative span should produce what?</legend><label><input type="radio" name="answer" value="no-file" data-why="Zero must not be stored as a deflection."> A non-zero status and no success file.</label><label><input type="radio" name="answer" value="zero" data-why="A later mean would treat it as a beam."> A results file with deflection 0.</label><label><input type="radio" name="answer" value="plot" data-why="There is no beam to plot."> A smooth plot through the origin.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Returning zero.</p>
+<p>A bare except that hides the field.</p>
+<p>Quoting yesterday's results.json after today's run failed.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is not pinned when you pin an image tag?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants moving tags.</p>
+        <p><strong>Prerequisites.</strong> A tag such as latest, or even a version tag that can be retagged.</p>
+        <p><strong>Technically sound model answer.</strong> A tag can move. A digest of the image identifies one image, in the same spirit that a commit identifies one tree. Neither identifies the host machines that will run it. A rebuilt image from the same recipe can still change if a base layer changed and the recipe did not pin that layer.</p>
+        <p><strong>Mathematical or computational justification.</strong> We do not claim an image digest for this course because we do not build one. Inventing a digest would be worse than omitting it.</p>
+        <p><strong>Common weak answer.</strong> Writing FROM python:latest and calling the environment fixed.</p>
+        <p><strong>Challenging follow-up.</strong> What is the analogue in Git?</p>
+        <p><strong>Expected defence.</strong> A branch name moves. A commit identifier names one snapshot.</p>
+      </details>
+<details>
+        <summary>What should be archived with a computational paper?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a bundle a stranger can open later.</p>
+        <p><strong>Prerequisites.</strong> The course checklist.</p>
+        <p><strong>Technically sound model answer.</strong> Archive the version of the code, the inputs, the environment description or lock, the command, the tests, the outputs you discuss, the provenance manifest, the licence, and a text that states the limits. A link to a private laptop is not an archive. A service such as Zenodo or Software Heritage is one way to keep a snapshot. This course has not deposited those services. Saying the files are on a laptop is not the same as archiving them.</p>
+        <p><strong>Mathematical or computational justification.</strong> The report lists the command and the assumptions. The manifest lists hashes. Together they are the start of a deposit, not the deposit.</p>
+        <p><strong>Common weak answer.</strong> Archiving only the PDF.</p>
+        <p><strong>Challenging follow-up.</strong> What do you leave out on purpose?</p>
+        <p><strong>Expected defence.</strong> Secrets, raw personal data you have no right to share, and caches that can be rebuilt and contain nothing you cite.</p>
+      </details>
+<details>
+        <summary>How do licensing and citation differ?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants two permissions.</p>
+        <p><strong>Prerequisites.</strong> MIT, CC BY, and a citation file.</p>
+        <p><strong>Technically sound model answer.</strong> A licence says what someone may do with the work. A citation says how to name it and where it came from. MIT on the code and CC BY on the teaching text are the Academy's split. A citation file can name the author and the version. Neither document is a DOI. This course does not invent one. Using the code without naming the source can be legal under the licence and still be poor scholarship.</p>
+        <p><strong>Mathematical or computational justification.</strong> CITATION.cff for the Studio repository is the site's citation file. Course 14 does not add a new DOI to it.</p>
+        <p><strong>Common weak answer.</strong> Treating the licence line as a bibliographic reference.</p>
+        <p><strong>Challenging follow-up.</strong> What would a DOI add that the Git commit does not?</p>
+        <p><strong>Expected defence.</strong> A durable identifier for a deposited snapshot, if you actually deposit one.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Transparent failure is part of honesty in a large parametric study. The unpublished crashes are part of the method.</p>
+<p>Further reading: https://docs.python.org/3/library/logging.html and https://docs.python.org/3/tutorial/errors.html .</p>
+      <h2 id="summary">Summary</h2>
+      <p>Stop, name the field, and do not write a fake beam. Test the absence of the success file.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Continuous integration with GitHub Actions.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="13-notebooks.html">Previous lesson</a> <a href="15-ci.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anatomy of a well-structured engineering repository</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="02">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository" aria-current="page">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 02</p>
+      <h1>Anatomy of a well-structured engineering repository</h1>
+      <p class="stand">Each kind of file has a job. Mixing the jobs is how a review misses a changed load.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>Place code, configuration, tests, outputs, and the licence in different roles.</p>
+<p>Say what does not belong in the tree.</p>
+<p>Read this course's tree as an example, not as the only legal layout.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A kitchen puts knives in one place so that a guest does not find them in the flour.</p>
+<p>A repository is the same idea. The guest is the reviewer who has an hour.</p>
+<p>A clever layout that only you can navigate has failed the guest.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>A small engineering tree can be: README, licence, configuration and other inputs, a package, tests, a command, continuous integration at the repository root, and an output directory that the command creates. Generated files are either rebuilt by that command or stored with a note that says they were generated.</p>
+<p>Secrets, caches, and editor state do not belong in the record. A virtual environment directory is a cache of an install. The lock or the requirements file is the record.</p>
+<p>The Academy keeps this course under <code>courses/14-research-software-reproducibility/</code>. The live workflow is <code>.github/workflows/test.yml</code> at the repository root, because that is where GitHub looks. A copy of the idea sits in <code>ci/example-test.yml</code> so the lesson can point at a short file.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p><code>data/beam.json</code> is the case. <code>python/academy_repro/</code> is the method. <code>tests/test_repro.py</code> is the expectation. <code>project/REPORT.md</code> is the prose. <code>project/run/</code> is one generated run and can be rebuilt.</p>
+<p>The package refuses unknown keys. A file named like the configuration but with a typo in a field does not silently become the classroom beam.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>If a reviewer is asked where the 210 GPa lives, the answer is <code>elastic_modulus_Pa</code> in <code>data/beam.json</code>, value 210000000000. It is not a literal in <code>model.py</code>.</p>
+<p>If they are asked where to look after a failure, the answer is the test name and the log line, not a screenshot of the editor.</p>
+      <h2 id="python">Python</h2>
+      <p>The layout is the course directory itself. <code>exercises/RUN.md</code> is the map of commands. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/repository.html">Repository anatomy explorer</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>In the laboratory, switch tests off and licence off. Write the sentence you would send back to the author for each missing part.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="deflection_m" data-tol="1e-6" data-digits="6">
+        <label>Classroom downward deflection, in m. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="json"><fieldset><legend>Which file holds the load?</legend><label><input type="radio" name="answer" value="json" data-why="The package reads it. The formula does not embed 12000."> data/beam.json.</label><label><input type="radio" name="answer" value="readme" data-why="The README should point at the command, not be the only copy of the load."> Only the README.</label><label><input type="radio" name="answer" value="env" data-why="The course does not hide scientific inputs in the environment."> An environment variable.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Storing the only copy of a result in a folder named temp.</p>
+<p>Committing an environment directory and not the lock.</p>
+<p>Hiding a token in a configuration file because the file is already private.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Which files would you expect in this small engineering repository?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a reason for each place.</p>
+        <p><strong>Prerequisites.</strong> The course tree.</p>
+        <p><strong>Technically sound model answer.</strong> A README, a configuration file, a package for the model and the experiment, tests, a licence, and a place for outputs. Continuous integration lives in .github/workflows of the repository that actually runs, which for this Academy is the repository root. A dump of the researcher's home directory does not belong in the tree.</p>
+        <p><strong>Mathematical or computational justification.</strong> data/beam.json is the only scientific input for the classroom run. The package refuses unknown keys so a misspelled load is an error rather than a silent default.</p>
+        <p><strong>Common weak answer.</strong> Listing tools without saying what is stored.</p>
+        <p><strong>Challenging follow-up.</strong> Where would you refuse to put a personal access token?</p>
+        <p><strong>Expected defence.</strong> Name the manifest rule and the configuration rule.</p>
+      </details>
+<details>
+        <summary>Why is a results folder not a substitute for a test?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a check that can fail on its own.</p>
+        <p><strong>Prerequisites.</strong> A saved JSON file.</p>
+        <p><strong>Technically sound model answer.</strong> A saved result can be reread. It does not recompute the expectation. A test that loads the saved file and compares it with a fresh run is a regression check. A test that computes 5 w L^4 / (384 EI) from fractions is a verification check. You want both jobs named, because they fail for different reasons.</p>
+        <p><strong>Mathematical or computational justification.</strong> 8/525 m is the rational value of the closed form for these inputs. The saved float is compared with a tolerance. The fraction is the reference.</p>
+        <p><strong>Common weak answer.</strong> Saying the JSON exists, so the work is tested.</p>
+        <p><strong>Challenging follow-up.</strong> How can a regression test protect a bug?</p>
+        <p><strong>Expected defence.</strong> Explain a saved wrong value that a later correct code would fail against.</p>
+      </details>
+<details>
+        <summary>What is a commit?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants an object, not a mood.</p>
+        <p><strong>Prerequisites.</strong> A diff and a history.</p>
+        <p><strong>Technically sound model answer.</strong> A commit is a recorded snapshot of the tracked files, with a parent, an author, a message, and an identifier. The working tree can differ from that snapshot. The staging area is the set of changes proposed for the next commit. Until the commit exists, there is no identifier for that version.</p>
+        <p><strong>Mathematical or computational justification.</strong> git rev-parse HEAD prints the current commit. Our manifest stores that string when Git is available, and stores unavailable when it is not. It does not store the list of dirty file names.</p>
+        <p><strong>Common weak answer.</strong> Calling every save a commit.</p>
+        <p><strong>Challenging follow-up.</strong> What does a commit identifier not tell you about the working tree?</p>
+        <p><strong>Expected defence.</strong> Explain worktree_dirty.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The same anatomy scales to a campaign: one configuration per case, one output directory per case, one test that a single case still matches a benchmark.</p>
+<p>Further reading: The Turing Way, reproducible research guide, https://book.the-turing-way.org/reproducible-research/reproducible-research .</p>
+      <h2 id="summary">Summary</h2>
+      <p>Give every kind of information a place a stranger can guess. Then keep secrets and caches out of those places.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Git fundamentals: commits, branches, diffs, and history.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="01-script.html">Previous lesson</a> <a href="03-git.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

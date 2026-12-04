@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From a script to a research software project</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="01">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project" aria-current="page">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 01</p>
+      <h1>From a script to a research software project</h1>
+      <p class="stand">A single file that sets the load and prints a moment can be the right first draft. It is a poor final record.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>Move a scientific input out of a formula.</p>
+<p>Name the smallest set of files another person needs.</p>
+<p>Point at one command instead of a remembered sequence.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The first working script is a notebook of your own memory. The numbers are whatever you typed while you were thinking.</p>
+<p>The pain arrives when you change the span in the formula, forget you also typed it in a plot title, and defend the old title.</p>
+<p>A project is the same physics with the memory written down.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Treat the program as a function from declared inputs to declared outputs. Inputs are span, load, modulus, second moment, depth, seed, and sample count, with units. Outputs are reactions, moment, stress, deflection, a sample table, a report, and a manifest.</p>
+<p>The function should fail when an input is not in the unit the name states. That failure is part of the project. A script that swaps a bad value for a default and continues has hidden the case you think you ran.</p>
+<p>Sandve and colleagues ask you to keep track of how every result was produced and to avoid manual steps you cannot replay. A project is that request made concrete.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Start from a file that contains both <code>w = 12000</code> and <code>M = w * L ** 2 / 8</code>. Split it. The JSON file holds w and L. The function receives them as arguments. The test holds 96000, derived in the test file. The command runs the split.</p>
+<p>The README then has somewhere to point. It does not need a second copy of the arithmetic.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Classroom span 8 m and load 12000 N/m give moment 96000 N m. After the split, changing the JSON to 10 m changes the moment to 12000 times 100 / 8 = 150000 N m without a change to the function.</p>
+<p>If the 8 remains inside the function, the JSON and the function disagree and the diff does not show which one you meant.</p>
+      <h2 id="python">Python</h2>
+      <p><code>academy_repro.config</code> loads the JSON. <code>academy_repro.model</code> does not contain the number 12000. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/repository.html">Repository anatomy explorer</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>Sketch the one-file version and the split version of the moment calculation. Circle the line a reviewer would read to find the load.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="moment_Nm" data-tol="0.1" data-digits="1">
+        <label>Classroom midspan moment, in N m. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="config"><fieldset><legend>Where should the 8 m span live?</legend><label><input type="radio" name="answer" value="config" data-why="The formula can stay while the case changes."> In the configuration, not inside the formula.</label><label><input type="radio" name="answer" value="both" data-why="Two copies diverge."> Copied in the formula and the notebook.</label><label><input type="radio" name="answer" value="plot" data-why="A label is not an input file."> Only in the axis label of the plot.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Creating directories and leaving the load in the formula.</p>
+<p>Documenting a twelve-step session as the way to get the number.</p>
+<p>Printing a result and not naming the file it was written to.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What changes when a one-file script becomes a small project?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants separation of concerns, not a folder fashion.</p>
+        <p><strong>Prerequisites.</strong> A script that both sets w and computes M.</p>
+        <p><strong>Technically sound model answer.</strong> The scientific inputs move to a configuration file. The model becomes a function with arguments. A test calls that function and compares it with a value derived outside the function. A command runs the whole path and writes outputs. A short README states the question and the command. The script can still be short. The difference is that another person can change the load without editing the formula, and can see a failure when the formula is wrong.</p>
+        <p><strong>Mathematical or computational justification.</strong> M = w L^2 / 8 uses L and w from the configuration. The test expects 96000 N m for the classroom numbers, from that same equilibrium result written in the test.</p>
+        <p><strong>Common weak answer.</strong> Creating folders and leaving the load inside the formula.</p>
+        <p><strong>Challenging follow-up.</strong> Which file would you edit to study a 10 m span?</p>
+        <p><strong>Expected defence.</strong> Name the file and say what you would not edit.</p>
+      </details>
+<details>
+        <summary>Why keep the load out of the function that computes moment?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the scientific input identified.</p>
+        <p><strong>Prerequisites.</strong> The moment formula.</p>
+        <p><strong>Technically sound model answer.</strong> The load is a choice about the physical question. The formula is a choice about the model. Mixing them means a change of span is a change of code, so the diff does not show whether the physics or the method moved. A configuration file makes the input reviewable and hashable on its own.</p>
+        <p><strong>Mathematical or computational justification.</strong> Canonical JSON of the configuration is the experiment identifier. Editing a comment in model.py does not change that identifier. Editing load_N_per_m does.</p>
+        <p><strong>Common weak answer.</strong> Saying it is cleaner, without saying what a reviewer can now see.</p>
+        <p><strong>Challenging follow-up.</strong> How would a hash show which of the two you changed?</p>
+        <p><strong>Expected defence.</strong> Compare the configuration hash before and after, and say the source revision separately.</p>
+      </details>
+<details>
+        <summary>What belongs in a README for this beam, and what does not?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a reader able to run the work.</p>
+        <p><strong>Prerequisites.</strong> The command in exercises/RUN.md.</p>
+        <p><strong>Technically sound model answer.</strong> The question, the units, the command, how to run the tests, the licence, and the statement that the beam is not a measured structure. A tutorial about Git internals does not belong there. A table of every sample does not belong there if samples.csv is the table. The README points. It does not replace the outputs.</p>
+        <p><strong>Mathematical or computational justification.</strong> The command is python -I python/run_cli.py --config data/beam.json --outdir project/run. Isolated mode ignores PYTHONPATH, which is why the launcher inserts the package path itself.</p>
+        <p><strong>Common weak answer.</strong> A slogan and no command.</p>
+        <p><strong>Challenging follow-up.</strong> Where do the assumptions live if the README stays short?</p>
+        <p><strong>Expected defence.</strong> Point at the report and at the assumptions list in results.json.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>This split is the one used later for a finite-element input deck or a carbon inventory: the case is data, the method is code.</p>
+<p>Further reading: Wilson et al. (2014), doi 10.1371/journal.pbio.1001745, on writing programs for people and making incremental changes.</p>
+      <h2 id="summary">Summary</h2>
+      <p>A research project is the script plus a place for inputs, a test with an expectation, and a command. The physics can stay small.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Anatomy of a well-structured engineering repository.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="00-reproducible.html">Previous lesson</a> <a href="02-anatomy.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

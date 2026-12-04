@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reproducible notebooks and separation of exploration from production code</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="13">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code" aria-current="page">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 13</p>
+      <h1>Reproducible notebooks and separation of exploration from production code</h1>
+      <p class="stand">A notebook is a good place to think. It is a bad place to hide the only copy of a formula.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>Explain execution order and stored outputs.</p>
+<p>Call the package instead of pasting the formula.</p>
+<p>Keep a command that does not need the notebook.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>The number on the screen may belong to a cell you deleted.</p>
+<p>A reader who opens the file and does not run it is reading a diary, not a method.</p>
+<p>Two copies of a formula feel safe until one of them is fixed.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>Jupyter stores outputs and execution counts in the file. The documentation is at https://docs.jupyter.org/en/latest/ . Out-of-order execution means the kernel state can depend on a cell that is no longer the one above. A stored output remains when the source changes, until someone runs the cell again.</p>
+<p>The discipline used here: the module owns the formula, the notebook imports the module, each notebook's code runs from the top in a fresh process, paths are relative to the course directory, and there is no network. The site test executes the code cells with <code>python -I</code>. That is a stricter reading than a person clicking cells, and it is the one we claim.</p>
+<p>The command <code>python -I python/run_cli.py</code> writes the files even if nobody opens a notebook. The notebook is a view.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Three notebooks are in <code>notebooks/</code>. One runs the nominal beam. One compares two runs and their manifests. One changes a load in memory and shows that a previously written result file does not know.</p>
+<p>They say, in the prose, that the Academy page does not run Python. The notebooks themselves do, on your machine.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Importing <code>midspan_deflection_closed_m</code> and printing it gives the same 8/525 m as the test. Typing 0.015238 into a markdown cell does not.</p>
+<p>If a later edit fixes the integrator and the notebook still shows an old image, the image is stale. Regenerating is part of the method, or the image should not be cited.</p>
+      <h2 id="python">Python</h2>
+      <p>The notebooks insert <code>python/</code> on <code>sys.path</code> and import <code>academy_repro</code>. They do not copy the curvature loop. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/notebook.html">Notebook-to-module workflow</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>Switch the laboratory among the three modes and write who can repeat the number in each mode.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="deflection_m" data-tol="1e-6" data-digits="6">
+        <label>Closed-form downward deflection, in m. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="stale"><fieldset><legend>A stored notebook output is dangerous because?</legend><label><input type="radio" name="answer" value="stale" data-why="Order and leftovers matter."> It can show a run that the current cells would not repeat.</label><label><input type="radio" name="answer" value="always" data-why="They can, which is the hazard."> Notebooks cannot store numbers.</label><label><input type="radio" name="answer" value="valid" data-why="A cell is not an experiment on a structure."> It validates the beam.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Maintaining the formula in the cell and in the module.</p>
+<p>Committing outputs you cannot regenerate and then citing them.</p>
+<p>Depending on a variable set in a cell you tell the reader to skip.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What should a provenance manifest record?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the minimum that reconstructs the run, and the exclusions.</p>
+        <p><strong>Prerequisites.</strong> MANIFEST.json.</p>
+        <p><strong>Technically sound model answer.</strong> Record the experiment identifier, the configuration hash, the input file hashes, the source revision if you have one, the Python version, the dependency versions that the run actually imported, the command, the seed and generator, and the output hashes. Put the clock in a separate run object. Do not record environment variables, tokens, the home directory, or private file contents.</p>
+        <p><strong>Mathematical or computational justification.</strong> experiment_id hashes the canonical configuration only. output_sha256 hashes results.json, samples.csv, and REPORT.md after they are written. The manifest is not hashed into itself.</p>
+        <p><strong>Common weak answer.</strong> Dumping os.environ into the file.</p>
+        <p><strong>Challenging follow-up.</strong> Why is the manifest not one of the files whose hash defines the experiment identifier?</p>
+        <p><strong>Expected defence.</strong> It contains the clock and the output hashes, so including it would be circular and unstable.</p>
+      </details>
+<details>
+        <summary>Why hash inputs and outputs separately?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants identity of each artefact.</p>
+        <p><strong>Prerequisites.</strong> Two digests.</p>
+        <p><strong>Technically sound model answer.</strong> The input hash tells you which file entered. The output hash tells you which file left. If you hash only the output, a later person cannot see that the load file changed underneath an old plot. If you hash only the input, they cannot see which result file belongs to it. The experiment identifier summarises the parsed configuration so that harmless whitespace does not look like a new study.</p>
+        <p><strong>Mathematical or computational justification.</strong> The test writes the same values with different indentation. File hashes differ. experiment_id matches. That is the distinction.</p>
+        <p><strong>Common weak answer.</strong> Hashing the whole directory as one blob and losing the map.</p>
+        <p><strong>Challenging follow-up.</strong> What does a changed output hash mean if the input hash is unchanged?</p>
+        <p><strong>Expected defence.</strong> The code, the generator, the formatting, or the environment moved. The declared inputs did not.</p>
+      </details>
+<details>
+        <summary>When is a container useful, and what does it fail to guarantee?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants the boundary of the image.</p>
+        <p><strong>Prerequisites.</strong> A container image.</p>
+        <p><strong>Technically sound model answer.</strong> A container is useful when the run needs a particular user-space system, libraries, and command, and you can publish the image build. It fails to guarantee the host kernel, the hardware, the scientific truth of the model, or the completeness of the data you forgot to copy into the image. An image that runs is not a verified beam. This course does not ship an image. The lesson is the limit, not a Dockerfile you must believe.</p>
+        <p><strong>Mathematical or computational justification.</strong> Our package has no third-party numerical import. A container would add little to the arithmetic and would still not include a physical test of the beam.</p>
+        <p><strong>Common weak answer.</strong> Saying the image makes the paper reproducible in every sense.</p>
+        <p><strong>Challenging follow-up.</strong> What would you still publish beside the image?</p>
+        <p><strong>Expected defence.</strong> The configuration, the tests, the licence, and the statement of what was not validated.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>Exploration notebooks are still valuable. The line is whether the reported number has a single implementation and a command.</p>
+<p>Further reading: https://docs.jupyter.org/en/latest/use/nbformat.html on what the file stores.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Think in the notebook if you want. Report from the module and the command. Execute the notebook from a clean process before you trust it.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Logging, diagnostics, exceptions, and failure transparency.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="12-metamorphic.html">Previous lesson</a> <a href="14-logging.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

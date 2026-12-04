@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Testing fundamentals: unit, integration, and regression tests</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lesson="10">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+    <p class="progress" id="progress">Progress stays in this browser.</p>
+    <nav aria-label="Lessons"><ol class="path"><li><a href="00-reproducible.html" data-id="00" title="What makes computational research reproducible?">00</a></li>
+<li><a href="01-script.html" data-id="01" title="From a script to a research software project">01</a></li>
+<li><a href="02-anatomy.html" data-id="02" title="Anatomy of a well-structured engineering repository">02</a></li>
+<li><a href="03-git.html" data-id="03" title="Git fundamentals: commits, branches, diffs, and history">03</a></li>
+<li><a href="04-commits.html" data-id="04" title="Writing meaningful commits and reviewing changes">04</a></li>
+<li><a href="05-configuration.html" data-id="05" title="Separating scientific inputs, configuration, and code">05</a></li>
+<li><a href="06-environments.html" data-id="06" title="Python environments, dependencies, and version control">06</a></li>
+<li><a href="07-lockfiles.html" data-id="07" title="Lockfiles, dependency drift, and environment provenance">07</a></li>
+<li><a href="08-seeds.html" data-id="08" title="Deterministic computation, random seeds, and stochastic studies">08</a></li>
+<li><a href="09-hashes.html" data-id="09" title="Data provenance, file integrity, and cryptographic hashes">09</a></li>
+<li><a href="10-tests.html" data-id="10" title="Testing fundamentals: unit, integration, and regression tests" aria-current="page">10</a></li>
+<li><a href="11-invariants.html" data-id="11" title="Engineering tests: analytical benchmarks and numerical invariants">11</a></li>
+<li><a href="12-metamorphic.html" data-id="12" title="Property-based and metamorphic testing for numerical models">12</a></li>
+<li><a href="13-notebooks.html" data-id="13" title="Reproducible notebooks and separation of exploration from production code">13</a></li>
+<li><a href="14-logging.html" data-id="14" title="Logging, diagnostics, exceptions, and failure transparency">14</a></li>
+<li><a href="15-ci.html" data-id="15" title="Continuous integration with GitHub Actions">15</a></li>
+<li><a href="16-packaging.html" data-id="16" title="Packaging Python research software and building a command-line interface">16</a></li>
+<li><a href="17-manifest.html" data-id="17" title="Experiment metadata, provenance manifests, and result traceability">17</a></li>
+<li><a href="18-containers.html" data-id="18" title="Containers and portable computational environments">18</a></li>
+<li><a href="19-archive.html" data-id="19" title="Releases, archival, licensing, citation, and long-term preservation">19</a></li>
+<li><a href="20-capstone.html" data-id="20" title="Integrated capstone: build and audit a reproducible engineering experiment">20</a></li></ol></nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 10</p>
+      <h1>Testing fundamentals: unit, integration, and regression tests</h1>
+      <p class="stand">A test is a question that is allowed to fail. The interesting part is which question you asked.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. Checks use the JavaScript twin of <code>python/check_course.py</code>. A mark stored under <code>academy-course-14</code> is not a certificate. Finishing the course does not make a later study reproducible.</p>
+      <ul class="lesson-jump">
+        <li><a href="#objectives">Objectives</a></li>
+        <li><a href="#intuition">Intuition</a></li>
+        <li><a href="#technical">Derivation</a></li>
+        <li><a href="#engineering">Engineering</a></li>
+        <li><a href="#worked">Worked example</a></li>
+        <li><a href="#viva">Viva</a></li>
+      </ul>
+      <h2 id="objectives">Learning objectives</h2>
+      <p>Distinguish a unit check, an integration check, and a regression check.</p>
+<p>Reject a test that only checks that a number appeared.</p>
+<p>See how a regression test can preserve a bug.</p>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Courses 01 to 13 are useful, especially a tested Python program from Course 02 and equilibrium of a beam from Course 05. You do not need to be a software developer. The classroom beam is not the Course 12 optimiser.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A green count of tests feels like progress. Ten tests that cannot fail are not progress.</p>
+<p>You already know this from structures: 'the program printed a moment' is not 'the moment balances'.</p>
+<p>Saving yesterday's answer is useful after you trust yesterday. It is harmful before that.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>A unit test targets one behaviour, such as <code>ConfigError</code> on a negative span. An integration test runs the command and looks for the four files, or for their absence on failure. A regression test compares with a previously accepted artefact. A verification test compares with a value derived from the equations in the test itself.</p>
+<p>pytest discovers functions named <code>test_</code> and reports failures with the assertion. The documentation is at https://docs.pytest.org/en/stable/ . A failure is the point of the tool. A suite that is edited automatically until it passes has thrown the point away.</p>
+<p>The weak test <code>assert result is not None</code> accepts the wrong formula w L / 8. The laboratory shows that split.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Status 0 and four files is the integration check for a good configuration. Status 2, the field name in the log, and no results file is the integration check for a bad one.</p>
+<p>The analytical tests are not regressions against last month's JSON. They build 96000 and 8/525 themselves.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Wrong formula: moment = w L / 8 = 12000 times 8 / 8 = 12000 N m. Correct formula: 96000 N m. Both are numbers. Only one matches equilibrium.</p>
+<p>A regression file that stored 12000 N m would lock the bug in. The review question is where the 12000 came from.</p>
+      <h2 id="python">Python</h2>
+      <p><code>tests/test_repro.py</code> is the suite. Run it with <code>python -m pytest</code> from the course directory. The page does not run that file. The JavaScript twin is <code>js/repro.js</code>.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/tests.html">Test-design laboratory</a>. The laboratory computes in the browser. It does not run Python, pytest, Git, Docker, or GitHub Actions. Change a control with the keyboard or a pointer. The readout states the unit. If the picture is missing, read the text under it.</p>
+      <h2 id="practice">Practice</h2>
+      <p>Tick the wrong formula. Read which sentence passes. Write the assertion you would have wanted.</p>
+      <h2 id="verification">Verification check</h2>
+      <form data-check="numeric" data-source="moment_Nm" data-tol="0.1" data-digits="1">
+        <label>Classroom midspan moment, in N m. <input name="answer" inputmode="decimal"></label>
+        <button type="submit">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <form class="check" data-check="choice" data-correct="none"><fieldset><legend>Which test is weak?</legend><label><input type="radio" name="answer" value="none" data-why="w L / 8 still returns a number."> A test that only checks that a number came back.</label><label><input type="radio" name="answer" value="formula" data-why="That is the scientific expectation."> A test that expects w L^2 / 8.</label><label><input type="radio" name="answer" value="cli" data-why="That checks a real failure path."> A test that a bad span writes no results file.</label></fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <p>Counting tests.</p>
+<p>Calling every test a unit test.</p>
+<p>Refreshing expected values in CI without a person.</p>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What is a metamorphic test?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants a relation between two runs.</p>
+        <p><strong>Prerequisites.</strong> Two configurations.</p>
+        <p><strong>Technically sound model answer.</strong> You run the program on two related inputs and check a relation between the outputs, without needing the full closed form of either one. Doubling the modulus must halve the deflection and leave the moment alone. Doubling the load must double the moment and the deflection. If both runs are wrong by the same factor, some metamorphic checks still pass, so they complement a benchmark rather than replace it.</p>
+        <p><strong>Mathematical or computational justification.</strong> The course test builds a second configuration with twice the modulus and compares deflections. The implementation of the closed form could share a bug with a sloppy test. The relation itself is the check you can also do by hand from linearity.</p>
+        <p><strong>Common weak answer.</strong> Saying it is just another unit test, with no relation.</p>
+        <p><strong>Challenging follow-up.</strong> Which bug would a doubling check miss?</p>
+        <p><strong>Expected defence.</strong> A wrong but linear formula, such as a constant factor on both sides.</p>
+      </details>
+<details>
+        <summary>What is a property-based test in this setting?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants many inputs, one property.</p>
+        <p><strong>Prerequisites.</strong> A loop over spans.</p>
+        <p><strong>Technically sound model answer.</strong> You state a property, draw several admissible inputs, and check the property on each. For this beam the property might be that the end moments are zero and the peak moment is at midspan. You do not need a new hand solution for each draw. You do need a generator of inputs that stay inside the assumptions, and a property that is not a copy of a bug.</p>
+        <p><strong>Mathematical or computational justification.</strong> A short loop over spans of 4, 6, 8, and 10 m can check M(0) = M(L) = 0 and M(L/2) = w L^2 / 8. The second of those is the closed form again. The first is equilibrium at the supports.</p>
+        <p><strong>Common weak answer.</strong> Drawing one input and calling it property-based.</p>
+        <p><strong>Challenging follow-up.</strong> Why not use a library here?</p>
+        <p><strong>Expected defence.</strong> Hypothesis is a real tool for this job. The course keeps the loop visible so the property can be read without an extra dependency. The library is named in the references, not imported.</p>
+      </details>
+<details>
+        <summary>Why can a notebook produce a misleading result?</summary>
+        <p><strong>Examiner's intention.</strong> The examiner wants execution order and stored outputs.</p>
+        <p><strong>Prerequisites.</strong> A notebook cell.</p>
+        <p><strong>Technically sound model answer.</strong> Cells can be executed out of order. A displayed number can be left over from a deleted cell. A reader who does not re-execute sees the stored output, not the current source. Hidden state, such as a variable set in a cell that is no longer visible at the top, changes the result. The defence is to move the calculation into a function, call it from the notebook, and also provide a command that does not need the notebook.</p>
+        <p><strong>Mathematical or computational justification.</strong> The course notebooks call academy_repro. They do not reimplement the curvature integral. Re-executing them from a fresh process is part of the check.</p>
+        <p><strong>Common weak answer.</strong> Trusting the printed number because the notebook opens.</p>
+        <p><strong>Challenging follow-up.</strong> What would you delete from a notebook before treating it as the method?</p>
+        <p><strong>Expected defence.</strong> Any output you are not prepared to regenerate, or you regenerate it in CI.</p>
+      </details>
+      <p>The full bank is <a href="../questions.html">questions.html</a>. Each question uses the same seven parts.</p>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A solver's test suite is part of the method. Quote what it covers, not only that it is green.</p>
+<p>Further reading: https://docs.pytest.org/en/stable/explanation/anatomy.html and Wilson et al. (2014) on planning for mistakes.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Ask a question that the wrong beam fails. Name whether the expected answer came from physics or from last time.</p>
+      <h2 id="next">Next</h2>
+      <p>The next lesson is Engineering tests: analytical benchmarks and numerical invariants.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-14</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+      <p class="pager"><a href="09-hashes.html">Previous lesson</a> <a href="11-invariants.html">Next lesson</a></p>
+    </article>
+  </main>
+  <footer>
+    <div class="sheet">
+      <a href="../index.html">Course index</a>
+      <a href="../exercises/RUN.md">How to run the files</a>
+      <p>Educational text CC BY 4.0. Code MIT. Syed Nafiz Reja Hasib.</p>
+    </div>
+  </footer>
+  <script type="module" src="../js/course.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course 14 assessment</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course">
+  <header class="course-head"><a class="mark" href="../../index.html">Academy</a><a class="mark" href="index.html">Course 14</a></header>
+  <main id="main"><article class="sheet">
+    <h1>Assessment</h1>
+    <p>This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. A browser mark is not the assessment.</p>
+    <h2>Written</h2>
+    <p>Answer in your own words. Then open the model.</p>
+    <details><summary>Why is a matching SHA-256 not a proof that the beam model is correct?</summary>
+      <p><strong>Model answer.</strong> SHA-256 maps bytes to a digest. If two files have the same digest, those bytes match under that function for any practical purpose. The digest does not know whether the load is the load that was applied on site, whether shear deformation should have been included, or whether 5 w L^4 / (384 EI) was the right closed form. Verification compares the program with an independent calculation. Validation compares the model with the physical question. The hash does neither.</p>
+    </details>
+    <details><summary>A colleague changes the seed and the midspan deflection of the deterministic case stays 8/525 m. Have they broken reproducibility?</summary>
+      <p><strong>Model answer.</strong> The deterministic case does not use the seed. The samples do. Reproducibility of the sample file requires the same seed, the same generator, and the same count. Changing the seed and still expecting the old samples.csv is a different experiment. Leaving the seed unrecorded, so that a later run cannot recover the samples, is the reproducibility failure.</p>
+    </details>
+    <h2>Practical</h2>
+    <p>From the course directory run <code>python -I python/run_cli.py --config data/beam.json --outdir project/run</code>. Run it twice. Compare <code>results.json</code> and compare the <code>run</code> object in the two manifests. Then change only <code>seed</code> and explain which files must change.</p>
+    <h2>Audit</h2>
+    <p>Use <a href="labs/audit.html">the audit laboratory</a> and <a href="project/CHECKLIST.md">the checklist</a>. Name one missing item as a failure of reproducibility, one check as verification, and one claim the bundle cannot make about a real beam.</p>
+    <h2>Capstone</h2>
+    <p>The rubric is <a href="project/RUBRIC.md">project/RUBRIC.md</a>. The report is <a href="project/REPORT.md">project/REPORT.md</a>.</p>
+  </article></main>
+</body>
+</html>

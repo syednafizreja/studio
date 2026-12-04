@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reproducibility audit laboratory</title>
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="../css/course.css">
+</head>
+<body class="course" data-lab="audit">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 14</a>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Laboratory</p>
+      <h1>Reproducibility audit laboratory</h1>
+      <p class="stand">Start from an incomplete record and see which evidence is missing.</p>
+      <p class="callout">This page does not run Python. It does not run pytest, Git, Docker, or GitHub Actions. The numbers come from <code>js/repro.js</code> or from the controls on this page. A browser picture is not the package run.</p>
+      <noscript><p>Scripts are off. The classroom beam is an 8 m simple span with 12000 N/m. Each reaction is 48000 N and the midspan deflection is 8/525 m downward. Use the Python command in exercises/RUN.md for the real run.</p></noscript>
+      <div class="controls">
+        
+        <label><input id="q-question" type="checkbox" checked> Engineering question is written</label>
+        <label><input id="q-config" type="checkbox" checked> Inputs sit outside the source</label>
+        <label><input id="q-seed" type="checkbox"> Seed is recorded</label>
+        <label><input id="q-test" type="checkbox"> A test has an expected number</label>
+        <label><input id="q-command" type="checkbox" checked> One command repeats the run</label>
+        <label><input id="q-hash" type="checkbox"> Input and output hashes</label>
+        <label><input id="q-limit" type="checkbox" checked> Limitations separate verification from validation</label>
+    
+      </div>
+      <svg id="plot" class="svg-lab" viewBox="0 0 640 280" role="img" aria-label="Reproducibility audit laboratory"></svg>
+      <p id="readout" class="step-readout" aria-live="polite"></p>
+      <p><a href="../index.html">Back to the course</a></p>
+    </article>
+  </main>
+  <script type="module" src="../js/labs.js"></script>
+</body>
+
+</html>

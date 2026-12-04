@@ -1,0 +1,13 @@
+{
+  "schema": "academy_repro.beam.v1",
+  "units": "SI",
+  "span_m": 8.0,
+  "load_N_per_m": 12000.0,
+  "elastic_modulus_Pa": 210000000000.0,
+  "second_moment_m4": 0.0002,
+  "section_depth_m": 0.3,
+  "seed": 14,
+  "sample_count": 24,
+  "load_log_sigma": 0.05,
+  "modulus_log_sigma": 0.03
+}
