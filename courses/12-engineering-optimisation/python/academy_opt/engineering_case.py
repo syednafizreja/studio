@@ -19,14 +19,10 @@ import numpy as np
 import pandas as pd
 
 from academy_opt.acquisition import harmful_screen
-from academy_opt.beam import (
-    STRESS_LIMIT_MPA,
-    carbon_kgco2e,
-    peak_stress_MPa,
-    response,
-)
+from academy_opt.beam import STRESS_LIMIT_MPA, response
 from academy_opt.classroom import KAPPA
-from academy_opt.multiobjective import nondominated, run_nsga
+from academy_opt.constraints import inequality
+from academy_opt.multiobjective import run_constrained_nsga, run_nsga, split_beam_fronts
 from academy_opt.sampling import latin_hypercube
 from academy_opt.surrogates import ScaledPair, matern_regressor
 from academy_opt.validation import grouped_holdout_metrics, random_holdout_r2
@@ -89,6 +85,83 @@ def build_dataset() -> pd.DataFrame:
     return frame
 
 
+def _checked_rows(front: dict) -> list[dict]:
+    """Re-evaluate every returned candidate on the analytical beam.
+
+    Feasibility uses inequality(), the same gaps passed as G in the
+    constrained problem. response() must agree. A surrogate objective is
+    stored beside the beam objective and is not treated as the beam value.
+    """
+    rows = []
+    pymoo_G = front.get("pymoo_G")
+    for index, (design, guess) in enumerate(zip(front["designs"], front["surrogate_objectives"])):
+        breadth = float(design[0])
+        depth = float(design[1])
+        truth = response(breadth, depth)
+        stress_gap, deflection_gap = inequality(breadth, depth)
+        stress_ok = stress_gap <= 0.0
+        deflection_ok = deflection_gap <= 0.0
+        if stress_ok != bool(truth["stress_feasible"]) or deflection_ok != bool(truth["deflection_feasible"]):
+            raise RuntimeError("inequality() and response() disagree on classroom feasibility")
+        row = {
+            "breadth_m": truth["breadth_m"],
+            "depth_m": truth["depth_m"],
+            "surrogate_carbon_kgco2e": float(guess[0]),
+            "surrogate_stress_MPa": float(guess[1]),
+            "beam_carbon_kgco2e": truth["carbon_kgco2e"],
+            "beam_stress_MPa": truth["stress_MPa"],
+            "beam_deflection_m": truth["deflection_m"],
+            "carbon_abs_error": abs(truth["carbon_kgco2e"] - float(guess[0])),
+            "stress_abs_error_MPa": abs(truth["stress_MPa"] - float(guess[1])),
+            "stress_gap": stress_gap,
+            "deflection_gap": deflection_gap,
+            "stress_feasible_on_beam": stress_ok,
+            "deflection_feasible_on_beam": deflection_ok,
+        }
+        if pymoo_G is not None:
+            stored_stress = float(pymoo_G[index][0])
+            stored_deflection = float(pymoo_G[index][1])
+            row["pymoo_stress_gap"] = stored_stress
+            row["pymoo_deflection_gap"] = stored_deflection
+            row["constraint_gap_matches_beam"] = (
+                abs(stored_stress - stress_gap) <= 1e-8 and abs(stored_deflection - deflection_gap) <= 1e-8
+            )
+            if not row["constraint_gap_matches_beam"]:
+                raise RuntimeError("pymoo G does not match the independent beam inequality")
+        rows.append(row)
+    return rows
+
+
+def _search_block(front: dict, rows: list[dict]) -> dict:
+    split = split_beam_fronts(rows)
+    reevaluated = split["reevaluated_nondominated"]
+    feasible = split["feasible_nondominated"]
+    block = {
+        "n_ieq_constr": front["n_ieq_constr"],
+        "constraints_passed_to_pymoo": front["constraints_passed_to_pymoo"],
+        "surrogate_front_count": len(front["designs"]),
+        "reevaluated_count": len(rows),
+        "reevaluated_nondominated_count": len(reevaluated),
+        "infeasible_candidate_count": split["infeasible_candidate_count"],
+        "feasible_nondominated_count": len(feasible),
+        "reevaluated_nondominated": reevaluated,
+        "feasible_nondominated": feasible,
+    }
+    if reevaluated:
+        block["min_beam_carbon_kgco2e"] = min(row["beam_carbon_kgco2e"] for row in reevaluated)
+        block["min_beam_stress_MPa"] = min(row["beam_stress_MPa"] for row in reevaluated)
+        block["max_stress_abs_error_MPa"] = max(row["stress_abs_error_MPa"] for row in reevaluated)
+    if "population_infeasible_count" in front:
+        block["population_count"] = front["population_count"]
+        block["population_infeasible_count"] = front["population_infeasible_count"]
+        block["independent_infeasible_count"] = sum(
+            1
+            for row in rows
+            if not (row["stress_feasible_on_beam"] and row["deflection_feasible_on_beam"])
+        )
+    return block
+
+
 def run_case() -> dict:
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always", category=UserWarning)
@@ -111,41 +184,29 @@ def _run_case(caught: list) -> dict:
     false_safe = int(np.count_nonzero(called_safe & actually_unsafe))
     model = ScaledPair(features, carbon, stress, seed=0)
     fronts = []
-    verified_rows = []
+    plot_rows = {"unconstrained_infeasible": [], "unconstrained_feasible": [], "constrained_feasible": []}
     for seed in SEEDS:
-        front = run_nsga(model, seed=seed)
-        checked = []
-        for design, guess in zip(front["designs"], front["surrogate_objectives"]):
-            truth = response(design[0], design[1])
-            checked.append(
-                {
-                    "breadth_m": truth["breadth_m"],
-                    "depth_m": truth["depth_m"],
-                    "surrogate_carbon_kgco2e": guess[0],
-                    "surrogate_stress_MPa": guess[1],
-                    "beam_carbon_kgco2e": truth["carbon_kgco2e"],
-                    "beam_stress_MPa": truth["stress_MPa"],
-                    "carbon_abs_error": abs(truth["carbon_kgco2e"] - guess[0]),
-                    "stress_abs_error_MPa": abs(truth["stress_MPa"] - guess[1]),
-                    "stress_feasible_on_beam": bool(truth["stress_feasible"]),
-                    "deflection_feasible_on_beam": bool(truth["deflection_feasible"]),
-                }
+        unconstrained = run_nsga(model, seed=seed)
+        constrained = run_constrained_nsga(model, seed=seed)
+        unconstrained_rows = _checked_rows(unconstrained)
+        constrained_rows = _checked_rows(constrained)
+        unconstrained_block = _search_block(unconstrained, unconstrained_rows)
+        constrained_block = _search_block(constrained, constrained_rows)
+        for row in unconstrained_block["reevaluated_nondominated"]:
+            key = (
+                "unconstrained_feasible"
+                if row["stress_feasible_on_beam"] and row["deflection_feasible_on_beam"]
+                else "unconstrained_infeasible"
             )
-        objectives = [(row["beam_carbon_kgco2e"], row["beam_stress_MPa"]) for row in checked]
-        keep = nondominated(objectives)
-        verified = [checked[index] for index in keep]
-        verified_rows.extend({"seed": seed, **row} for row in verified)
+            plot_rows[key].append(row)
+        plot_rows["constrained_feasible"].extend(constrained_block["feasible_nondominated"])
         fronts.append(
             {
                 "seed": seed,
-                "population": front["population"],
-                "generations": front["generations"],
-                "surrogate_front_count": len(front["designs"]),
-                "verified_front_count": len(verified),
-                "verified": verified,
-                "min_beam_carbon_kgco2e": min(row["beam_carbon_kgco2e"] for row in verified),
-                "min_beam_stress_MPa": min(row["beam_stress_MPa"] for row in verified),
-                "max_stress_abs_error_MPa": max(row["stress_abs_error_MPa"] for row in verified),
+                "population": unconstrained["population"],
+                "generations": unconstrained["generations"],
+                "unconstrained": unconstrained_block,
+                "constrained": constrained_block,
             }
         )
     screen = harmful_screen(float(np.mean(oof_mean)), float(np.mean(oof_std)), STRESS_LIMIT_MPA, KAPPA)
@@ -200,6 +261,9 @@ def _run_case(caught: list) -> dict:
                 "crossover": "not set in this call; pymoo's own default is used",
                 "mutation": "not set in this call; pymoo's own default is used",
                 "objectives": "surrogate mean carbon and surrogate mean stress",
+                "unconstrained_n_ieq_constr": 0,
+                "constrained_n_ieq_constr": 2,
+                "constrained_inequalities": "g_stress = beam stress MPa - 120; g_deflection = beam deflection m - L/250; feasible when both g <= 0",
                 "kernel": "ConstantKernel * Matern(nu=2.5) + WhiteKernel",
                 "normalize_y": True,
                 "n_restarts_optimizer": 2,
@@ -211,35 +275,90 @@ def _run_case(caught: list) -> dict:
             "mean_calls_safe": screen["mean_calls_safe"],
             "ucb_calls_safe": screen["ucb_calls_safe"],
         },
+        "feasibility": _feasibility_summary(fronts),
         "fronts": fronts,
         "calculix": {
             "status": "not launched",
             "reason": "The candidate check is the analytical beam. This script does not start CalculiX or OpenSees.",
         },
     }
-    _write_plot(frame, verified_rows)
+    _write_plot(frame, plot_rows)
     _write_report(payload)
     RESULTS.parent.mkdir(parents=True, exist_ok=True)
     RESULTS.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     return payload
 
 
-def _write_plot(frame: pd.DataFrame, verified: list[dict]) -> None:
+def _feasibility_summary(fronts: list[dict]) -> dict:
+    """Sums over seeds. A repeated section is counted again. This is not a unique-design census."""
+
+    def total(search: str, key: str) -> int:
+        return sum(int(front[search][key]) for front in fronts)
+
+    return {
+        "summed_over_seeds": True,
+        "unique_sections": False,
+        "unconstrained_reevaluated_nondominated_count": total("unconstrained", "reevaluated_nondominated_count"),
+        "unconstrained_infeasible_candidate_count": total("unconstrained", "infeasible_candidate_count"),
+        "unconstrained_feasible_nondominated_count": total("unconstrained", "feasible_nondominated_count"),
+        "constrained_population_infeasible_count": total("constrained", "population_infeasible_count"),
+        "constrained_returned_count": total("constrained", "reevaluated_count"),
+        "constrained_independent_infeasible_count": total("constrained", "independent_infeasible_count"),
+        "constrained_feasible_nondominated_count": total("constrained", "feasible_nondominated_count"),
+        "note": (
+            "Objective dominance is not constraint feasibility. "
+            "An infeasible candidate is not a verified feasible design. "
+            "The classroom beam is not a code check."
+        ),
+    }
+
+
+def _scatter(axis, rows: list[dict], colour: str, label: str, marker: str) -> None:
+    if not rows:
+        return
+    axis.scatter(
+        [row["beam_carbon_kgco2e"] for row in rows],
+        [row["beam_stress_MPa"] for row in rows],
+        c=colour,
+        s=36,
+        marker=marker,
+        label=label,
+    )
+
+
+def _write_plot(frame: pd.DataFrame, plot_rows: dict[str, list[dict]]) -> None:
     PLOT.parent.mkdir(parents=True, exist_ok=True)
-    figure, axis = plt.subplots(figsize=(6.4, 4.2))
-    axis.scatter(frame["carbon_kgco2e"], frame["stress_MPa"], c="#9aa3ab", s=28, label="Latin hypercube beam")
-    if verified:
+    figure, axis = plt.subplots(figsize=(6.8, 4.4))
+    axis.scatter(frame["carbon_kgco2e"], frame["stress_MPa"], c="#9aa3ab", s=22, label="Latin hypercube beam")
+    _scatter(
+        axis,
+        plot_rows["unconstrained_infeasible"],
+        "#c6b59a",
+        "Unconstrained, infeasible",
+        "x",
+    )
+    feasible_rows = plot_rows["unconstrained_feasible"]
+    if feasible_rows:
         axis.scatter(
-            [row["beam_carbon_kgco2e"] for row in verified],
-            [row["beam_stress_MPa"] for row in verified],
-            c="#22d3ee",
-            s=36,
-            label="Verified non-dominated candidates",
+            [row["beam_carbon_kgco2e"] for row in feasible_rows],
+            [row["beam_stress_MPa"] for row in feasible_rows],
+            s=42,
+            marker="o",
+            facecolors="none",
+            edgecolors="#0d0d0e",
+            label="Unconstrained, feasible non-dominated",
         )
+    _scatter(
+        axis,
+        plot_rows["constrained_feasible"],
+        "#22d3ee",
+        "Constrained, feasible non-dominated",
+        "o",
+    )
     axis.axhline(STRESS_LIMIT_MPA, color="#c6b59a", lw=1, label="Classroom stress limit")
     axis.set_xlabel("A1-A3 beam carbon (kgCO2e)")
     axis.set_ylabel("Peak bending stress (MPa)")
-    axis.legend(frameon=False, fontsize=8)
+    axis.legend(frameon=False, fontsize=7)
     figure.tight_layout()
     figure.savefig(PLOT, dpi=120)
     plt.close(figure)
@@ -248,6 +367,7 @@ def _write_plot(frame: pd.DataFrame, verified: list[dict]) -> None:
 def _write_report(payload: dict) -> None:
     validation = payload["validation"]
     sampling = payload["sampling"]
+    counts = payload["feasibility"]
     lines = [
         "# Classroom beam study",
         "",
@@ -259,9 +379,32 @@ def _write_report(payload: dict) -> None:
         "",
         f"Grouped out-of-fold R2 for stress is {validation['grouped_r2']:.6f}. Random 4-fold R2 is {validation['random_kfold_r2']:.6f}. These are not training scores. Empirical coverage of mu +/- 1.96 sigma on the grouped holdout is {validation['empirical_coverage_1_96']:.6f}. False-safe count at the 120 MPa classroom limit is {validation['false_safe_count']}. A zero count would still not be a proof of zero risk. This coverage is not treated as a calibrated 95 percent interval. Convergence warnings during the fits: {validation['convergence_warnings']}. A warning means a hyperparameter sat near a bound or the optimiser stopped early. It is not deleted from this report.",
         "",
-        "NSGA-II minimises the surrogate means of carbon and stress. Population 16, 12 generations, seeds 7, 19 and 42. Crossover and mutation are whatever pymoo uses when the call does not set them. The pymoo problem has no inequality constraints. Feasibility is read from the analytical beam after the search. Each listed candidate is evaluated again on that beam. A non-dominated set from one seed is not the global Pareto front. The Gaussian process uses normalize_y because carbon and stress are not order-1. The returned standard deviation is in the original unit. The white-noise level is fixed at 1e-5 on the normalised target. That nugget is not a measured error.",
+        "Two NSGA-II searches share the surrogate means of carbon and stress. Population 16, 12 generations, seeds 7, 19 and 42. Crossover and mutation are whatever pymoo uses when the call does not set them. A non-dominated set from one seed is not the global Pareto front. The Gaussian process uses normalize_y because carbon and stress are not order-1. The returned standard deviation is in the original unit. The white-noise level is fixed at 1e-5 on the normalised target. That nugget is not a measured error.",
         "",
-        "The plot is project/carbon_stress.png. Grey points are the Latin hypercube beam evaluations. Cyan points are candidates that remained non-dominated after the beam re-evaluation.",
+        (
+            "The unconstrained problem passes no inequality constraints. Every returned candidate is re-evaluated on the analytical beam. "
+            "Non-dominated sorting on beam carbon and beam stress keeps candidates that fail 120 MPa or L/250. "
+            "That set is a re-evaluated non-dominated candidate set, not a feasible Pareto front. "
+            f"Summed over the three seeds, it has {counts['unconstrained_reevaluated_nondominated_count']} candidates, "
+            f"of which {counts['unconstrained_infeasible_candidate_count']} fail at least one classroom constraint. "
+            f"The feasible non-dominated subset, formed by discarding infeasible candidates before sorting, has {counts['unconstrained_feasible_nondominated_count']} candidates. "
+            "An infeasible candidate is not a verified feasible design. Surrogate carbon and surrogate stress are stored beside the beam values and are not substituted for them."
+        ),
+        "",
+        (
+            "The constrained problem passes n_ieq_constr = 2 into pymoo. "
+            "g_stress is the analytical beam stress in MPa minus 120. "
+            "g_deflection is the analytical beam deflection in metres minus L/250. "
+            "Feasible means both g values are at most 0. The objectives remain the surrogate means, so the constraint is not a surrogate stress. "
+            "Every candidate pymoo returns is evaluated again with response() and inequality(). "
+            f"Summed over the three seeds, the final populations contain {counts['constrained_population_infeasible_count']} infeasible members. "
+            f"The returned sets contain {counts['constrained_returned_count']} candidates, "
+            f"of which {counts['constrained_independent_infeasible_count']} fail the independent beam check. "
+            f"The feasible non-dominated set from the constrained search has {counts['constrained_feasible_nondominated_count']} candidates. "
+            "Objective dominance and constraint feasibility are different tests. The beam is not a code-compliant design."
+        ),
+        "",
+        "The plot is project/carbon_stress.png. Filled grey circles are the Latin hypercube beam evaluations. Sand crosses are unconstrained re-evaluated candidates that are non-dominated on the beam objectives and infeasible. Open circles are the feasible members of that unconstrained set. Cyan circles are the feasible non-dominated candidates from the constrained search. The sand line is the 120 MPa classroom stress limit, not a code allowable.",
         "",
         "This script does not start CalculiX or OpenSees. The analytical beam is the original model for this classroom. A B31 element would be a different model.",
         "",

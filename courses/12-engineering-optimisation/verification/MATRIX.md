@@ -13,6 +13,6 @@ Educational text CC BY 4.0.
 | Leakage table | random R2 against grouped R2, 4 test rows each | grouped score is worse | the beam Gaussian process |
 | Coverage table | 20 rows, kappa 1.96 | coverage is not 0.95 and false-safe count is at least 1 | zero risk |
 | Outside prediction | GP standard deviation at depth 0.08 m | larger than the inside query at 0.36 m | a calibrated interval |
-| Project | three pymoo seeds, then the analytical beam | candidates re-evaluated; versions recorded | a global Pareto front |
+| Project | unconstrained NSGA-II kept as a comparison, plus constrained NSGA-II with n_ieq_constr 2 | every returned candidate re-evaluated on the beam; infeasible counts recorded; feasible front excludes an infeasible point | a global Pareto front or a code-compliant design |
 
 Tolerances are absolute unless a relative slope gap is named.

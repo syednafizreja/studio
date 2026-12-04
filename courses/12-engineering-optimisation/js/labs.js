@@ -441,27 +441,51 @@ function drawNsga() {
     })
     .then((payload) => {
       const front = payload.fronts[Math.min(which, payload.fronts.length - 1)];
-      const verified = front.verified;
+      const plain = front.unconstrained;
+      const held = front.constrained;
+      if (!plain || !held) throw new Error("missing");
+      const shown = plain.reevaluated_nondominated.concat(held.feasible_nondominated);
       clearPlot();
       axes();
-      const carbons = verified.map((row) => row.beam_carbon_kgco2e);
-      const stresses = verified.map((row) => row.beam_stress_MPa);
-      verified.forEach((row) => {
+      if (!shown.length) {
+        say([
+          `pymoo seed ${front.seed}, population ${front.population}, generations ${front.generations}`,
+          "This seed has no re-evaluated candidates in the stored file. That absence is not a front.",
+        ]);
+        return;
+      }
+      const carbons = shown.map((row) => row.beam_carbon_kgco2e);
+      const stresses = shown.map((row) => row.beam_stress_MPa);
+      const lowC = Math.min(...carbons);
+      const highC = Math.max(...carbons);
+      const lowS = Math.min(...stresses);
+      const highS = Math.max(...stresses);
+      plain.reevaluated_nondominated.forEach((row) => {
+        const missed = !row.stress_feasible_on_beam || !row.deflection_feasible_on_beam;
         plot.append(node("circle", {
-          cx: mapRange(row.beam_carbon_kgco2e, Math.min(...carbons), Math.max(...carbons), 70, 590),
-          cy: mapRange(row.beam_stress_MPa, Math.min(...stresses), Math.max(...stresses), 260, 40),
-          r: 6,
+          cx: mapRange(row.beam_carbon_kgco2e, lowC, highC, 70, 590),
+          cy: mapRange(row.beam_stress_MPa, lowS, highS, 260, 40),
+          r: missed ? 5 : 6,
+          fill: missed ? "#c6b59a" : "#9aa3ab",
+        }));
+      });
+      held.feasible_nondominated.forEach((row) => {
+        plot.append(node("circle", {
+          cx: mapRange(row.beam_carbon_kgco2e, lowC, highC, 70, 590),
+          cy: mapRange(row.beam_stress_MPa, lowS, highS, 260, 40),
+          r: 7,
           fill: "#22d3ee",
         }));
       });
-      const bestCarbon = Math.min(...carbons);
-      const bestStress = Math.min(...stresses);
       say([
         `pymoo seed ${front.seed}, population ${front.population}, generations ${front.generations}`,
-        `Verified non-dominated count ${verified.length}`,
-        `Lowest beam carbon ${formatNumber(bestCarbon, 2)} kgCO2e`,
-        `Lowest beam stress ${formatNumber(bestStress, 3)} MPa`,
-        "These points were re-evaluated on the analytical beam. The page did not run pymoo. One seed is not the global front.",
+        `Unconstrained re-evaluated non-dominated count ${plain.reevaluated_nondominated_count}`,
+        `Unconstrained infeasible count ${plain.infeasible_candidate_count}`,
+        `Unconstrained feasible non-dominated count ${plain.feasible_nondominated_count}`,
+        `Constrained population infeasible count ${held.population_infeasible_count}`,
+        `Constrained feasible non-dominated count ${held.feasible_nondominated_count}`,
+        "Sand marks an infeasible unconstrained candidate. It is not a verified feasible design.",
+        "Cyan marks the constrained feasible set after an independent beam check. Grey marks a feasible unconstrained candidate. The page did not run pymoo. One seed is not the global front.",
       ]);
     })
     .catch(() => {

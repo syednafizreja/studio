@@ -947,20 +947,21 @@ def bodies() -> list[dict]:
             "technical": paras(
                 "Non-dominated sorting assigns rank 1 to the current non-dominated set, removes it, and repeats. Crowding distance prefers designs with more space to their neighbours on a front. Elitism keeps the best layer. Selection, crossover, and mutation are stochastic. A seed fixes them only for a stated software version.",
                 "The teaching call is pymoo NSGA2 with population 16, 12 generations, eliminate_duplicates true, seeds 7, 19, and 42. Crossover and mutation are not arguments, so they are the library defaults. The results file records the imported version. The course does not invent SBX or polynomial-mutation numbers the call never set.",
-                "The teaching problem minimises surrogate means of carbon and stress. It does not pass inequality constraints into pymoo. Feasibility is judged afterwards on the beam, when the candidate is re-evaluated. A non-dominated surrogate point can fail the 120 MPa or the L/250 check. The beam values, not the surrogate means, decide the verified front.",
+                "The course keeps two pymoo calls. The unconstrained call minimises surrogate means of carbon and stress and passes no inequality. After that search, every candidate is re-evaluated with response(). Non-dominated sorting on beam carbon and beam stress does not remove a candidate that fails 120 MPa or L/250. That set is a re-evaluated non-dominated candidate set. It is not a feasible Pareto front. The results file counts those infeasible candidates.",
+                "The constrained call passes n_ieq_constr = 2. g_stress is the analytical beam stress minus 120 MPa. g_deflection is the analytical beam deflection minus L/250. Feasible means both g values are at most 0. The objectives remain the surrogate means, so a surrogate stress is not the constraint. Every returned candidate is checked again with inequality(), independently of the flag pymoo stored. The feasible non-dominated set keeps only candidates that pass both classroom constraints, then sorts that subset. An infeasible candidate is not called a verified feasible design. Neither set is the global front, and neither is a code-compliant section.",
             ),
             "engineering": [
-                "Compare the three seeds on the verified beam objectives. Agreement is reassuring and still not a global proof. Disagreement means one seed was a weak basis for a recommendation.",
+                "Compare the three seeds on the beam objectives, and keep the infeasible count separate from the feasible count. Agreement is reassuring and still not a global proof. Disagreement means one seed was a weak basis for a recommendation.",
                 "The laboratory reads project/results.json. If the file is absent, it draws no pymoo front and says so. Absence is not a result. The page does not run pymoo.",
             ],
             "worked": [
                 "Population 16 and 12 generations are teaching sizes so the script finishes in a test. They are not the diagrid sizes, which are population 60 and 60 generations, seed 42, one run per fuse. Do not mix the two settings in one sentence.",
             ],
             "python": [
-                "run_nsga in academy_opt.multiobjective. engineering_case.run_case writes the three fronts after beam re-evaluation. The analytical grid of lesson 15 remains a separate, smaller picture.",
+                "run_nsga and run_constrained_nsga in academy_opt.multiobjective. engineering_case.run_case writes both searches for seeds 7, 19, and 42 after beam re-evaluation. The analytical grid of lesson 15 remains a separate, smaller picture.",
             ],
             "practice": [
-                "Read two seeds from the results file and say whether the verified minimum carbon matches.",
+                "Read one seed from the results file and separate the unconstrained infeasible count from the constrained feasible count.",
                 "State one claim you will not make even if the three seeds agree.",
             ],
             "checks": form("teaching_population", "Teaching NSGA-II population size.", "1e-12", "0")
@@ -974,6 +975,7 @@ def bodies() -> list[dict]:
                 ],
             ),
             "mistakes": [
+                "Calling an infeasible non-dominated candidate a verified feasible design.",
                 "Reporting surrogate objectives as if they were beam stresses.",
                 "Filling in crossover parameters that the call left at the library default.",
             ],
@@ -1158,7 +1160,7 @@ def bodies() -> list[dict]:
                 + num("teaching_population", 0)
                 + " and "
                 + num("teaching_generations", 0)
-                + " generations, seeds 7, 19, and 42, on surrogate means, without putting the classroom inequalities inside pymoo. Each candidate is passed back through response(). The verified front uses the beam carbon and the beam stress. The report states the carbon boundary and refuses a whole-life claim.",
+                + " generations, seeds 7, 19, and 42, on surrogate means. The unconstrained call passes no inequality. The constrained call passes the beam stress gap and the beam deflection gap, with g at most 0 meaning feasible. Each returned candidate is passed back through response(). The feasible non-dominated set uses only candidates that pass both classroom constraints. The report states the carbon boundary and refuses a whole-life claim and a code-compliant claim.",
                 "The reference deflection "
                 + deflect
                 + " mm is a beam number, not a surrogate number. The project script does not start CalculiX. A missing solver number is not a deflection.",
@@ -1168,7 +1170,7 @@ def bodies() -> list[dict]:
                 "A mark under academy-course-12 means you pressed a button in this browser. It is not the defence.",
             ],
             "worked": [
-                "Run python -I project/run_project.py from the course directory. Then open project/REPORT.md and project/results.json. Quote the grouped stress R2, the fold sizes, the pymoo version, and one verified candidate with its beam stress. If you cannot run the file, say that the run is missing. Do not invent the front.",
+                "Run python -I project/run_project.py from the course directory. Then open project/REPORT.md and project/results.json. Quote the grouped stress R2, the fold sizes, the pymoo version, the unconstrained infeasible count, and one feasible candidate with its beam stress. If you cannot run the file, say that the run is missing. Do not invent the front.",
             ],
             "python": [
                 "engineering_case.main is the entry point. The notebooks beam_checks.ipynb and surrogate_case.ipynb repeat the chain on your machine. Read <a href=\"../applications.html\">applications.html</a> before you defend a research number. The Academy page does not run Python, scikit-learn, or pymoo.",

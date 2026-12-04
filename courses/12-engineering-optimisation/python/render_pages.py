@@ -552,7 +552,7 @@ Educational text CC BY 4.0.
 | Leakage table | random R2 against grouped R2, 4 test rows each | grouped score is worse | the beam Gaussian process |
 | Coverage table | 20 rows, kappa 1.96 | coverage is not 0.95 and false-safe count is at least 1 | zero risk |
 | Outside prediction | GP standard deviation at depth 0.08 m | larger than the inside query at 0.36 m | a calibrated interval |
-| Project | three pymoo seeds, then the analytical beam | candidates re-evaluated; versions recorded | a global Pareto front |
+| Project | unconstrained NSGA-II kept as a comparison, plus constrained NSGA-II with n_ieq_constr 2 | every returned candidate re-evaluated on the beam; infeasible counts recorded; feasible front excludes an infeasible point | a global Pareto front or a code-compliant design |
 
 Tolerances are absolute unless a relative slope gap is named.
 """,
@@ -564,7 +564,7 @@ Verification in this course means a recomputed classroom number, a residual betw
 
 The browser and `python/check_course.py` share the beam, the linear congruential Monte Carlo, the squared-exponential teaching process, the sibling table, and the 20-row coverage table. Agreement of those numbers checks the twin. It does not run scikit-learn.
 
-The project script is a separate program. Its out-of-fold scores, coverage, and NSGA-II fronts live in `project/results.json` after you run it. A training score is not in that validation block. The search uses a model refit on all design rows. The lesson says so.
+The project script is a separate program. Its out-of-fold scores, coverage, and NSGA-II fronts live in `project/results.json` after you run it. A training score is not in that validation block. The search uses a model refit on all design rows. The lesson says so. Objective dominance on beam carbon and beam stress is not classroom feasibility. The unconstrained re-evaluated set may contain an infeasible candidate. The feasible non-dominated set may not.
 
 Diagrid numbers on the source map were read from the named files at commit 1f648409c1c8fdbcbcff52dff9a0b28097072113. They were not recomputed. A zero false-safe count in that artifact is not a proof of zero risk.
 
