@@ -9,7 +9,7 @@ const opt = option;
 export const problems = [
   pair("00",
     numeric("How many studies are on the research hub?", "The public index.", "7.", "This course adds none.", () => values().hub_studies, 1e-9, 0, "1"),
-    choice("A specialisation here is which pair?", "Course and record.", "A classroom course and a separate research record.", "A rerun of the repository.", "A finished licence.", "split", [opt("split", "They are not the same calculation.", "Keep the pair."), opt("same", "This page does not rerun a repository.", "Do not merge them."), opt("done", "No licence is offered.", "The path stays partly open.")])),
+    choice("A specialisation here is which pair?", "Course and record.", "A classroom course and a separate research record.", "A rerun of the repository.", "A finished licence.", "split", [opt("split", "They are not the same calculation.", "Keep the pair."), opt("same", "This page does not rerun a repository.", "Do not merge them."), opt("done", "No licence is offered.", "A licence is not this course.")])),
   pair("01",
     numeric("How many shake-table tests were opened?", "The closed door.", "Zero.", "A teaching pulse is not a table.", () => values().shake_table_tests, 1e-9, 0, "1"),
     choice("Which page teaches the classroom oscillator?", "Course 09.", "Course 09.", "The diaphragm repository as the lesson.", "A shake-table report.", "course", [opt("course", "The repositories are separate.", "Use Course 09 for the oscillator."), opt("diaphragm", "That repository is a study.", "Do not call it the lesson."), opt("table", "None was opened.", "Keep the count at zero.")])),
@@ -29,6 +29,6 @@ export const problems = [
     numeric("How many pavement field measurements were opened?", "The model is not the road.", "Zero.", "There is no pavement course.", () => values().field_measurements, 1e-9, 0, "1"),
     choice("Where is the pavement record?", "The hub.", "On the research hub, not as its own course.", "As if Course 13 were that file.", "As a measured road.", "hub", [opt("hub", "There is no pavement course.", "Use the hub."), opt("13", "Course 13 is a classroom inventory.", "Do not swap them."), opt("road", "No measurement was opened.", "Keep the zero.")])),
   pair("07",
-    numeric("How many classroom courses does this pathway name, excluding pavement?", "Five.", "5.", "The specialisation is not finished.", () => values().named_courses, 1e-9, 0, "1"),
-    choice("Finishing Course 16 establishes what?", "Boundaries.", "You can name the boundary. The specialisations are not finished.", "A professional licence.", "That the repositories were rerun.", "open", [opt("open", "The path stays partly open.", "No licence is offered."), opt("licence", "No licence is offered.", "Do not claim one."), opt("rerun", "The repositories were not rerun.", "Say so.")])),
+    numeric("How many classroom courses does this pathway name, excluding pavement?", "Five.", "5.", "Pavement is a research record.", () => values().named_courses, 1e-9, 0, "1"),
+    choice("Finishing Course 16 establishes what?", "Boundaries.", "You can name the boundary of each study. Pathway 12 is available now.", "A professional licence.", "That the repositories were rerun.", "open", [opt("open", "No licence is offered, and the studies are not rerun.", "The pathway is available now."), opt("licence", "No licence is offered.", "Do not claim one."), opt("rerun", "The repositories were not rerun.", "Say so.")])),
 ];

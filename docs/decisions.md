@@ -254,4 +254,4 @@ Course 15, Scientific Research and Publication, opens pathway 11. The teaching b
 
 Course 16, Advanced Research Specialisations, opens pathway 12. It names Courses 09 to 13 and the seven hub studies. The ShellBench one-decimal figures 5.7 and 14.3 are the stored fractions 0.0566346 and 0.143377. They are not recomputed. Shake-table tests and field measurements opened in this course are zero. The specialisations are not finished. The mark key is `academy-course-16`.
 
-Both pathways are partly open. Keys `academy-course-01` through `academy-course-14` are unchanged. The forty-room Studio was not edited.
+Both pathways are available now, with the same status as pathways 01 and 02. Publication is not offered, and the studies are not rerun. Keys `academy-course-01` through `academy-course-14` are unchanged. The forty-room Studio was not edited.

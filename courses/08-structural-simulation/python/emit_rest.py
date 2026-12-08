@@ -181,7 +181,7 @@ def index_page():
         <li>Build a small OpenSeesPy model and keep its element distinct from a CalculiX beam.</li>
         <li>Check equilibrium, a closed form, and a log, including a run that does not produce a displacement table.</li>
       </ul>
-      <p>Pathway 05 on the Academy homepage stays partly open. A design-code shell and a nonlinear shell proof are not this course. Educational shell mechanics is Course 10. Seismic engineering is Course 09. Pathways 06 to 10 are partly open and are not finished. Pathways 11 and 12 are partly open as Courses 15 and 16 and are not finished.</p>
+      <p>Pathway 05 on the Academy homepage stays partly open. A design-code shell and a nonlinear shell proof are not this course. Educational shell mechanics is Course 10. Seismic engineering is Course 09. Pathways 06 to 10 are partly open and are not finished. Pathways 11 and 12 are available now as Courses 15 and 16.</p>
       <h2>Marks</h2>
       <p>Each lesson can be marked in this browser under <code>academy-course-08</code>. The mark is not a grade, not a certificate, and not an offer of admission or publication.</p>
       <p>Code on this site is <a href="../../LICENSE">MIT</a>. The lesson text is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
@@ -442,7 +442,7 @@ def applications_page():
     <article class="sheet">
       <h1>Research connections</h1>
       <p class="stand">These classroom models teach the habit the research studies require. They are not those studies.</p>
-      <p>The page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that every CalculiX or OpenSeesPy capability has been mastered. Pathways 06 to 10 are partly open and are not finished: Course 11, Course 09, Course 12, Course 13, and Course 14. Pathways 11 and 12 are partly open as Courses 15 and 16 and are not finished. Naming a repository does not open a pathway. The Academy homepage is the public statement of each study. This page does not add a result, a factor, a mesh size, or a DOI.</p>
+      <p>The page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that every CalculiX or OpenSeesPy capability has been mastered. Pathways 06 to 10 are partly open and are not finished: Course 11, Course 09, Course 12, Course 13, and Course 14. Pathways 11 and 12 are available now as Courses 15 and 16. Naming a repository does not open a pathway. The Academy homepage is the public statement of each study. This page does not add a result, a factor, a mesh size, or a DOI.</p>
 
       <h2>Diaphragm seismic</h2>
       <p><strong>Classroom model.</strong> One S4 deck, an elastic portal, and a teaching half-sine. The shell displacement is a record of that deck. The portal is small-displacement frame theory. The half-sine is written for this course.</p>

@@ -76,5 +76,5 @@ test("pathways 11 and 12 stay inside their claims", () => {
   const publication = read(path.join(root, "courses/15-scientific-research-publication/index.html"));
   assert.match(publication, /Publication is not offered/);
   const special = read(path.join(root, "courses/16-research-specialisations/index.html"));
-  assert.match(special, /does not rerun/);
+  assert.match(special, /not rerun/);
 });

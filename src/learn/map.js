@@ -442,7 +442,7 @@ export const COURSES = Object.freeze([
     id: "16",
     folder: "16-research-specialisations",
     title: "Advanced Research Specialisations",
-    lead: "Read the public studies as specialisations with a closed door. This course does not finish those specialisations and does not rerun them.",
+    lead: "Read every named specialisation against its classroom course and its research record. The studies are not rerun.",
     short: "Course 16",
     publication: "available",
     home: "linked",
@@ -552,20 +552,20 @@ export const PATHWAYS = Object.freeze([
   {
     id: "11",
     title: "Scientific research and publication",
-    publication: "partial",
+    publication: "available",
     href: "courses/15-scientific-research-publication/index.html",
     home: "linked",
     courses: ["15"],
-    purpose: "A question, the evidence that can support it, and a manuscript another person can inspect. Course 15 is that module. Publication is not offered here.",
+    purpose: "A question, the evidence that can support it, and a manuscript another person can inspect. Course 15 is the whole module. Publication is not offered here.",
   },
   {
     id: "12",
     title: "Advanced research specialisations",
-    publication: "partial",
+    publication: "available",
     href: "courses/16-research-specialisations/index.html",
     home: "linked",
     courses: ["16"],
-    purpose: "Earthquake engineering, shells, materials, carbon, optimisation, and pavements, read against the courses that already teach the classroom form. Course 16 is that reading. The specialisations are not finished.",
+    purpose: "Earthquake engineering, shells, materials, carbon, optimisation, and pavements, read in Course 16. The studies are not rerun.",
   },
 ]);
 

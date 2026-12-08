@@ -157,8 +157,8 @@ test("labs disclaim the programs they do not run", () => {
   }
   assert.match(home, /<span class="idx">09<\/span>[\s\S]{0,400}data-state="partial"/);
   assert.match(home, /<span class="idx">10<\/span>[\s\S]{0,500}data-state="partial"/);
-  assert.match(home, /<span class="idx">11<\/span>[\s\S]{0,500}data-state="partial"/);
-  assert.match(home, /<span class="idx">12<\/span>[\s\S]{0,500}data-state="partial"/);
+  assert.match(home, /<span class="idx">11<\/span>[\s\S]{0,500}data-state="now"/);
+  assert.match(home, /<span class="idx">12<\/span>[\s\S]{0,500}data-state="now"/);
 });
 
 test("the oral bank has seven parts and the applications stay separate", () => {

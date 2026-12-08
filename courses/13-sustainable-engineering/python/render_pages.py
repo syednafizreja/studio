@@ -826,7 +826,7 @@ def write_front() -> None:
       <p class="stand">From material quantities and environmental product declarations to life-cycle assessment and low-carbon structural design.</p>
       <p class="status" data-state="now">Available now</p>
       <p>This course assumes Courses 01 to 12. The browser pages compute a teaching inventory in JavaScript. This page does not run Python, OpenSees, OpenLCA, or Brightway. A script runs only when you execute it. The factors are synthetic. They are not EPDs and not a market ranking of steel and concrete.</p>
-      <p>Course 13 opens the first part of Pathway 09, Sustainable engineering and carbon assessment. The pathway is partly open and is not finished. A whole-life carbon assessment of a building, and a professional building LCA programme, are not what this course is. Pathway 10 is opened in part by Course 14. Pathways 11 and 12 are partly open as Courses 15 and 16 and are not finished. It is not open as a completed sustainability path.</p>
+      <p>Course 13 opens the first part of Pathway 09, Sustainable engineering and carbon assessment. The pathway is partly open and is not finished. A whole-life carbon assessment of a building, and a professional building LCA programme, are not what this course is. Pathway 10 is opened in part by Course 14. Pathways 11 and 12 are available now as Courses 15 and 16. It is not open as a completed sustainability path.</p>
       <h2>Prerequisites</h2>
       <p>Statics, a beam check, and the Course 12 distinction between a lower objective and a feasible design. No prior LCA practice is assumed.</p>
       <h2>Learning outcomes</h2>
