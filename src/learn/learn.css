@@ -47,6 +47,18 @@
   text-decoration: none;
 }
 
+ol.learn-rooms:has(.studio-room) {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.studio-room {
+  width: auto;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.6rem;
+  white-space: nowrap;
+}
+
 .learn-room[data-state="not-started"] {
   border-style: dashed;
 }

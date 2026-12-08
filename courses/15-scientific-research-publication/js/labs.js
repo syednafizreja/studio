@@ -26,7 +26,7 @@ function drawBeam(load, span) {
     "Midspan sagging moment " + moment.toFixed(1) + " N m.",
     "Bending stress " + stress.toFixed(2) + " MPa. No allowable stress is stated.",
     "Downward deflection " + deflection.toFixed(6) + " m.",
-    "Self-weight is omitted. This is not a measured beam and not a publication.",
+    "Self-weight and shear deformation are omitted. No material limit and no code check are stated. This is not a measured beam and not a publication.",
   ].join(" ");
 }
 

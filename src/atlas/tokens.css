@@ -1,0 +1,51 @@
+/* Living Engineering Atlas tokens.
+   Text colours below are checked at 4.5:1 or more.
+   A force, a support, or a result is never identified by colour alone. */
+
+:root {
+  --atlas-porcelain: #e6eef3;
+  --atlas-paper: #f7fafc;
+  --atlas-ink: #12202b;
+  --atlas-soft: #3e5160;
+  --atlas-line: #c5d2dc;
+  --atlas-line-strong: #8aa0b0;
+  --atlas-indigo: #1e3a8a;
+  --atlas-indigo-deep: #172e6e;
+  --atlas-cyan-text: #0f5f78;
+  --atlas-coral-text: #9a3412;
+  --atlas-teal-text: #0f5f56;
+  --atlas-sand-text: #7a4a1e;
+  --atlas-night: #10161c;
+  --atlas-night-2: #18222c;
+  --atlas-night-ink: #e7eef3;
+  --atlas-night-soft: #c5d2dc;
+  --atlas-night-line: #2c3b48;
+  --atlas-load: #fdba74;
+  --atlas-response: #67e8f9;
+  --atlas-reaction: #5eead4;
+  --atlas-relation: #93c5fd;
+  --atlas-focus: #1e3a8a;
+  --atlas-focus-night: #67e8f9;
+  --atlas-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --atlas-mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  --atlas-math: Cambria, "Cambria Math", Georgia, serif;
+  --atlas-shadow: 0 18px 40px rgba(16, 22, 28, 0.16);
+}
+
+[data-surface="editorial"].atlas,
+body.home.atlas,
+body.course[data-atlas="index"] {
+  --bg: var(--atlas-porcelain);
+  --elevated: var(--atlas-paper);
+  --panel: #dfe8ef;
+  --ink: var(--atlas-ink);
+  --muted: var(--atlas-soft);
+  --faint: var(--atlas-soft);
+  --rule: var(--atlas-line);
+  --rule-strong: var(--atlas-line-strong);
+  --accent: var(--atlas-indigo);
+  --sand: var(--atlas-sand-text);
+  --success: var(--atlas-teal-text);
+  --error: var(--atlas-coral-text);
+  color-scheme: light;
+}

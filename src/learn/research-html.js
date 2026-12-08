@@ -44,6 +44,10 @@ function chrome(depth, current) {
 
 function header(depth, current) {
   const { home, courses, research, studio, here } = chrome(depth, current);
+  const pathways = hrefFor("pathways.html", depth);
+  const learning = hrefFor("learning.html", depth);
+  const labs = `${home}#laboratories`;
+  const about = `${home}#about`;
   return `<a class="skip" href="#main">Skip to content</a>
   <header>
     <a class="mark" href="${home}">
@@ -51,18 +55,19 @@ function header(depth, current) {
       <span class="mark-short">Academy</span>
     </a>
     <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <a class="go header-start" href="${courses}">Courses</a>
+    <a class="go header-start" data-continue="primary" href="${courses}">Continue</a>
     <nav id="site-nav" aria-label="Academy">
       <a class="nav-link" href="${home}">Home</a>
-      <a class="nav-link" href="${home}#paths">Learning paths</a>
       <a class="nav-link" href="${courses}">Courses</a>
-      <a class="nav-link" href="${home}#your-learning">My learning</a>
-      <a class="nav-link" href="${home}#laboratories">Laboratories</a>
-      <a class="nav-link" href="${research}"${here("research")}>Research</a>
+      <a class="nav-link" href="${pathways}">Learning paths</a>
+      <a class="nav-link" href="${labs}">Laboratories</a>
+      <a class="nav-link" href="${learning}">Your learning</a>
       <a class="nav-link" href="${studio}">Studio</a>
-      <a class="nav-link" href="${home}#about">About</a>
+      <a class="nav-link" href="${research}"${here("research")}>Research</a>
+      <a class="nav-link" href="${about}">About</a>
     </nav>
-  </header>`;
+  </header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="${home}">Home</a> / <a href="${research}">Research</a></nav>`;
 }
 
 function footer(depth) {
@@ -120,6 +125,8 @@ function documentPage({ depth, title, description, main }) {
   const css = asset("src/style.css", depth);
   const homeCss = asset("src/home.css", depth);
   const researchCss = asset("src/research.css", depth);
+  const tokens = asset("src/atlas/tokens.css", depth);
+  const atlas = asset("src/atlas/atlas.css", depth);
   return `<!doctype html>
 <!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
 <!-- Generated from src/learn/research.js by src/learn/research-html.js. -->
@@ -135,8 +142,10 @@ function documentPage({ depth, title, description, main }) {
   <link rel="stylesheet" href="${css}">
   <link rel="stylesheet" href="${homeCss}">
   <link rel="stylesheet" href="${researchCss}">
+  <link rel="stylesheet" href="${tokens}">
+  <link rel="stylesheet" href="${atlas}">
 </head>
-<body class="home research" id="top" data-surface="editorial">
+<body class="home research atlas" id="top" data-surface="editorial">
   ${header(depth, "research")}
   <main id="main" tabindex="-1">
 ${main}

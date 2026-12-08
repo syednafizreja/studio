@@ -269,3 +269,27 @@ Pathways 01 and 02 stay available to begin. Pathways 03 to 12 are partly open. C
 ## 2026-12-08 — The first screen names where to begin
 
 The homepage hero states that the pages are free, who they are for, and that a figure is checked against a hand value. Three doors follow: Course 01, the learning record in this browser, and the catalogue. Studio stays one click away and does not replace the lessons. The pathway list and the research figures remain on the same page because the tests still require those sentences there.
+
+## 2026-12-08 — The Living Engineering Atlas is a presentation layer
+
+The public shell uses one token file, `src/atlas/tokens.css`. The homepage beam calls the Course 14 functions in `courses/14-research-software-reproducibility/js/repro.js`. It does not add a second formula. At 12000 N/m the readouts are 48 kN, 96 kN m, 72 MPa, and 8/525 m. At 18000 N/m they are 72 kN, 144 kN m, and 108 MPa. The load slider stays inside 1000 to 30000 N/m, step 500.
+
+Pathway rows are generated from `src/learn/map.js` onto `pathways.html`. The homepage keeps a count of that registry and does not repeat each purpose. Research evidence that the homepage already stated stays on the homepage. The research hub is still generated from `src/learn/research.js`.
+
+Progress keys are unchanged. Lesson bodies and laboratory pages are not restyled in this pass. `studio.html` and the room engine are not edited. The work sits in an integration copy. The original checkout was not modified and was not published.
+
+## 2026-12-08 — Lesson visuals call the course functions
+
+The registry has 264 lessons in 16 courses, not 248 in 14. Each lesson page now loads `src/atlas/visual/mount.js`. The picture uses the course module named in `src/atlas/visual/plan.js`. The lesson prose stays. A prediction hides the numbers until the learner chooses. The check does not mark the lesson. On the Course 05 shear lesson the default 12 kN load at 2 m reads 8 kN, 4 kN, and 16 kN m. Moving it to 4 m swaps the reactions and keeps the moment. That is `beamReactions` and `momentPointNm`. The page does not run Python, CalculiX, OpenSees, or pymoo.
+
+## 2026-12-08 — Courses 11 to 14 use their own functions
+
+Course 11 separates the classroom return map from a calibration. Changing E in the page is not an identified parameter. Course 12 shows the beam stress beside `teachingGp` and nine `gridPoints` designs. Those nine are not the global front, and pymoo does not run. Course 13 keeps A1-A3 still when transport distance changes, and does not call a member total a building LCA. Course 14 shows the closed form, the integral, the seed, and a teaching fingerprint that is not SHA-256. The coverage table names every lesson's scene and does not mark an unopened lesson as browser-checked.
+
+## 2026-12-09 — The release keeps one registry and does not restyle the room engine
+
+Courses 15 and 16 nested pages were loading `css/course.css` from the lesson or laboratory folder. The file is `../css/course.css`. Lesson 06 of Course 15 linked `labs/limits.html`, which is not a page. It now links the manuscript beam laboratory, and that readout names the omitted shear, self-weight, material limit, and code check already stated in the lesson.
+
+The lesson figure stays next to the stand. The header Continue link is the one continue control. The article no longer repeats it. A number field on a lesson figure uses the night ink on `#10161c`, because the light course input rule was painting over it. Studio room names in the map stay on one line. Room order, starts, and `studio-arrows-cleared` are unchanged. The only studio script edit is the hint sentence in `src/app.js`.
+
+`.nojekyll` tells GitHub Pages to serve the files as they are. The sample PDFs in Course 02 and `courses/06-computational-geometry/samples/shell.svg` are not part of this release.

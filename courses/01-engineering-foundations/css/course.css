@@ -377,6 +377,12 @@ body.course:not(.lab):not([data-lab]):not([data-lesson="lab"]) textarea {
   background: var(--elevated);
 }
 
+body.course:not(.lab):not([data-lab]):not([data-lesson="lab"]) .visual-side input {
+  color: #e7eef3;
+  background: #10161c;
+  border: 1px solid #2c3b48;
+}
+
 @media (max-width: 860px) {
   body.course header.course-head {
     position: static;
@@ -512,8 +518,13 @@ body.course .path-more ol.path {
   margin: 0.2rem 0 0.5rem;
 }
 
+body.course .lesson-outline {
+  max-width: 100%;
+}
+
 body.course .lesson-outline button {
   width: 100%;
+  max-width: 100%;
   text-align: left;
 }
 
@@ -658,6 +669,11 @@ body.course a[href*="arxiv.org"] {
   body.course main:has(.lesson-jump) .lesson-outline {
     display: none;
   }
+
+  body.course .lesson-outline {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
 }
 
 @media (min-width: 1180px) {
@@ -716,6 +732,7 @@ body.course[data-lesson="lab"] header.course-head {
   background: var(--bg);
   border-bottom: 1px solid var(--rule);
   padding: 0.65rem 1.25rem 0.45rem;
+  max-width: 100%;
 }
 
 body.course.lab header.course-head nav,
@@ -841,6 +858,8 @@ body.course .instrument-stage {
   grid-row: 1 / span 6;
   align-self: start;
   min-width: 0;
+  min-height: 0;
+  position: relative;
 }
 
 body.course .instrument-readout {
@@ -902,12 +921,20 @@ body.course .instrument-note > :first-child {
 }
 
 body.course .instrument-stage .svg-lab,
-body.course .instrument-stage svg,
-body.course .instrument-stage canvas,
-body.course .instrument-stage .view-wrap,
-body.course .instrument-stage .gl {
+body.course .instrument-stage svg {
   width: 100%;
   height: auto;
+  max-height: min(70vh, 36rem);
+  border: 0;
+  background: transparent;
+}
+
+body.course .instrument-stage canvas,
+body.course .instrument-stage .gl,
+body.course .instrument-stage .view-wrap {
+  width: 100%;
+  height: min(68vh, 32rem);
+  min-height: 16rem;
   border: 0;
   background: transparent;
 }
@@ -962,6 +989,11 @@ body.course .instrument-rail textarea {
   border: 0;
   border-bottom: 1px solid var(--rule-strong);
   border-radius: 0;
+}
+
+body.course .instrument-rail input[type="number"],
+body.course .instrument-number {
+  min-height: var(--control-min);
 }
 
 body.course .instrument-rail input[type="range"] {
@@ -1020,10 +1052,10 @@ body.course .instrument-readout pre {
     grid-row: auto;
   }
 
-  body.course .instrument-lead { order: 1; }
-  body.course .instrument-rail { order: 2; }
-  body.course .instrument-stage { order: 3; }
+  body.course .instrument-stage { order: 1; min-height: 0; }
+  body.course .instrument-lead { order: 2; }
+  body.course .instrument-rail { order: 3; }
   body.course .instrument-readout { order: 4; }
-  body.course .instrument-note { order: 5; }
-  body.course .instrument-limit { order: 6; }
+  body.course .instrument-limit { order: 5; }
+  body.course .instrument-note { order: 6; }
 }

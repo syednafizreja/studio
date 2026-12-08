@@ -46,3 +46,118 @@ This file records defects found in the Computational Engineering Academy and wha
 - Correction: none yet.
 - Test: not started.
 - Verification: open. Do not read this log as a release report.
+
+## AUD-005 — Courses 15 and 16 missed their stylesheet
+
+- Severity: P0
+- Affected: 24 lesson and laboratory pages under Courses 15 and 16
+- Description: Those pages linked `css/course.css`. From `lessons/` and `labs/` that path does not exist. The indexes at the course root were already correct.
+- Evidence: The link walk on 9 Dec 2026 listed each nested page as missing `css/course.css`. `courses/15-scientific-research-publication/css/course.css` exists and imports the shared course sheet.
+- Root cause: The generator wrote a root-relative stylesheet href into nested pages.
+- Correction: Nested pages now use `../css/course.css`.
+- Test: A later browser open of Course 15 lesson 00 returned no failed stylesheet response.
+- Verification: passed for the path. The full visual of every Course 15 and 16 page was not re-shot.
+- Remaining limitation: none for this path.
+
+## AUD-006 — Course 15 linked a laboratory that does not exist
+
+- Severity: P1
+- Affected: `courses/15-scientific-research-publication/lessons/06-limitations.html`, `js/labs.js`
+- Description: The lesson linked `../labs/limits.html`. The course has beam, figure, citation, and defence laboratories only.
+- Evidence: The link walk reported the missing file. The beam laboratory already prints the numbers.
+- Root cause: The sentence named a laboratory the registry does not have.
+- Correction: The link is `../labs/beam.html`. The readout also states that shear deformation, a material limit, and a code check are omitted, which the lesson already required beside the numbers.
+- Test: Not a separate browser click of that sentence. The file target exists.
+- Verification: the href resolves. The readout text was not re-opened in a browser after the sentence change.
+- Remaining limitation: The beam laboratory was not clicked again after the sentence edit.
+
+## AUD-007 — Course 04 linked a directory
+
+- Severity: P2
+- Affected: `courses/04-linear-algebra-numerical-methods/lessons/15-project.html`
+- Description: The lesson linked `../samples/`, which has no index page.
+- Evidence: The link walk could not open that path as a file. `samples/chain_displacement.png` is in the folder.
+- Correction: The link is the displacement figure.
+- Verification: the file exists. It was not opened in a browser.
+
+## AUD-008 — The laboratory stage was an empty dark box with a label on the drawing
+
+- Severity: P2
+- Affected: `src/learn/laboratory.js`, `courses/01-engineering-foundations/css/course.css`
+- Description: Every laboratory drew the words "Engineering instrument" over the figure, and the stage min-height of 68vh left empty space under an SVG. Canvas views were also forced to `height: auto`.
+- Evidence: The shear laboratory at 1440 px, after the repair, shows the curves at the size of the SVG and the result beside them. The name overlay is gone.
+- Correction: The page heading names the laboratory. SVG keeps its viewBox. Canvas and WebGL keep a height from 16rem to 32rem. On a narrow screen the lead sits above the result.
+- Test: Shear station 2 m reads 8.00 kN and 16.00 kN m. Station 4 m reads -4.00 kN and 8.00 kN m. Reset returns the station to 2.
+- Verification: passed for that laboratory on 9 Dec 2026 in headless Chrome.
+- Remaining limitation: The other 174 laboratories were not each clicked.
+
+## AUD-009 — Lesson progress sat on top of the figure and repeated Continue
+
+- Severity: P1
+- Affected: `src/learn/course-boot.js`
+- Description: The progress block was inserted between the stand and the figure, and it repeated the header Continue control.
+- Evidence: The 1440 px shot of lesson 04, before the repair, showed two Continue controls and the figure below the progress text.
+- Correction: If the visual is already in the article, the progress block follows it. The article does not add a second Continue link. The header link remains.
+- Test: The later 390 px shot shows the joint figure directly under the stand.
+- Verification: passed for that lesson. Not re-shot for all 264 lessons.
+
+## AUD-010 — Studio map names wrapped inside a number cell
+
+- Severity: P1
+- Affected: `src/learn/learn.css`
+- Description: `repeat(auto-fill, minmax(2.4rem, 1fr))` left eight room names in cells about 2.4rem wide, so "push" broke across two lines.
+- Evidence: `studio-1440.png` before the repair. `studio-map-after-scrolled.png` after it.
+- Correction: A row that contains `.studio-room` is a wrapping flex row. The name does not wrap.
+- Verification: the later screenshot shows push, still, match, slant, two, weight, shove, and joint on one line each.
+
+## AUD-011 — Lesson number fields used the light input colour on the night figure
+
+- Severity: P2
+- Affected: `courses/01-engineering-foundations/css/course.css`, `src/atlas/visual.css`
+- Description: The course rule painted inputs with the light elevated background, including the number field inside `.visual-side`.
+- Evidence: Computed style after the repair is background rgb(16, 22, 28) and colour rgb(231, 238, 243).
+- Correction: Inputs inside `.visual-side` use those colours. The side sets `color-scheme: dark`.
+- Verification: computed style on lesson 04. Contrast of that pair is the night text pair, about 15.5 to 1.
+
+## AUD-012 — Lesson pages were 6 px wider than the viewport
+
+- Severity: P2
+- Affected: `courses/01-engineering-foundations/css/course.css`
+- Description: Below 1180 px, `main` and `.lesson-outline` reported a scroll width 6 px above the client width. No element border box crossed the viewport.
+- Evidence: At 768 px, scroll width 774 and client width 768 before the repair, then both 768.
+- Correction: The outline clips horizontal overflow below 1180 px.
+- Verification: the 768 px measurement after the repair. Checked on lesson 04, not on every lesson.
+
+## AUD-013 — Course 12 pymoo import on Python 3.15
+
+- Severity: P1 for a local Python 3.15 run. Not a new defect. Same as AUD-002.
+- Evidence: `node --test` on 9 Dec 2026, after the repairs, still fails `course Python files run` and `the notebooks execute away from the Academy page` with `ModuleNotFoundError: No module named 'pymoo'`.
+- Correction: none. The tests were not weakened.
+- Test: The Course 12 virtual environment, Python 3.12.15 with pymoo 0.6.2, ran `pytest -q` in the integration tree: 20 passed in 10.25 s.
+- Verification: the 3.15 failure remains. The 3.12 run passed. GitHub Actions pins Python 3.12 and was not re-run from this machine before the push.
+
+## AUD-014 — README line endings fail one assertion
+
+- Severity: P3. Pre-existing.
+- Description: `test/balance.test.js` expects the README to start with a line feed. The file starts with a carriage return plus line feed.
+- Evidence: The same `node --test` run fails `the readme boards quote the count the rooms state`.
+- Correction: none. The line endings were not rewritten to satisfy the assertion.
+- Verification: still failing. Not treated as a pass.
+
+## AUD-015 — No supplemental AI module is in this repository
+
+- Severity: note
+- Description: The release was asked to count supplemental AI learning modules. A file-name search found none. The future-readiness package was not copied in.
+- Verification: inventory is zero. A hosted model is not claimed.
+
+## AUD-016 — Solver tests that cannot run here
+
+- Severity: note
+- Evidence: Course 08 pytest on Python 3.15: 3 passed, 7 skipped. Six skips are "CalculiX ccx is not installed". One is missing `openseespy`. Course 09: 13 passed, 1 skipped, missing `openseespy`. Course 10: 5 passed, 3 skipped, CalculiX ccx is not installed. `ccx` is not on PATH.
+- Correction: none. A missing solver is a skip, not a pass and not a formula change.
+
+## AUD-017 — Notebooks were parsed and not executed
+
+- Severity: note
+- Evidence: 27 notebooks, 31 code cells, 0 syntax errors under Python `ast`. Jupyter, nbclient, and IPython are not installed in the default interpreter or the Course 12 environment. The Course 12 notebook execution inside `node --test` is the pymoo failure in AUD-013.
+- Verification: syntax only, except where `node --test` already tried to execute a notebook.

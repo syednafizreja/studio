@@ -25,8 +25,10 @@
   <link rel="stylesheet" href="src/style.css">
   <link rel="stylesheet" href="src/home.css">
   <link rel="stylesheet" href="src/learn/learn.css">
+  <link rel="stylesheet" href="src/atlas/tokens.css">
+  <link rel="stylesheet" href="src/atlas/atlas.css">
 </head>
-<body class="home" id="top" data-surface="editorial">
+<body class="home atlas" id="top" data-surface="editorial">
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <a class="mark" href="#top">
@@ -34,70 +36,89 @@
       <span class="mark-short">Academy</span>
     </a>
     <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <a class="go header-start" data-continue="primary" href="courses.html">Start learning</a>
+    <a class="go header-start" data-continue="primary" href="courses.html">Continue</a>
     <nav id="site-nav" aria-label="Academy">
-      <a class="nav-link" href="#top">Home</a>
-      <a class="nav-link" href="#paths">Learning paths</a>
+      <a class="nav-link" href="#top" aria-current="page">Home</a>
       <a class="nav-link" href="courses.html">Courses</a>
-      <a class="nav-link" href="#your-learning">My learning</a>
+      <a class="nav-link" href="pathways.html">Learning paths</a>
       <a class="nav-link" href="#laboratories">Laboratories</a>
-      <a class="nav-link" href="research.html">Research</a>
+      <a class="nav-link" href="learning.html">Your learning</a>
       <a class="nav-link" href="studio.html#/push">Studio</a>
+      <a class="nav-link" href="research.html">Research</a>
       <a class="nav-link" href="#about">About</a>
     </nav>
   </header>
   <main id="main" tabindex="-1">
     <section class="hero">
-      <div class="sheet hero-grid">
+      <div class="atlas-hero">
         <div>
           <p class="kicker">Computational Engineering Academy</p>
-          <h1>The mathematics, mechanics and methods.</h1>
+          <h1 class="atlas-display">Understand the forces. Build the model. Discover the behaviour.</h1>
           <p class="lead">Learn the mathematics, mechanics and computational methods behind the courses and the research studies on this site. This is not a degree and not a certificate.</p>
-          <p class="stand">The pages are free. They are for a learner who wants the reason before the program. Begin with <a href="courses/01-engineering-foundations/index.html">Course 01</a>. <a href="#your-learning">Continue</a> uses the record already in this browser. The catalogue is the full list. What is different is the check: a figure, a hand value, and a limit written beside the number. Studio is the picture of the first ideas. It does not replace the lessons.</p>
+          <p class="stand">The pages are free. Begin with <a href="courses/01-engineering-foundations/index.html">Course 01</a>. <a href="#your-learning">Continue</a> uses the record already in this browser. The catalogue is the full list. Studio is the picture of the first ideas. It does not replace the lessons.</p>
           <div class="actions">
-            <a class="go" id="curriculum" href="courses.html">Explore courses</a>
-            <a class="go js-start" id="start" href="studio.html#/push">Enter Studio</a>
-            <a class="go" id="research-entry" href="#projects">Explore research</a>
+            <a class="go" id="begin" href="courses/01-engineering-foundations/index.html">Start from the beginning</a>
+            <a class="go" id="curriculum" href="courses.html">Explore the curriculum</a>
+            <a class="go js-start" id="launch" href="studio.html#/push">Open the Studio</a>
           </div>
+          <p class="quiet-row"><a id="research-entry" href="#projects">Explore research</a></p>
         </div>
-        <figure class="plate">
-          <svg viewBox="0 0 720 248" role="img" aria-labelledby="plate-title plate-desc">
-            <title id="plate-title">From a physical system to a mathematical model to a numerical result</title>
-            <desc id="plate-desc">Three panels. An arch with a grey load and a cyan thrust. A point held by two opposite forces. A line of nodes moved toward a sand limit. The drawing is a teaching figure, not a project result.</desc>
-            <line x1="240" y1="20" x2="240" y2="228" stroke="#222225" stroke-width="1"/>
-            <line x1="480" y1="20" x2="480" y2="228" stroke="#222225" stroke-width="1"/>
-            <path d="M48 176 Q120 56 192 176" fill="none" stroke="#9aa3ab" stroke-width="2"/>
-            <path d="M48 176 l-12 18 h24 z" fill="none" stroke="#9aa3ab" stroke-width="1.5"/>
-            <path d="M192 176 l-12 18 h24 z" fill="none" stroke="#9aa3ab" stroke-width="1.5"/>
-            <line x1="120" y1="28" x2="120" y2="78" stroke="#9aa3ab" stroke-width="2"/>
-            <path d="M112 68 l8 14 8-14" fill="none" stroke="#9aa3ab" stroke-width="2"/>
-            <line x1="214" y1="148" x2="156" y2="148" stroke="#22d3ee" stroke-width="2"/>
-            <path d="M168 140 l-14 8 14 8" fill="none" stroke="#22d3ee" stroke-width="2"/>
-            <circle cx="360" cy="108" r="5" fill="#ecebe8"/>
-            <line x1="292" y1="108" x2="340" y2="108" stroke="#9aa3ab" stroke-width="2"/>
-            <path d="M328 100 l14 8-14 8" fill="none" stroke="#9aa3ab" stroke-width="2"/>
-            <line x1="428" y1="108" x2="380" y2="108" stroke="#22d3ee" stroke-width="2"/>
-            <path d="M392 100 l-14 8 14 8" fill="none" stroke="#22d3ee" stroke-width="2"/>
-            <text x="360" y="172" text-anchor="middle" fill="#ecebe8" font-family="Geist, system-ui, sans-serif" font-size="18">Sum F = 0</text>
-            <line x1="512" y1="118" x2="704" y2="118" stroke="#6b6a66" stroke-width="1.5"/>
-            <path d="M512 118 Q608 212 704 118" fill="none" stroke="#ecebe8" stroke-width="2"/>
-            <circle cx="512" cy="118" r="3.5" fill="#ecebe8"/>
-            <circle cx="560" cy="153" r="3.5" fill="#ecebe8"/>
-            <circle cx="608" cy="165" r="3.5" fill="#22d3ee"/>
-            <circle cx="656" cy="153" r="3.5" fill="#ecebe8"/>
-            <circle cx="704" cy="118" r="3.5" fill="#ecebe8"/>
-            <line x1="536" y1="198" x2="680" y2="198" stroke="#c6b59a" stroke-width="1.5"/>
-            <path d="M536 192 v12 M680 192 v12" fill="none" stroke="#c6b59a" stroke-width="1.5"/>
-          </svg>
-          <figcaption>
-            <ol class="plate-key">
-              <li><span>01</span> Physical system</li>
-              <li><span>02</span> Mathematical model</li>
-              <li><span>03</span> Numerical result</li>
-            </ol>
-            <p>Grey is a load already there. Cyan is the force a learner sets. Sand is a limit on the picture. This is a teaching figure. It is not a result from a project.</p>
-          </figcaption>
-        </figure>
+        <div class="instrument" id="beam-instrument">
+          <p class="kicker">Educational model</p>
+          <div id="beam-figure"><svg class="beam-svg" viewBox="0 0 680 268" role="img" aria-labelledby="beam-title beam-desc">
+    <title id="beam-title">Simply supported beam with a uniform load</title>
+    <desc id="beam-desc">A pin at the left and a roller at the right carry a uniform downward load. Upward reactions balance the load. A dashed curve is the downward displacement, exaggerated so it can be seen. A second plot is the sagging moment. Educational closed form, not a measured structure.</desc>
+    <rect x="8" y="8" width="664" height="252" fill="none" stroke="#2c3b48"/>
+    <text x="72" y="32" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="12">Physical system</text>
+    <text x="468" y="32" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="12">Sagging moment</text>
+    <line x1="72" y1="148" x2="430" y2="148" stroke="#e7eef3" stroke-width="3"/>
+    <path d="M72.00,148.00 L83.19,154.19 L94.38,160.31 L105.56,166.29 L116.75,172.07 L127.94,177.60 L139.13,182.83 L150.31,187.70 L161.50,192.18 L172.69,196.21 L183.88,199.78 L195.06,202.85 L206.25,205.40 L217.44,207.40 L228.63,208.84 L239.81,209.71 L251.00,210.00 L262.19,209.71 L273.38,208.84 L284.56,207.40 L295.75,205.40 L306.94,202.85 L318.13,199.78 L329.31,196.21 L340.50,192.18 L351.69,187.70 L362.88,182.83 L374.06,177.60 L385.25,172.07 L396.44,166.29 L407.63,160.31 L418.81,154.19 L430.00,148.00" fill="none" stroke="#67e8f9" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M72 156 l-14 22 h28 z" fill="none" stroke="#e7eef3" stroke-width="1.6"/>
+    <path d="M50 184 h44 M56 190 h32" fill="none" stroke="#e7eef3" stroke-width="1.4"/>
+    <path d="M430 156 l-14 22 h28 z" fill="none" stroke="#e7eef3" stroke-width="1.6"/>
+    <circle cx="430" cy="184" r="5" fill="none" stroke="#e7eef3" stroke-width="1.6"/>
+    <path d="M412 194 h36" fill="none" stroke="#e7eef3" stroke-width="1.4"/>
+    <line x1="114.96000000000001" y1="58" x2="114.96000000000001" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M110.96000000000001 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/><line x1="172.24" y1="58" x2="172.24" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M168.24 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/><line x1="229.52" y1="58" x2="229.52" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M225.52 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/><line x1="286.79999999999995" y1="58" x2="286.79999999999995" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M282.79999999999995 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/><line x1="344.08" y1="58" x2="344.08" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M340.08 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/><line x1="387.04" y1="58" x2="387.04" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M383.04 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/>
+    <text x="251" y="52" text-anchor="middle" fill="#fdba74" font-family="Consolas, ui-monospace, monospace" font-size="12">load 12 kN/m</text>
+    <line x1="72" y1="210" x2="72" y2="166" stroke="#5eead4" stroke-width="1.8"/>
+    <path d="M67 176 l5-10 5 10" fill="none" stroke="#5eead4" stroke-width="1.8"/>
+    <text x="126" y="228" text-anchor="start" fill="#5eead4" font-family="Consolas, ui-monospace, monospace" font-size="11">reaction 48 kN</text>
+    <line x1="430" y1="218" x2="430" y2="176" stroke="#5eead4" stroke-width="1.8"/>
+    <path d="M425 186 l5-10 5 10" fill="none" stroke="#5eead4" stroke-width="1.8"/>
+    <text x="251" y="248" text-anchor="middle" fill="#67e8f9" font-family="Consolas, ui-monospace, monospace" font-size="11">deflection, exaggerated</text>
+    <text x="64" y="248" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">pin</text>
+    <text x="392" y="248" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">roller</text>
+    <line x1="468" y1="188" x2="648" y2="188" stroke="#c5d2dc" stroke-width="1"/>
+    <line x1="468" y1="188" x2="468" y2="40" stroke="#c5d2dc" stroke-width="1"/>
+    <text x="476" y="52" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">M</text>
+    <text x="640" y="204" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">x</text>
+    <path d="M468.00,188.00 L473.63,171.05 L479.25,155.19 L484.88,140.42 L490.50,126.75 L496.13,114.17 L501.75,102.69 L507.38,92.30 L513.00,83.00 L518.63,74.80 L524.25,67.69 L529.88,61.67 L535.50,56.75 L541.13,52.92 L546.75,50.19 L552.38,48.55 L558.00,48.00 L563.63,48.55 L569.25,50.19 L574.88,52.92 L580.50,56.75 L586.13,61.67 L591.75,67.69 L597.38,74.80 L603.00,83.00 L608.63,92.30 L614.25,102.69 L619.88,114.17 L625.50,126.75 L631.13,140.42 L636.75,155.19 L642.38,171.05 L648.00,188.00" fill="none" stroke="#93c5fd" stroke-width="2"/>
+    <text x="558" y="76" text-anchor="middle" fill="#93c5fd" font-family="Consolas, ui-monospace, monospace" font-size="11">96 kN m at midspan</text>
+  </svg></div>
+          <p class="eq-panel">M = w L<sup>2</sup> / 8</p>
+          <div class="beam-controls">
+            <label for="beam-load">Uniform load
+              <input id="beam-load" type="range" min="1000" max="30000" step="500" value="12000">
+            </label>
+            <output id="beam-load-value" for="beam-load">12000 N/m</output>
+            <button type="button" id="beam-load-down">Less</button>
+            <button type="button" id="beam-load-up">More</button>
+            <button type="button" id="beam-reset">Reset view</button>
+          </div>
+          <div id="beam-readout"><dl class="readout"><div><dt>Left reaction</dt><dd>48 kN</dd></div><div><dt>Right reaction</dt><dd>48 kN</dd></div><div><dt>Midspan moment</dt><dd>96 kN m</dd></div><div><dt>Bending stress</dt><dd>72 MPa</dd></div><div><dt>Downward deflection</dt><dd>15.238 mm downward (8/525 m)</dd></div></dl></div>
+          <ol class="legend">
+            <li><span class="swatch load"></span> Load, labelled</li>
+            <li><span class="swatch reaction"></span> Reaction, labelled</li>
+            <li><span class="swatch deflection"></span> Deflection, labelled</li>
+            <li><span class="swatch moment"></span> Moment curve, labelled</li>
+          </ol>
+          <ol class="legend">
+            <li>Physical system</li>
+            <li>Mathematical model</li>
+            <li>Numerical result</li>
+          </ol>
+          <p class="assumption">The drawing is the physical system. The equation is the mathematical model. The readouts are the numerical result. They use the same closed form. Span 8 m. E = 210 GPa. I = 0.0002 m<sup>4</sup>. Depth 0.3 m. Uniform load. Self-weight is omitted. Displacement is positive downward and the sagging moment is positive. The shape is exaggerated so the movement can be seen. This is the Course 14 teaching beam. It is not a finite-element model, not Course 05, and not a measured structure. This is a teaching figure. It is not a result from a project. Changing the load uses the same functions as <a href="courses/14-research-software-reproducibility/index.html">Course 14</a>. Without JavaScript the figure stays at 12000 N/m.</p>
+        </div>
       </div>
     </section>
 
@@ -158,100 +179,12 @@
     </section>
 
     <section class="band" id="paths" aria-labelledby="pathways">
-      <div class="sheet" id="roadmap">
-        <p class="kicker">The full curriculum</p>
-        <h2 id="pathways">Learning paths</h2>
-        <p class="measure">Twelve paths run from a first force to a research specialisation. Every course on this map is published. Available now means a learner can begin. Partly open means the published course is not the whole path. A design-code check or a research campaign can sit outside a course.</p>
-        <ol class="pathways" id="pathway-list">
-          <li data-pathway="01">
-            <span class="idx">01</span>
-            <h3>Engineering and mathematical foundations</h3>
-            <p class="status" data-state="now">Available now</p>
-            <details class="path-more"><summary>Scope</summary><p class="purpose">Equilibrium, a member, and the habit of naming a system before a program. Studio is the foundation laboratory. Courses 03 and 04 are the mathematics opened from this path.</p><p class="path-courses"><a href="courses/01-engineering-foundations/index.html">Course 01</a> <a href="courses/03-calculus-differential-equations/index.html">Course 03</a> <a href="courses/04-linear-algebra-numerical-methods/index.html">Course 04</a></p></details>
-            <p class="path-action"><a href="courses/01-engineering-foundations/index.html">Open the course</a></p>
-          </li>
-          <li data-pathway="02">
-            <span class="idx">02</span>
-            <h3>Programming and scientific computing</h3>
-            <p class="status" data-state="now">Available now</p>
-            <details class="path-more"><summary>Scope</summary><p class="purpose">Python as a working language, a test that can fail, and a table read without smoothing a missing value.</p><p class="path-courses"><a href="courses/02-python-engineering/index.html">Course 02</a></p></details>
-            <p class="path-action"><a href="courses/02-python-engineering/index.html">Open the course</a></p>
-          </li>
-          <li data-pathway="03">
-            <span class="idx">03</span>
-            <h3>Computational geometry and parametric design</h3>
-            <p class="status" data-state="partial">Partly open</p>
-            <details class="path-more"><summary>Scope</summary><p class="purpose">Coordinates, parametric curves and surfaces, a mesh, and an educational shell. The shell is a teaching surface. It is not ShellForm. Course 06 is published. The path is partly open.</p><p class="path-courses"><a href="courses/06-computational-geometry/index.html">Course 06</a></p></details>
-            <p class="path-action"><a href="courses/06-computational-geometry/index.html">Open the course</a></p>
-          </li>
-          <li data-pathway="04">
-            <span class="idx">04</span>
-            <h3>Structural mechanics and numerical methods</h3>
-            <p class="status" data-state="partial">Partly open</p>
-            <details class="path-more"><summary>Scope</summary><p class="purpose">A determinate beam, a truss, stress, and deflection. Course 10 adds an educational shell model on this path. The models are teaching models. Courses 05 and 10 are published. The path is partly open.</p><p class="path-courses"><a href="courses/05-statics-structural-mechanics/index.html">Course 05</a> <a href="courses/10-shell-mechanics/index.html">Course 10</a></p></details>
-            <p class="path-action"><a href="courses/05-statics-structural-mechanics/index.html">Open the course</a></p>
-          </li>
-          <li data-pathway="05">
-            <span class="idx">05</span>
-            <h3>Finite element methods</h3>
-            <p class="status" data-state="partial">Partly open</p>
-            <details class="path-more"><summary>Scope</summary><p class="purpose">An educational bar, truss, beam, and plane-stress triangle. Course 08 adds elementary CalculiX and OpenSeesPy models. A design-code shell is not this path. Courses 07 and 08 are published. The path is partly open.</p><p class="path-courses"><a href="courses/07-finite-element-methods/index.html">Course 07</a> <a href="courses/08-structural-simulation/index.html">Course 08</a></p></details>
-            <p class="path-action"><a href="courses/07-finite-element-methods/index.html">Open the course</a></p>
-          </li>
-          <li data-pathway="06">
-            <span class="idx">06</span>
-            <h3>Computational materials</h3>
-            <p class="status" data-state="partial">Partly open</p>
-            <details class="path-more"><summary>Scope</summary><p class="purpose">Stress, an educational return map, and the difference between that map and an OpenSees fuse. A validated material law is not included. Course 11 is published. The path is partly open.</p><p class="path-courses"><a href="courses/11-computational-materials/index.html">Course 11</a></p></details>
-            <p class="path-action"><a href="courses/11-computational-materials/index.html">Open the course</a></p>
-          </li>
-          <li data-pathway="07">
-            <span class="idx">07</span>
-            <h3>Seismic engineering</h3>
-            <p class="status" data-state="partial">Partly open</p>
-            <details class="path-more"><summary>Scope</summary><p class="purpose">The oscillator, modes, a response spectrum, and a small OpenSeesPy history. A design-code check, a multi-record campaign, and a fibre-section building are not included. Course 09 is published. The path is partly open.</p><p class="path-courses"><a href="courses/09-structural-dynamics/index.html">Course 09</a></p></details>
-            <p class="path-action"><a href="courses/09-structural-dynamics/index.html">Open the course</a></p>
-          </li>
-          <li data-pathway="08">
-            <span class="idx">08</span>
-            <h3>Optimisation and uncertainty</h3>
-            <p class="status" data-state="partial">Partly open</p>
-            <details class="path-more"><summary>Scope</summary><p class="purpose">A design variable, a surrogate, and a check on the original model. Course 12 is published. The path is partly open. It does not rerun a research campaign.</p><p class="path-courses"><a href="courses/12-engineering-optimisation/index.html">Course 12</a></p></details>
-            <p class="path-action"><a href="courses/12-engineering-optimisation/index.html">Open the course</a></p>
-          </li>
-          <li data-pathway="09">
-            <span class="idx">09</span>
-            <h3>Sustainable engineering and carbon assessment</h3>
-            <p class="status" data-state="partial">Partly open</p>
-            <details class="path-more"><summary>Scope</summary><p class="purpose">A functional unit, a boundary, and a synthetic member comparison. Course 13 is published. The path is partly open. A whole-life carbon assessment of a building is not this course.</p><p class="path-courses"><a href="courses/13-sustainable-engineering/index.html">Course 13</a></p></details>
-            <p class="path-action"><a href="courses/13-sustainable-engineering/index.html">Open the course</a></p>
-          </li>
-          <li data-pathway="10">
-            <span class="idx">10</span>
-            <h3>Research software and reproducibility</h3>
-            <p class="status" data-state="partial">Partly open</p>
-            <details class="path-more"><summary>Scope</summary><p class="purpose">A configuration, a test, and a manifest another person can re-run. Course 14 is published. The path is partly open. Completing it does not make every later project reproducible.</p><p class="path-courses"><a href="courses/14-research-software-reproducibility/index.html">Course 14</a></p></details>
-            <p class="path-action"><a href="courses/14-research-software-reproducibility/index.html">Open the course</a></p>
-          </li>
-          <li data-pathway="11">
-            <span class="idx">11</span>
-            <h3>Scientific research and publication</h3>
-            <p class="status" data-state="partial">Partly open</p>
-            <details class="path-more"><summary>Scope</summary><p class="purpose">A question, the evidence that can support it, and a manuscript another person can inspect. Course 15 is the published module. The path is partly open. Publication is not offered here.</p><p class="path-courses"><a href="courses/15-scientific-research-publication/index.html">Course 15</a></p></details>
-            <p class="path-action"><a href="courses/15-scientific-research-publication/index.html">Open the course</a></p>
-          </li>
-          <li data-pathway="12">
-            <span class="idx">12</span>
-            <h3>Advanced research specialisations</h3>
-            <p class="status" data-state="partial">Partly open</p>
-            <details class="path-more"><summary>Scope</summary><p class="purpose">Earthquake engineering, shells, materials, carbon, optimisation, and pavements, read in Course 16. The studies are not rerun.</p><p class="path-courses"><a href="courses/16-research-specialisations/index.html">Course 16</a></p></details>
-            <p class="path-action"><a href="courses/16-research-specialisations/index.html">Open the course</a></p>
-          </li>
-        </ol>
-        <details class="learn-fold">
-          <summary>What the status words mean</summary>
-          <p>The map runs from a first force to a research specialisation. An open course is a published module. Available now means a learner can begin that path today. Pathways 01 and 02 are available to begin. Partly open means a published course is on the path and the path is not finished. Pathways 03 to 12 are partly open. In development would mean a lesson exists and is not yet open. No pathway is in development. Planned means the path is named and no module is open. No path is planned. A research dossier is a named study, not a course.</p>
-        </details>
+      <div class="sheet">
+        <p class="kicker">Learning paths</p>
+        <h2 id="pathways">From a first force to a specialisation</h2>
+        <p class="measure">Pathways 01 and 02 are available to begin. Pathways 03 to 12 are partly open. No path is planned. The courses and the status of each path are on the pathway page, taken from the registry.</p>
+        <p class="status" data-state="partial">Partly open</p>
+        <p class="actions"><a class="go" href="pathways.html">Open the learning paths</a></p>
       </div>
     </section>
 
@@ -259,6 +192,7 @@
       <div class="sheet">
         <p class="kicker">Courses</p>
         <h2 id="catalogue-heading">Sixteen taught courses</h2>
+<ol class="selected-courses"><li><a href="courses/01-engineering-foundations/index.html"><strong>Course 01. Engineering Mathematics and Computational Foundations</strong><span>From physical intuition to your first verified engineering program.</span></a></li><li><a href="courses/05-statics-structural-mechanics/index.html"><strong>Course 05. Engineering Statics and Structural Mechanics I</strong><span>Understand how structures carry loads, develop internal forces, resist stress and deform.</span></a></li><li><a href="courses/07-finite-element-methods/index.html"><strong>Course 07. Finite Element Methods from First Principles</strong><span>Understand, derive, implement, verify and build your first finite element solver.</span></a></li><li><a href="courses/14-research-software-reproducibility/index.html"><strong>Course 14. Research Software and Reproducibility</strong><span>A script that runs and draws a plausible curve is not yet a research result. Another person should be able to see the question, the inputs, the method, the environment, the command, the outputs, and the limits.</span></a></li></ol>
         <p class="measure">Sixteen taught courses are open. Pathways 01 and 02 are available to begin. Pathways 03 to 12 are partly open. A design-code check or a research campaign can still sit outside a course.</p>
         <p class="actions"><a class="go" href="courses.html">Open the course catalogue</a></p>
       </div>
@@ -677,14 +611,9 @@
     <section class="band" id="your-learning" aria-labelledby="your-learning-heading">
       <div class="sheet">
         <p class="kicker">In this browser</p>
-        <h2 id="your-learning-heading">My learning</h2>
-        <p class="measure">Progress is stored in this browser only. It is not sent to an account and it does not follow you to another computer. It is not a grade, not a certificate, and not a qualification. Clearing site data in this browser removes it.</p>
-        <div id="learn-dashboard"></div>
-        <div id="learn-reviews"></div>
-        <details class="learn-fold">
-          <summary>Lesson and laboratory map</summary>
-          <div id="learn-map"></div>
-        </details>
+        <h2 id="your-learning-heading">Your learning</h2>
+        <p class="measure">Progress is stored in this browser only. It is not sent to an account. It is not a grade, not a certificate, and not a qualification. A visit is not a completed lesson. Clearing site data removes the record.</p>
+        <p class="actions"><a class="go" href="learning.html">Open your learning</a></p>
       </div>
     </section>
 
@@ -707,7 +636,7 @@
       <nav aria-label="Footer">
         <a href="#your-learning">Your learning</a>
         <a href="courses.html">Courses</a>
-        <a href="#paths">Learning paths</a>
+        <a href="pathways.html">Learning paths</a>
         <a href="#laboratories">Laboratories</a>
         <a href="#projects">Projects</a>
         <a href="#research">Research</a>
@@ -743,6 +672,7 @@
       </div>
     </div>
   </footer>
+  <script type="module" src="src/atlas/beam-stage.js"></script>
   <script type="module" src="src/learn/home.js"></script>
   <script>
     (function () {

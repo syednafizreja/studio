@@ -13,7 +13,7 @@ import {
 } from "../src/learn/front.js";
 import { COURSES, PATHWAYS, courseHref } from "../src/learn/map.js";
 
-const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const pathwaysPage = readFileSync(new URL("../pathways.html", import.meta.url), "utf8");
 const catalogue = readFileSync(new URL("../courses.html", import.meta.url), "utf8");
 
 function sliceItem(html, attr, id) {
@@ -45,14 +45,14 @@ test("every course belongs to one pathway and the catalogue quotes the registry"
   assert.equal(seen.length, 16);
 });
 
-test("pathway rows on the homepage match the registry", () => {
+test("pathway rows on the pathway page match the registry", () => {
   assert.equal(PATHWAYS.filter((path) => path.publication === "available").map((path) => path.id).join(","), "01,02");
   assert.equal(PATHWAYS.filter((path) => path.publication === "partial").map((path) => path.id).join(","), "03,04,05,06,07,08,09,10,11,12");
-  assert.equal(home.includes("is the whole path"), false);
+  assert.equal(pathwaysPage.includes("is the whole path"), false);
   assert.equal(catalogue.includes("is the whole path"), false);
   assert.equal(PATHWAYS.filter((path) => path.publication === "planned").map((path) => path.id).join(","), "");
   for (const path of PATHWAYS) {
-    const row = sliceItem(home, "data-pathway", path.id);
+    const row = sliceItem(pathwaysPage, "data-pathway", path.id);
     assert.match(row, new RegExp(path.title));
     assert.match(row, new RegExp(`data-state="${publicationState(path.publication)}"`));
     assert.match(row, new RegExp(publicationLabel(path.publication)));
@@ -68,7 +68,7 @@ test("pathway rows on the homepage match the registry", () => {
       }
     }
   }
-  assert.equal(home.includes("Four paths stay planned"), false);
+  assert.equal(pathwaysPage.includes("Four paths stay planned"), false);
 });
 
 test("catalogue search matches titles and leads and ignores a blank query", () => {

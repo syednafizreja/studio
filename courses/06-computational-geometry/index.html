@@ -10,8 +10,10 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../src/style.css">
   <link rel="stylesheet" href="css/course.css">
+  <link rel="stylesheet" href="../../src/atlas/tokens.css">
+  <link rel="stylesheet" href="../../src/atlas/atlas.css">
 </head>
-<body class="course wide" data-lesson="index">
+<body class="course wide" data-atlas="index" data-lesson="index">
   <a class="skip" href="#main">Skip to the content</a>
   <header class="course-head">
     <a class="mark" href="../../index.html">Academy</a>
@@ -34,12 +36,22 @@
 <li><a href="lessons/14-export.html" data-id="14" title="Geometry Export, Inspection and Reproducibility">14</a></li>
 <li><a href="lessons/15-project.html" data-id="15" title="Integrated Project: Parametric Shell">15</a></li></ol></nav>
   </header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> / <a href="../../courses.html">Courses</a> / <span aria-current="page">Course 06</span></nav>
   <main id="main">
     <article class="sheet">
-      <p class="kicker">Course 06</p>
+      <div class="overview-grid"><div class="overview-copy"><p class="kicker">Course 06</p>
       <h1>Computational Geometry and Parametric Modelling for Engineers</h1>
       <p class="stand">From coordinate systems and geometric equations to parametric structures and computational meshes.</p>
-      <p class="status" data-state="now">Available now</p>
+      <p class="status" data-state="now">Available now</p><dl class="atlas-facts">
+        <dt>Why it matters</dt><dd>From coordinate systems and geometric equations to parametric structures and computational meshes.</dd>
+        <dt>You will be able to</dt><dd>Write a point, a curve, and a surface as equations with units and axes. Build a parametric arch and an educational shell from saved inputs. Mesh that shell, read the connectivity, and compute the stated triangle measures.</dd>
+        <dt>Prerequisites</dt><dd><a href="../01-engineering-foundations/index.html">Course 01</a>, <a href="../02-python-engineering/index.html">Course 02</a>, <a href="../03-calculus-differential-equations/index.html">Course 03</a>, <a href="../04-linear-algebra-numerical-methods/index.html">Course 04</a>, <a href="../05-statics-structural-mechanics/index.html">Course 05</a></dd>
+        <dt>Tools</dt><dd>JavaScript, Three.js. The page states which of these run in the browser.</dd>
+        <dt>Level</dt><dd>Continues from earlier courses</dd>
+        <dt>Lessons</dt><dd>16</dd>
+        <dt>Laboratories</dt><dd>12</dd>
+        <dt>Pathway</dt><dd>03. Computational geometry and parametric design. Partly open</dd>
+      </dl></div><figure class="course-figure"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><path d="M12 40 Q44 8 76 40" fill="none" stroke="#0f5f56" stroke-width="1.6"/><path d="M20 40 l8-6 8 6 8-6 8 6 8-6" fill="none" stroke="#1e3a8a" stroke-width="1.2"/></svg><figcaption>Geometry. A mark for this course, not a result.</figcaption></figure></div>
       <p>This course assumes Course 01, Course 02, Course 03, Course 04, and Course 05, and only the knowledge those courses teach. It does not assume Gmsh, FreeCAD, Rhino, or Grasshopper. Every lesson has an intuitive reading, a derivation with a worked number, and a computational check.</p>
       <p>The running model is an educational shell on an 8 m by 6 m plan with a crown rise of 1.2 m, plus a member from (0, 0, 0) m to (6, 4, 0) m and an arch of span 8 m. They are teaching models. They are not ShellForm, not a finite-element model, and not a building.</p>
       <h2>How a lesson is organised</h2>

@@ -117,10 +117,11 @@ test("labs disclaim the programs they do not run", () => {
   assert.equal(studio.includes("13-sustainable-engineering"), false);
   assert.equal(studio.includes("lca.js"), false);
   const home = read(path.join(root, "index.html"));
+  const pathways = read(path.join(root, "pathways.html"));
   assert.match(home, /courses\/13-sustainable-engineering\/index\.html/);
   assert.match(home, /It is not open/);
   assert.equal(home.includes('data-state="partial"'), true);
-  assert.match(home, /Sustainable engineering and carbon assessment/);
+  assert.match(pathways, /Sustainable engineering and carbon assessment/);
   assert.equal(home.includes('data-state="development"'), false);
 });
 

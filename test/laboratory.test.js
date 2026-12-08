@@ -15,6 +15,7 @@ import {
   captureControls,
   restoreControls,
   ensureSkipTarget,
+  acceptTypedValue,
 } from "../src/learn/laboratory.js";
 
 const courses = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "courses");
@@ -22,6 +23,14 @@ const courses = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..",
 function node(tagName, className = "", id = "") {
   return { tagName, className, id };
 }
+
+test("a typed laboratory value stays inside the control range", () => {
+  assert.equal(acceptTypedValue("4", "0", "6"), 4);
+  assert.equal(acceptTypedValue("9", "0", "6"), null);
+  assert.equal(acceptTypedValue("nope", "0", "6"), null);
+  assert.equal(acceptTypedValue("Infinity", "0", "6"), null);
+  assert.equal(acceptTypedValue("", "0", "6"), null);
+});
 
 test("laboratory files and the registry name the same pages", () => {
   const files = [];

@@ -10,8 +10,10 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../src/style.css">
   <link rel="stylesheet" href="css/course.css">
+  <link rel="stylesheet" href="../../src/atlas/tokens.css">
+  <link rel="stylesheet" href="../../src/atlas/atlas.css">
 </head>
-<body class="course wide" data-lesson="index">
+<body class="course wide" data-atlas="index" data-lesson="index">
   <a class="skip" href="#main">Skip to the content</a>
   <header class="course-head">
     <a class="mark" href="../../index.html">Academy</a>
@@ -34,13 +36,23 @@
 <li><a href="lessons/14-quadrature.html" data-id="14" title="Numerical quadrature and convergence">14</a></li>
 <li><a href="lessons/15-project.html" data-id="15" title="Integrated engineering stiffness-matrix project">15</a></li></ol></nav>
   </header>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a> / <a href="../../courses.html">Courses</a> / <span aria-current="page">Course 04</span></nav>
   <main id="main">
     <article class="sheet">
       
-      <p class="kicker">Course 04</p>
+      <div class="overview-grid"><div class="overview-copy"><p class="kicker">Course 04</p>
       <h1>Linear Algebra and Numerical Methods for Engineers</h1>
       <p class="stand">From vectors and matrices to engineering systems, eigenvalues and computational solutions.</p>
-      <p class="status" data-state="now">Available now</p>
+      <p class="status" data-state="now">Available now</p><dl class="atlas-facts">
+        <dt>Why it matters</dt><dd>From vectors and matrices to engineering systems, eigenvalues and computational solutions.</dd>
+        <dt>You will be able to</dt><dd>Write a small engineering statement as A x = b and solve it by elimination. Explain a residual, a condition number, and why they are not the same error. Compute a small eigenpair and a two-mass frequency, and refuse to call it a building mode.</dd>
+        <dt>Prerequisites</dt><dd><a href="../01-engineering-foundations/index.html">Course 01</a>, <a href="../02-python-engineering/index.html">Course 02</a>, <a href="../03-calculus-differential-equations/index.html">Course 03</a></dd>
+        <dt>Tools</dt><dd>JavaScript. The page states which of these run in the browser.</dd>
+        <dt>Level</dt><dd>Continues from earlier courses</dd>
+        <dt>Lessons</dt><dd>16</dd>
+        <dt>Laboratories</dt><dd>12</dd>
+        <dt>Pathway</dt><dd>01. Engineering and mathematical foundations. Available now</dd>
+      </dl></div><figure class="course-figure"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><path d="M22 14 h18 v18 h-18 z M48 14 h18 v18 h-18 z M22 32 h18 v12 M48 32 h18" fill="none" stroke="#1e3a8a" stroke-width="1.4"/></svg><figcaption>Linear algebra. A mark for this course, not a result.</figcaption></figure></div>
       <p>This course assumes Course 01, Course 02, and Course 03, and only the introductory programming and mathematics those courses use. It does not assume a first course in abstract algebra. Foundations come before software. Every lesson has an intuitive reading, a derivation with a worked number, and a computational check.</p>
       <p>The running model is a chain of axial springs, plus one simply supported beam used to introduce two equations. It is a teaching model. It is not a finite-element code, not a frame, and not a building.</p>
       <h2>How a lesson is organised</h2>

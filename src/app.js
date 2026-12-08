@@ -142,7 +142,7 @@ function paintCopy() {
   learn.textContent = room.learn;
   prompt.textContent = room.prompt;
   const handle = room.picture === "count" ? "The cyan handle moves the pile or the line." : "The cyan handle is the force you set.";
-  hint.textContent = `${handle} Drag it. Drag empty space to look around. Click the view, then the arrow keys nudge it. Press Try.`;
+  hint.textContent = `${handle} Move it with the pointer, or click the view and use the arrow keys. Drag empty space to look around. Press Try.`;
   const showResult = outcome !== null;
   feedback.hidden = !showResult;
   caveat.hidden = !(showResult && outcome.ok);

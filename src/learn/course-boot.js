@@ -216,7 +216,9 @@ export async function bootLearning() {
     const reviewHost = document.createElement("div");
     const article = document.querySelector("main article") || document.querySelector("main") || document.body;
     const stand = article.querySelector(".stand");
-    (stand || article.querySelector("h1") || article).insertAdjacentElement("afterend", chromeHost);
+    const visual = article.querySelector(".visual-studio");
+    const anchor = visual || stand || article.querySelector("h1") || article;
+    anchor.insertAdjacentElement("afterend", chromeHost);
     article.append(masteryHost, reviewHost);
     const mark = document.getElementById("mark-complete");
 
@@ -230,9 +232,7 @@ export async function bootLearning() {
         status,
         objective: objectiveText(),
         previous: previous ? { href: previous.file, title: previous.title } : null,
-        continueHref: here(destination.href),
-        continueLabel: destination.label,
-        continueAria: destination.ariaLabel,
+        continueHref: null,
       }));
       const item = bundle.learn.items[key];
       const done = status === "mastery" || item?.check?.stage === "done";

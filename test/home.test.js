@@ -4,6 +4,7 @@ import test from "node:test";
 import { rooms } from "../src/rooms.js";
 
 const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const pathways = readFileSync(new URL("../pathways.html", import.meta.url), "utf8");
 const lesson = readFileSync(new URL("../studio.html", import.meta.url), "utf8");
 const homeCss = readFileSync(new URL("../src/home.css", import.meta.url), "utf8");
 
@@ -39,7 +40,7 @@ test("the root page is the academy and keeps room hashes", () => {
 });
 
 test("the hero states the promise and the live boundary", () => {
-  assert.match(home, /The mathematics, mechanics and methods/);
+  assert.match(home, /Understand the forces\. Build the model\. Discover the behaviour\./);
   assert.match(home, /Learn the mathematics, mechanics and computational methods/);
   assert.match(home, /not a degree and not a certificate/);
   assert.match(home, /The pages are free/);
@@ -48,10 +49,11 @@ test("the hero states the promise and the live boundary", () => {
   assert.match(home, /Start with Course 01/);
   assert.match(home, /Continue learning/);
   assert.match(home, /Explore the curriculum/);
-  assert.match(home, /id="start"[^>]*href="studio\.html#\/push"[^>]*>Enter Studio/);
-  assert.match(home, /id="curriculum"[^>]*href="courses\.html"[^>]*>Explore courses/);
+  assert.match(home, /Start from the beginning/);
+  assert.match(home, /id="curriculum"[^>]*href="courses\.html"[^>]*>Explore the curriculum/);
   assert.match(home, /id="research-entry"[^>]*href="#projects"[^>]*>Explore research/);
-  assert.match(home, /id="launch"[^>]*href="studio\.html#\/push"[^>]*>Open Studio/);
+  assert.match(home, /id="launch"[^>]*href="studio\.html#\/push"[^>]*>Open the Studio/);
+  assert.match(home, /src\/atlas\/beam-model\.js|src\/atlas\/beam-stage\.js/);
   assert.match(home, /It is not open/);
   assert.match(home, /Physical system/);
   assert.match(home, /Mathematical model/);
@@ -71,22 +73,7 @@ test("the method, curriculum, tools, and laboratories are marked honestly", () =
     "Engineering simulation",
     "Verification and validation",
     "Research and defence",
-    "Engineering and mathematical foundations",
-    "Programming and scientific computing",
-    "Computational geometry and parametric design",
-    "Structural mechanics and numerical methods",
-    "Finite element methods",
-    "Computational materials",
-    "Seismic engineering",
-    "Optimisation and uncertainty",
-    "Sustainable engineering and carbon assessment",
-    "Research software and reproducibility",
-    "Scientific research and publication",
-    "Advanced research specialisations",
     "Available now",
-    "In development",
-    "No pathway is in development",
-    "Planned",
     "A force, and a point that stays when the forces cancel",
     "ShellForm are not lessons here yet",
     "Beam and frame mechanics",
@@ -105,6 +92,26 @@ test("the method, curriculum, tools, and laboratories are marked honestly", () =
     assert.equal(home.includes(label), true, label);
   }
   assert.equal(home.includes('data-state="development"'), false);
+  for (const label of [
+    "Engineering and mathematical foundations",
+    "Programming and scientific computing",
+    "Computational geometry and parametric design",
+    "Structural mechanics and numerical methods",
+    "Finite element methods",
+    "Computational materials",
+    "Seismic engineering",
+    "Optimisation and uncertainty",
+    "Sustainable engineering and carbon assessment",
+    "Research software and reproducibility",
+    "Scientific research and publication",
+    "Advanced research specialisations",
+    "In development",
+    "No pathway is in development",
+    "Planned",
+  ]) {
+    assert.equal(pathways.includes(label), true, label);
+  }
+  assert.equal(pathways.includes('data-state="development"'), false);
   assert.match(home, /href="studio\.html#\/rope"/);
   assert.match(home, /href="studio\.html#\/sag"/);
   assert.match(home, /href="studio\.html#\/depth"/);

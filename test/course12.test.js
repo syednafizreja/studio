@@ -112,10 +112,11 @@ test("labs disclaim the programs they do not run", () => {
   assert.equal(studio.includes("12-engineering-optimisation"), false);
   assert.equal(studio.includes("opt.js"), false);
   const home = read(path.join(root, "index.html"));
+  const pathways = read(path.join(root, "pathways.html"));
   assert.match(home, /courses\/12-engineering-optimisation\/index\.html/);
   assert.match(home, /It is not open/);
   assert.equal(home.includes('data-state="partial"'), true);
-  assert.match(home, /Optimisation and uncertainty/);
+  assert.match(pathways, /Optimisation and uncertainty/);
   assert.equal(home.includes('data-state="development"'), false);
 });
 

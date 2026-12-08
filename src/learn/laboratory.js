@@ -345,21 +345,59 @@ function sequenceNav(doc, place) {
   return nav;
 }
 
+export function acceptTypedValue(raw, min, max) {
+  if (typeof raw === "string" && raw.trim() === "") return null;
+  const next = typeof raw === "number" ? raw : Number(String(raw).trim());
+  if (!Number.isFinite(next)) return null;
+  const lo = min === "" || min == null ? -Infinity : Number(min);
+  const hi = max === "" || max == null ? Infinity : Number(max);
+  if (Number.isFinite(lo) && next < lo) return null;
+  if (Number.isFinite(hi) && next > hi) return null;
+  return next;
+}
+
 function mirrorRanges(rail) {
+  const doc = rail.ownerDocument;
   for (const range of rail.querySelectorAll("input[type='range']")) {
     if (range.dataset.sync) continue;
+    range.dataset.sync = "1";
     const label = range.closest("label");
-    if (label?.querySelector("input[type='number']")) continue;
-    const value = rail.ownerDocument.createElement("span");
+    const value = doc.createElement("span");
     value.className = "instrument-value";
     value.setAttribute("aria-hidden", "true");
     value.textContent = range.value;
     range.before(value);
+    let number = label?.querySelector("input[type='number']") || null;
+    if (!number) {
+      number = doc.createElement("input");
+      number.type = "number";
+      number.className = "instrument-number";
+      if (range.min !== "") number.min = range.min;
+      if (range.max !== "") number.max = range.max;
+      number.step = range.step || "any";
+      number.value = range.value;
+      const named = range.getAttribute("aria-label") || label?.textContent?.trim() || "Value";
+      number.setAttribute("aria-label", named);
+      range.after(number);
+    }
     const write = () => {
       value.textContent = range.value;
+      if (doc.activeElement !== number) number.value = range.value;
     };
     range.addEventListener("input", write);
     range.addEventListener("change", write);
+    number.addEventListener("change", () => {
+      const next = acceptTypedValue(number.value, range.min, range.max);
+      if (next == null) {
+        number.value = range.value;
+        number.setAttribute("aria-invalid", "true");
+        return;
+      }
+      number.removeAttribute("aria-invalid");
+      range.value = String(next);
+      range.dispatchEvent(new Event("input", { bubbles: true }));
+      range.dispatchEvent(new Event("change", { bubbles: true }));
+    });
   }
 }
 

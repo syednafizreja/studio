@@ -192,7 +192,7 @@ function bootHome() {
           : "Every published course with a stored record is completed.",
       },
       courseStart: courseHref(courseById("01")),
-      pathsHref: "index.html#paths",
+      pathsHref: "pathways.html",
       overview: learningOverview(summaries),
       filters: COURSE_FILTERS.map(([id, label]) => ({ id, label, pressed: id === courseFilter })),
       onFilter: (id) => {
@@ -231,7 +231,7 @@ function bootHome() {
         queue: item.queue,
         course: course ? course.short : courseId,
         prompt: problem ? problem.primary.prompt : "Open the source lesson to review this concept.",
-        href: course && lesson ? lessonHref(course, lesson) : "index.html#your-learning",
+        href: course && lesson ? lessonHref(course, lesson) : "learning.html",
         ask: Boolean(problem) && item.queue !== "scheduled",
         problem: problem ? problem.primary : null,
         feedback: reviewFeedback.get(item.id) || null,

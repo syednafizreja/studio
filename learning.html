@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your learning. Computational Engineering Academy</title>
+  <meta name="description" content="Progress stored in this browser. Not a grade and not a certificate.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%231e3a8a' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/home.css">
+  <link rel="stylesheet" href="src/learn/learn.css">
+  <link rel="stylesheet" href="src/atlas/tokens.css">
+  <link rel="stylesheet" href="src/atlas/atlas.css">
+</head>
+<body class="home atlas" id="top" data-surface="editorial">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="mark" href="index.html">
+      <span class="mark-full">Computational Engineering Academy</span>
+      <span class="mark-short">Academy</span>
+    </a>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="go header-start" data-continue="primary" href="courses.html">Continue</a>
+    <nav id="site-nav" aria-label="Academy">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="courses.html">Courses</a>
+      <a class="nav-link" href="pathways.html">Learning paths</a>
+      <a class="nav-link" href="index.html#laboratories">Laboratories</a>
+      <a class="nav-link" href="learning.html" aria-current="page">Your learning</a>
+      <a class="nav-link" href="studio.html#/push">Studio</a>
+      <a class="nav-link" href="research.html">Research</a>
+      <a class="nav-link" href="index.html#about">About</a>
+    </nav>
+  </header>
+  <main id="main">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span aria-current="page">Your learning</span></nav>
+<section class="band" id="your-learning" aria-labelledby="your-learning-heading">
+      <div class="sheet">
+        <p class="kicker">In this browser</p>
+        <h2 id="your-learning-heading">Your learning</h2>
+        <p class="measure">Progress is stored in this browser only. It is not sent to an account and it does not follow you to another computer. It is not a grade, not a certificate, and not a qualification. Clearing site data in this browser removes it.</p>
+        <div id="learn-dashboard"></div>
+        <div id="learn-reviews"></div>
+        <details class="learn-fold">
+          <summary>Lesson and laboratory map</summary>
+          <div id="learn-map"></div>
+        </details>
+      </div>
+    </section>
+</main>
+  <footer class="site-footer">
+    <div class="sheet footer-grid">
+      <div>
+        <p class="footer-name">Computational Engineering Academy</p>
+        <p>Syed Nafiz Reja Hasib. Cite <a href="CITATION.cff">CITATION.cff</a>, Studio version 0.5.0.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="pathways.html">Learning paths</a>
+        <a href="learning.html">Your learning</a>
+        <a href="research.html">Research</a>
+        <a href="studio.html#/push">Studio</a>
+      </nav>
+    </div>
+  </footer>
+  <script type="module" src="src/learn/home.js"></script>
+  <script>
+    (function () {
+      var menu = document.getElementById("menu");
+      var nav = document.getElementById("site-nav");
+      function closeMenu() {
+        if (!menu || !nav) return;
+        nav.classList.remove("is-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.textContent = "Menu";
+      }
+      if (menu && nav) {
+        menu.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          menu.setAttribute("aria-expanded", open ? "true" : "false");
+          menu.textContent = open ? "Close" : "Menu";
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target.closest("a")) closeMenu();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeMenu();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
