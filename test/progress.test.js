@@ -281,7 +281,7 @@ test("progress for one course does not invent progress for the others", () => {
   const overview = learningOverview(summaries);
   assert.equal(overview.coursesStarted, 1);
   assert.equal(overview.coursesCompleted, 0);
-  assert.equal(summaries.filter((item) => item.state === "not-started").length, 13);
+  assert.equal(summaries.filter((item) => item.state === "not-started").length, 15);
   const dest = resolveContinue(COURSES, bundle(emptyState(), legacy));
   assert.equal(dest.courseId, "14");
   assert.equal(dest.lessonId, "20");
