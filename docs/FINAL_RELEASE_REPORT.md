@@ -6,7 +6,7 @@ Public repository: https://github.com/syednafizreja/studio
 
 Public site: https://syednafizreja.github.io/studio/
 
-This report is the evidence record. A line is included only where the check was run. The commit SHA and the live-site check are filled after the push, in the deployment section. Until that section names a successful Pages build, publication is not claimed.
+This report is the evidence record. A line is included only where the check was run. Publication is claimed for the commits named in the deployment section. The HTML and scripts are `b437c74`. Pages has built the later documentation commits on top of that tree.
 
 ## Product
 
@@ -121,4 +121,8 @@ Pages API: status `built`, commit `7917ef3dc5d84e94a948d6e17be2ac3de43eacb5`, er
 
 Live check after that build: `https://syednafizreja.github.io/studio/` returned 200 and contains "Understand the forces" and `beam-stage`. `courses.html`, `pathways.html`, Course 01 lesson 04, the shear laboratory, `studio.html`, and the ShellBench dossier returned 200. Lesson 04 links `atlas/visual/mount.js` and `atlas/visual.css`. ShellBench still shows `0.0566346` and the word screening. `src/atlas/visual/mount.js` returned 200 and contains `visual-studio`.
 
-This paragraph is a documentation commit. It does not change the pages that were tested. The site files remain `b437c74f921b41a2fe18e7e1115c13ec4a1904be`.
+A second documentation commit, `609f58634b9d8976e5f95eb1fa427b5a7f7c1f76`, records the check above. Test run [48115561216](https://github.com/syednafizreja/studio/actions/runs/48115561216) succeeded. Pages run [48115559228](https://github.com/syednafizreja/studio/actions/runs/48115559228) built that SHA. The Pages API reported status `built` and error null.
+
+Recheck on 9 Dec 2026, with `origin/main` at `609f586`: the homepage, catalogue, pathways, learning page, research hub, Course 01 lesson, shear laboratory, Studio, ShellBench, Course 12, Course 14 invariants laboratory, Course 15 lesson 00, and Course 16 count laboratory returned 200. Course 15 lesson 00 links `../css/course.css`, and that file returned 200. Lesson 06 links `labs/beam.html` and does not link `labs/limits.html`. Geist returned 200. `git pull` was already up to date. No force push.
+
+The HTML and scripts remain `b437c74f921b41a2fe18e7e1115c13ec4a1904be`. This sentence does not change them.
