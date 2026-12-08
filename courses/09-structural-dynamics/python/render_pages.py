@@ -338,7 +338,7 @@ def index_page() -> str:
       <p class="stand">From a vibrating mass to nonlinear seismic analysis of structural systems.</p>
       <p class="status" data-state="now">Available now</p>
       <p>This course assumes Courses 01 to 08. It does not assume an earlier course in structural dynamics or earthquake engineering. The browser pages compute the teaching models in JavaScript. This page does not run Python or OpenSeesPy. A script runs only when you execute it.</p>
-      <p>Pathway 07 is available now. Course 09 is the whole path. A design-code check, a multi-record campaign, and a fibre-section building are not included. Pathways 01 and 02 stay open to begin. Pathways 03, 04, and 05 are available now. Pathway 06 is available now as Course 11. Pathways 08, 09, and 10 are available now: Course 12, Course 13, and Course 14. Pathways 11 and 12 are available now as Courses 15 and 16.</p>
+      <p>Pathway 07 is partly open. Course 09 is published. The path is partly open. A design-code check, a multi-record campaign, and a fibre-section building are not included. Pathways 01 and 02 stay open to begin. Pathways 03, 04, and 05 are partly open. Pathway 06 is partly open as Course 11. Pathways 08, 09, and 10 are partly open: Course 12, Course 13, and Course 14. Pathways 11 and 12 are partly open as Courses 15 and 16.</p>
       <h2>How a lesson is organised</h2>
       <p>Each lesson moves from a physical picture to a derivation with units, then to a numerical check. Tolerances are stated in <a href="tests/TOLERANCES.md">tests/TOLERANCES.md</a>. The evidence standard is <a href="verification/EVIDENCE.md">verification/EVIDENCE.md</a>. A passing check is not experimental validation and not a certificate. Positive displacement and positive force share a direction.</p>
       <h2>Lessons</h2>
@@ -423,7 +423,7 @@ def static_page(title: str, stand: str, inner: str) -> str:
 
 def applications_page() -> str:
     inner = """
-      <p>This page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that every OpenSeesPy capability has been mastered. Pathway 07 is available now. Pathway 06 is available now as Course 11. Pathways 08, 09, and 10 are available now: Course 12, Course 13, and Course 14. Pathways 11 and 12 are available now as Courses 15 and 16. An educational shell model is Course 10. A design-code shell and a nonlinear shell proof are not this course. It is not open as a finished seismic design path. Naming a repository does not open the rest of a pathway.</p>
+      <p>This page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that every OpenSeesPy capability has been mastered. Pathway 07 is partly open. Pathway 06 is partly open as Course 11. Pathways 08, 09, and 10 are partly open: Course 12, Course 13, and Course 14. Pathways 11 and 12 are partly open as Courses 15 and 16. An educational shell model is Course 10. A design-code shell and a nonlinear shell proof are not this course. It is not open as a finished seismic design path. Naming a repository does not open the rest of a pathway.</p>
       <h2>Diaphragm</h2>
       <p><strong>Classroom model.</strong> Two springs and one diaphragm spring. Flexible displacements 1.12 mm and 3.52 mm. Rigid displacement 1.60 mm. No ground-motion suite is run.</p>
       <p><strong>Source implementation.</strong> The homepage describes continuum diaphragms, wall-frame models, nonlinear time histories, and reduced-order comparison in <a href="https://github.com/syednafizreja/diaphragm-rom-seismic">diaphragm-rom-seismic</a>. That study is a 605-analysis matrix. This course does not rerun it and does not quote a moving converged-count as if it were fixed. CQC error models in that repository are not the two-peak classroom sum.</p>
@@ -442,7 +442,7 @@ def applications_page() -> str:
       <h2>NiTi</h2>
       <p><strong>Classroom model.</strong> Elastic-perfectly plastic and bilinear kinematic springs. Residual displacement 0.015 m from a 0.02 m peak. An 8000 N demand is refused.</p>
       <p><strong>Source implementation.</strong> The NiTi study is a superelastic constitutive model with its own hysteresis, energy balance, and thermodynamic statement. That return map stays distinct from the OpenSees material used as a structural fuse in the diagrid frame. This course does not implement the NiTi model and does not claim thermodynamic consistency for the bilinear spring.</p>
-      <p>Course 11 is an educational materials course. A validated material law is not included. Course 11 is the whole materials path.</p>
+      <p>Course 11 is an educational materials course. A validated material law is not included. Course 11 is published. The materials path is partly open.</p>
     """
     return static_page(
         "Research connections",

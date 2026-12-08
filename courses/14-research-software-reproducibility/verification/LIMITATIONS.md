@@ -12,4 +12,4 @@ The dirty flag is the Git status of the source tree before the output files are 
 
 The integrator uses 800 panels. Agreement within 1e-6 m is the check. Bitwise equality with `8/525` is not expected and would be a suspicious result.
 
-Pathway 10 is available now. Pathways 11 and 12 are available now as Courses 15 and 16. Completing the lessons does not certify a later study and does not make the learner a professional software engineer.
+Pathway 10 is partly open. Pathways 11 and 12 are partly open as Courses 15 and 16. Completing the lessons does not certify a later study and does not make the learner a professional software engineer.

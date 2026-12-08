@@ -181,7 +181,7 @@ def index_page():
         <li>Build a small OpenSeesPy model and keep its element distinct from a CalculiX beam.</li>
         <li>Check equilibrium, a closed form, and a log, including a run that does not produce a displacement table.</li>
       </ul>
-      <p>Pathway 05 on the Academy homepage is available now. A design-code shell and a nonlinear shell proof are not this course. Educational shell mechanics is Course 10. Seismic engineering is Course 09. Pathways 06 to 10 are available now. Pathways 11 and 12 are available now as Courses 15 and 16.</p>
+      <p>Pathway 05 on the Academy homepage is partly open. A design-code shell and a nonlinear shell proof are not this course. Educational shell mechanics is Course 10. Seismic engineering is Course 09. Pathways 06 to 10 are partly open. Pathways 11 and 12 are partly open as Courses 15 and 16.</p>
       <h2>Marks</h2>
       <p>Each lesson can be marked in this browser under <code>academy-course-08</code>. The mark is not a grade, not a certificate, and not an offer of admission or publication.</p>
       <p>Code on this site is <a href="../../LICENSE">MIT</a>. The lesson text is <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
@@ -442,7 +442,7 @@ def applications_page():
     <article class="sheet">
       <h1>Research connections</h1>
       <p class="stand">These classroom models teach the habit the research studies require. They are not those studies.</p>
-      <p>The page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that every CalculiX or OpenSeesPy capability has been mastered. Pathways 06 to 10 are available now: Course 11, Course 09, Course 12, Course 13, and Course 14. Pathways 11 and 12 are available now as Courses 15 and 16. Naming a repository does not open a pathway. The Academy homepage is the public statement of each study. This page does not add a result, a factor, a mesh size, or a DOI.</p>
+      <p>The page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that every CalculiX or OpenSeesPy capability has been mastered. Pathways 06 to 10 are partly open: Course 11, Course 09, Course 12, Course 13, and Course 14. Pathways 11 and 12 are partly open as Courses 15 and 16. Naming a repository does not open a pathway. The Academy homepage is the public statement of each study. This page does not add a result, a factor, a mesh size, or a DOI.</p>
 
       <h2>Diaphragm seismic</h2>
       <p><strong>Classroom model.</strong> One S4 deck, an elastic portal, and a teaching half-sine. The shell displacement is a record of that deck. The portal is small-displacement frame theory. The half-sine is written for this course.</p>
@@ -468,7 +468,7 @@ def applications_page():
       <p><strong>Classroom model.</strong> Steel01 with kinematic hardening reaches 253 MPa and then -147 MPa on the strain path used here. That probe is not a return map. This course does not perform a thermodynamic check of a law it has not read.</p>
       <p><strong>Source implementation.</strong> The homepage describes a one-dimensional isothermal return map and an identification of that law. The identification sits in the diagrid repository. The diagrid frame does not integrate this map. There is no separate public repository for the return map. A fitted curve is not yet a material law, and this law is not the structural fuse. Constitutive behaviour, material updates, and thermodynamic checks remain an advanced specialist topic. It is not open.</p>
 
-      <p>Course 07 remains the educational solver. It is not CalculiX and not OpenSeesPy. Pathway 05 is available now: a shell design, a nonlinear shell proof, and seismic analysis are not in this course.</p>
+      <p>Course 07 remains the educational solver. It is not CalculiX and not OpenSeesPy. Pathway 05 is partly open: a shell design, a nonlinear shell proof, and seismic analysis are not in this course.</p>
       <p><a href="index.html">Back to the course</a>. <a href="../../index.html#studies">Academy research studies</a>.</p>
     </article>
   </main>

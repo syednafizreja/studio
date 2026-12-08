@@ -563,7 +563,7 @@ const course15 = {
   folder: "courses/15-scientific-research-publication",
   disclaimer: "This page does not run Python. The browser uses the JavaScript twin of python/manuscript.py. A mark is not a certificate. Publication is not offered here.",
   opening: "The running model is the Course 14 teaching beam: an 8 m simple span, 12000 N/m downward, E = 210 GPa, I = 0.0002 m^4, and depth 0.3 m. Self-weight is omitted. It is not a tested beam and not a building.",
-  pathway: "Pathway 11 is available now. Course 15 is the whole module. Publication is not offered, and completing the lessons does not submit a manuscript.",
+  pathway: "Pathway 11 is partly open. Course 15 is the published module. The path is partly open. Publication is not offered, and completing the lessons does not submit a manuscript.",
   outcomes: [
     "Separate a question, a model claim, and a sentence about the world.",
     "Compute the classroom reactions, midspan moment, bending stress, and downward deflection, and name the units.",
@@ -591,7 +591,7 @@ const lessons15 = [
       ["viva", "Viva questions", viva("What is the object of this manuscript?", "An 8 m simply supported beam with 12000 N/m. Self-weight is omitted. It is not a tested structure.")],
       ["research", "Where this skill is used", p("Every study on the <a href=\"../../../research.html\">research hub</a> starts from a named question. This lesson does not add a result to those studies.")],
       ["summary", "Summary", p("Name the beam before you name a contribution.")],
-      ["next", "Next", p("<a href=\"01-evidence.html\">Lesson 01</a> asks what counts as evidence for that question. Pathway 11 is available now. Publication is not offered.")],
+      ["next", "Next", p("<a href=\"01-evidence.html\">Lesson 01</a> asks what counts as evidence for that question. Pathway 11 is partly open. Publication is not offered.")],
     ],
   },
   {
@@ -738,7 +738,7 @@ const lessons15 = [
       ["viva", "Viva questions", viva("What does the mark record?", "That the button was pressed in this browser under academy-course-15. It is not a grade, not a certificate, and not a publication.")],
       ["research", "Where this skill is used", p("Pathway 12, Course 16, reads the public studies with the same habit: a number, a boundary, and a closed door. It does not publish them.")],
       ["summary", "Summary", p("Defend the beam. Leave publication closed.")],
-      ["next", "Next", p("This is the last lesson. <a href=\"../index.html\">Return to the course</a>. Pathway 11 is available now. Publication is not offered.")],
+      ["next", "Next", p("This is the last lesson. <a href=\"../index.html\">Return to the course</a>. Pathway 11 is partly open. Publication is not offered.")],
     ],
   },
 ];
@@ -760,7 +760,7 @@ const course16 = {
   folder: "courses/16-research-specialisations",
   disclaimer: "This page does not run Python, CalculiX, OpenSees, or pymoo. Stored marks are copied from the Academy pages. A mark is not a certificate.",
   opening: "The specialisations named on pathway 12 already have classroom courses: seismic analysis in Course 09, shells in Course 10, materials in Course 11, optimisation in Course 12, and carbon in Course 13. Pavement carbon is a research record, not a course. This course teaches the boundary of each one.",
-  pathway: "Pathway 12 is available now. Course 16 is the whole reading. No study is rerun.",
+  pathway: "Pathway 12 is partly open. Course 16 is the published reading. No study is rerun.",
   outcomes: [
     "Name the classroom course and the research record as different objects.",
     "Quote the ShellBench whole-building median as 5.7 percent to one decimal, from the stored 0.0566346, and refuse a life-cycle claim.",
@@ -788,7 +788,7 @@ const lessons16 = [
       ["viva", "Viva questions", viva("How many hub studies does this course add?", "None. The seven stay the seven. This course only reads their boundaries.")],
       ["research", "Where this skill is used", p("The hub pages remain the inspected records. This course links them and does not replace them.")],
       ["summary", "Summary", p("Five courses, one pavement record, seven hub studies, and doors that stay closed.")],
-      ["next", "Next", p("<a href=\"01-seismic.html\">Lesson 01</a> is the seismic boundary. Pathway 12 is available now. The studies are not rerun.")],
+      ["next", "Next", p("<a href=\"01-seismic.html\">Lesson 01</a> is the seismic boundary. Pathway 12 is partly open. The studies are not rerun.")],
     ],
   },
   {
@@ -930,12 +930,12 @@ const lessons16 = [
       ["python", "Python", p("Nothing in specialisation.py launches a study. The run command only prints stored marks.")],
       ["experiment", "Interactive experiment", p("<a href=\"../labs/next.html\">The next-study laboratory</a> asks for the closed door before it accepts a direction.")],
       ["practice", "Practice", ol(["Write one closed door from lessons 01 to 06.", "Name the course or the hub page a reader should open first."])],
-      ["verification", "Verification check", numeric("named_courses", "How many classroom courses does this pathway name, excluding the pavement record?", "1e-9", "0") + "\n" + explain("80", "The next study has to name a closed door, such as no shake-table test or no life-cycle boundary. Pathway 12 is available now. Reading Course 16 does not rerun a study and does not publish a paper.") + "\n" + choice("open", "Finishing Course 16 establishes which claim?", [["open", "You can name the boundary of each study. Pathway 12 is available now.", "No licence is offered, and the studies are not rerun."], ["licence", "A professional specialisation.", "No licence is offered."], ["rerun", "That the repositories were rerun.", "They were not."]])],
+      ["verification", "Verification check", numeric("named_courses", "How many classroom courses does this pathway name, excluding the pavement record?", "1e-9", "0") + "\n" + explain("80", "The next study has to name a closed door, such as no shake-table test or no life-cycle boundary. Pathway 12 is partly open. Reading Course 16 does not rerun a study and does not publish a paper.") + "\n" + choice("open", "Finishing Course 16 establishes which claim?", [["open", "You can name the boundary of each study. Pathway 12 is partly open.", "No licence is offered, and the studies are not rerun."], ["licence", "A professional specialisation.", "No licence is offered."], ["rerun", "That the repositories were rerun.", "They were not."]])],
       ["mistakes", "Common mistakes", ul(["Starting the next run before naming the closed door.", "Treating the mark button as a finished specialisation."])],
       ["viva", "Viva questions", viva("What does academy-course-16 record?", "A mark in this browser. It is not a grade, not a certificate, and not evidence that a repository was rerun.")],
       ["research", "Where this skill is used", p("Use the hub when you need the audited revision. Use the courses when you need the classroom form. Do not swap them.")],
       ["summary", "Summary", p("The specialisations stay open. The boundaries are now written down.")],
-      ["next", "Next", p("This is the last lesson. Pathway 12 is available now. <a href=\"../index.html\">Return to the course</a>.")],
+      ["next", "Next", p("This is the last lesson. Pathway 12 is partly open. <a href=\"../index.html\">Return to the course</a>.")],
     ],
   },
 ];
@@ -1133,7 +1133,7 @@ write("src/learn/bank-16.js", bankFile("../../courses/16-research-specialisation
   { id: "04", primary: `numeric("How many classroom courses are named before pavement?", "09, 10, 11, 12, and 13.", "5.", "Pavement is not one of them.", () => values().named_courses, 1e-9, 0, "1")`, follow: `choice("A non-dominated set from one run is which object?", "Finite.", "The designs that run found.", "The global Pareto front.", "The Course 12 page rerun as the diagrid.", "finite", [opt("finite", "It is not a global proof.", "Say finite."), opt("global", "A finite run does not prove the global front.", "Do not claim it."), opt("course", "The page does not run pymoo.", "The campaign stays in the repository.")])` },
   { id: "05", primary: `numeric("Whole-building median, in percent to one decimal?", "From the stored 0.0566346.", "5.7.", "Not a life-cycle total.", () => values().whole_percent, 0.05, 1, "percent")`, follow: `choice("The 5.7 percent figure is which claim?", "A1-A3.", "An A1-A3 screening median.", "A whole-life total.", "A seismic-safety result.", "a1", [opt("a1", "The boundary is part of the number.", "Keep A1-A3."), opt("lca", "Use and end of life are outside it.", "Do not widen it."), opt("safe", "The count is not a safety claim.", "Refuse that reading.")])` },
   { id: "06", primary: `numeric("How many pavement field measurements were opened?", "The model is not the road.", "Zero.", "There is no pavement course.", () => values().field_measurements, 1e-9, 0, "1")`, follow: `choice("Where is the pavement record?", "The hub.", "On the research hub, not as its own course.", "As if Course 13 were that file.", "As a measured road.", "hub", [opt("hub", "There is no pavement course.", "Use the hub."), opt("13", "Course 13 is a classroom inventory.", "Do not swap them."), opt("road", "No measurement was opened.", "Keep the zero.")])` },
-  { id: "07", primary: `numeric("How many classroom courses does this pathway name, excluding pavement?", "Five.", "5.", "Pavement is a research record.", () => values().named_courses, 1e-9, 0, "1")`, follow: `choice("Finishing Course 16 establishes what?", "Boundaries.", "You can name the boundary of each study. Pathway 12 is available now.", "A professional licence.", "That the repositories were rerun.", "open", [opt("open", "No licence is offered, and the studies are not rerun.", "The pathway is available now."), opt("licence", "No licence is offered.", "Do not claim one."), opt("rerun", "The repositories were not rerun.", "Say so.")])` },
+  { id: "07", primary: `numeric("How many classroom courses does this pathway name, excluding pavement?", "Five.", "5.", "Pavement is a research record.", () => values().named_courses, 1e-9, 0, "1")`, follow: `choice("Finishing Course 16 establishes what?", "Boundaries.", "You can name the boundary of each study. Pathway 12 is partly open.", "A professional licence.", "That the repositories were rerun.", "open", [opt("open", "No licence is offered, and the studies are not rerun.", "The pathway is partly open."), opt("licence", "No licence is offered.", "Do not claim one."), opt("rerun", "The repositories were not rerun.", "Say so.")])` },
 ]));
 
 console.log("Wrote Courses 15 and 16.");

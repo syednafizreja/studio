@@ -35,4 +35,4 @@ Use this list on the classroom bundle. A tick is a statement about evidence you 
 - The report says the beam is not a validated structure.
 - The manifest says what a hash does not prove.
 - Failed configurations exit with status 2 and do not write a fake result.
-- Pathway 10 is available now. Course 14 is the whole path.
+- Pathway 10 is partly open. Course 14 is published. The path is partly open.

@@ -92,8 +92,8 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   assert.match(home, /courses\/05-statics-structural-mechanics\/index\.html/);
   assert.match(home, /courses\/04-linear-algebra-numerical-methods\/index\.html/);
   assert.match(home, /It is not open/);
-  assert.equal(home.includes('data-state="partial"'), false);
-  assert.equal(home.includes("Partly open"), false);
+  assert.equal(home.includes('data-state="partial"'), true);
+  assert.equal(home.includes("Partly open"), true);
   assert.equal(home.includes('data-state="development"'), false);
 });
 

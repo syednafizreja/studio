@@ -248,7 +248,7 @@ test("prerequisites are recommendations and planned destinations are not links",
   assert.equal(hidden.publication, "planned");
   assert.equal(hidden.href, undefined);
   const open = listedPathways(true).find((item) => item.id === "04");
-  assert.equal(open.publication, "available");
+  assert.equal(open.publication, "partial");
   assert.equal(open.href.includes("05-statics-structural-mechanics"), true);
   assert.equal(listedCourses(false).some((course) => course.id === "05"), false);
   assert.equal(listedCourses(true).some((course) => course.id === "05"), true);
@@ -256,7 +256,7 @@ test("prerequisites are recommendations and planned destinations are not links",
   assert.equal(geometryHidden.publication, "planned");
   assert.equal(geometryHidden.href, undefined);
   const geometry = listedPathways(true).find((item) => item.id === "03");
-  assert.equal(geometry.publication, "available");
+  assert.equal(geometry.publication, "partial");
   assert.equal(geometry.href.includes("06-computational-geometry"), true);
   assert.equal(listedCourses(false).some((course) => course.id === "06"), false);
   assert.equal(listedCourses(true).some((course) => course.id === "06"), true);

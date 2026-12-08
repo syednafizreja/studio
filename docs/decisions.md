@@ -261,3 +261,7 @@ Both pathways are available now, with the same status as pathways 01 and 02. Pub
 Editorial pages use the light page. Their colour-scheme meta now says light, including when JavaScript has not run. Laboratory pages and Studio stay dark. A laboratory is a page under `labs/`, a body with the `lab` class, a `data-lab` attribute, or `data-lesson="lab"`. The page generators for Courses 08 to 16 use the same split, so a later render does not put a dark scheme back on a light lesson.
 
 The catalogue tells a new learner to begin with Course 01. Studio is the picture of those first ideas, and it does not replace the lessons. Pathways 03 to 10 are available now. Each published course is the whole path. A design-code check or a research campaign can still sit outside the course.
+
+## 2026-12-08 — A published course is not the whole path
+
+Pathways 01 and 02 stay available to begin. Pathways 03 to 12 are partly open. Courses 15 and 16 stay published, so pathways 11 and 12 keep their links. Planned would hide those courses. Partly open means the course is open and the path is not finished. A design-code check, a research campaign, a validated material law, and a whole-life building assessment stay outside the courses. The supplemental AI thread is not a course. Keys `academy-course-01` through `academy-course-16` are unchanged. The forty-room Studio was not edited.
