@@ -293,7 +293,7 @@ def index_page() -> str:
       <p class="stand">From material behaviour and stress-strain relationships to thermodynamically consistent computational material models.</p>
       <p class="status" data-state="now">Available now</p>
       <p>This course assumes Courses 01 to 10. The browser pages compute the teaching models in JavaScript. This page does not run Python, OpenSees, or CalculiX. A script runs only when you execute it. The educational return map is not the OpenSees fuse, and neither one is a validated alloy.</p>
-      <p>Pathways 01 and 02 stay open to begin. Pathways 03, 04, 05, and 07 stay partly open. Pathway 06 is partly open through this course and is not finished. Pathways 08, 09, 10, 11, and 12 stay planned. A design-code shell is not open. The shell specialisation is not finished. It is not open as a completed materials path.</p>
+      <p>Pathways 01 and 02 stay open to begin. Pathways 03, 04, 05, and 07 stay partly open. Pathway 06 is partly open through this course and is not finished. Pathways 08, 09, and 10 are partly open and are not finished: Course 12, Course 13, and Course 14. Pathways 11 and 12 stay planned. A design-code shell is not open. The shell specialisation is not finished. It is not open as a completed materials path.</p>
       <h2>How a lesson is organised</h2>
       <p>Intuition, then a derivation with units, then a numerical check. The evidence standard is <a href="verification/EVIDENCE.md">verification/EVIDENCE.md</a>. The matrix is <a href="verification/MATRIX.md">verification/MATRIX.md</a>. A passing check is not experimental validation and not a certificate.</p>
       <h2>Lessons</h2>
@@ -379,7 +379,7 @@ def static_page(title: str, stand: str, inner: str) -> str:
 
 def applications_page() -> str:
     inner = """
-      <p>This page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that a constitutive model has been validated. Pathway 06 is partly open and is not finished. Pathways 08, 09, 10, 11, and 12 stay planned. It is not open as a completed materials path.</p>
+      <p>This page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that a constitutive model has been validated. Pathway 06 is partly open and is not finished. Pathways 08, 09, and 10 are partly open and are not finished: Course 12, Course 13, and Course 14. Pathways 11 and 12 stay planned. It is not open as a completed materials path.</p>
       <h2>Two NiTi pathways</h2>
       <p><strong>Classroom model.</strong> Pathway B is the educational signed-martensite return map. At strain 0.02 from z = 0 the stress is 391.90283400809716 MPa and z is 0.1700404858299595. The forward tangent is 1133.6032388663969 MPa. One coarse step from 0 to 0.02 dissipates -0.5611336032388654 MJ/m^3. The NumPy 5001-point minimum is -1.700029006457271e-15 MJ/m^3.</p>
       <p><strong>Source implementation.</strong> <a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a> at commit 1f648409c1c8fdbcbcff52dff9a0b28097072113. <code>constitutive_sma.niti_update</code> and the duplicate <code>niti.py</code> are pathway B. <code>solver_opensees.py</code> does not call them. The working tree was clean when read. This course does not modify that repository and does not rerun its solvers.</p>

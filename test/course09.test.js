@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { snapshot } from "../courses/09-structural-dynamics/js/dynamics.js";
+import { shownShearMode, snapshot } from "../courses/09-structural-dynamics/js/dynamics.js";
 import { problems } from "../src/learn/bank-09.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -133,6 +133,17 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   const project = read(path.join(course, "lessons", "20-project.html"));
   assert.match(project, /applications\.html/);
   assert.match(project, /Technically sound model answer/);
+});
+
+test("a two-storey building does not invent a third mode", () => {
+  const shown = shownShearMode(2, 3);
+  assert.equal(shown.outside, true);
+  assert.equal(shown.mode, 2);
+  assert.equal(shown.shape.length, 2);
+  assert.ok(Math.abs(shown.shape[1] - (1 - Math.sqrt(5)) / 2) < 1e-12);
+  const third = shownShearMode(3, 3);
+  assert.equal(third.outside, false);
+  assert.equal(third.shape.length, 3);
 });
 
 test("the classroom snapshot matches the JavaScript twin", () => {

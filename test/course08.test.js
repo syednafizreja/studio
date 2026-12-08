@@ -130,7 +130,8 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   assert.match(applications, /Classroom model/);
   assert.match(applications, /Source implementation/);
   assert.match(applications, /It is not open/);
-  assert.match(applications, /Pathways 06 to 12 stay planned/);
+  assert.match(applications, /Pathways 06 to 10 are partly open and are not finished/);
+  assert.match(applications, /Pathways 11 and 12 stay planned/);
   assert.match(applications, /not a claim that every CalculiX or OpenSeesPy capability has been mastered/);
   const project = read(path.join(course, "lessons", "18-project.html"));
   assert.match(project, /applications\.html/);

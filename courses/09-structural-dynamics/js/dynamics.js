@@ -324,6 +324,17 @@ export function uniformShearShape(storeys, mode) {
   return values;
 }
 
+export function shownShearMode(storeys, requested) {
+  const count = Math.max(1, Math.round(Number(storeys)));
+  const ask = Math.round(Number(requested));
+  if (!Number.isFinite(count) || !Number.isFinite(ask)) {
+    throw new Error("Mode and storey count must be finite.");
+  }
+  const mode = Math.min(Math.max(ask, 1), count);
+  const shape = count === 2 ? shearShapes()[mode - 1] : uniformShearShape(count, mode);
+  return { requested: ask, storeys: count, mode, shape, outside: ask !== mode };
+}
+
 function dotMass(left, right, mass) {
   return mass * (left[0] * right[0] + left[1] * right[1]);
 }

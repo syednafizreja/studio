@@ -33,11 +33,10 @@ import {
   residualDisplacement,
   rigidDiaphragm,
   shearFrequencies,
-  shearShapes,
+  shownShearMode,
   significantDuration,
   srss,
   syntheticSeries,
-  uniformShearShape,
 } from "./dynamics.js";
 
 const lab = document.body.dataset.lab;
@@ -212,9 +211,8 @@ function render() {
       "Stiffness matrix: [[2k, -k], [-k, k]].",
     ]);
   } else if (lab === "modes") {
-    const mode = Math.round(numberValue("#mode", 1));
-    const storeys = Math.round(numberValue("#storeys", 2));
-    const shape = storeys === 2 ? shearShapes()[mode - 1] : uniformShearShape(storeys, mode);
+    const shown = shownShearMode(numberValue("#storeys", 2), numberValue("#mode", 1));
+    const { mode, shape } = shown;
     clearPlot();
     shape.forEach((value, index) => {
       const y = 260 - index * (220 / Math.max(shape.length - 1, 1));
@@ -228,9 +226,11 @@ function render() {
     });
     plot.append(node("line", { x1: 320, y1: 40, x2: 320, y2: 280, stroke: "#9aa3ab" }));
     say([
-      `Mode ${mode} of a ${storeys}-storey uniform shear building. The sign of a mode is arbitrary.`,
+      shown.outside
+        ? `A ${shown.storeys}-storey building has ${shown.storeys} modes in this model. Mode ${shown.requested} is outside that set, so the picture shows mode ${mode}.`
+        : `Mode ${mode} of a ${shown.storeys}-storey uniform shear building. The sign of a mode is arbitrary.`,
       `Shape values, ground to roof order is the reverse of this list of floors: ${shape.map((value) => formatNumber(value, 4)).join(", ")}.`,
-      storeys === 2 ? "The two-storey ratios are (1+sqrt(5))/2 and (1-sqrt(5))/2." : "The three-storey shape uses sin(i (2j-1) pi / (2n+1)).",
+      shown.storeys === 2 ? "The two-storey ratios are (1+sqrt(5))/2 and (1-sqrt(5))/2." : "The three-storey shape uses sin(i (2j-1) pi / (2n+1)).",
       "This picture is not an OpenSees eigenvector.",
     ]);
   } else if (lab === "participation") {
