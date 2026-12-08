@@ -205,7 +205,7 @@ def index_page() -> str:
       <p class="kicker">Course 14</p>
       <h1>Research Software and Reproducibility</h1>
       <p class="stand">A script that runs and draws a plausible curve is not yet a research result. Another person should be able to see the question, the inputs, the method, the environment, the command, the outputs, and the limits.</p>
-      <p>Course 14 opens the first part of Pathway 10, Research software and reproducibility. The pathway is partly open and is not finished. The course introduces practices for a small computational experiment. It does not certify that every later project is reproducible, and it does not make you a professional software engineer. Pathway 09 stays partly open. Pathways 11 and 12 stay planned. Publication is not offered here.</p>
+      <p>Course 14 opens the first part of Pathway 10, Research software and reproducibility. The pathway is partly open and is not finished. The course introduces practices for a small computational experiment. It does not certify that every later project is reproducible, and it does not make you a professional software engineer. Pathway 09 stays partly open. Pathways 11 and 12 are partly open as Courses 15 and 16 and are not finished. Publication is not offered here.</p>
       <svg class="flow" viewBox="0 0 920 72" role="img" aria-label="Research question, inputs, configuration, code, tests, execution, results, provenance, report">
         <title>Workflow</title>
         <rect x="4" y="16" width="90" height="40" fill="none" stroke="#22d3ee"></rect>

@@ -129,7 +129,7 @@ test("labs disclaim the programs they do not run", () => {
   assert.equal(studio.includes("repro.js"), false);
   const home = read(path.join(root, "index.html"));
   assert.match(home, /courses\/14-research-software-reproducibility\/index\.html/);
-  assert.match(home, /Fourteen taught courses/);
+  assert.match(home, /Sixteen taught courses/);
   assert.match(home, /It is not open/);
   assert.match(home, /data-state="partial"/);
   assert.match(home, /Research software and reproducibility/);
@@ -150,13 +150,15 @@ test("labs disclaim the programs they do not run", () => {
     "12-engineering-optimisation",
     "13-sustainable-engineering",
     "14-research-software-reproducibility",
+    "15-scientific-research-publication",
+    "16-research-specialisations",
   ]) {
     assert.match(home, new RegExp(folder), folder);
   }
   assert.match(home, /<span class="idx">09<\/span>[\s\S]{0,400}data-state="partial"/);
   assert.match(home, /<span class="idx">10<\/span>[\s\S]{0,500}data-state="partial"/);
-  assert.match(home, /<span class="idx">11<\/span>[\s\S]{0,400}data-state="planned"/);
-  assert.match(home, /<span class="idx">12<\/span>[\s\S]{0,400}data-state="planned"/);
+  assert.match(home, /<span class="idx">11<\/span>[\s\S]{0,500}data-state="partial"/);
+  assert.match(home, /<span class="idx">12<\/span>[\s\S]{0,500}data-state="partial"/);
 });
 
 test("the oral bank has seven parts and the applications stay separate", () => {

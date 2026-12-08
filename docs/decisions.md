@@ -247,3 +247,11 @@ The fourteen courses stay the published set. Pathways 01 and 02 are available. P
 The Course 09 mode laboratory keeps the requested mode inside the storey count. A two-storey building has two shapes. Mode 3 is shown as mode 2, and the readout says the request was outside the set. The two-storey ratios stay (1, (1+sqrt(5))/2) and (1, (1-sqrt(5))/2). Three storeys still use the sine shape.
 
 Course 10 still marks the plate formula and the Zoelly pressure for a primary text. The Scordelis journal PDF was not opened. Those limits stay. No course was added. `src/learn/map.js` was not edited. The forty-room Studio was not edited.
+
+## 2026-12-08 — Pathways 11 and 12 have courses
+
+Course 15, Scientific Research and Publication, opens pathway 11. The teaching beam is the Course 14 case: 8 m, 12000 N/m, reactions 48000 N, midspan moment 96000 N m, bending stress 72 MPa, downward deflection 8/525 m. Self-weight is omitted. Publication is not offered. The mark key is `academy-course-15`.
+
+Course 16, Advanced Research Specialisations, opens pathway 12. It names Courses 09 to 13 and the seven hub studies. The ShellBench one-decimal figures 5.7 and 14.3 are the stored fractions 0.0566346 and 0.143377. They are not recomputed. Shake-table tests and field measurements opened in this course are zero. The specialisations are not finished. The mark key is `academy-course-16`.
+
+Both pathways are partly open. Keys `academy-course-01` through `academy-course-14` are unchanged. The forty-room Studio was not edited.

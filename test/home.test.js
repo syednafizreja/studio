@@ -205,7 +205,7 @@ test("academy navigation, contribution, and files resolve", () => {
 test("the footer lists every taught course", () => {
   const block = home.match(/id="footer-courses"[\s\S]*?<\/nav>/);
   assert.ok(block, "footer course nav is present");
-  for (const n of ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]) {
+  for (const n of ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16"]) {
     assert.match(block[0], new RegExp(`>Course ${n}<`));
   }
   assert.match(block[0], /courses\/14-research-software-reproducibility\/index\.html/);

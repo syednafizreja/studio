@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 01. Evidence, units, and a checkable claim</title>
+  <meta name="description" content="A claim that another person can check carries a number, a unit, and a method.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course" data-lesson="01">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 15</a>
+    <p class="progress" id="progress">Progress stays in this browser. A mark is not a certificate.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-question.html" data-id="00" title="A question before a manuscript">00</a></li>
+        <li><a href="01-evidence.html" data-id="01" title="Evidence, units, and a checkable claim" aria-current="page">01</a></li>
+        <li><a href="02-beam.html" data-id="02" title="The teaching beam, written as a manuscript">02</a></li>
+        <li><a href="03-limits.html" data-id="03" title="The stress the manuscript must not overclaim">03</a></li>
+        <li><a href="04-figure.html" data-id="04" title="A figure with units and a sign">04</a></li>
+        <li><a href="05-citation.html" data-id="05" title="A repository is not a paper">05</a></li>
+        <li><a href="06-limitations.html" data-id="06" title="Limitations that stay in the paragraph">06</a></li>
+        <li><a href="07-defence.html" data-id="07" title="Defend one claim without offering publication">07</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 01</p>
+      <h1>Evidence, units, and a checkable claim</h1>
+      <p class="stand">A claim that another person can check carries a number, a unit, and a method.</p>
+      <p class="callout">This page does not run Python. The browser uses the JavaScript twin of python/manuscript.py. A mark is not a certificate. Publication is not offered here.</p>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Attach a unit to a reaction.</li>
+        <li>Refuse a unitless 'about 48000' as a finished claim.</li>
+        <li>Keep the method next to the number.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 00. Equilibrium of a simply supported beam from Course 05.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>If two people disagree, the unit tells you whether they are talking about the same quantity. Newtons are not metres.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <pre class="eq">R = w L / 2</pre>      <p>Each support of a symmetric simple beam carries half the total load. w is force per length. L is length. R is force.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>For w = 12000 N/m and L = 8 m, the total load is 96000 N and each reaction is 48000 N. That is a claim about the model.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>12000 times 8 is 96000 N. Half of that is 48000 N. The unit stays newtons. A sentence that drops the unit is not yet the claim.</p>
+      <h2 id="python">Python</h2>
+      <p>Run <code>python -I python/manuscript.py</code> from the course folder. It prints the same reaction. The page does not run that command.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/beam.html">Change the load</a> and read the reaction in newtons.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Compute the reaction for 6000 N/m on the same span.</li>
+        <li>Say which unit you refused to drop.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="reaction_N" data-tol="0.1" data-digits="0"><label>What is one vertical reaction of the classroom beam, in N?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <form class="check" data-check="choice" data-correct="unit"><fieldset><legend>Which sentence is evidence?</legend>
+        <label><input type="radio" name="answer" value="unit" data-why="The unit and the method are both present."> Each reaction is 48000 N, from w L / 2.</label>
+        <label><input type="radio" name="answer" value="bare" data-why="A bare number is not yet a unit."> The answer is about 48000.</label>
+        <label><input type="radio" name="answer" value="safe" data-why="Safety was not calculated."> The beam is safe.</label>
+      </fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Quoting 48000 with no unit.</li>
+        <li>Calling the reaction an allowable load.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What does 48000 N establish?</summary>
+        <p><strong>Technically sound model answer.</strong> It is one reaction of this teaching beam under the stated load. It is not a measured support force.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A hub record that quotes a median also quotes the boundary. This lesson uses only the classroom beam.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Evidence here is 48000 N from w L / 2.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="02-beam.html">Lesson 02</a> adds the midspan moment to the same claim.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-15</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

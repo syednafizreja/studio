@@ -1,0 +1,41 @@
+/* MIT. Copyright 2026 Syed Nafiz Reja Hasib. */
+
+@import url("../../01-engineering-foundations/css/course.css");
+
+body.course .svg-lab {
+  width: 100%;
+  height: auto;
+  background: var(--lab-stage);
+  border: 1px solid var(--rule);
+}
+
+body.course .controls {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+body.course .controls label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+body.course .controls input,
+body.course .controls select,
+body.course .controls textarea,
+body.course .controls button,
+body.course .row-buttons button {
+  min-height: 2.25rem;
+}
+
+body.course .step-readout,
+body.course pre {
+  font-family: ui-monospace, Consolas, monospace;
+  white-space: pre-wrap;
+}
+
+body.course button,
+body.course input,
+body.course select {
+  min-width: 1.5rem;
+}

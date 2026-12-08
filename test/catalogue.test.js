@@ -41,14 +41,14 @@ test("every course belongs to one pathway and the catalogue quotes the registry"
       .filter((name) => name.endsWith(".html"));
     assert.equal(files.length, labCount(course.id), course.id);
   }
-  assert.equal(new Set(seen).size, 14);
-  assert.equal(seen.length, 14);
+  assert.equal(new Set(seen).size, 16);
+  assert.equal(seen.length, 16);
 });
 
 test("pathway rows on the homepage match the registry", () => {
   assert.equal(PATHWAYS.filter((path) => path.publication === "available").map((path) => path.id).join(","), "01,02");
-  assert.equal(PATHWAYS.filter((path) => path.publication === "partial").map((path) => path.id).join(","), "03,04,05,06,07,08,09,10");
-  assert.equal(PATHWAYS.filter((path) => path.publication === "planned").map((path) => path.id).join(","), "11,12");
+  assert.equal(PATHWAYS.filter((path) => path.publication === "partial").map((path) => path.id).join(","), "03,04,05,06,07,08,09,10,11,12");
+  assert.equal(PATHWAYS.filter((path) => path.publication === "planned").map((path) => path.id).join(","), "");
   for (const path of PATHWAYS) {
     const row = sliceItem(home, "data-pathway", path.id);
     assert.match(row, new RegExp(path.title));
@@ -87,13 +87,13 @@ test("catalogue search matches titles and leads and ignores a blank query", () =
   assert.match(catalogue, /id="pathway-filter"/);
   assert.match(catalogue, /id="catalogue-reset"/);
   assert.match(catalogue, /id="catalogue-empty"/);
-  assert.match(catalogue, /All fourteen courses are listed below/);
+  assert.match(catalogue, /All sixteen courses are listed below/);
   assert.match(catalogue, /aria-live="polite"/);
   for (const path of PATHWAYS.filter((item) => item.courses.length)) {
     assert.match(catalogue, new RegExp(`<option value="${path.id}">`));
   }
-  assert.equal(catalogue.includes('<option value="11">'), false);
-  assert.equal(catalogue.includes('<option value="12">'), false);
+  assert.match(catalogue, /<option value="11">/);
+  assert.match(catalogue, /<option value="12">/);
   assert.equal(catalogue.includes("\u2014"), false);
   assert.equal(catalogue.includes("\u2013"), false);
 });

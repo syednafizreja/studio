@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 05. The stored carbon count, with its boundary</title>
+  <meta name="description" content="5.7 percent is 0.0566346 written to one decimal. It is an A1-A3 screening median, not a life-cycle total.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course" data-lesson="05">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 16</a>
+    <p class="progress" id="progress">Progress stays in this browser. A mark is not a certificate.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-specialisation.html" data-id="00" title="What a specialisation is">00</a></li>
+        <li><a href="01-seismic.html" data-id="01" title="Seismic models, without a shake table">01</a></li>
+        <li><a href="02-shells.html" data-id="02" title="Shells, form-finding, and what was not analysed">02</a></li>
+        <li><a href="03-materials.html" data-id="03" title="The return map is not the fuse">03</a></li>
+        <li><a href="04-optimisation.html" data-id="04" title="A non-dominated set is not the global front">04</a></li>
+        <li><a href="05-carbon.html" data-id="05" title="The stored carbon count, with its boundary" aria-current="page">05</a></li>
+        <li><a href="06-pavement.html" data-id="06" title="A pavement model is not a pavement that was built">06</a></li>
+        <li><a href="07-next.html" data-id="07" title="The next study, with the door still named">07</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 05</p>
+      <h1>The stored carbon count, with its boundary</h1>
+      <p class="stand">5.7 percent is 0.0566346 written to one decimal. It is an A1-A3 screening median, not a life-cycle total.</p>
+      <p class="callout">This page does not run Python, CalculiX, OpenSees, or pymoo. Stored marks are copied from the Academy pages. A mark is not a certificate.</p>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Convert the stored whole-building fraction to one decimal percent.</li>
+        <li>Quote 32 of 33 and the floor median beside it.</li>
+        <li>Refuse a life-cycle or a seismic-safety claim.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 13. The ShellBench sentences already on the Academy homepage and the hub.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A reader who hears 5.7 percent will extend it unless you keep the boundary in the same breath.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>The stored whole-building median fraction is 0.0566346. One decimal percent is round(0.0566346 times 1000) / 10 = 5.7. The floor fraction 0.143377 becomes 14.3 by the same rule. This is rounding, not a new inventory.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>In 32 of 33 buildings the shell floor is lighter on that A1-A3 screening boundary. One building is not. The Count chapter reads these stored marks. This course also only reads them.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>Say: median whole-building reduction 5.7 percent, from 0.0566346; floor median 14.3 percent, from 0.143377; 32 of 33 lighter; A1-A3 screening; not a life-cycle total; not a seismic-safety claim.</p>
+      <h2 id="python">Python</h2>
+      <p>specialisation.py applies the one-decimal rounding to the stored fractions. It does not open the ShellBench result files again.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/count.html">The count laboratory</a> shows both stored fractions and the one-decimal percents.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Round both stored fractions.</li>
+        <li>Add the boundary sentence.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="whole_percent" data-tol="0.05" data-digits="1"><label>What is the whole-building median, in percent to one decimal?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <form class="check" data-check="choice" data-correct="a1"><fieldset><legend>The 5.7 percent figure is which claim?</legend>
+        <label><input type="radio" name="answer" value="a1" data-why="The boundary is part of the number."> An A1-A3 screening median, not a life-cycle total.</label>
+        <label><input type="radio" name="answer" value="lca" data-why="The boundary is narrower than that."> A whole-life carbon total.</label>
+        <label><input type="radio" name="answer" value="safe" data-why="The count is not a safety claim."> A seismic-safety result.</label>
+      </fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Recomputing the count and calling the new number the published median.</li>
+        <li>Dropping 32 of 33.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>Why is 5.7 not the same object as a life-cycle total?</summary>
+        <p><strong>Technically sound model answer.</strong> It is one decimal of a stored A1-A3 screening median. Use, end of life, and other stages are outside that boundary.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p><a href="../../../research/shellbench/index.html">ShellBench</a> is the record. Course 13 is a different classroom inventory.</p>
+      <h2 id="summary">Summary</h2>
+      <p>5.7 percent, 14.3 percent, 32 of 33, A1-A3, not a life-cycle total.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="06-pavement.html">Lesson 06</a> leaves the pavement as a model, not a field measurement.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-16</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

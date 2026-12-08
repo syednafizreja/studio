@@ -1,0 +1,146 @@
+/* MIT. Copyright 2026 Syed Nafiz Reja Hasib. */
+
+import { formatNumber, parseNumber, snapshot } from "./specialisation.js";
+import { bootLearning } from "../../../src/learn/course-boot.js";
+
+const STORAGE_KEY = "academy-course-16";
+
+function expected(source) {
+  const values = snapshot();
+  if (Object.hasOwn(values, source)) return values[source];
+  throw new Error("This check has no calculation behind it.");
+}
+
+function loadRecord() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    return {
+      visited: Array.isArray(raw.visited) ? raw.visited.filter((id) => typeof id === "string") : [],
+      complete: Array.isArray(raw.complete) ? raw.complete.filter((id) => typeof id === "string") : [],
+    };
+  } catch {
+    return { visited: [], complete: [] };
+  }
+}
+
+function saveRecord(record) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+}
+
+function lessonId() {
+  return document.body.dataset.lesson || "";
+}
+
+function setStatus(node, state, text) {
+  if (!node) return;
+  node.dataset.state = state;
+  node.textContent = text;
+}
+
+function rememberVisit(record) {
+  const id = lessonId();
+  if (id && id !== "index" && id !== "page" && id !== "lab" && !record.visited.includes(id)) {
+    record.visited.push(id);
+    saveRecord(record);
+  }
+  return record;
+}
+
+function markPath(record) {
+  document.querySelectorAll("ol.path a").forEach((link) => {
+    const id = link.dataset.id;
+    if (record.complete.includes(id)) link.dataset.state = "done";
+    else if (record.visited.includes(id)) link.dataset.state = "seen";
+  });
+}
+
+function writeProgress(record) {
+  const node = document.getElementById("progress");
+  if (!node) return;
+  node.textContent = "Progress stays in this browser. A mark is not a certificate.";
+}
+
+function gradeForm(form, result) {
+  const field = form.querySelector("input");
+  let value;
+  try {
+    value = expected(form.dataset.source);
+  } catch (error) {
+    setStatus(result, "miss", error.message);
+    return;
+  }
+  const tolerance = Number(form.dataset.tol ?? "0");
+  try {
+    const got = parseNumber(field.value);
+    const diff = Math.abs(got - value);
+    const shown = formatNumber(value, Number(form.dataset.digits ?? "4"));
+    if (diff <= tolerance) setStatus(result, "pass", "That matches the calculation. It gives " + shown + ".");
+    else setStatus(result, "miss", "Not yet. The calculation gives " + shown + ". Yours differs by " + formatNumber(diff, 4) + ".");
+  } catch (error) {
+    setStatus(result, "miss", error.message);
+  }
+}
+
+function gradeChoice(form, result) {
+  const selected = form.querySelector("input[type='radio']:checked");
+  if (!selected) {
+    setStatus(result, "miss", "Choose one answer before the check.");
+    return;
+  }
+  const why = selected.dataset.why || "";
+  if (selected.value === form.dataset.correct) setStatus(result, "pass", why);
+  else setStatus(result, "miss", why);
+}
+
+function gradeExplain(form, result) {
+  const field = form.querySelector("textarea");
+  const minimum = Number(form.dataset.min ?? "80");
+  const model = form.querySelector(".model");
+  const written = field.value.trim().length;
+  if (written < minimum) {
+    setStatus(result, "miss", "Write the reason in your own words first. " + minimum + " characters is the gate. You have " + written + ".");
+    return;
+  }
+  if (model) model.hidden = false;
+  setStatus(result, "pass", "There is no automatic mark for prose. Compare your reasoning with the model answer.");
+}
+
+function wireChecks() {
+  document.querySelectorAll("form[data-check]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const result = form.querySelector(".check-result");
+      if (form.dataset.check === "numeric") gradeForm(form, result);
+      else if (form.dataset.check === "choice") gradeChoice(form, result);
+      else if (form.dataset.check === "explain") gradeExplain(form, result);
+    });
+  });
+}
+
+function wireComplete(record) {
+  const button = document.querySelector("#mark-complete");
+  if (!button) return;
+  const id = lessonId();
+  const paint = () => {
+    button.textContent = record.complete.includes(id) ? "Marked in this browser" : "Mark this lesson in this browser";
+  };
+  paint();
+  button.addEventListener("click", () => {
+    if (!record.complete.includes(id)) record.complete.push(id);
+    saveRecord(record);
+    markPath(record);
+    writeProgress(record);
+    paint();
+  });
+}
+
+export function boot() {
+  const record = rememberVisit(loadRecord());
+  markPath(record);
+  writeProgress(record);
+  wireChecks();
+  wireComplete(record);
+  void bootLearning();
+}
+
+if (typeof document !== "undefined") boot();

@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. A figure with units and a sign</title>
+  <meta name="description" content="The downward deflection is 8/525 m. A curve without that sentence is not a figure.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 15</a>
+    <p class="progress" id="progress">Progress stays in this browser. A mark is not a certificate.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-question.html" data-id="00" title="A question before a manuscript">00</a></li>
+        <li><a href="01-evidence.html" data-id="01" title="Evidence, units, and a checkable claim">01</a></li>
+        <li><a href="02-beam.html" data-id="02" title="The teaching beam, written as a manuscript">02</a></li>
+        <li><a href="03-limits.html" data-id="03" title="The stress the manuscript must not overclaim">03</a></li>
+        <li><a href="04-figure.html" data-id="04" title="A figure with units and a sign" aria-current="page">04</a></li>
+        <li><a href="05-citation.html" data-id="05" title="A repository is not a paper">05</a></li>
+        <li><a href="06-limitations.html" data-id="06" title="Limitations that stay in the paragraph">06</a></li>
+        <li><a href="07-defence.html" data-id="07" title="Defend one claim without offering publication">07</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>A figure with units and a sign</h1>
+      <p class="stand">The downward deflection is 8/525 m. A curve without that sentence is not a figure.</p>
+      <p class="callout">This page does not run Python. The browser uses the JavaScript twin of python/manuscript.py. A mark is not a certificate. Publication is not offered here.</p>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Evaluate the midspan deflection of a uniform simple beam.</li>
+        <li>State the sign: downward positive in this teaching note.</li>
+        <li>Refuse a plot that hides the unit.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 03. The elastic curve from Course 05. E and I are given here again so the lesson can stand in the manuscript.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A picture of a sagging line can be the right shape and still be the wrong magnitude. The caption has to carry the number and the unit.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <pre class="eq">delta = 5 w L^4 / (384 E I)</pre>      <p>E is 210 GPa. I is 0.0002 m^4. w is 12000 N/m. L is 8 m. The value is 8/525 m, about 0.015238 m, downward. Shear deformation is omitted.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>The figure in the laboratory draws the teaching beam, the load, and the downward midspan value. It is not a finite-element plot and not a measured profile.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>5 times 12000 times 4096 is 245,760,000. 384 times 210e9 times 0.0002 is 1.6128e10. The quotient is 8/525 m. Report metres, or millimetres with the conversion shown.</p>
+      <h2 id="python">Python</h2>
+      <p>deflection_m in the snapshot is that quotient. The test compares the JavaScript value with the Python value.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/figure.html">The figure laboratory</a> refuses to treat the curve as labelled until the unit line is on.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Quote 8/525 m and the word downward.</li>
+        <li>Say what shear deformation would change, without inventing a second number.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="deflection_m" data-tol="1e-6" data-digits="6"><label>What is the downward midspan deflection, in m?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <form class="check" data-check="choice" data-correct="caption"><fieldset><legend>A curve of the beam is a figure when it has which addition?</legend>
+        <label><input type="radio" name="answer" value="caption" data-why="The shape alone is not the claim."> Units, the sign, and the load case.</label>
+        <label><input type="radio" name="answer" value="colour" data-why="Colour is not a unit."> A second colour.</label>
+        <label><input type="radio" name="answer" value="mesh" data-why="This course does not mesh the beam."> A mesh.</label>
+      </fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Reporting the deflection as upward.</li>
+        <li>Calling the curve a finite-element result.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What does 8/525 m not include?</summary>
+        <p><strong>Technically sound model answer.</strong> Self-weight, shear deformation, and any measurement. It is the Euler-Bernoulli value for the stated w, L, E, and I.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>A research figure on the hub has a caption and a limit. This figure is only the teaching beam.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Downward 8/525 m, with E, I, and the omitted shear stated.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="05-citation.html">Lesson 05</a> separates a repository from a paper.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-15</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

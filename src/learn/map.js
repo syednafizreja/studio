@@ -418,6 +418,46 @@ export const COURSES = Object.freeze([
       lesson("20", "20-capstone.html", "Integrated capstone: build and audit a reproducible engineering experiment"),
     ],
   },
+  {
+    id: "15",
+    folder: "15-scientific-research-publication",
+    title: "Scientific Research and Publication",
+    lead: "Write a claim another person can check, and say what the number does not establish. This course does not submit a paper.",
+    short: "Course 15",
+    publication: "available",
+    home: "linked",
+    recommends: ["01", "02", "05", "14"],
+    lessons: [
+      lesson("00", "00-question.html", "A question before a manuscript"),
+      lesson("01", "01-evidence.html", "Evidence, units, and a checkable claim"),
+      lesson("02", "02-beam.html", "The teaching beam, written as a manuscript"),
+      lesson("03", "03-limits.html", "The stress the manuscript must not overclaim"),
+      lesson("04", "04-figure.html", "A figure with units and a sign"),
+      lesson("05", "05-citation.html", "A repository is not a paper"),
+      lesson("06", "06-limitations.html", "Limitations that stay in the paragraph"),
+      lesson("07", "07-defence.html", "Defend one claim without offering publication"),
+    ],
+  },
+  {
+    id: "16",
+    folder: "16-research-specialisations",
+    title: "Advanced Research Specialisations",
+    lead: "Read the public studies as specialisations with a closed door. This course does not finish those specialisations and does not rerun them.",
+    short: "Course 16",
+    publication: "available",
+    home: "linked",
+    recommends: ["09", "10", "11", "12", "13", "15"],
+    lessons: [
+      lesson("00", "00-specialisation.html", "What a specialisation is"),
+      lesson("01", "01-seismic.html", "Seismic models, without a shake table"),
+      lesson("02", "02-shells.html", "Shells, form-finding, and what was not analysed"),
+      lesson("03", "03-materials.html", "The return map is not the fuse"),
+      lesson("04", "04-optimisation.html", "A non-dominated set is not the global front"),
+      lesson("05", "05-carbon.html", "The stored carbon count, with its boundary"),
+      lesson("06", "06-pavement.html", "A pavement model is not a pavement that was built"),
+      lesson("07", "07-next.html", "The next study, with the door still named"),
+    ],
+  },
 ]);
 
 export const PATHWAYS = Object.freeze([
@@ -512,16 +552,20 @@ export const PATHWAYS = Object.freeze([
   {
     id: "11",
     title: "Scientific research and publication",
-    publication: "planned",
-    courses: [],
-    purpose: "A question, evidence, and a manuscript another person can inspect. It is not open. Publication is not offered here.",
+    publication: "partial",
+    href: "courses/15-scientific-research-publication/index.html",
+    home: "linked",
+    courses: ["15"],
+    purpose: "A question, the evidence that can support it, and a manuscript another person can inspect. Course 15 is that module. Publication is not offered here.",
   },
   {
     id: "12",
     title: "Advanced research specialisations",
-    publication: "planned",
-    courses: [],
-    purpose: "Earthquake engineering, shells, materials, carbon, optimisation, and pavements, after the common work. Those subjects are opened in part by earlier courses. This specialisation stays planned.",
+    publication: "partial",
+    href: "courses/16-research-specialisations/index.html",
+    home: "linked",
+    courses: ["16"],
+    purpose: "Earthquake engineering, shells, materials, carbon, optimisation, and pavements, read against the courses that already teach the classroom form. Course 16 is that reading. The specialisations are not finished.",
   },
 ]);
 
@@ -693,6 +737,14 @@ export const LABS = Object.freeze([
   { courseId: "14", title: "Provenance manifest", href: "courses/14-research-software-reproducibility/labs/manifest.html", publication: "available", home: "linked" },
   { courseId: "14", title: "Reproducibility audit", href: "courses/14-research-software-reproducibility/labs/audit.html", publication: "available", home: "linked" },
   { courseId: "14", title: "Capstone audit", href: "courses/14-research-software-reproducibility/labs/capstone.html", publication: "available", home: "linked" },
+  { courseId: "15", title: "Manuscript beam", href: "courses/15-scientific-research-publication/labs/beam.html", publication: "available", home: "linked" },
+  { courseId: "15", title: "Figure and caption", href: "courses/15-scientific-research-publication/labs/figure.html", publication: "available", home: "linked" },
+  { courseId: "15", title: "Citation object", href: "courses/15-scientific-research-publication/labs/citation.html", publication: "available", home: "linked" },
+  { courseId: "15", title: "Doubled load", href: "courses/15-scientific-research-publication/labs/defence.html", publication: "available", home: "linked" },
+  { courseId: "16", title: "Stored carbon marks", href: "courses/16-research-specialisations/labs/count.html", publication: "available", home: "linked" },
+  { courseId: "16", title: "Claim and boundary", href: "courses/16-research-specialisations/labs/boundary.html", publication: "available", home: "linked" },
+  { courseId: "16", title: "Closed doors", href: "courses/16-research-specialisations/labs/closed.html", publication: "available", home: "linked" },
+  { courseId: "16", title: "Where to read next", href: "courses/16-research-specialisations/labs/next.html", publication: "available", home: "linked" },
 ]);
 
 export const RESEARCH = Object.freeze(

@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manuscript beam</title>
+  <meta name="description" content="Reactions, moment, stress, and deflection for a load you set.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course lab wide" data-lab="beam" data-lesson="lab">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 15</a>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Laboratory</p>
+      <h1>Manuscript beam</h1>
+      <p class="stand">Reactions, moment, stress, and deflection for a load you set.</p>
+      <p class="callout">This page does not run Python. The browser uses the JavaScript twin of python/manuscript.py. A mark is not a certificate. Publication is not offered here. The numbers come from <code>js/manuscript.js</code>.</p>
+      <div class="controls">
+        <label>Uniform load, N/m<input id="load" type="number" min="1000" max="30000" step="500" value="12000"></label>
+        <label>Span, m<input id="span" type="number" min="2" max="16" step="0.5" value="8"></label>
+      </div>
+      <svg id="plot" class="svg-lab" viewBox="0 0 640 220" role="img" aria-label="Manuscript beam"></svg>
+      <p id="readout" class="step-readout" aria-live="polite"></p>
+      <p><a href="../index.html">Back to the course</a></p>
+    </article>
+  </main>
+  <script type="module" src="../js/labs.js"></script>
+</body>
+</html>

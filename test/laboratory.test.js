@@ -32,7 +32,7 @@ test("laboratory files and the registry name the same pages", () => {
       if (name.endsWith(".html")) files.push(`courses/${course}/labs/${name}`);
     }
   }
-  assert.equal(files.length, 167);
+  assert.equal(files.length, 175);
   assert.deepEqual(LABS.map((item) => item.href).sort(), files.sort());
 });
 

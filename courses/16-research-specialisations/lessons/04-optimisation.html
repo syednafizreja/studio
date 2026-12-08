@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04. A non-dominated set is not the global front</title>
+  <meta name="description" content="Course 12 teaches a classroom search. The diagrid campaign is not that search.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course" data-lesson="04">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 16</a>
+    <p class="progress" id="progress">Progress stays in this browser. A mark is not a certificate.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-specialisation.html" data-id="00" title="What a specialisation is">00</a></li>
+        <li><a href="01-seismic.html" data-id="01" title="Seismic models, without a shake table">01</a></li>
+        <li><a href="02-shells.html" data-id="02" title="Shells, form-finding, and what was not analysed">02</a></li>
+        <li><a href="03-materials.html" data-id="03" title="The return map is not the fuse">03</a></li>
+        <li><a href="04-optimisation.html" data-id="04" title="A non-dominated set is not the global front" aria-current="page">04</a></li>
+        <li><a href="05-carbon.html" data-id="05" title="The stored carbon count, with its boundary">05</a></li>
+        <li><a href="06-pavement.html" data-id="06" title="A pavement model is not a pavement that was built">06</a></li>
+        <li><a href="07-next.html" data-id="07" title="The next study, with the door still named">07</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 04</p>
+      <h1>A non-dominated set is not the global front</h1>
+      <p class="stand">Course 12 teaches a classroom search. The diagrid campaign is not that search.</p>
+      <p class="callout">This page does not run Python, CalculiX, OpenSees, or pymoo. Stored marks are copied from the Academy pages. A mark is not a certificate.</p>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Keep Course 12 apart from the diagrid NSGA-II run.</li>
+        <li>Say that a non-dominated set of a finite run is not proof of the global front.</li>
+        <li>State that this page does not run pymoo.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Course 12. The diagrid hub page.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>A search returns what its run found. The set can be non-dominated inside that run and still miss a better design outside it.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>No new optimiser is written. The logical claim is only: finite non-domination is not global optimality. This page does not count the diagrid population again.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>Course 12 can propose a classroom design and check it on the original model. The diagrid study uses its own surrogate and its own search. This course does not rerun either.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>A forbidden sentence is: the Course 12 laboratory is the 80-design campaign. The laboratory does not run pymoo. The campaign lives in the repository.</p>
+      <h2 id="python">Python</h2>
+      <p>specialisation.py does not import pymoo. On a machine without pymoo, Course 12's own project can fail to import. That failure is not repaired here.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/boundary.html">The boundary laboratory</a> rejects a global-front claim.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Write what a finite non-dominated set does establish.</li>
+        <li>Name the repository you will not rerun.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="named_courses" data-tol="1e-9" data-digits="0"><label>How many earlier classroom courses does pathway 12 name before pavement?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <form class="check" data-check="choice" data-correct="finite"><fieldset><legend>A non-dominated set from one run is which object?</legend>
+        <label><input type="radio" name="answer" value="finite" data-why="It is not a proof of the global front."> The designs that run found.</label>
+        <label><input type="radio" name="answer" value="global" data-why="A finite run does not prove that."> The global Pareto front.</label>
+        <label><input type="radio" name="answer" value="course" data-why="The page does not run that search."> The Course 12 page, rerun as the diagrid.</label>
+      </fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Calling every non-dominated plot the global front.</li>
+        <li>Saying the browser ran pymoo.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What would global optimality require that one run does not supply?</summary>
+        <p><strong>Technically sound model answer.</strong> An argument that covers the design space, not only the points that were evaluated. This course does not supply that argument for the diagrid.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p>The diagrid hub page is the place for that campaign's own limits.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Classroom search, repository search, and no global-front claim.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="05-carbon.html">Lesson 05</a> quotes the stored ShellBench marks without recomputing them.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-16</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

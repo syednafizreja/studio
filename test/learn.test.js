@@ -16,6 +16,8 @@ import * as bank11 from "../src/learn/bank-11.js";
 import * as bank12 from "../src/learn/bank-12.js";
 import * as bank13 from "../src/learn/bank-13.js";
 import * as bank14 from "../src/learn/bank-14.js";
+import * as bank15 from "../src/learn/bank-15.js";
+import * as bank16 from "../src/learn/bank-16.js";
 import {
   LEGACY_COURSE_KEYS,
   LEARN_KEY,
@@ -64,6 +66,8 @@ const BANKS = [
   ["12", bank12],
   ["13", bank13],
   ["14", bank14],
+  ["15", bank15],
+  ["16", bank16],
 ];
 
 function memory(initial = {}) {

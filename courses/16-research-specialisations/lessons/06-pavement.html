@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 06. A pavement model is not a pavement that was built</title>
+  <meta name="description" content="The pavement record annualises carbon by a predicted life. No field measurement was opened.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../../src/style.css">
+  <link rel="stylesheet" href="css/course.css">
+</head>
+<body class="course" data-lesson="06">
+  <a class="skip" href="#main">Skip to the lesson</a>
+  <header class="course-head">
+    <a class="mark" href="../../../index.html">Academy</a>
+    <a class="mark" href="../index.html">Course 16</a>
+    <p class="progress" id="progress">Progress stays in this browser. A mark is not a certificate.</p>
+    <nav aria-label="Lessons">
+      <ol class="path">
+        <li><a href="00-specialisation.html" data-id="00" title="What a specialisation is">00</a></li>
+        <li><a href="01-seismic.html" data-id="01" title="Seismic models, without a shake table">01</a></li>
+        <li><a href="02-shells.html" data-id="02" title="Shells, form-finding, and what was not analysed">02</a></li>
+        <li><a href="03-materials.html" data-id="03" title="The return map is not the fuse">03</a></li>
+        <li><a href="04-optimisation.html" data-id="04" title="A non-dominated set is not the global front">04</a></li>
+        <li><a href="05-carbon.html" data-id="05" title="The stored carbon count, with its boundary">05</a></li>
+        <li><a href="06-pavement.html" data-id="06" title="A pavement model is not a pavement that was built" aria-current="page">06</a></li>
+        <li><a href="07-next.html" data-id="07" title="The next study, with the door still named">07</a></li>
+      </ol>
+    </nav>
+  </header>
+  <main id="main">
+    <article class="sheet">
+      <p class="kicker">Lesson 06</p>
+      <h1>A pavement model is not a pavement that was built</h1>
+      <p class="stand">The pavement record annualises carbon by a predicted life. No field measurement was opened.</p>
+      <p class="callout">This page does not run Python, CalculiX, OpenSees, or pymoo. Stored marks are copied from the Academy pages. A mark is not a certificate.</p>
+      <h2 id="objectives">Learning objectives</h2>
+      <ul>
+        <li>Keep the pavement repository apart from Courses 09 to 13.</li>
+        <li>Say that a predicted life is not a measured life.</li>
+        <li>Leave the field-measurement count at zero.</li>
+      </ul>
+      <h2 id="previous">Required previous knowledge</h2>
+      <p>Lesson 05. The pavement hub page.</p>
+      <h2 id="intuition">Intuition</h2>
+      <p>Service life and annual carbon answer different questions. A model that produces both is still a model until someone measures the road.</p>
+      <h2 id="technical">Mathematical derivation</h2>
+      <p>This lesson does not recompute a pavement life or a carbon factor. The only number it adds is the count of field measurements opened here, which is zero.</p>
+      <h2 id="engineering">Engineering and computational application</h2>
+      <p>There is no Course 17 for pavements. The research hub page is the record. Course 13's classroom inventory is not that pavement file.</p>
+      <h2 id="worked">Worked example</h2>
+      <p>A correct sentence is: the pavement study predicts a life and annualises an inventory by that life; this course opened no field measurement and does not restate the repository's figures.</p>
+      <h2 id="python">Python</h2>
+      <p>The snapshot key field_measurements is 0. There is no pavement solver in the file.</p>
+      <h2 id="experiment">Interactive experiment</h2>
+      <p><a href="../labs/closed.html">The closed-door laboratory</a> includes the missing field measurement.</p>
+      <h2 id="practice">Practice</h2>
+      <ol>
+        <li>Say which course does not exist for this topic.</li>
+        <li>Say what a predicted life is not.</li>
+      </ol>
+      <h2 id="verification">Verification check</h2>
+      <form class="check" data-check="numeric" data-source="field_measurements" data-tol="1e-9" data-digits="0"><label>How many pavement field measurements were opened?<input name="answer" inputmode="decimal"></label><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <form class="check" data-check="choice" data-correct="hub"><fieldset><legend>Where is the pavement record taught on this site?</legend>
+        <label><input type="radio" name="answer" value="hub" data-why="There is no pavement course."> On the research hub, not as its own course.</label>
+        <label><input type="radio" name="answer" value="13" data-why="Course 13 is a classroom inventory."> As if Course 13 were that file.</label>
+        <label><input type="radio" name="answer" value="road" data-why="No measurement was opened."> As a road that was built and measured.</label>
+      </fieldset><button type="submit">Check</button><p class="check-result" role="status"></p></form>
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li>Inventing a course number for pavements.</li>
+        <li>Copying a carbon factor that this page did not open.</li>
+      </ul>
+      <h2 id="viva">Viva questions</h2>
+      <details>
+        <summary>What would change the zero?</summary>
+        <p><strong>Technically sound model answer.</strong> Opening a field record and saying what it measured. Until that happens the count stays zero.</p>
+      </details>
+      <h2 id="research">Where this skill is used</h2>
+      <p><a href="../../../research/pavement-carbon/index.html">Pavement</a> remains the dossier.</p>
+      <h2 id="summary">Summary</h2>
+      <p>Predicted life, no field measurement, no extra course.</p>
+      <h2 id="next">Next</h2>
+      <p><a href="07-next.html">Lesson 07</a> asks what a next study would have to add.</p>
+      <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
+      <p>That mark stays in this browser under the key <code>academy-course-16</code>. It is not sent anywhere. It is not a grade and not a certificate.</p>
+    </article>
+  </main>
+  <script type="module" src="../js/course.js"></script>
+</body>
+</html>

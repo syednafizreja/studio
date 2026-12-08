@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Courses. Computational Engineering Academy</title>
-  <meta name="description" content="Fourteen taught courses in mathematics, mechanics and computational methods. Search the catalogue or filter by pathway.">
+  <meta name="description" content="Sixteen taught courses in mathematics, mechanics and computational methods. Search the catalogue or filter by pathway.">
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
@@ -38,7 +38,7 @@
       <div class="sheet">
         <p class="kicker">Computational Engineering Academy</p>
         <h1>Course catalogue</h1>
-        <p class="lead">Fourteen taught courses. Each lead is the course's own opening line. Lesson and laboratory counts come from the published course registry. A pathway marked partly open is not a finished programme.</p>
+        <p class="lead">Sixteen taught courses. Each lead is the course's own opening line. Lesson and laboratory counts come from the published course registry. A pathway marked partly open is not a finished programme.</p>
         <form id="catalogue-form" class="finder" role="search" action="courses.html">
           <div class="finder-field">
             <label for="course-search">Search courses</label>
@@ -58,14 +58,16 @@
             <option value="08">08. Optimisation and uncertainty</option>
             <option value="09">09. Sustainable engineering and carbon assessment</option>
             <option value="10">10. Research software and reproducibility</option>
+            <option value="11">11. Scientific research and publication</option>
+            <option value="12">12. Advanced research specialisations</option>
           </select>
           </div>
           <button type="button" id="catalogue-reset">Reset</button>
-          <p id="catalogue-count" aria-live="polite">14 courses</p>
+          <p id="catalogue-count" aria-live="polite">16 courses</p>
         </form>
         <p id="catalogue-empty" class="catalogue-empty" hidden>No course matches that search. Reset the filters.</p>
         <noscript>
-          <p>Search and pathway filters need JavaScript. All fourteen courses are listed below.</p>
+          <p>Search and pathway filters need JavaScript. All sixteen courses are listed below.</p>
         </noscript>
       </div>
     </section>
@@ -298,6 +300,42 @@
           </li>
         </ol>
       </section>
+      <section class="catalogue-group" data-pathway="11" aria-labelledby="pathway-group-11">
+        <h2 id="pathway-group-11"><span class="idx">11</span> Scientific research and publication</h2>
+        <p class="status" data-state="partial">Partly open</p>
+        <ol class="catalogue-list">
+          <li data-course="15" data-pathway="11">
+            <span class="idx">15</span>
+            <h3><a href="courses/15-scientific-research-publication/index.html">Scientific Research and Publication</a></h3>
+            <p class="catalogue-lead">Write a claim another person can check, and say what the number does not establish. This course does not submit a paper.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 11. Scientific research and publication. Partly open</span>
+              <span>8 lessons</span>
+              <span>4 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/15-scientific-research-publication/index.html">Open course</a></p>
+          </li>
+        </ol>
+      </section>
+      <section class="catalogue-group" data-pathway="12" aria-labelledby="pathway-group-12">
+        <h2 id="pathway-group-12"><span class="idx">12</span> Advanced research specialisations</h2>
+        <p class="status" data-state="partial">Partly open</p>
+        <ol class="catalogue-list">
+          <li data-course="16" data-pathway="12">
+            <span class="idx">16</span>
+            <h3><a href="courses/16-research-specialisations/index.html">Advanced Research Specialisations</a></h3>
+            <p class="catalogue-lead">Read the public studies as specialisations with a closed door. This course does not finish those specialisations and does not rerun them.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 12. Advanced research specialisations. Partly open</span>
+              <span>8 lessons</span>
+              <span>4 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/16-research-specialisations/index.html">Open course</a></p>
+          </li>
+        </ol>
+      </section>
     </div>
   </main>
   <footer class="site-footer">
@@ -331,6 +369,8 @@
         <a href="courses/12-engineering-optimisation/index.html">Course 12</a>
         <a href="courses/13-sustainable-engineering/index.html">Course 13</a>
         <a href="courses/14-research-software-reproducibility/index.html">Course 14</a>
+        <a href="courses/15-scientific-research-publication/index.html">Course 15</a>
+        <a href="courses/16-research-specialisations/index.html">Course 16</a>
       </nav>
       <div class="footer-links">
         <a href="https://github.com/syednafizreja/studio">GitHub</a>
