@@ -113,8 +113,12 @@ Site files: `b437c74f921b41a2fe18e7e1115c13ec4a1904be`
 
 That commit changes 359 files, 11091 insertions and 364 deletions, on top of `bc9706d`. It is the commit that contains the pages. This paragraph is a documentation commit on top of it and does not change HTML, CSS, or JavaScript.
 
-Pages build: filled after the build is seen.
+Push: `bc9706d..7917ef3` to `origin/main`. No force push.
 
-Live URL checked: filled after the deployed site is opened.
+Actions: test run [48114639763](https://github.com/syednafizreja/studio/actions/runs/48114639763) completed with success on `7917ef3dc5d84e94a948d6e17be2ac3de43eacb5`. Pages run [48114638247](https://github.com/syednafizreja/studio/actions/runs/48114638247) completed with success on the same SHA.
 
-Push method: a normal push. No force push.
+Pages API: status `built`, commit `7917ef3dc5d84e94a948d6e17be2ac3de43eacb5`, error null, duration 33387 ms. Created 2026-12-08T17:08:31Z.
+
+Live check after that build: `https://syednafizreja.github.io/studio/` returned 200 and contains "Understand the forces" and `beam-stage`. `courses.html`, `pathways.html`, Course 01 lesson 04, the shear laboratory, `studio.html`, and the ShellBench dossier returned 200. Lesson 04 links `atlas/visual/mount.js` and `atlas/visual.css`. ShellBench still shows `0.0566346` and the word screening. `src/atlas/visual/mount.js` returned 200 and contains `visual-studio`.
+
+This paragraph is a documentation commit. It does not change the pages that were tested. The site files remain `b437c74f921b41a2fe18e7e1115c13ec4a1904be`.
