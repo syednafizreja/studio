@@ -16,7 +16,7 @@ function write(relative, text) {
   writeFileSync(full, text.replace(/\r\n/g, "\n"), "utf8");
 }
 
-function head(title, description, css) {
+function head(title, description, css, scheme = "light") {
   return `<!doctype html>
 <!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
 <html lang="en-GB">
@@ -26,7 +26,7 @@ function head(title, description, css) {
   <title>${title}</title>
   <meta name="description" content="${description}">
   <meta name="author" content="Syed Nafiz Reja Hasib">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="${scheme}">
   <link rel="icon" href="${ICON}">
   <link rel="stylesheet" href="${css}src/style.css">
   <link rel="stylesheet" href="css/course.css">
@@ -146,7 +146,7 @@ function sidePage(course, fileTitle, stand, inner) {
 }
 
 function labPage(course, lab) {
-  return `${head(lab.title, lab.stand, "../../../")}
+  return `${head(lab.title, lab.stand, "../../../", "dark")}
 <body class="course lab wide" data-lab="${lab.id}" data-lesson="lab">
   <a class="skip" href="#main">Skip to the content</a>
   <header class="course-head">

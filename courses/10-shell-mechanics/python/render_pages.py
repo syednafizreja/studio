@@ -112,7 +112,7 @@ def write(relative: str, text: str) -> None:
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
-def head(title: str, depth: int) -> str:
+def head(title: str, depth: int, scheme: str = "light") -> str:
     src = "../" * (depth + 1) + "src/style.css"
     css = "../css/course.css" if depth == 2 else "css/course.css"
     return f"""<!doctype html>
@@ -123,7 +123,7 @@ def head(title: str, depth: int) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="{scheme}">
   <link rel="icon" href="{ICON}">
   <link rel="stylesheet" href="{src}">
   <link rel="stylesheet" href="{css}">
@@ -247,7 +247,7 @@ def lesson_page(index: int, body: dict) -> str:
 
 def lab_page(filename, slug, title, stand, controls, note) -> str:
     control_html = f'<div class="controls">{controls}</div>' if controls else ""
-    return f"""{head(title, 2)}<body class="course lab wide" data-lab="{slug}">
+    return f"""{head(title, 2, "dark")}<body class="course lab wide" data-lab="{slug}">
   <a class="skip" href="#main">Skip to the content</a>
   <header class="course-head">
     <a class="mark" href="../../../index.html">Academy</a>

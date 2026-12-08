@@ -255,3 +255,9 @@ Course 15, Scientific Research and Publication, opens pathway 11. The teaching b
 Course 16, Advanced Research Specialisations, opens pathway 12. It names Courses 09 to 13 and the seven hub studies. The ShellBench one-decimal figures 5.7 and 14.3 are the stored fractions 0.0566346 and 0.143377. They are not recomputed. Shake-table tests and field measurements opened in this course are zero. The specialisations are not finished. The mark key is `academy-course-16`.
 
 Both pathways are available now, with the same status as pathways 01 and 02. Publication is not offered, and the studies are not rerun. Keys `academy-course-01` through `academy-course-14` are unchanged. The forty-room Studio was not edited.
+
+## 2026-12-08 — The colour scheme matches the surface
+
+Editorial pages use the light page. Their colour-scheme meta now says light, including when JavaScript has not run. Laboratory pages and Studio stay dark. A laboratory is a page under `labs/`, a body with the `lab` class, a `data-lab` attribute, or `data-lesson="lab"`. The page generators for Courses 08 to 16 use the same split, so a later render does not put a dark scheme back on a light lesson.
+
+The catalogue tells a new learner to begin with Course 01. Studio is the picture of those first ideas, and it does not replace the lessons. Pathways 03 to 10 are available now. Each published course is the whole path. A design-code check or a research campaign can still sit outside the course.

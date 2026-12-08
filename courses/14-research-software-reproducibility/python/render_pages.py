@@ -30,7 +30,14 @@ def path_nav(current: str) -> str:
     return "\n".join(rows)
 
 
+def surface_scheme(body: str) -> str:
+    if "data-lab=" in body or 'data-lesson="lab"' in body or 'class="course lab' in body:
+        return "dark"
+    return "light"
+
+
 def page(title: str, body: str, css: str, style: str) -> str:
+    scheme = surface_scheme(body)
     return f"""<!doctype html>
 <!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
 <html lang="en-GB">
@@ -39,7 +46,7 @@ def page(title: str, body: str, css: str, style: str) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="{scheme}">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="{style}">
   <link rel="stylesheet" href="{css}">

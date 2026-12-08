@@ -88,6 +88,8 @@ test("catalogue search matches titles and leads and ignores a blank query", () =
   assert.match(catalogue, /id="catalogue-reset"/);
   assert.match(catalogue, /id="catalogue-empty"/);
   assert.match(catalogue, /All sixteen courses are listed below/);
+  assert.match(catalogue, /If you are new, begin with <a href="courses\/01-engineering-foundations\/index.html">Course 01<\/a>/);
+  assert.match(catalogue, /<a href="studio.html#\/push">Studio<\/a> is the picture of those first ideas/);
   assert.match(catalogue, /aria-live="polite"/);
   for (const path of PATHWAYS.filter((item) => item.courses.length)) {
     assert.match(catalogue, new RegExp(`<option value="${path.id}">`));

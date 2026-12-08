@@ -127,7 +127,7 @@ def index_page():
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Computational Structural Simulation with CalculiX and OpenSeesPy</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="../../src/style.css">
   <link rel="stylesheet" href="css/course.css">
@@ -334,7 +334,7 @@ def questions_page():
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Course 08 question bank</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <link rel="stylesheet" href="../../src/style.css">
   <link rel="stylesheet" href="css/course.css">
 </head>
@@ -362,7 +362,7 @@ def oral_page():
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Course 08 oral examination</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <link rel="stylesheet" href="../../src/style.css">
   <link rel="stylesheet" href="css/course.css">
 </head>
@@ -399,7 +399,7 @@ def assessment_page():
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Course 08 assessment</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <link rel="stylesheet" href="../../src/style.css">
   <link rel="stylesheet" href="css/course.css">
 </head>
@@ -432,7 +432,7 @@ def applications_page():
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Course 08 research connections</title>
   <meta name="author" content="Syed Nafiz Reja Hasib">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <link rel="stylesheet" href="../../src/style.css">
   <link rel="stylesheet" href="css/course.css">
 </head>
