@@ -6,6 +6,7 @@ import {
   applyReview,
   emptyCheck,
   itemStatus,
+  LEARN_KEY,
   loadBundle,
   localDay,
   noteMastery,
@@ -14,9 +15,11 @@ import {
   saveLearn,
   storeCheck,
   storeReview,
+  STUDIO_KEY,
 } from "./engine.js";
 import { judgeSide, sideOf, toleranceSentence, workedSentence } from "./judge.js";
 import {
+  COURSES,
   courseById,
   courseFromPath,
   courseHref,
@@ -25,6 +28,8 @@ import {
   previousLesson,
   siteRootFromPath,
 } from "./map.js";
+import { resolveContinue, summariseCourse } from "./progress.js";
+import { applyReading, readingKind, refreshProgress } from "./reading.js";
 import { renderCoursePanel, renderLessonChrome, renderMastery, renderReviews } from "./view.js";
 
 const BANKS = {
@@ -70,6 +75,24 @@ function ensureCss() {
 
 function here(href) {
   return siteRootFromPath(location.pathname) + href;
+}
+
+function bindHeaderContinue(bundle) {
+  const destination = resolveContinue(COURSES, bundle);
+  const header = document.querySelector("header");
+  if (!header) return destination;
+  let link = header.querySelector("[data-continue='primary']");
+  if (!link) {
+    link = document.createElement("a");
+    link.className = "learn-primary learn-header-continue";
+    link.dataset.continue = "primary";
+    const progress = header.querySelector("#progress");
+    (progress || header.querySelector("a.mark") || header).insertAdjacentElement("afterend", link);
+  }
+  link.href = here(destination.href);
+  link.textContent = destination.label;
+  link.setAttribute("aria-label", destination.ariaLabel);
+  return destination;
 }
 
 function objectiveText() {
@@ -133,20 +156,42 @@ function feedbackFor(attempt, judged, side, problem) {
   };
 }
 
+function markSurface() {
+  const body = document.body;
+  if (!body) return;
+  const lab = body.classList.contains("lab") || body.hasAttribute("data-lab") || body.dataset.lesson === "lab";
+  body.dataset.surface = lab ? "laboratory" : "editorial";
+}
+
 export async function bootLearning() {
   if (typeof document === "undefined") return;
   try {
+    markSurface();
+    const main = document.getElementById("main");
+    if (main && !main.hasAttribute("tabindex")) main.tabIndex = -1;
     ensureCss();
     const course = courseFromPath(location.pathname);
     if (!course) return;
     const lessonId = document.body?.dataset.lesson || "";
+    const kind = readingKind(location.pathname, lessonId, document.body?.className || "");
     const store = browserStorage();
-    let bundle = loadBundle(store, [course], []);
-    if (lessonId === "index") {
-      paintIndex(course, bundle);
-      return;
-    }
-    if (!lessonId || lessonId === "lab" || !lessonById(course, lessonId)) return;
+    let bundle = loadBundle(store, COURSES, []);
+    const totalsFor = (source) => progressTotals([course], (_courseId, id) => itemStatus(source.learn, source.legacy.courses[course.id], course.id, id));
+    if (kind === "index") paintIndex(course, bundle);
+    let totals = totalsFor(bundle);
+    applyReading(document, { course, totals, kind });
+    refreshProgress(document, totals);
+    const repaintHeader = () => bindHeaderContinue(loadBundle(store, COURSES, []));
+    repaintHeader();
+    window.addEventListener("storage", (event) => {
+      if (!event.key || event.key === LEARN_KEY || event.key === STUDIO_KEY || event.key.startsWith("academy-course-")) {
+        const fresh = loadBundle(store, COURSES, []);
+        if (kind === "index") paintIndex(course, fresh);
+        refreshProgress(document, totalsFor(fresh));
+        repaintHeader();
+      }
+    });
+    if (kind !== "lesson" || !lessonById(course, lessonId)) return;
     const lesson = lessonById(course, lessonId);
     const now = Date.now();
     bundle.learn = noteVisit(bundle.learn, {
@@ -158,6 +203,9 @@ export async function bootLearning() {
       day: localDay(now),
     });
     saveLearn(store, bundle.learn);
+    totals = totalsFor(bundle);
+    refreshProgress(document, totals);
+    bindHeaderContinue(bundle);
     const bank = BANKS[course.id] ? await BANKS[course.id]() : { problems: [] };
     const problem = bank.problems.find((item) => item.lessonId === lessonId) || null;
     const key = `${course.id}:${lessonId}`;
@@ -171,13 +219,18 @@ export async function bootLearning() {
     const mark = document.getElementById("mark-complete");
 
     const paint = (feedback) => {
-      bundle = { ...bundle, legacy: loadBundle(store, [course], []).legacy, learn: loadBundle(store, [course], []).learn };
+      bundle = loadBundle(store, COURSES, []);
+      const destination = bindHeaderContinue(bundle);
+      refreshProgress(document, totalsFor(bundle));
       const status = itemStatus(bundle.learn, bundle.legacy.courses[course.id], course.id, lessonId);
       const previous = previousLesson(course, lessonId);
       chromeHost.replaceChildren(renderLessonChrome({
         status,
         objective: objectiveText(),
         previous: previous ? { href: previous.file, title: previous.title } : null,
+        continueHref: here(destination.href),
+        continueLabel: destination.label,
+        continueAria: destination.ariaLabel,
       }));
       const item = bundle.learn.items[key];
       const done = status === "mastery" || item?.check?.stage === "done";
@@ -260,30 +313,34 @@ export async function bootLearning() {
 }
 
 function paintIndex(course, bundle) {
-  const host = document.createElement("div");
-  const stand = document.querySelector("main .stand");
-  (stand || document.querySelector("main h1") || document.body).insertAdjacentElement("afterend", host);
-  const statusOf = (lessonId) => itemStatus(bundle.learn, bundle.legacy.courses[course.id], course.id, lessonId);
-  const totals = progressTotals([course], (_courseId, lessonId) => statusOf(lessonId));
-  const open = course.lessons.find((lesson) => {
-    const status = statusOf(lesson.id);
-    return status !== "completed" && status !== "mastery";
-  }) || course.lessons[0];
+  let host = document.getElementById("learn-course-panel");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "learn-course-panel";
+    const stand = document.querySelector("main .stand");
+    (stand || document.querySelector("main h1") || document.body).insertAdjacentElement("afterend", host);
+  }
+  const summary = summariseCourse(course, bundle.learn, bundle.legacy.courses[course.id]);
+  const destination = resolveContinue(COURSES, bundle);
+  const local = resolveContinue(COURSES, bundle, { courseId: course.id });
+  const localLesson = local.lessonTitle ? `${local.courseShort}. ${local.lessonTitle}` : local.label;
   host.replaceChildren(renderCoursePanel({
-    marked: totals.marked,
-    mastery: totals.mastery,
-    total: totals.lessonTotal,
+    sentence: summary.sentence.text,
     recommends: course.recommends.map((id) => {
       const earlier = courseById(id);
       return { href: here(courseHref(earlier)), title: earlier.short };
     }),
-    continueHref: open ? `lessons/${open.file}` : "",
-    continueTitle: open ? open.title : "",
-    lessons: course.lessons.map((lesson) => ({
+    continueHref: here(destination.href),
+    continueLabel: destination.label,
+    continueAria: destination.ariaLabel,
+    localHref: local.lessonId && local.href !== destination.href ? here(local.href) : "",
+    localLabel: local.lessonTitle ? `This course: ${localLesson}` : local.label,
+    localAria: local.ariaLabel,
+    lessons: summary.lessons.map((lesson) => ({
       id: lesson.id,
       title: lesson.title,
       href: `lessons/${lesson.file}`,
-      status: statusOf(lesson.id),
+      status: lesson.status,
     })),
   }));
 }

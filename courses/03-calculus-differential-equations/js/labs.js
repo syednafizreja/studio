@@ -2,6 +2,8 @@
    Browser pictures for Course 03. These functions are JavaScript.
    They do not run Python. Exact curves and numerical curves are drawn apart. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   MASS_KG,
   STIFFNESS_N_PER_M,
@@ -483,3 +485,5 @@ const labs = {
 
 const start = labs[document.body.dataset.lab];
 if (start) start();
+
+if (typeof document !== "undefined") mountLaboratory(document);

@@ -1,0 +1,372 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses. Computational Engineering Academy</title>
+  <meta name="description" content="Fourteen taught courses in mathematics, mechanics and computational methods. Search the catalogue or filter by pathway.">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/home.css">
+  <link rel="stylesheet" href="src/learn/learn.css">
+</head>
+<body class="home catalogue" id="top" data-surface="editorial">
+  <a class="skip" href="#course-search">Skip to search</a>
+  <header>
+    <a class="mark" href="index.html">
+      <span class="mark-full">Computational Engineering Academy</span>
+      <span class="mark-short">Academy</span>
+    </a>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="go header-start" data-continue="primary" href="courses.html">Start learning</a>
+    <nav id="site-nav" aria-label="Academy">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="index.html#paths">Learning paths</a>
+      <a class="nav-link" href="courses.html" aria-current="page">Courses</a>
+      <a class="nav-link" href="index.html#your-learning">My learning</a>
+      <a class="nav-link" href="index.html#laboratories">Laboratories</a>
+      <a class="nav-link" href="research.html">Research</a>
+      <a class="nav-link" href="studio.html#/push">Studio</a>
+      <a class="nav-link" href="index.html#about">About</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero catalogue-hero">
+      <div class="sheet">
+        <p class="kicker">Computational Engineering Academy</p>
+        <h1>Course catalogue</h1>
+        <p class="lead">Fourteen taught courses. Each lead is the course's own opening line. Lesson and laboratory counts come from the published course registry. A pathway marked partly open is not a finished programme.</p>
+        <form id="catalogue-form" class="finder" role="search" action="courses.html">
+          <div class="finder-field">
+            <label for="course-search">Search courses</label>
+            <input id="course-search" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Title or description">
+          </div>
+          <div class="finder-field">
+            <label for="pathway-filter">Pathway</label>
+            <select id="pathway-filter" name="pathway">
+            <option value="">All pathways</option>
+            <option value="01">01. Engineering and mathematical foundations</option>
+            <option value="02">02. Programming and scientific computing</option>
+            <option value="03">03. Computational geometry and parametric design</option>
+            <option value="04">04. Structural mechanics and numerical methods</option>
+            <option value="05">05. Finite element methods</option>
+            <option value="06">06. Computational materials</option>
+            <option value="07">07. Seismic engineering</option>
+            <option value="08">08. Optimisation and uncertainty</option>
+            <option value="09">09. Sustainable engineering and carbon assessment</option>
+            <option value="10">10. Research software and reproducibility</option>
+          </select>
+          </div>
+          <button type="button" id="catalogue-reset">Reset</button>
+          <p id="catalogue-count" aria-live="polite">14 courses</p>
+        </form>
+        <p id="catalogue-empty" class="catalogue-empty" hidden>No course matches that search. Reset the filters.</p>
+        <noscript>
+          <p>Search and pathway filters need JavaScript. All fourteen courses are listed below.</p>
+        </noscript>
+      </div>
+    </section>
+    <div class="sheet catalogue-sheet" id="catalogue">
+      <section class="catalogue-group" data-pathway="01" aria-labelledby="pathway-group-01">
+        <h2 id="pathway-group-01"><span class="idx">01</span> Engineering and mathematical foundations</h2>
+        <p class="status" data-state="now">Available now</p>
+        <ol class="catalogue-list">
+          <li data-course="01" data-pathway="01">
+            <span class="idx">01</span>
+            <h3><a href="courses/01-engineering-foundations/index.html">Engineering Mathematics and Computational Foundations</a></h3>
+            <p class="catalogue-lead">From physical intuition to your first verified engineering program.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 01. Engineering and mathematical foundations. Available now</span>
+              <span>9 lessons</span>
+              <span>1 laboratory</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/01-engineering-foundations/index.html">Open course</a></p>
+          </li>
+          <li data-course="03" data-pathway="01">
+            <span class="idx">03</span>
+            <h3><a href="courses/03-calculus-differential-equations/index.html">Engineering Mathematics I: Calculus and differential equations</a></h3>
+            <p class="catalogue-lead">Understand change, accumulation and the mathematical laws governing engineering systems.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 01. Engineering and mathematical foundations. Available now</span>
+              <span>16 lessons</span>
+              <span>10 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/03-calculus-differential-equations/index.html">Open course</a></p>
+          </li>
+          <li data-course="04" data-pathway="01">
+            <span class="idx">04</span>
+            <h3><a href="courses/04-linear-algebra-numerical-methods/index.html">Linear Algebra and Numerical Methods for Engineers</a></h3>
+            <p class="catalogue-lead">From vectors and matrices to engineering systems, eigenvalues and computational solutions.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 01. Engineering and mathematical foundations. Available now</span>
+              <span>16 lessons</span>
+              <span>12 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/04-linear-algebra-numerical-methods/index.html">Open course</a></p>
+          </li>
+        </ol>
+      </section>
+      <section class="catalogue-group" data-pathway="02" aria-labelledby="pathway-group-02">
+        <h2 id="pathway-group-02"><span class="idx">02</span> Programming and scientific computing</h2>
+        <p class="status" data-state="now">Available now</p>
+        <ol class="catalogue-list">
+          <li data-course="02" data-pathway="02">
+            <span class="idx">02</span>
+            <h3><a href="courses/02-python-engineering/index.html">Python for Engineering and Scientific Computing</a></h3>
+            <p class="catalogue-lead">From your first Python program to reproducible engineering computations.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 02. Programming and scientific computing. Available now</span>
+              <span>14 lessons</span>
+              <span>8 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/02-python-engineering/index.html">Open course</a></p>
+          </li>
+        </ol>
+      </section>
+      <section class="catalogue-group" data-pathway="03" aria-labelledby="pathway-group-03">
+        <h2 id="pathway-group-03"><span class="idx">03</span> Computational geometry and parametric design</h2>
+        <p class="status" data-state="partial">Partly open</p>
+        <ol class="catalogue-list">
+          <li data-course="06" data-pathway="03">
+            <span class="idx">06</span>
+            <h3><a href="courses/06-computational-geometry/index.html">Computational Geometry and Parametric Modelling for Engineers</a></h3>
+            <p class="catalogue-lead">From coordinate systems and geometric equations to parametric structures and computational meshes.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 03. Computational geometry and parametric design. Partly open</span>
+              <span>16 lessons</span>
+              <span>12 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/06-computational-geometry/index.html">Open course</a></p>
+          </li>
+        </ol>
+      </section>
+      <section class="catalogue-group" data-pathway="04" aria-labelledby="pathway-group-04">
+        <h2 id="pathway-group-04"><span class="idx">04</span> Structural mechanics and numerical methods</h2>
+        <p class="status" data-state="partial">Partly open</p>
+        <ol class="catalogue-list">
+          <li data-course="05" data-pathway="04">
+            <span class="idx">05</span>
+            <h3><a href="courses/05-statics-structural-mechanics/index.html">Engineering Statics and Structural Mechanics I</a></h3>
+            <p class="catalogue-lead">Understand how structures carry loads, develop internal forces, resist stress and deform.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 04. Structural mechanics and numerical methods. Partly open</span>
+              <span>16 lessons</span>
+              <span>14 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/05-statics-structural-mechanics/index.html">Open course</a></p>
+          </li>
+          <li data-course="10" data-pathway="04">
+            <span class="idx">10</span>
+            <h3><a href="courses/10-shell-mechanics/index.html">Shell Mechanics, Form-Finding and Structural Stability</a></h3>
+            <p class="catalogue-lead">From curved geometry and force-density form-finding to finite element shell analysis and buckling.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 04. Structural mechanics and numerical methods. Partly open</span>
+              <span>20 lessons</span>
+              <span>14 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/10-shell-mechanics/index.html">Open course</a></p>
+          </li>
+        </ol>
+      </section>
+      <section class="catalogue-group" data-pathway="05" aria-labelledby="pathway-group-05">
+        <h2 id="pathway-group-05"><span class="idx">05</span> Finite element methods</h2>
+        <p class="status" data-state="partial">Partly open</p>
+        <ol class="catalogue-list">
+          <li data-course="07" data-pathway="05">
+            <span class="idx">07</span>
+            <h3><a href="courses/07-finite-element-methods/index.html">Finite Element Methods from First Principles</a></h3>
+            <p class="catalogue-lead">Understand, derive, implement, verify and build your first finite element solver.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 05. Finite element methods. Partly open</span>
+              <span>17 lessons</span>
+              <span>12 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/07-finite-element-methods/index.html">Open course</a></p>
+          </li>
+          <li data-course="08" data-pathway="05">
+            <span class="idx">08</span>
+            <h3><a href="courses/08-structural-simulation/index.html">Computational Structural Simulation with CalculiX and OpenSeesPy</a></h3>
+            <p class="catalogue-lead">Turn geometry, materials, loads and boundary conditions into verified structural simulations.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 05. Finite element methods. Partly open</span>
+              <span>19 lessons</span>
+              <span>12 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/08-structural-simulation/index.html">Open course</a></p>
+          </li>
+        </ol>
+      </section>
+      <section class="catalogue-group" data-pathway="06" aria-labelledby="pathway-group-06">
+        <h2 id="pathway-group-06"><span class="idx">06</span> Computational materials</h2>
+        <p class="status" data-state="partial">Partly open</p>
+        <ol class="catalogue-list">
+          <li data-course="11" data-pathway="06">
+            <span class="idx">11</span>
+            <h3><a href="courses/11-computational-materials/index.html">Computational Materials and Constitutive Modelling</a></h3>
+            <p class="catalogue-lead">From material behaviour and stress-strain relationships to thermodynamically consistent computational material models.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 06. Computational materials. Partly open</span>
+              <span>21 lessons</span>
+              <span>14 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/11-computational-materials/index.html">Open course</a></p>
+          </li>
+        </ol>
+      </section>
+      <section class="catalogue-group" data-pathway="07" aria-labelledby="pathway-group-07">
+        <h2 id="pathway-group-07"><span class="idx">07</span> Seismic engineering</h2>
+        <p class="status" data-state="partial">Partly open</p>
+        <ol class="catalogue-list">
+          <li data-course="09" data-pathway="07">
+            <span class="idx">09</span>
+            <h3><a href="courses/09-structural-dynamics/index.html">Structural Dynamics and Earthquake Engineering</a></h3>
+            <p class="catalogue-lead">From a vibrating mass to nonlinear seismic analysis of structural systems.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 07. Seismic engineering. Partly open</span>
+              <span>21 lessons</span>
+              <span>16 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/09-structural-dynamics/index.html">Open course</a></p>
+          </li>
+        </ol>
+      </section>
+      <section class="catalogue-group" data-pathway="08" aria-labelledby="pathway-group-08">
+        <h2 id="pathway-group-08"><span class="idx">08</span> Optimisation and uncertainty</h2>
+        <p class="status" data-state="partial">Partly open</p>
+        <ol class="catalogue-list">
+          <li data-course="12" data-pathway="08">
+            <span class="idx">12</span>
+            <h3><a href="courses/12-engineering-optimisation/index.html">Engineering Optimisation and Uncertainty Quantification</a></h3>
+            <p class="catalogue-lead">From design variables and constraints to surrogate-assisted, multi-objective engineering decisions under uncertainty.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 08. Optimisation and uncertainty. Partly open</span>
+              <span>21 lessons</span>
+              <span>14 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/12-engineering-optimisation/index.html">Open course</a></p>
+          </li>
+        </ol>
+      </section>
+      <section class="catalogue-group" data-pathway="09" aria-labelledby="pathway-group-09">
+        <h2 id="pathway-group-09"><span class="idx">09</span> Sustainable engineering and carbon assessment</h2>
+        <p class="status" data-state="partial">Partly open</p>
+        <ol class="catalogue-list">
+          <li data-course="13" data-pathway="09">
+            <span class="idx">13</span>
+            <h3><a href="courses/13-sustainable-engineering/index.html">Sustainable Engineering and Carbon Assessment</a></h3>
+            <p class="catalogue-lead">From material quantities and environmental product declarations to life-cycle assessment and low-carbon structural design.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 09. Sustainable engineering and carbon assessment. Partly open</span>
+              <span>21 lessons</span>
+              <span>14 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/13-sustainable-engineering/index.html">Open course</a></p>
+          </li>
+        </ol>
+      </section>
+      <section class="catalogue-group" data-pathway="10" aria-labelledby="pathway-group-10">
+        <h2 id="pathway-group-10"><span class="idx">10</span> Research software and reproducibility</h2>
+        <p class="status" data-state="partial">Partly open</p>
+        <ol class="catalogue-list">
+          <li data-course="14" data-pathway="10">
+            <span class="idx">14</span>
+            <h3><a href="courses/14-research-software-reproducibility/index.html">Research Software and Reproducibility</a></h3>
+            <p class="catalogue-lead">A script that runs and draws a plausible curve is not yet a research result. Another person should be able to see the question, the inputs, the method, the environment, the command, the outputs, and the limits.</p>
+            <p class="catalogue-meta">
+              <span>Pathway 10. Research software and reproducibility. Partly open</span>
+              <span>21 lessons</span>
+              <span>14 laboratories</span>
+              <span class="status" data-state="now">Available now</span>
+            </p>
+            <p class="path-action"><a href="courses/14-research-software-reproducibility/index.html">Open course</a></p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="sheet footer-grid">
+      <div>
+        <p class="footer-name">Computational Engineering Academy</p>
+        <p>Syed Nafiz Reja Hasib. Cite <a href="CITATION.cff">CITATION.cff</a>, Studio version 0.5.0.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="index.html#your-learning">Your learning</a>
+        <a href="index.html#paths">Learning paths</a>
+        <a href="courses.html">Courses</a>
+        <a href="index.html#laboratories">Laboratories</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#about">About</a>
+        <a href="studio.html#/push">Studio</a>
+      </nav>
+      <nav aria-label="Courses" id="footer-courses">
+        <a href="courses/01-engineering-foundations/index.html">Course 01</a>
+        <a href="courses/02-python-engineering/index.html">Course 02</a>
+        <a href="courses/03-calculus-differential-equations/index.html">Course 03</a>
+        <a href="courses/04-linear-algebra-numerical-methods/index.html">Course 04</a>
+        <a href="courses/05-statics-structural-mechanics/index.html">Course 05</a>
+        <a href="courses/06-computational-geometry/index.html">Course 06</a>
+        <a href="courses/07-finite-element-methods/index.html">Course 07</a>
+        <a href="courses/08-structural-simulation/index.html">Course 08</a>
+        <a href="courses/09-structural-dynamics/index.html">Course 09</a>
+        <a href="courses/10-shell-mechanics/index.html">Course 10</a>
+        <a href="courses/11-computational-materials/index.html">Course 11</a>
+        <a href="courses/12-engineering-optimisation/index.html">Course 12</a>
+        <a href="courses/13-sustainable-engineering/index.html">Course 13</a>
+        <a href="courses/14-research-software-reproducibility/index.html">Course 14</a>
+      </nav>
+      <div class="footer-links">
+        <a href="https://github.com/syednafizreja/studio">GitHub</a>
+        <a href="LICENSE">MIT</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        <a href="https://orcid.org/0009-0002-7162-7890">ORCID</a>
+        <a href="https://syednafizreja.github.io/">Portfolio</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="src/learn/home.js"></script>
+  <script type="module" src="src/learn/catalogue.js"></script>
+  <script>
+    (function () {
+      var menu = document.getElementById("menu");
+      var nav = document.getElementById("site-nav");
+      function closeMenu() {
+        if (!menu || !nav) return;
+        nav.classList.remove("is-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.textContent = "Menu";
+      }
+      if (menu && nav) {
+        menu.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          menu.setAttribute("aria-expanded", open ? "true" : "false");
+          menu.textContent = open ? "Close" : "Menu";
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target.closest("a")) closeMenu();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeMenu();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

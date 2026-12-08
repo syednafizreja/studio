@@ -2,6 +2,8 @@
    Browser pictures for Course 04. These functions are JavaScript.
    They do not run Python. A spring chain drawn here is not a building. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   STIFFNESS_N_PER_M,
   assembleChain,
@@ -419,3 +421,5 @@ function draw() {
 
 document.querySelectorAll("input, select").forEach((node) => node.addEventListener("input", draw));
 draw();
+
+if (typeof document !== "undefined") mountLaboratory(document);

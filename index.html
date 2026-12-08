@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Computational Engineering Academy</title>
-  <meta name="description" content="Build the mathematical understanding, computational skills and research judgement needed to model, simulate, verify and defend engineering problems.">
+  <meta name="description" content="Learn the mathematics, mechanics and computational methods behind the courses and the research studies on this site.">
   <meta name="author" content="Syed Nafiz Reja Hasib">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <script>
     window.studioRoomOrder = ["push","still","match","slant","two","weight","shove","joint","rope","slack","stick","tie","across","floor","roller","pin","sag","kink","arch","thrust","bound","crossing","vault","edge","depth","middle","root","plumb","dent","spare","rib","pile","cut","whole","pair","rose","far","flat","bare","held"];
@@ -26,41 +26,37 @@
   <link rel="stylesheet" href="src/home.css">
   <link rel="stylesheet" href="src/learn/learn.css">
 </head>
-<body class="home" id="top">
-  <a class="skip" href="#start">Skip to Start learning</a>
+<body class="home" id="top" data-surface="editorial">
+  <a class="skip" href="#main">Skip to content</a>
   <header>
     <a class="mark" href="#top">
       <span class="mark-full">Computational Engineering Academy</span>
       <span class="mark-short">Academy</span>
     </a>
     <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <a class="go header-start js-start" href="studio.html#/push">Start learning</a>
+    <a class="go header-start" data-continue="primary" href="courses.html">Start learning</a>
     <nav id="site-nav" aria-label="Academy">
       <a class="nav-link" href="#top">Home</a>
-      <a class="nav-link" href="#your-learning">Your learning</a>
       <a class="nav-link" href="#paths">Learning paths</a>
+      <a class="nav-link" href="courses.html">Courses</a>
+      <a class="nav-link" href="#your-learning">My learning</a>
       <a class="nav-link" href="#laboratories">Laboratories</a>
-      <a class="nav-link" href="#projects">Projects</a>
-      <a class="nav-link" href="#research">Research</a>
+      <a class="nav-link" href="research.html">Research</a>
+      <a class="nav-link" href="studio.html#/push">Studio</a>
       <a class="nav-link" href="#about">About</a>
     </nav>
   </header>
-  <main>
+  <main id="main" tabindex="-1">
     <section class="hero">
       <div class="sheet hero-grid">
         <div>
           <p class="kicker">Computational Engineering Academy</p>
-          <h1>From first principles to research-grade engineering.</h1>
-          <p class="lead">Build the mathematical understanding, computational skills and research judgement needed to model, simulate, verify and defend engineering problems.</p>
-          <p class="stand">For a beginner, an undergraduate, a graduate, a research student, or a practising engineer. Studio is the foundation laboratory that is open today. It begins with a force on a point and ends by reading one published carbon result. Fourteen taught courses are also open: Engineering Mathematics and Computational Foundations, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, Engineering Statics and Structural Mechanics I, Computational Geometry and Parametric Modelling for Engineers, Finite Element Methods from First Principles, Computational Structural Simulation with CalculiX and OpenSeesPy, Structural Dynamics and Earthquake Engineering, Shell Mechanics, Form-Finding and Structural Stability, Computational Materials and Constitutive Modelling, and <a href="courses/12-engineering-optimisation/index.html">Engineering Optimisation and Uncertainty Quantification</a>, and <a href="courses/13-sustainable-engineering/index.html">Sustainable Engineering and Carbon Assessment</a>, and <a href="courses/14-research-software-reproducibility/index.html">Research Software and Reproducibility</a>. Pathways 03, 04, 05, 06, 07, 08, 09, and 10 are partly open. The other two paths are planned.  A finished seismic design path is not what Course 09 is. It is not open.</p>
+          <h1>The mathematics, mechanics and methods.</h1>
+          <p class="lead">Learn the mathematics, mechanics and computational methods behind the courses and the research studies on this site. This is not a degree and not a certificate.</p>
           <div class="actions">
-            <a class="go js-start" id="start" href="studio.html#/push">Start learning</a>
-            <a class="quiet" href="courses/01-engineering-foundations/index.html">Open the first course</a>
-            <a class="quiet" href="courses/02-python-engineering/index.html">Open the second course</a>
-            <a class="quiet" href="courses/03-calculus-differential-equations/index.html">Open the third course</a>
-            <a class="quiet" href="courses/04-linear-algebra-numerical-methods/index.html">Open the fourth course</a>
-            <a class="quiet" href="courses/05-statics-structural-mechanics/index.html">Open the fifth course</a>
-            <a class="quiet" id="curriculum" href="#paths">Explore the curriculum</a>
+            <a class="go" id="curriculum" href="courses.html">Explore courses</a>
+            <a class="go js-start" id="start" href="studio.html#/push">Enter Studio</a>
+            <a class="go" id="research-entry" href="#projects">Explore research</a>
           </div>
         </div>
         <figure class="plate">
@@ -104,67 +100,59 @@
       </div>
     </section>
 
+    <section class="band door-band" aria-label="Where to start">
+      <div class="sheet">
+        <ol class="door">
+          <li>
+            <a href="studio.html#/push">
+              <span class="kicker">Studio</span>
+              <span class="door-title">The original laboratory</span>
+              <span>Forty rooms, from a force on a point to one stored carbon count.</span>
+            </a>
+          </li>
+          <li>
+            <a href="courses.html">
+              <span class="kicker">Courses</span>
+              <span class="door-title">The taught curriculum</span>
+              <span>Fourteen courses, grouped by pathway, with the catalogue as the full list.</span>
+            </a>
+          </li>
+          <li>
+            <a href="#projects">
+              <span class="kicker">Research</span>
+              <span class="door-title">Studies and their limits</span>
+              <span>Public repositories, with the question, the method, and what is not claimed.</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="band" id="method" aria-labelledby="philosophy">
       <div class="sheet">
         <p class="kicker">The educational method</p>
         <h2 id="philosophy">From the physics to the defence</h2>
         <p class="measure promise">Understand the physics. Derive the mathematics. Implement the model. Use the engineering tools. Verify the results. Interpret the research. Defend the decisions.</p>
         <ol class="cycle">
-          <li>
-            <span class="step-no">01</span>
-            <div>
-              <h3>Physical understanding</h3>
-              <p>Name the body, the supports, and the load before a symbol. A later equation has to describe this system. A symbol with no body behind it cannot be checked.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-no">02</span>
-            <div>
-              <h3>Mathematical formulation</h3>
-              <p>Write the relation, the units, the assumptions, and one value worked by hand. A program that cannot be compared with that hand value has no first check.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-no">03</span>
-            <div>
-              <h3>Computational implementation</h3>
-              <p>Make a small program compute the relation, and make a failure readable. The engineering tool is only as trustworthy as the code that calls it.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-no">04</span>
-            <div>
-              <h3>Engineering simulation</h3>
-              <p>Ask the same question of a member model, a mesh, or a time history. A picture on a screen is not yet evidence. The model that runs has to be the model that was written down.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-no">05</span>
-            <div>
-              <h3>Verification and validation</h3>
-              <p>Verification asks whether the equations were solved. Validation asks whether the model is the right one for the decision. Two plots that agree are not yet either of those.</p>
-            </div>
-          </li>
-          <li>
-            <span class="step-no">06</span>
-            <div>
-              <h3>Research and defence</h3>
-              <p>Interpret the number, state the limit, and answer a follow-up that changes one assumption. Without that defence the number is not a research claim.</p>
-            </div>
-          </li>
+          <li><span class="step-no">01</span><h3>Physical understanding</h3></li>
+          <li><span class="step-no">02</span><h3>Mathematical formulation</h3></li>
+          <li><span class="step-no">03</span><h3>Computational implementation</h3></li>
+          <li><span class="step-no">04</span><h3>Engineering simulation</h3></li>
+          <li><span class="step-no">05</span><h3>Verification and validation</h3></li>
+          <li><span class="step-no">06</span><h3>Research and defence</h3></li>
         </ol>
-        <p class="stand">Studio is the first step, as a picture you can move. Fourteen taught courses are open: foundations, scientific Python, calculus with differential equations, linear algebra with numerical methods, statics with structural mechanics, computational geometry, a first finite element solver, elementary CalculiX and OpenSeesPy models, structural dynamics with a small earthquake model, an educational shell course from curvature to buckling, an educational materials course from stress to a one-dimensional return map, and an optimisation course from design variables to a candidate checked on the original beam model, and a carbon course from a functional unit to a labelled synthetic member comparison, and a reproducibility course from a configuration file to a manifest another person can re-run. A research-publication path is still planned. It is not a course on this site.</p>
-      </div>
-    </section>
-
-    <section class="band" id="your-learning" aria-labelledby="your-learning-heading">
-      <div class="sheet">
-        <p class="kicker">In this browser</p>
-        <h2 id="your-learning-heading">Your learning</h2>
-        <p class="measure">Progress stays in this browser. It is not a grade and not a certificate. Clearing the site data in this browser removes it.</p>
-        <div id="learn-dashboard"></div>
-        <div id="learn-reviews"></div>
-        <div id="learn-map"></div>
+        <details class="learn-fold">
+          <summary>What each step asks</summary>
+          <ol class="cycle-notes">
+            <li><p><strong>Physical understanding.</strong> Name the body, the supports, and the load before a symbol. A later equation has to describe this system. A symbol with no body behind it cannot be checked.</p></li>
+            <li><p><strong>Mathematical formulation.</strong> Write the relation, the units, the assumptions, and one value worked by hand. A program that cannot be compared with that hand value has no first check.</p></li>
+            <li><p><strong>Computational implementation.</strong> Make a small program compute the relation, and make a failure readable. The engineering tool is only as trustworthy as the code that calls it.</p></li>
+            <li><p><strong>Engineering simulation.</strong> Ask the same question of a member model, a mesh, or a time history. A picture on a screen is not yet evidence. The model that runs has to be the model that was written down.</p></li>
+            <li><p><strong>Verification and validation.</strong> Verification asks whether the equations were solved. Validation asks whether the model is the right one for the decision. Two plots that agree are not yet either of those.</p></li>
+            <li><p><strong>Research and defence.</strong> Interpret the number, state the limit, and answer a follow-up that changes one assumption. Without that defence the number is not a research claim.</p></li>
+          </ol>
+        </details>
+        <p class="stand">Studio is the first step, as a picture you can move. Fourteen taught courses are open. The catalogue is the list. A research-publication path is still planned. It is not a course on this site.</p>
       </div>
     </section>
 
@@ -172,81 +160,106 @@
       <div class="sheet" id="roadmap">
         <p class="kicker">The full curriculum</p>
         <h2 id="pathways">Learning paths</h2>
-        <p class="measure">The map runs from a first force to a research specialisation. An open course is a published module. Available now means a learner can begin that path today, and the site treats the path as started. Partly open means a published course sits on that path and the path is not finished. In development would mean a lesson exists and is not yet open. No pathway is in development. Planned means the path is named and no module is open. A research dossier is a named study, not a course.</p>
-        <ol class="index">
-          <li>
+        <p class="measure">Twelve paths run from a first force to a research specialisation. The status on each row is the publication state. Open a path to begin. A partly open path is not finished.</p>
+        <ol class="pathways" id="pathway-list">
+          <li data-pathway="01">
             <span class="idx">01</span>
             <h3>Engineering and mathematical foundations</h3>
             <p class="status" data-state="now">Available now</p>
-            <p>Equilibrium, a member, and the habit of naming a system before a program. <a href="studio.html#/push">Studio</a> is the foundation laboratory. <a href="courses/01-engineering-foundations/index.html">Engineering Mathematics and Computational Foundations</a> is the taught course: units, vectors, a cable joint, and a first Python program. <a href="courses/02-python-engineering/index.html">Course 02</a> is the programming course. <a href="courses/03-calculus-differential-equations/index.html">Engineering Mathematics I</a> is the third taught course and is open from this path. <a href="courses/04-linear-algebra-numerical-methods/index.html">Linear Algebra and Numerical Methods for Engineers</a> is the fourth taught course and is open from this path. <a href="courses/05-statics-structural-mechanics/index.html">Engineering Statics and Structural Mechanics I</a> is an open course. It makes pathway 04 partly open and does not finish that path. Course 04 does not finish it either. <a href="courses/06-computational-geometry/index.html">Computational Geometry and Parametric Modelling for Engineers</a> is an open course. It makes pathway 03 partly open and does not finish that path. The educational force-density network is <a href="courses/10-shell-mechanics/index.html">Course 10</a>. It is not ShellForm, and it does not finish pathway 03. Four paths stay planned. Pathways 06, 07, and 08 are only partly open.</p>
+            <details class="path-more"><summary>Scope</summary><p class="purpose">Equilibrium, a member, and the habit of naming a system before a program. Studio is the foundation laboratory. Courses 03 and 04 are open from this path and do not finish pathway 04.</p><p class="path-courses"><a href="courses/01-engineering-foundations/index.html">Course 01</a> <a href="courses/03-calculus-differential-equations/index.html">Course 03</a> <a href="courses/04-linear-algebra-numerical-methods/index.html">Course 04</a></p></details>
+            <p class="path-action"><a href="courses/01-engineering-foundations/index.html">Open the course</a></p>
           </li>
-          <li>
+          <li data-pathway="02">
             <span class="idx">02</span>
             <h3>Programming and scientific computing</h3>
             <p class="status" data-state="now">Available now</p>
-            <p>Python as a working language, a test that can fail, and a table read without smoothing a missing value. <a href="courses/02-python-engineering/index.html">Python for Engineering and Scientific Computing</a> is the taught course: from a first program to a tested bar study. Four paths stay planned. Pathways 06, 07, and 08 are only partly open.</p>
+            <details class="path-more"><summary>Scope</summary><p class="purpose">Python as a working language, a test that can fail, and a table read without smoothing a missing value.</p><p class="path-courses"><a href="courses/02-python-engineering/index.html">Course 02</a></p></details>
+            <p class="path-action"><a href="courses/02-python-engineering/index.html">Open the course</a></p>
           </li>
-          <li>
+          <li data-pathway="03">
             <span class="idx">03</span>
             <h3>Computational geometry and parametric design</h3>
             <p class="status" data-state="partial">Partly open</p>
-            <p><a href="courses/06-computational-geometry/index.html">Computational Geometry and Parametric Modelling for Engineers</a> is the open geometry course: coordinates, parametric curves and surfaces, a mesh, and an educational shell. The shell is a teaching surface. It is not ShellForm. The educational force-density network is <a href="courses/10-shell-mechanics/index.html">Course 10</a>, and it is not ShellForm. <a href="courses/07-finite-element-methods/index.html">Finite Element Methods from First Principles</a> and <a href="courses/08-structural-simulation/index.html">Computational Structural Simulation with CalculiX and OpenSeesPy</a> are open on pathway 05. That pathway is only partly open. Course 10 adds an educational shell model. A design-code shell and the research campaigns are not open. Seismic analysis is Course 09 on pathway 07, and that pathway is only partly open.</p>
+            <details class="path-more"><summary>Scope</summary><p class="purpose">Coordinates, parametric curves and surfaces, a mesh, and an educational shell. The shell is a teaching surface. It is not ShellForm. The path is not finished.</p><p class="path-courses"><a href="courses/06-computational-geometry/index.html">Course 06</a></p></details>
+            <p class="path-action"><a href="courses/06-computational-geometry/index.html">Open the course</a></p>
           </li>
-          <li>
+          <li data-pathway="04">
             <span class="idx">04</span>
             <h3>Structural mechanics and numerical methods</h3>
             <p class="status" data-state="partial">Partly open</p>
-            <p>Studio already shows shape and depth as pictures. <a href="courses/04-linear-algebra-numerical-methods/index.html">Linear Algebra and Numerical Methods for Engineers</a> is an open mathematics course, opened from pathway 01. It does not finish this pathway. <a href="courses/05-statics-structural-mechanics/index.html">Engineering Statics and Structural Mechanics I</a> is the open statics course on this path: a determinate beam, a truss, stress, and deflection. The models are teaching models. <a href="courses/10-shell-mechanics/index.html">Course 10</a> adds shell mechanics on this path and does not finish it. The remainder beyond those courses is not open. <a href="courses/07-finite-element-methods/index.html">Finite element methods</a> are Course 07 on pathway 05. <a href="courses/08-structural-simulation/index.html">Course 08</a> adds elementary CalculiX and OpenSeesPy models on the same pathway, and that pathway is only partly open.</p>
+            <details class="path-more"><summary>Scope</summary><p class="purpose">A determinate beam, a truss, stress, and deflection. Course 10 adds an educational shell model on this path and does not finish it. The models are teaching models.</p><p class="path-courses"><a href="courses/05-statics-structural-mechanics/index.html">Course 05</a> <a href="courses/10-shell-mechanics/index.html">Course 10</a></p></details>
+            <p class="path-action"><a href="courses/05-statics-structural-mechanics/index.html">Open the course</a></p>
           </li>
-          <li>
+          <li data-pathway="05">
             <span class="idx">05</span>
             <h3>Finite element methods</h3>
             <p class="status" data-state="partial">Partly open</p>
-            <p><a href="courses/07-finite-element-methods/index.html">Finite Element Methods from First Principles</a> is the educational bar, truss, beam, and plane-stress triangle. <a href="courses/08-structural-simulation/index.html">Course 08</a> adds elementary CalculiX and OpenSeesPy models. <a href="courses/10-shell-mechanics/index.html">Course 10</a> adds an educational shell model and an introductory geometric nonlinearity. A design-code shell and the research campaigns stay closed. Geometric nonlinearity in Course 08 remains an introduction. The transient is a teaching pulse, not a code check and not a ground-motion record. Seismic analysis is Course 09, and pathway 07 is only partly open.</p>
+            <details class="path-more"><summary>Scope</summary><p class="purpose">An educational bar, truss, beam, and plane-stress triangle. Course 08 adds elementary CalculiX and OpenSeesPy models. A design-code shell and the research campaigns stay closed.</p><p class="path-courses"><a href="courses/07-finite-element-methods/index.html">Course 07</a> <a href="courses/08-structural-simulation/index.html">Course 08</a></p></details>
+            <p class="path-action"><a href="courses/07-finite-element-methods/index.html">Open the course</a></p>
           </li>
-          <li>
+          <li data-pathway="06">
             <span class="idx">06</span>
             <h3>Computational materials</h3>
             <p class="status" data-state="partial">Partly open</p>
-            <p><a href="courses/11-computational-materials/index.html">Computational Materials and Constitutive Modelling</a> teaches stress, an educational return map, and the difference between that map and an OpenSees fuse. The path is not finished. A validated material law and a three-dimensional thermo-mechanical model are not included. It is not open as a completed materials path.</p>
+            <details class="path-more"><summary>Scope</summary><p class="purpose">Stress, an educational return map, and the difference between that map and an OpenSees fuse. A validated material law is not included. The path is not finished.</p><p class="path-courses"><a href="courses/11-computational-materials/index.html">Course 11</a></p></details>
+            <p class="path-action"><a href="courses/11-computational-materials/index.html">Open the course</a></p>
           </li>
-          <li>
+          <li data-pathway="07">
             <span class="idx">07</span>
             <h3>Seismic engineering</h3>
             <p class="status" data-state="partial">Partly open</p>
-            <p><a href="courses/09-structural-dynamics/index.html">Structural Dynamics and Earthquake Engineering</a> teaches the oscillator, modes, a response spectrum, and a small OpenSeesPy history. The path is not finished. A design-code check, a multi-record campaign, and a fibre-section building are not included. It is not open as a completed seismic design path.</p>
+            <details class="path-more"><summary>Scope</summary><p class="purpose">The oscillator, modes, a response spectrum, and a small OpenSeesPy history. A design-code check, a multi-record campaign, and a fibre-section building are not included.</p><p class="path-courses"><a href="courses/09-structural-dynamics/index.html">Course 09</a></p></details>
+            <p class="path-action"><a href="courses/09-structural-dynamics/index.html">Open the course</a></p>
           </li>
-          <li>
+          <li data-pathway="08">
             <span class="idx">08</span>
             <h3>Optimisation and uncertainty</h3>
             <p class="status" data-state="partial">Partly open</p>
-            <p><a href="courses/12-engineering-optimisation/index.html">Engineering Optimisation and Uncertainty Quantification</a> opens the first part of this path: a design variable, a surrogate, and a check on the original model. The path is not finished. A completed optimisation programme is not what this course is. It is not open as a completed optimisation path.</p>
+            <details class="path-more"><summary>Scope</summary><p class="purpose">A design variable, a surrogate, and a check on the original model. A completed optimisation programme is not what this course is.</p><p class="path-courses"><a href="courses/12-engineering-optimisation/index.html">Course 12</a></p></details>
+            <p class="path-action"><a href="courses/12-engineering-optimisation/index.html">Open the course</a></p>
           </li>
-          <li>
+          <li data-pathway="09">
             <span class="idx">09</span>
             <h3>Sustainable engineering and carbon assessment</h3>
             <p class="status" data-state="partial">Partly open</p>
-            <p><a href="courses/13-sustainable-engineering/index.html">Sustainable Engineering and Carbon Assessment</a> opens the first part of this path: a functional unit, a boundary, and a synthetic member comparison. The path is not finished. A whole-life carbon assessment of a building, and a professional building LCA programme, are not what this course is. It is not open as a completed sustainability path.</p>
+            <details class="path-more"><summary>Scope</summary><p class="purpose">A functional unit, a boundary, and a synthetic member comparison. A whole-life carbon assessment of a building is not what this course is.</p><p class="path-courses"><a href="courses/13-sustainable-engineering/index.html">Course 13</a></p></details>
+            <p class="path-action"><a href="courses/13-sustainable-engineering/index.html">Open the course</a></p>
           </li>
-          <li>
+          <li data-pathway="10">
             <span class="idx">10</span>
             <h3>Research software and reproducibility</h3>
             <p class="status" data-state="partial">Partly open</p>
-            <p><a href="courses/14-research-software-reproducibility/index.html">Research Software and Reproducibility</a> opens the first part of this path: a configuration, a test, and a manifest another person can re-run. The path is not finished. Completing the course does not make every later project reproducible. It is not open as a completed research-software qualification.</p>
+            <details class="path-more"><summary>Scope</summary><p class="purpose">A configuration, a test, and a manifest another person can re-run. Completing the course does not make every later project reproducible.</p><p class="path-courses"><a href="courses/14-research-software-reproducibility/index.html">Course 14</a></p></details>
+            <p class="path-action"><a href="courses/14-research-software-reproducibility/index.html">Open the course</a></p>
           </li>
-          <li>
+          <li data-pathway="11">
             <span class="idx">11</span>
             <h3>Scientific research and publication</h3>
             <p class="status" data-state="planned">Planned</p>
-            <p>A question, evidence, and a manuscript another person can inspect. It is not open. Publication is not offered here.</p>
+            <details class="path-more"><summary>Scope</summary><p class="purpose">A question, evidence, and a manuscript another person can inspect. It is not open. Publication is not offered here.</p></details>
+            <p class="path-action">Not open</p>
           </li>
-          <li>
+          <li data-pathway="12">
             <span class="idx">12</span>
             <h3>Advanced research specialisations</h3>
             <p class="status" data-state="planned">Planned</p>
-            <p>Earthquake engineering, shells, materials, carbon, optimisation, and pavements, after the common work. Course 09 opens part of earthquake engineering, Course 10 opens part of shells, Course 11 opens part of materials, Course 12 opens part of optimisation, and Course 13 opens part of carbon assessment. None of those specialisations is finished. Course 14 opens part of reproducibility. Publication, pavements, and this advanced specialisation stay planned. </p>
+            <details class="path-more"><summary>Scope</summary><p class="purpose">Earthquake engineering, shells, materials, carbon, optimisation, and pavements, after the common work. Those subjects are opened in part by earlier courses. This specialisation stays planned.</p></details>
+            <p class="path-action">Not open</p>
           </li>
         </ol>
+        <details class="learn-fold">
+          <summary>What the status words mean</summary>
+          <p>The map runs from a first force to a research specialisation. An open course is a published module. Available now means a learner can begin that path today, and the site treats the path as started. Partly open means a published course sits on that path and the path is not finished. In development would mean a lesson exists and is not yet open. No pathway is in development. Planned means the path is named and no module is open. A research dossier is a named study, not a course.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="band" id="catalogue-entry" aria-labelledby="catalogue-heading">
+      <div class="sheet">
+        <p class="kicker">Courses</p>
+        <h2 id="catalogue-heading">Fourteen taught courses</h2>
+        <p class="measure">Fourteen taught courses are open. Pathways 03 to 10 are partly open. Pathways 11 and 12 are planned. Opening a course does not finish a partly open pathway.</p>
+        <p class="actions"><a class="go" href="courses.html">Open the course catalogue</a></p>
       </div>
     </section>
 
@@ -256,37 +269,24 @@
         <h2 id="tool-heading">Where a tool sits in the work</h2>
         <p class="measure">The families below are the tools of the wider programme and of the source studies. JavaScript and three.js are what Studio uses today. This repository also uses Git, GitHub, and GitHub Actions. Course 14 teaches a small version of that habit. The site workflow is not the course, and a green badge is not a scientific result.</p>
         <ol class="tools">
-          <li>
-            <h3>Programming</h3>
-            <p>Write the relation so a test can fail it.</p>
-            <p class="names">Python, JavaScript, Jupyter, NumPy, SciPy, pandas, Matplotlib, pytest</p>
-          </li>
-          <li>
-            <h3>Simulation</h3>
-            <p>Ask a member model, a shell, or a time history the question the mathematics already asked.</p>
-            <p class="names">OpenSeesPy, CalculiX, Gmsh</p>
-          </li>
-          <li>
-            <h3>Design and geometry</h3>
-            <p>Hold a shape to a few parameters before a mesh exists.</p>
-            <p class="names">Rhino, Grasshopper, FreeCAD, Karamba3D</p>
-          </li>
-          <li>
-            <h3>Visualisation</h3>
-            <p>See the model and the result without treating the picture as the check.</p>
-            <p class="names">Three.js, ParaView, PyVista</p>
-          </li>
-          <li>
-            <h3>Optimisation and machine learning</h3>
-            <p>Let a cheap model propose. Keep the expensive model as the check.</p>
-            <p class="names">scikit-learn, PyTorch, Gaussian processes, NSGA-II, CMA-ES</p>
-          </li>
-          <li>
-            <h3>Research and reproducibility</h3>
-            <p>Leave a record that another person can re-run, cite, and argue with.</p>
-            <p class="names">Git, GitHub, GitHub Actions, LaTeX, Zenodo</p>
-          </li>
+          <li><h3>Programming</h3></li>
+          <li><h3>Simulation</h3></li>
+          <li><h3>Design and geometry</h3></li>
+          <li><h3>Visualisation</h3></li>
+          <li><h3>Optimisation and machine learning</h3></li>
+          <li><h3>Research and reproducibility</h3></li>
         </ol>
+        <details class="learn-fold">
+          <summary>Where each family sits</summary>
+          <ol class="cycle-notes">
+            <li><p><strong>Programming.</strong> Write the relation so a test can fail it. Python, JavaScript, Jupyter, NumPy, SciPy, pandas, Matplotlib, pytest.</p></li>
+            <li><p><strong>Simulation.</strong> Ask a member model, a shell, or a time history the question the mathematics already asked. OpenSeesPy, CalculiX, Gmsh.</p></li>
+            <li><p><strong>Design and geometry.</strong> Hold a shape to a few parameters before a mesh exists. Rhino, Grasshopper, FreeCAD, Karamba3D.</p></li>
+            <li><p><strong>Visualisation.</strong> See the model and the result without treating the picture as the check. Three.js, ParaView, PyVista.</p></li>
+            <li><p><strong>Optimisation and machine learning.</strong> Let a cheap model propose. Keep the expensive model as the check. scikit-learn, PyTorch, Gaussian processes, NSGA-II, CMA-ES.</p></li>
+            <li><p><strong>Research and reproducibility.</strong> Leave a record that another person can re-run, cite, and argue with. Git, GitHub, GitHub Actions, LaTeX, Zenodo.</p></li>
+          </ol>
+        </details>
         <p class="sand measure">A name in this list is not a course, and it is not a claim that a learner has mastered the tool. <a href="courses/08-structural-simulation/index.html">Course 08</a> teaches elementary CalculiX and OpenSeesPy models. That course is not the research studies below.</p>
       </div>
     </section>
@@ -297,7 +297,7 @@
         <h2 id="labs">Interactive laboratories</h2>
         <h3 class="stand" id="open-now">Studio</h3>
         <p class="measure">Studio is the foundation laboratory. Five chapters, eight rooms in each, forty rooms. Drag the cyan handle, then press Try. The picture and the tests share one check. A later room stays shut until the rooms before it are cleared. Progress stays in this browser under the existing saved record. It is not a grade.</p>
-        <ol class="index chapters-now">
+        <details class="learn-fold"><summary>Five chapters</summary><ol class="index chapters-now">
           <li>
             <span class="idx">01</span>
             <h3><a href="studio.html#/push">Arrows</a></h3>
@@ -328,7 +328,7 @@
             <p class="status" data-state="now">Available now</p>
             <p>How to read the ShellBench result. The diagrid study, the ribs study, and ShellForm are not lessons here yet.</p>
           </li>
-        </ol>
+        </ol></details>
         <figure class="bench">
           <svg viewBox="0 0 640 168" role="img" aria-labelledby="equilibrium">
             <title id="equilibrium">A point held by two opposite forces</title>
@@ -343,6 +343,8 @@
         <div class="actions">
           <a class="go" id="launch" href="studio.html#/push">Open Studio</a>
         </div>
+        <details class="learn-fold">
+          <summary>Course laboratories</summary>
         <h3 class="stand" id="vector-lab">Vector laboratory</h3>
         <p class="measure">The course laboratory is separate from Studio. It draws up to three forces, their components, the resultant, and the equilibrium residual. The numbers come from the same calculation as the tests. It is a teaching model of a joint, not a building analysis.</p>
         <div class="actions">
@@ -437,6 +439,7 @@
             <p>A configuration, a test, and a manifest. <a href="courses/14-research-software-reproducibility/labs/audit.html">Course 14</a> is that laboratory. The page does not run pytest, Git, Docker, or GitHub Actions. A passing badge is not a validated beam.</p>
           </li>
         </ul>
+        </details>
       </div>
     </section>
 
@@ -444,12 +447,16 @@
       <div class="sheet">
         <p class="kicker">Studies, not courses</p>
         <h2 id="studies">Research projects</h2>
-        <p class="measure">Each entry is a source study a learner will one day need to read. The page states the question, the methods, and the tools. It does not restate a result the lesson does not already quote. A drafted Academy dossier is teaching notes. It is not a page on this site. An interactive module beyond Studio is planned.</p>
-
+        <p class="measure">Each entry is a source study a learner will one day need to read. The page states the question, the methods, and the tools. It does not restate a result the lesson does not already quote. A drafted Academy dossier in the planning notes is not a page on this site. The inspected record is the research hub. An interactive module beyond Studio is planned.</p>
+        <p class="measure"><a href="research.html">Open the research hub</a> for the audited revision, the stored results, and the limits of each study.</p>
+        <div class="studies">
         <article class="study">
           <div>
             <h3>Diaphragm nonlinear seismic verification</h3>
+            <p class="study-link"><a href="https://github.com/syednafizreja/diaphragm-rom-seismic">diaphragm-rom-seismic</a></p>
           </div>
+          <details class="learn-fold">
+            <summary>Question, methods, and limits</summary>
           <dl>
             <dt>Engineering question</dt>
             <dd>When a floor acts as a diaphragm, what does a frame model miss, and what does a nonlinear time history still have to show?</dd>
@@ -460,14 +467,19 @@
             <dt>Learning outcome</dt>
             <dd>Name what a rigid-floor assumption removes, and separate a converged analysis from a validated design.</dd>
             <dt>Educational status</dt>
-            <dd>Source research is public at <a href="https://github.com/syednafizreja/diaphragm-rom-seismic">diaphragm-rom-seismic</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: planned. It is not open.</dd>
+            <dd>Source research is public at <a href="https://github.com/syednafizreja/diaphragm-rom-seismic">diaphragm-rom-seismic</a>. The inspected record is on the <a href="research/diaphragm-rom-seismic/index.html">research hub</a>. Interactive module: planned. It is not open.</dd>
           </dl>
+          </details>
         </article>
 
         <article class="study">
           <div>
             <h3>ShellBench whole-building embodied carbon</h3>
+            <p class="study-link"><a href="https://github.com/syednafizreja/ShellBench">ShellBench</a></p>
+            <p class="study-figures">In 32 of 33 buildings the shell floor lowers whole-building carbon, by a median of 5.7%. That 5.7% is the 5.66% median written to one decimal place. The floor alone is 14.3%.</p>
           </div>
+          <details class="learn-fold">
+            <summary>Question, methods, and limits</summary>
           <dl>
             <dt>Engineering question</dt>
             <dd>Against a slab, how much can a thin-shell floor change whole-building material carbon, and on which boundary?</dd>
@@ -478,15 +490,19 @@
             <dt>Learning outcome</dt>
             <dd>Quote the median with the boundary, and refuse a life-cycle or seismic-safety claim the count does not make.</dd>
             <dt>Educational status</dt>
-            <dd>Source research is public at <a href="https://github.com/syednafizreja/ShellBench">ShellBench</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: the Count chapter reads this stored result and is open. Course 13 teaches a separate classroom inventory and does not rerun this count. A whole-building life-cycle assessment is not open.</dd>
+            <dd>Source research is public at <a href="https://github.com/syednafizreja/ShellBench">ShellBench</a>. The inspected record is on the <a href="research/shellbench/index.html">research hub</a>. Interactive module: the Count chapter reads this stored result and is open. Course 13 teaches a separate classroom inventory and does not rerun this count. A whole-building life-cycle assessment is not open.</dd>
           </dl>
+          </details>
         </article>
         <p class="sand measure" id="count-note">The ShellBench count is an A1-A3 material count at screening level, on one code-checked slab per building. It is not a life-cycle total, and it is not a seismic-safety claim.</p>
 
         <article class="study">
           <div>
             <h3>ShellForm form-finding and shell stability</h3>
+            <p class="study-link"><a href="https://github.com/syednafizreja/ShellForm">ShellForm</a> <a href="https://github.com/syednafizreja/ShellLab">ShellLab</a></p>
           </div>
+          <details class="learn-fold">
+            <summary>Question, methods, and limits</summary>
           <dl>
             <dt>Engineering question</dt>
             <dd>What does a seismic-aware shell shape cost in material, and when is form-finding not yet a stability result?</dd>
@@ -497,14 +513,18 @@
             <dt>Learning outcome</dt>
             <dd>Separate equilibrium of a network from a sized shell, and from a claim about stability.</dd>
             <dt>Educational status</dt>
-            <dd>Source research is public at <a href="https://github.com/syednafizreja/ShellForm">ShellForm</a> and <a href="https://github.com/syednafizreja/ShellLab">ShellLab</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: planned. It is not open.</dd>
+            <dd>Source research is public at <a href="https://github.com/syednafizreja/ShellForm">ShellForm</a> and <a href="https://github.com/syednafizreja/ShellLab">ShellLab</a>. The inspected record is on the <a href="research/shellform/index.html">research hub</a>. Interactive module: planned. It is not open.</dd>
           </dl>
+          </details>
         </article>
 
         <article class="study">
           <div>
             <h3>Ribs versus optimised thickness</h3>
+            <p class="study-link"><a href="https://github.com/syednafizreja/stress-line-ribs-shell-buckling">stress-line-ribs-shell-buckling</a></p>
           </div>
+          <details class="learn-fold">
+            <summary>Question, methods, and limits</summary>
           <dl>
             <dt>Engineering question</dt>
             <dd>At equal volume, do stress-line ribs recover what an optimised thickness provides?</dd>
@@ -515,14 +535,18 @@
             <dt>Learning outcome</dt>
             <dd>Equal material is not equal resistance, and a linear factor is not the nonlinear check.</dd>
             <dt>Educational status</dt>
-            <dd>Source research is public at <a href="https://github.com/syednafizreja/stress-line-ribs-shell-buckling">stress-line-ribs-shell-buckling</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: planned. It is not open.</dd>
+            <dd>Source research is public at <a href="https://github.com/syednafizreja/stress-line-ribs-shell-buckling">stress-line-ribs-shell-buckling</a>. The inspected record is on the <a href="research/ribs-versus-thickness/index.html">research hub</a>. Interactive module: planned. It is not open.</dd>
           </dl>
+          </details>
         </article>
 
         <article class="study">
           <div>
             <h3>Diagrid seismic optimisation</h3>
+            <p class="study-link"><a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a></p>
           </div>
+          <details class="learn-fold">
+            <summary>Question, methods, and limits</summary>
           <dl>
             <dt>Engineering question</dt>
             <dd>How should a diagrid canopy be chosen when drift and carbon are both in the decision?</dd>
@@ -533,14 +557,18 @@
             <dt>Learning outcome</dt>
             <dd>A surrogate may propose a design. The nonlinear model still has to check it. A constitutive law and a fuse element are different objects.</dd>
             <dt>Educational status</dt>
-            <dd>Source research is public at <a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a>. The Academy dossier is drafted and is not a page on this site. <a href="courses/12-engineering-optimisation/lessons/19-diagrid.html">Course 12</a> is a reading of that source. Interactive module: the reading is partly open. The optimisation programme is not finished. It is not open as a completed study.</dd>
+            <dd>Source research is public at <a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a>. The inspected record is on the <a href="research/diagrid-seismic-opt/index.html">research hub</a>. <a href="courses/12-engineering-optimisation/lessons/19-diagrid.html">Course 12</a> is a reading of that source. Interactive module: the reading is partly open. The optimisation programme is not finished. It is not open as a completed study.</dd>
           </dl>
+          </details>
         </article>
 
         <article class="study">
           <div>
             <h3>NiTi constitutive modelling</h3>
+            <p class="study-link"><a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a></p>
           </div>
+          <details class="learn-fold">
+            <summary>Question, methods, and limits</summary>
           <dl>
             <dt>Engineering question</dt>
             <dd>What does a one-dimensional isothermal return map claim, and how would one identify it?</dd>
@@ -551,14 +579,18 @@
             <dt>Learning outcome</dt>
             <dd>A fitted curve is not yet a material law, and this law is not the structural fuse.</dd>
             <dt>Educational status</dt>
-            <dd>Source research sits in <a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: planned. It is not open.</dd>
+            <dd>Source research sits in <a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a>. The inspected record is on the <a href="research/niti-constitutive/index.html">research hub</a>. Interactive module: planned. It is not open.</dd>
           </dl>
+          </details>
         </article>
 
         <article class="study">
           <div>
             <h3>Pavement mechanics and carbon assessment</h3>
+            <p class="study-link"><a href="https://github.com/syednafizreja/nano-wma-pavement-carbon">nano-wma-pavement-carbon</a></p>
           </div>
+          <details class="learn-fold">
+            <summary>Question, methods, and limits</summary>
           <dl>
             <dt>Engineering question</dt>
             <dd>How does a predicted life become an annualised carbon comparison for one lane?</dd>
@@ -569,9 +601,11 @@
             <dt>Learning outcome</dt>
             <dd>Service life and annual carbon answer different questions, and a model is not a pavement that was built.</dd>
             <dt>Educational status</dt>
-            <dd>Source research is public at <a href="https://github.com/syednafizreja/nano-wma-pavement-carbon">nano-wma-pavement-carbon</a>. The Academy dossier is drafted and is not a page on this site. Interactive module: planned. It is not open.</dd>
+            <dd>Source research is public at <a href="https://github.com/syednafizreja/nano-wma-pavement-carbon">nano-wma-pavement-carbon</a>. The inspected record is on the <a href="research/pavement-carbon/index.html">research hub</a>. Interactive module: planned. It is not open.</dd>
           </dl>
+          </details>
         </article>
+        </div>
       </div>
     </section>
 
@@ -598,6 +632,8 @@
 
         <h2 id="defence">Interview and viva preparation</h2>
         <p class="measure">An oral defence is a check that the person can change one assumption and still say what the model means. Completing a tutorial is not a proficiency. Clearing a room is a record in this browser. It is not research-grade practice, it is not a grade, and it is not a certificate.</p>
+        <details class="learn-fold">
+          <summary>Questions and levels</summary>
         <div class="viva-grid">
           <div>
             <h3>Questions the work has to answer</h3>
@@ -632,7 +668,22 @@
             </ol>
           </div>
         </div>
+        </details>
         <p class="stand">The first rooms train the beginner question. They do not train the research question. That progression is planned. It is not open.</p>
+      </div>
+    </section>
+
+    <section class="band" id="your-learning" aria-labelledby="your-learning-heading">
+      <div class="sheet">
+        <p class="kicker">In this browser</p>
+        <h2 id="your-learning-heading">My learning</h2>
+        <p class="measure">Progress is stored in this browser only. It is not sent to an account and it does not follow you to another computer. It is not a grade, not a certificate, and not a qualification. Clearing site data in this browser removes it.</p>
+        <div id="learn-dashboard"></div>
+        <div id="learn-reviews"></div>
+        <details class="learn-fold">
+          <summary>Lesson and laboratory map</summary>
+          <div id="learn-map"></div>
+        </details>
       </div>
     </section>
 
@@ -654,13 +705,17 @@
       </div>
       <nav aria-label="Footer">
         <a href="#your-learning">Your learning</a>
+        <a href="courses.html">Courses</a>
         <a href="#paths">Learning paths</a>
         <a href="#laboratories">Laboratories</a>
         <a href="#projects">Projects</a>
         <a href="#research">Research</a>
+        <a href="research.html">Research hub</a>
         <a href="#defence">Oral defence</a>
         <a href="#about">About</a>
         <a href="studio.html#/push">Studio</a>
+      </nav>
+      <nav aria-label="Courses" id="footer-courses">
         <a href="courses/01-engineering-foundations/index.html">Course 01</a>
         <a href="courses/02-python-engineering/index.html">Course 02</a>
         <a href="courses/03-calculus-differential-equations/index.html">Course 03</a>
@@ -671,6 +726,10 @@
         <a href="courses/08-structural-simulation/index.html">Course 08</a>
         <a href="courses/09-structural-dynamics/index.html">Course 09</a>
         <a href="courses/10-shell-mechanics/index.html">Course 10</a>
+        <a href="courses/11-computational-materials/index.html">Course 11</a>
+        <a href="courses/12-engineering-optimisation/index.html">Course 12</a>
+        <a href="courses/13-sustainable-engineering/index.html">Course 13</a>
+        <a href="courses/14-research-software-reproducibility/index.html">Course 14</a>
       </nav>
       <div class="footer-links">
         <a href="https://github.com/syednafizreja/studio">GitHub</a>

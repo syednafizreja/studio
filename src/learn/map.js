@@ -1,6 +1,8 @@
 /* MIT. Copyright 2026 Syed Nafiz Reja Hasib.
    Published map. Planned entries have no href. */
 
+import { PROJECTS } from "./research.js";
+
 const lesson = (id, file, title) => ({ id, file, title, publication: "available" });
 
 export const COURSES = Object.freeze([
@@ -8,6 +10,7 @@ export const COURSES = Object.freeze([
     id: "01",
     folder: "01-engineering-foundations",
     title: "Engineering Mathematics and Computational Foundations",
+    lead: "From physical intuition to your first verified engineering program.",
     short: "Course 01",
     publication: "available",
     recommends: [],
@@ -27,6 +30,7 @@ export const COURSES = Object.freeze([
     id: "02",
     folder: "02-python-engineering",
     title: "Python for Engineering and Scientific Computing",
+    lead: "From your first Python program to reproducible engineering computations.",
     short: "Course 02",
     publication: "available",
     recommends: ["01"],
@@ -51,6 +55,7 @@ export const COURSES = Object.freeze([
     id: "03",
     folder: "03-calculus-differential-equations",
     title: "Engineering Mathematics I: Calculus and differential equations",
+    lead: "Understand change, accumulation and the mathematical laws governing engineering systems.",
     short: "Course 03",
     publication: "available",
     recommends: ["01", "02"],
@@ -77,6 +82,7 @@ export const COURSES = Object.freeze([
     id: "04",
     folder: "04-linear-algebra-numerical-methods",
     title: "Linear Algebra and Numerical Methods for Engineers",
+    lead: "From vectors and matrices to engineering systems, eigenvalues and computational solutions.",
     short: "Course 04",
     publication: "available",
     recommends: ["01", "02", "03"],
@@ -103,6 +109,7 @@ export const COURSES = Object.freeze([
     id: "05",
     folder: "05-statics-structural-mechanics",
     title: "Engineering Statics and Structural Mechanics I",
+    lead: "Understand how structures carry loads, develop internal forces, resist stress and deform.",
     short: "Course 05",
     publication: "available",
     home: "linked",
@@ -130,6 +137,7 @@ export const COURSES = Object.freeze([
     id: "06",
     folder: "06-computational-geometry",
     title: "Computational Geometry and Parametric Modelling for Engineers",
+    lead: "From coordinate systems and geometric equations to parametric structures and computational meshes.",
     short: "Course 06",
     publication: "available",
     home: "linked",
@@ -157,6 +165,7 @@ export const COURSES = Object.freeze([
     id: "07",
     folder: "07-finite-element-methods",
     title: "Finite Element Methods from First Principles",
+    lead: "Understand, derive, implement, verify and build your first finite element solver.",
     short: "Course 07",
     publication: "available",
     home: "linked",
@@ -185,6 +194,7 @@ export const COURSES = Object.freeze([
     id: "08",
     folder: "08-structural-simulation",
     title: "Computational Structural Simulation with CalculiX and OpenSeesPy",
+    lead: "Turn geometry, materials, loads and boundary conditions into verified structural simulations.",
     short: "Course 08",
     publication: "available",
     home: "linked",
@@ -215,6 +225,7 @@ export const COURSES = Object.freeze([
     id: "09",
     folder: "09-structural-dynamics",
     title: "Structural Dynamics and Earthquake Engineering",
+    lead: "From a vibrating mass to nonlinear seismic analysis of structural systems.",
     short: "Course 09",
     publication: "available",
     home: "linked",
@@ -247,6 +258,7 @@ export const COURSES = Object.freeze([
     id: "10",
     folder: "10-shell-mechanics",
     title: "Shell Mechanics, Form-Finding and Structural Stability",
+    lead: "From curved geometry and force-density form-finding to finite element shell analysis and buckling.",
     short: "Course 10",
     publication: "available",
     home: "linked",
@@ -278,6 +290,7 @@ export const COURSES = Object.freeze([
     id: "11",
     folder: "11-computational-materials",
     title: "Computational Materials and Constitutive Modelling",
+    lead: "From material behaviour and stress-strain relationships to thermodynamically consistent computational material models.",
     short: "Course 11",
     publication: "available",
     home: "linked",
@@ -310,6 +323,7 @@ export const COURSES = Object.freeze([
     id: "12",
     folder: "12-engineering-optimisation",
     title: "Engineering Optimisation and Uncertainty Quantification",
+    lead: "From design variables and constraints to surrogate-assisted, multi-objective engineering decisions under uncertainty.",
     short: "Course 12",
     publication: "available",
     home: "linked",
@@ -342,6 +356,7 @@ export const COURSES = Object.freeze([
     id: "13",
     folder: "13-sustainable-engineering",
     title: "Sustainable Engineering and Carbon Assessment",
+    lead: "From material quantities and environmental product declarations to life-cycle assessment and low-carbon structural design.",
     short: "Course 13",
     publication: "available",
     home: "linked",
@@ -374,6 +389,7 @@ export const COURSES = Object.freeze([
     id: "14",
     folder: "14-research-software-reproducibility",
     title: "Research Software and Reproducibility",
+    lead: "A script that runs and draws a plausible curve is not yet a research result. Another person should be able to see the question, the inputs, the method, the environment, the command, the outputs, and the limits.",
     short: "Course 14",
     publication: "available",
     home: "linked",
@@ -405,18 +421,108 @@ export const COURSES = Object.freeze([
 ]);
 
 export const PATHWAYS = Object.freeze([
-  { id: "01", title: "Engineering and mathematical foundations", publication: "available", href: "courses/01-engineering-foundations/index.html" },
-  { id: "02", title: "Programming and scientific computing", publication: "available", href: "courses/02-python-engineering/index.html" },
-  { id: "03", title: "Computational geometry and parametric design", publication: "partial", href: "courses/06-computational-geometry/index.html", home: "linked" },
-  { id: "04", title: "Structural mechanics and numerical methods", publication: "partial", href: "courses/05-statics-structural-mechanics/index.html", home: "linked" },
-  { id: "05", title: "Finite element methods", publication: "partial", href: "courses/07-finite-element-methods/index.html", home: "linked" },
-  { id: "06", title: "Computational materials", publication: "partial", href: "courses/11-computational-materials/index.html", home: "linked" },
-  { id: "07", title: "Seismic engineering", publication: "partial", href: "courses/09-structural-dynamics/index.html", home: "linked" },
-  { id: "08", title: "Optimisation and uncertainty", publication: "partial", href: "courses/12-engineering-optimisation/index.html", home: "linked" },
-  { id: "09", title: "Sustainable engineering and carbon assessment", publication: "partial", href: "courses/13-sustainable-engineering/index.html", home: "linked" },
-  { id: "10", title: "Research software and reproducibility", publication: "partial", href: "courses/14-research-software-reproducibility/index.html", home: "linked" },
-  { id: "11", title: "Scientific research and publication", publication: "planned" },
-  { id: "12", title: "Advanced research specialisations", publication: "planned" },
+  {
+    id: "01",
+    title: "Engineering and mathematical foundations",
+    publication: "available",
+    href: "courses/01-engineering-foundations/index.html",
+    courses: ["01", "03", "04"],
+    purpose: "Equilibrium, a member, and the habit of naming a system before a program. Studio is the foundation laboratory. Courses 03 and 04 are open from this path and do not finish pathway 04.",
+  },
+  {
+    id: "02",
+    title: "Programming and scientific computing",
+    publication: "available",
+    href: "courses/02-python-engineering/index.html",
+    courses: ["02"],
+    purpose: "Python as a working language, a test that can fail, and a table read without smoothing a missing value.",
+  },
+  {
+    id: "03",
+    title: "Computational geometry and parametric design",
+    publication: "partial",
+    href: "courses/06-computational-geometry/index.html",
+    home: "linked",
+    courses: ["06"],
+    purpose: "Coordinates, parametric curves and surfaces, a mesh, and an educational shell. The shell is a teaching surface. It is not ShellForm. The path is not finished.",
+  },
+  {
+    id: "04",
+    title: "Structural mechanics and numerical methods",
+    publication: "partial",
+    href: "courses/05-statics-structural-mechanics/index.html",
+    home: "linked",
+    courses: ["05", "10"],
+    purpose: "A determinate beam, a truss, stress, and deflection. Course 10 adds an educational shell model on this path and does not finish it. The models are teaching models.",
+  },
+  {
+    id: "05",
+    title: "Finite element methods",
+    publication: "partial",
+    href: "courses/07-finite-element-methods/index.html",
+    home: "linked",
+    courses: ["07", "08"],
+    purpose: "An educational bar, truss, beam, and plane-stress triangle. Course 08 adds elementary CalculiX and OpenSeesPy models. A design-code shell and the research campaigns stay closed.",
+  },
+  {
+    id: "06",
+    title: "Computational materials",
+    publication: "partial",
+    href: "courses/11-computational-materials/index.html",
+    home: "linked",
+    courses: ["11"],
+    purpose: "Stress, an educational return map, and the difference between that map and an OpenSees fuse. A validated material law is not included. The path is not finished.",
+  },
+  {
+    id: "07",
+    title: "Seismic engineering",
+    publication: "partial",
+    href: "courses/09-structural-dynamics/index.html",
+    home: "linked",
+    courses: ["09"],
+    purpose: "The oscillator, modes, a response spectrum, and a small OpenSeesPy history. A design-code check, a multi-record campaign, and a fibre-section building are not included.",
+  },
+  {
+    id: "08",
+    title: "Optimisation and uncertainty",
+    publication: "partial",
+    href: "courses/12-engineering-optimisation/index.html",
+    home: "linked",
+    courses: ["12"],
+    purpose: "A design variable, a surrogate, and a check on the original model. A completed optimisation programme is not what this course is.",
+  },
+  {
+    id: "09",
+    title: "Sustainable engineering and carbon assessment",
+    publication: "partial",
+    href: "courses/13-sustainable-engineering/index.html",
+    home: "linked",
+    courses: ["13"],
+    purpose: "A functional unit, a boundary, and a synthetic member comparison. A whole-life carbon assessment of a building is not what this course is.",
+  },
+  {
+    id: "10",
+    title: "Research software and reproducibility",
+    publication: "partial",
+    href: "courses/14-research-software-reproducibility/index.html",
+    home: "linked",
+    courses: ["14"],
+    purpose: "A configuration, a test, and a manifest another person can re-run. Completing the course does not make every later project reproducible.",
+  },
+  {
+    id: "11",
+    title: "Scientific research and publication",
+    publication: "planned",
+    courses: [],
+    purpose: "A question, evidence, and a manuscript another person can inspect. It is not open. Publication is not offered here.",
+  },
+  {
+    id: "12",
+    title: "Advanced research specialisations",
+    publication: "planned",
+    courses: [],
+    purpose: "Earthquake engineering, shells, materials, carbon, optimisation, and pavements, after the common work. Those subjects are opened in part by earlier courses. This specialisation stays planned.",
+  },
 ]);
 
 export const LABS = Object.freeze([
@@ -589,15 +695,9 @@ export const LABS = Object.freeze([
   { courseId: "14", title: "Capstone audit", href: "courses/14-research-software-reproducibility/labs/capstone.html", publication: "available", home: "linked" },
 ]);
 
-export const RESEARCH = Object.freeze([
-  { title: "Diaphragm nonlinear seismic verification", publication: "planned" },
-  { title: "ShellBench whole-building embodied carbon", publication: "planned" },
-  { title: "ShellForm form-finding and shell stability", publication: "planned" },
-  { title: "Ribs versus optimised thickness", publication: "planned" },
-  { title: "Diagrid seismic optimisation", publication: "planned" },
-  { title: "NiTi constitutive modelling", publication: "planned" },
-  { title: "Pavement mechanics and carbon assessment", publication: "planned" },
-]);
+export const RESEARCH = Object.freeze(
+  PROJECTS.map((project) => ({ title: project.title, publication: "planned" })),
+);
 
 export function courseById(id) {
   return COURSES.find((course) => course.id === id) || null;

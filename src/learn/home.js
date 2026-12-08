@@ -3,19 +3,19 @@
 import { rooms } from "../rooms.js";
 import {
   applyReview,
-  daysInWindow,
-  hasAnyProgress,
   itemStatus,
+  LEARN_KEY,
   loadBundle,
-  localDay,
-  progressTotals,
   reviewQueue,
   saveLearn,
   storeReview,
+  STUDIO_KEY,
   studioFrontier,
 } from "./engine.js";
 import { judgeSide, workedSentence } from "./judge.js";
 import {
+  COURSES,
+  PATHWAYS,
   RESEARCH,
   courseById,
   courseHref,
@@ -25,6 +25,16 @@ import {
   listedLabs,
   listedPathways,
 } from "./map.js";
+import {
+  coursePathway,
+  filterCourses,
+  learningOverview,
+  recentLessons,
+  resolveContinue,
+  sameContinue,
+  summariseCourse,
+  summarisePathways,
+} from "./progress.js";
 import { renderAcademyMap, renderDashboard, renderReviews } from "./view.js";
 
 const BANKS = {
@@ -40,6 +50,8 @@ const BANKS = {
   "10": () => import("./bank-10.js"),
   "11": () => import("./bank-11.js"),
   "12": () => import("./bank-12.js"),
+  "13": () => import("./bank-13.js"),
+  "14": () => import("./bank-14.js"),
 };
 
 function browserStorage() {
@@ -72,65 +84,124 @@ async function problemsFor(ids) {
   return found;
 }
 
+function paintFooterCourses() {
+  const host = document.getElementById("footer-courses");
+  if (!host) return;
+  const links = COURSES.filter((course) => course.publication === "available").map((course) => {
+    const a = document.createElement("a");
+    a.href = courseHref(course);
+    a.textContent = course.short;
+    return a;
+  });
+  host.replaceChildren(...links);
+}
+
+const COURSE_FILTERS = [
+  ["all", "All courses"],
+  ["in-progress", "In progress"],
+  ["completed", "Completed"],
+  ["not-started", "Not started"],
+];
+
+function paintHeaderContinue(store, ids) {
+  const link = document.querySelector("[data-continue='primary']");
+  if (!link || link.closest("#learn-dashboard")) return null;
+  const bundle = loadBundle(store, COURSES, ids);
+  const destination = resolveContinue(COURSES, bundle);
+  link.href = destination.href;
+  link.textContent = destination.label;
+  link.setAttribute("aria-label", destination.ariaLabel);
+  return destination;
+}
+
 function bootHome() {
+  document.body.dataset.surface = "editorial";
+  paintFooterCourses();
+  const store = browserStorage();
+  const ids = roomIds();
   const dashboard = document.getElementById("learn-dashboard");
   const map = document.getElementById("learn-map");
   const reviews = document.getElementById("learn-reviews");
-  if (!dashboard || !map) return;
+  if (!dashboard || !map) {
+    paintHeaderContinue(store, ids);
+    window.addEventListener("storage", (event) => {
+      if (!event.key || event.key === LEARN_KEY || event.key === STUDIO_KEY || event.key.startsWith("academy-course-")) {
+        paintHeaderContinue(store, ids);
+      }
+    });
+    return;
+  }
   const linkCourse05 = Boolean(document.querySelector('a[href*="05-statics-structural-mechanics"]'));
   const courses = listedCourses(linkCourse05);
-  const store = browserStorage();
-  const ids = roomIds();
+  let courseFilter = "all";
   let problems = new Map();
   let reviewFeedback = new Map();
   let banksRequested = false;
 
   const paint = () => {
-    const bundle = loadBundle(store, courses, ids);
-    const started = hasAnyProgress(bundle, courses.map((course) => course.id));
+    const bundle = loadBundle(store, COURSES, ids);
+    const headerDestination = paintHeaderContinue(store, ids);
+    const destination = resolveContinue(COURSES, bundle);
+    if (headerDestination && !sameContinue(headerDestination, destination)) {
+      const link = document.querySelector("header [data-continue='primary']");
+      if (link) {
+        link.href = destination.href;
+        link.textContent = destination.label;
+        link.setAttribute("aria-label", destination.ariaLabel);
+      }
+    }
+    const summaries = COURSES.map((course) => summariseCourse(course, bundle.learn, bundle.legacy.courses[course.id]));
+    const started = summaries.some((summary) => summary.state !== "not-started");
     const statusOf = (courseId, lessonId) => itemStatus(bundle.learn, bundle.legacy.courses[courseId], courseId, lessonId);
     const frontier = studioFrontier(ids, bundle.legacy.studio);
-    const frontierRoom = rooms.find((room) => room.id === frontier);
-    let continueHref = "studio.html#/push";
-    let continueTitle = "Studio";
-    if (bundle.learn.last) {
-      continueHref = bundle.learn.last.href;
-      continueTitle = bundle.learn.last.title;
-    } else if (bundle.legacy.studio.length && frontierRoom) {
-      continueHref = `studio.html#/${frontierRoom.id}`;
-      continueTitle = frontierRoom.title;
-    }
-    const milestones = [];
-    if (bundle.legacy.studio.length > 0) milestones.push("A Studio room is cleared.");
-    if (bundle.legacy.studio.length === ids.length) milestones.push("All 40 Studio rooms are cleared.");
-    let anyMastery = false;
-    const courseRows = courses.map((course) => {
-      const totals = progressTotals([course], statusOf);
-      if (totals.mastery > 0) anyMastery = true;
-      const record = bundle.legacy.courses[course.id];
-      if (record && course.lessons.length > 0 && record.complete.length === course.lessons.length) {
-        milestones.push(`${course.short} is marked in this browser.`);
-      }
+    const visible = filterCourses(summaries, courseFilter);
+    const featured = destination.courseId ? summaries.find((summary) => summary.course.id === destination.courseId) : null;
+    const courseRows = visible.map((summary) => {
+      const path = coursePathway(summary.course.id);
+      const local = resolveContinue(COURSES, bundle, { courseId: summary.course.id });
+      const same = local.href === destination.href && (destination.kind === "resume" || destination.kind === "unfinished");
       return {
-        short: course.short,
-        href: courseHref(course),
-        marked: totals.marked,
-        mastery: totals.mastery,
-        total: totals.lessonTotal,
+        idx: summary.course.id,
+        title: summary.course.title,
+        href: courseHref(summary.course),
+        pathway: path ? `Pathway ${path.id}. ${path.title}` : "Pathway",
+        sentence: summary.sentence.text,
+        actionHref: same ? destination.href : courseHref(summary.course),
+        actionLabel: same ? "Continue" : summary.state === "completed" ? "Review" : "Open",
+        actionAria: same ? destination.ariaLabel : `${summary.state === "completed" ? "Review" : "Open"} ${summary.course.short}. ${summary.course.title}.`,
+        actionPrimary: same,
       };
     });
-    if (anyMastery) milestones.push("A mastery check is passed.");
+    const emptyCourses = courseFilter === "in-progress"
+      ? "No course is in progress in this browser."
+      : courseFilter === "completed"
+        ? "No course is completed in this browser."
+        : courseFilter === "not-started"
+          ? "Every published course has a stored record."
+          : "No course is published.";
     dashboard.replaceChildren(renderDashboard({
       unavailable: bundle.unavailable,
       started,
-      continueHref,
-      continueTitle,
+      destination: {
+        ...destination,
+        courseSentence: featured ? featured.sentence.text : "",
+        detail: destination.kind === "next-course"
+          ? "The courses with a stored record are completed. The next published course is still not started."
+          : "Every published course with a stored record is completed.",
+      },
       courseStart: courseHref(courseById("01")),
-      days: started ? daysInWindow(bundle.learn.days, localDay()) : 0,
+      pathsHref: "index.html#paths",
+      overview: learningOverview(summaries),
+      filters: COURSE_FILTERS.map(([id, label]) => ({ id, label, pressed: id === courseFilter })),
+      onFilter: (id) => {
+        courseFilter = id;
+        paint();
+      },
       courses: courseRows,
+      emptyCourses,
+      pathways: summarisePathways(PATHWAYS, summaries),
       studio: { cleared: bundle.legacy.studio.length, total: ids.length, href: `studio.html#/${frontier || "push"}` },
-      milestones,
-      recent: bundle.learn.recent.slice(0, 4),
+      recent: recentLessons(COURSES, bundle.learn).slice(0, 4),
     }));
     map.replaceChildren(renderAcademyMap({
       pathways: listedPathways(linkCourse05),
@@ -201,6 +272,9 @@ function bootHome() {
     paint();
   };
 
+  window.addEventListener("storage", (event) => {
+    if (!event.key || event.key === LEARN_KEY || event.key === STUDIO_KEY || event.key.startsWith("academy-course-")) paint();
+  });
   paint();
 }
 

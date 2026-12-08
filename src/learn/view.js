@@ -14,8 +14,19 @@ const LABELS = {
   scheduled: "Scheduled",
 };
 
+const LESSON_LABELS = {
+  "not-started": "Not visited",
+  "in-progress": "Visited, not marked",
+  completed: "Marked",
+  mastery: "Mastery demonstrated",
+};
+
 export function statusLabel(status) {
   return LABELS[status] || status;
+}
+
+export function lessonStatusLabel(status) {
+  return LESSON_LABELS[status] || statusLabel(status);
 }
 
 function h(tag, props = {}, kids = []) {
@@ -44,57 +55,140 @@ export function mount(target, ...nodes) {
   target.replaceChildren(...nodes.filter(Boolean));
 }
 
+function primaryLink(href, label, aria) {
+  return h("a", {
+    class: "learn-primary",
+    href,
+    "data-continue": "primary",
+    "aria-label": aria || label,
+  }, [label]);
+}
+
 export function renderDashboard(model) {
   const root = h("div", { class: "learn-dashboard" });
   if (model.unavailable) {
-    root.append(h("p", {}, ["This browser did not keep the record. You can still use the lessons."]));
+    root.append(h("p", { role: "status" }, ["This browser did not keep the record. You can still open the lessons."]));
   }
+
+  const feature = h("section", { class: "learn-feature", "aria-label": "Continue learning" });
+  const destination = model.destination;
   if (!model.started) {
-    root.append(
-      h("p", {}, ["No record is stored in this browser yet. Start in Studio, or open Course 01."]),
+    feature.append(
+      h("h3", {}, ["Start here"]),
+      h("p", {}, ["No course progress is stored in this browser yet. Nothing on this page is a last lesson or a learning history."]),
       h("p", { class: "learn-actions" }, [
-        link("studio.html#/push", "Start in Studio"),
-        " ",
-        link(model.courseStart, "Open Course 01"),
+        primaryLink(destination.href, destination.label, destination.ariaLabel),
+        link(model.courseStart, "Open Course 01", "Open Course 01. Engineering Mathematics and Computational Foundations."),
+        link(model.pathsHref, "Learning pathways", "Learning pathways"),
       ]),
+    );
+  } else if (destination.lessonTitle) {
+    feature.append(
+      h("h3", {}, ["Continue learning"]),
+      h("p", { class: "learn-kicker" }, [`${destination.courseShort}. ${destination.courseTitle}`]),
+      h("p", { class: "learn-lesson" }, [destination.lessonTitle]),
+      h("p", {}, [`Lesson ${destination.lessonId}. ${destination.courseSentence}`]),
+      h("p", { class: "learn-actions" }, [primaryLink(destination.href, destination.label, destination.ariaLabel)]),
     );
   } else {
-    root.append(
-      h("p", { class: "learn-actions" }, [
-        link(model.continueHref, `Continue: ${model.continueTitle}`),
-      ]),
+    feature.append(
+      h("h3", {}, [destination.label]),
+      h("p", {}, [destination.detail || "There is no unfinished lesson to resume."]),
+      h("p", { class: "learn-actions" }, [primaryLink(destination.href, destination.label, destination.ariaLabel)]),
     );
-    if (model.days) {
-      root.append(h("p", {}, [`Opened on ${model.days} days in the last 7 days.`]));
-    }
   }
-  const courses = h("ul", { class: "learn-lines" });
+  root.append(feature);
+
+  const overview = model.overview;
+  const counts = h("dl", { class: "learn-counts" });
+  for (const [name, value] of [
+    ["Courses started", overview.coursesStarted],
+    ["Courses completed", overview.coursesCompleted],
+    ["Lessons marked", overview.lessonsMarked],
+    ["Lessons mastered", overview.lessonsMastered],
+  ]) {
+    counts.append(h("div", {}, [h("dt", {}, [name]), h("dd", {}, [String(value)])]));
+  }
+  root.append(h("section", { "aria-label": "Learning overview" }, [
+    h("h3", {}, ["Overview"]),
+    h("p", { class: "learn-note" }, ["A course is completed when every lesson is marked or a mastery check is passed. Those counts are separate. A visit is not a mark, and a laboratory is not a lesson."]),
+    counts,
+  ]));
+
+  const filters = h("div", { class: "learn-filters", role: "group", "aria-label": "Show courses" });
+  for (const filter of model.filters) {
+    const button = h("button", {
+      type: "button",
+      "aria-pressed": filter.pressed ? "true" : "false",
+    }, [filter.label]);
+    button.addEventListener("click", () => model.onFilter(filter.id));
+    filters.append(button);
+  }
+  const rows = h("ol", { class: "learn-course-rows" });
+  if (!model.courses.length) {
+    rows.append(h("li", { class: "learn-empty" }, [model.emptyCourses]));
+  }
   for (const course of model.courses) {
-    courses.append(
-      h("li", {}, [
-        link(course.href, course.short),
-        " ",
-        `${course.marked} of ${course.total} lessons marked. ${course.mastery} mastery checks passed.`,
+    const action = h("a", {
+      class: course.actionPrimary ? "learn-primary" : "learn-row-action",
+      href: course.actionHref,
+      "aria-label": course.actionAria,
+      ...(course.actionPrimary ? { "data-continue": "primary" } : { "data-continue": "course" }),
+    }, [course.actionLabel]);
+    rows.append(h("li", { class: "learn-course-row" }, [
+      h("span", { class: "learn-idx" }, [course.idx]),
+      h("div", { class: "learn-course-copy" }, [
+        h("a", { href: course.href }, [course.title]),
+        h("p", {}, [`${course.pathway}. ${course.sentence}`]),
       ]),
-    );
+      action,
+    ]));
   }
-  root.append(h("h3", {}, ["Courses"]), courses);
-  root.append(
+  const courseSection = h("section", { "aria-label": "Course progress" }, [
+    h("h3", {}, ["Courses"]),
+    filters,
+    rows,
+  ]);
+
+  const paths = h("ol", { class: "learn-path-rows" });
+  for (const path of model.pathways) {
+    const name = path.href ? link(path.href, path.title) : path.title;
+    paths.append(h("li", {}, [
+      h("span", { class: "learn-idx" }, [path.id]),
+      " ",
+      name,
+      " ",
+      h("span", { class: "learn-state" }, [path.text]),
+    ]));
+  }
+  const pathSection = h("section", { "aria-label": "Pathway progress" }, [
+    h("h3", {}, ["Pathways"]),
+    h("p", { class: "learn-note" }, ["Pathway publication stays as published. Completing the courses that are open does not make a partly open pathway finished."]),
+    paths,
+  ]);
+  const byCourse = h("details", { class: "learn-fold" });
+  byCourse.append(
+    h("summary", {}, ["Each course and pathway"]),
+    courseSection,
+    pathSection,
+  );
+  root.append(byCourse);
+
+  root.append(h("section", { "aria-label": "Studio" }, [
     h("h3", {}, ["Studio"]),
     h("p", {}, [
-      `${model.studio.cleared} of ${model.studio.total} rooms cleared. `,
-      link(model.studio.href, "Open the room map"),
+      `${model.studio.cleared} of ${model.studio.total} rooms cleared. Studio rooms are separate from course lessons. `,
+      link(model.studio.href, "Open Studio"),
     ]),
-  );
-  if (model.milestones.length) {
-    const list = h("ul", { class: "learn-lines" });
-    for (const line of model.milestones) list.append(h("li", {}, [line]));
-    root.append(h("h3", {}, ["Milestones"]), list);
-  }
+  ]));
+
   if (model.recent.length) {
-    const list = h("ul", { class: "learn-lines" });
+    const list = h("ol", { class: "learn-lines" });
     for (const item of model.recent) list.append(h("li", {}, [link(item.href, item.title)]));
-    root.append(h("h3", {}, ["Recently studied"]), list);
+    root.append(h("section", { "aria-label": "Recently opened lessons" }, [
+      h("h3", {}, ["Recently opened"]),
+      list,
+    ]));
   }
   return root;
 }
@@ -117,8 +211,8 @@ export function renderAcademyMap(model) {
             class: "learn-room",
             href: lesson.href,
             "data-state": lesson.status,
-            "aria-label": `${lesson.title}. ${statusLabel(lesson.status)}`,
-            title: `${lesson.title}. ${statusLabel(lesson.status)}`,
+            "aria-label": `${lesson.title}. ${lessonStatusLabel(lesson.status)}`,
+            title: `${lesson.title}. ${lessonStatusLabel(lesson.status)}`,
           }, [lesson.id]),
         ]),
       );
@@ -195,11 +289,10 @@ function answerControl(side, id) {
 
 export function renderCoursePanel(model) {
   const root = h("section", { class: "learn-panel", "aria-label": "Course progress" });
-  root.append(
-    h("p", {}, [
-      `${model.marked} of ${model.total} lessons marked. ${model.mastery} mastery checks passed. Marking a lesson records completion. The mastery check on a lesson is separate.`,
-    ]),
-  );
+  root.append(h("p", {}, [model.sentence]));
+  root.append(h("p", { class: "learn-note" }, [
+    "Marking a lesson records completion. A mastery check is separate. A visit is not a mark.",
+  ]));
   if (model.recommends.length) {
     root.append(h("p", {}, [
       "Recommended first: ",
@@ -208,7 +301,12 @@ export function renderCoursePanel(model) {
     ]));
   }
   if (model.continueHref) {
-    root.append(h("p", {}, [link(model.continueHref, `Continue: ${model.continueTitle}`)]));
+    root.append(h("p", { class: "learn-actions" }, [
+      primaryLink(model.continueHref, model.continueLabel, model.continueAria),
+    ]));
+  }
+  if (model.localHref && model.localHref !== model.continueHref) {
+    root.append(h("p", {}, [link(model.localHref, model.localLabel, model.localAria)]));
   }
   const row = h("ol", { class: "learn-rooms" });
   for (const lesson of model.lessons) {
@@ -217,7 +315,8 @@ export function renderCoursePanel(model) {
         class: "learn-room",
         href: lesson.href,
         "data-state": lesson.status,
-        "aria-label": `${lesson.title}. ${statusLabel(lesson.status)}`,
+        "aria-label": `${lesson.title}. ${lessonStatusLabel(lesson.status)}`,
+        title: `${lesson.title}. ${lessonStatusLabel(lesson.status)}`,
       }, [lesson.id]),
     ]));
   }
@@ -228,9 +327,14 @@ export function renderCoursePanel(model) {
 export function renderLessonChrome(model) {
   const root = h("section", { class: "learn-panel", id: "learn-chrome", "aria-label": "Lesson progress" });
   root.append(h("p", {}, [
-    status(model.status),
-    " Marking the lesson records completion. The mastery check below is separate.",
+    status(model.status, lessonStatusLabel(model.status)),
+    ". Marking the lesson records completion. The mastery check below is separate.",
   ]));
+  if (model.continueHref) {
+    root.append(h("p", { class: "learn-actions" }, [
+      primaryLink(model.continueHref, model.continueLabel, model.continueAria),
+    ]));
+  }
   if (model.objective) root.append(h("p", {}, [`Objective: ${model.objective}`]));
   if (model.previous) {
     root.append(h("p", {}, [

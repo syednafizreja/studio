@@ -1,0 +1,216 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<!-- Generated from src/learn/research.js by src/learn/research-html.js. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagrid seismic optimisation. Research</title>
+  <meta name="description" content="How should a diagrid canopy be chosen when drift and carbon are both in the decision?">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="../../src/home.css">
+  <link rel="stylesheet" href="../../src/research.css">
+</head>
+<body class="home research" id="top" data-surface="editorial">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="mark" href="../../index.html">
+      <span class="mark-full">Computational Engineering Academy</span>
+      <span class="mark-short">Academy</span>
+    </a>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="go header-start" href="../../courses.html">Courses</a>
+    <nav id="site-nav" aria-label="Academy">
+      <a class="nav-link" href="../../index.html">Home</a>
+      <a class="nav-link" href="../../index.html#paths">Learning paths</a>
+      <a class="nav-link" href="../../courses.html">Courses</a>
+      <a class="nav-link" href="../../index.html#your-learning">My learning</a>
+      <a class="nav-link" href="../../index.html#laboratories">Laboratories</a>
+      <a class="nav-link" href="../../research.html" aria-current="page">Research</a>
+      <a class="nav-link" href="../../studio.html#/push">Studio</a>
+      <a class="nav-link" href="../../index.html#about">About</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="sheet">
+      <p class="kicker">Research project 05. Seismic structural models</p>
+      <h1>Diagrid seismic optimisation</h1>
+      <p class="lead research-lead">How should a diagrid canopy be chosen when drift and carbon are both in the decision?</p>
+      <p class="meta">Seismic engineering and structural optimisation. Audited computational workflow.</p>
+      <p class="revision">Academy evidence register, commit 1f64840. On 4 December 2026 the local checkout HEAD was this commit. The remote was not fetched for this page.</p>
+      <p class="revision">Audited revision <code>1f648409c1c8fdbcbcff52dff9a0b28097072113</code>.</p>
+      <div class="actions-row">
+        <a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a>
+        <a href="../../research.html#diagrid">Back to the index</a>
+      </div>
+
+      <h2>Research question</h2>
+      <p class="prose">How should a diagrid canopy be chosen when drift and carbon are both in the decision?</p>
+
+      <h2>Engineering motivation</h2>
+      <p class="prose">A fuse that recentres can raise peak drift and upfront carbon at the same time. The study keeps those outcomes separate, on one synthetic excitation, and then asks which surrogate proposals survive a re-analysis.</p>
+
+      <h2>Model and assumptions</h2>
+      <ul class="prose">
+        <li>Eighty paired canopy geometries. The structural fuse is OpenSees SelfCentering for the NiTi case and Steel02 for the steel case.</li>
+<li>Course 12's source note, from this same commit, records the other members as elasticBeamColumn and the fuse as a corotTruss. The frame is not a fibre section.</li>
+<li>The frame does not call niti_update. That return map is a separate record.</li>
+<li>Motions are synthetic, seeds 101, 202, and 303. The published comparison table is seed 101 at 0.40 g.</li>
+      </ul>
+
+      <h2>Methodology</h2>
+      <ul class="prose">
+        <li>Nonlinear analyses of the two fuse alternatives, a Gaussian-process surrogate, and an NSGA-II search. The search was not rerun.</li>
+<li>Candidates are re-analysed. A point on the surrogate front is not, by that fact, a certified design.</li>
+<li>Grouped cross-validation was read from stored out-of-fold vectors. The surrogate was not refit for this page.</li>
+      </ul>
+      <p class="prose">A step that was only planned is not a result. This page reports steps that were executed and files that were read.</p>
+
+      <h2>Evidence and results</h2>
+      <div class="tech">
+        <div class="table-scroll">
+          <table>
+            <caption>Stored results for Diagrid seismic optimisation. Each value keeps its sample and its source. None of these values was recomputed for this page.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Quantity</th>
+                <th scope="col">Value</th>
+                <th scope="col">Context</th>
+                <th scope="col">Source</th>
+                <th scope="col">Kind</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">Design cases</th>
+              <td>80</td>
+              <td>Paired canopies in the verified Latin-hypercube table.</td>
+              <td>data/verified_lhs_dataset.csv, recounted without writing a file</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Fuse analyses in the grouped check</th>
+              <td>160</td>
+              <td>80 steel and 80 NiTi peak-drift rows in the stored grouped cross-validation.</td>
+              <td>data/gp_surrogate.json validation object</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Mean absolute residual drift</th>
+              <td>0.0659 percent to 0.0175 percent</td>
+              <td>Steel to NiTi. Lower on 66 of 80. Printed from the CSV means.</td>
+              <td>data/verified_lhs_dataset.csv</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Mean peak roof drift</th>
+              <td>1.788 percent to 3.397 percent</td>
+              <td>Steel to NiTi. Higher on 80 of 80. Seed 101 at 0.40 g is the published table.</td>
+              <td>data/verified_lhs_dataset.csv</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Mean A1-A3 difference</th>
+              <td>620.9 kgCO2e</td>
+              <td>NiTi minus steel, higher on 80 of 80. The recounted difference of means is 620.896 kgCO2e.</td>
+              <td>data/verified_lhs_dataset.csv</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Peak-drift interval coverage</th>
+              <td>142 of 160</td>
+              <td>Stored rows inside the mean plus or minus 1.96 standard deviations. Steel 68 of 80, NiTi 74 of 80. Not a calibrated 95 percent probability.</td>
+              <td>data/gp_surrogate.json</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Re-analysed candidates</th>
+              <td>8 accepted, 0 rejected</td>
+              <td>Population 60, 60 generations, seed 42. The search evaluation count is not stored.</td>
+              <td>data/pareto_canopies.json meta</td>
+              <td>Computed and stored</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2>Verification and limitations</h2>
+      <ul class="limits">
+        <li>No physical shake-table validation is established by this numerical campaign.</li>
+<li>The excitation is synthetic. It is not a recorded ground-motion suite.</li>
+<li>The NiTi residual grouped-CV R2 is -0.154299. The mean of the data beats that residual model.</li>
+<li>The 95 percent bound was false-safe on 0 of 160 stored rows, and the mean rule on 8 of 160. The bound is not taught as a calibrated probability.</li>
+<li>pymoo 0.6.2 was read in the project environment and is not stamped in the Pareto JSON.</li>
+<li>The 620.9 kgCO2e figure is an A1-A3 mean difference, not a whole-life result.</li>
+<li>Elastic diagrid members and a flag-shaped fuse are modelling choices. They are not a laboratory canopy.</li>
+      </ul>
+
+      <h2>Reproducibility</h2>
+      <ul class="prose">
+        <li>Public repository at the audited revision above.</li>
+<li>Re-running NSGA-II rewrites pareto_canopies.json. The audit did not do that.</li>
+<li>OpenSeesPy, PyTorch, and the project environment are required for a full rerun. This site does not provide them.</li>
+      </ul>
+
+      <h2>Research status</h2>
+      <p class="prose">Audited computational workflow on synthetic excitation. Not a shake-table study, and not a completed publication on this page.</p>
+      <p class="prose">Related courses are classroom work. They are not this study.</p>
+      <ul class="related">
+        <li><a href="../../courses/12-engineering-optimisation/lessons/19-diagrid.html">Course 12 lesson that reads this source and does not rerun it</a></li>
+<li><a href="../niti-constitutive/index.html">The separate return-map record</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="sheet footer-grid">
+      <div>
+        <p class="footer-name">Computational Engineering Academy</p>
+        <p>Syed Nafiz Reja Hasib. Research summaries on this site are readings of public repositories. They are not a degree and not a certificate.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../../index.html">Home</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#research">Research sequence</a>
+        <a href="../../research.html">Research hub</a>
+        <a href="../../courses.html">Courses</a>
+        <a href="../../studio.html#/push">Studio</a>
+      </nav>
+      <div class="footer-links">
+        <a href="https://github.com/syednafizreja/studio">GitHub</a>
+        <a href="../../LICENSE">MIT</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        <a href="https://orcid.org/0009-0002-7162-7890">ORCID</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var menu = document.getElementById("menu");
+      var nav = document.getElementById("site-nav");
+      function closeMenu() {
+        if (!menu || !nav) return;
+        nav.classList.remove("is-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.textContent = "Menu";
+      }
+      if (menu && nav) {
+        menu.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          menu.setAttribute("aria-expanded", open ? "true" : "false");
+          menu.textContent = open ? "Close" : "Menu";
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target.closest("a")) closeMenu();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeMenu();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

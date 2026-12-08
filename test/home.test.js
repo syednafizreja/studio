@@ -39,16 +39,22 @@ test("the root page is the academy and keeps room hashes", () => {
 });
 
 test("the hero states the promise and the live boundary", () => {
-  assert.match(home, /From first principles to research-grade engineering/);
-  assert.match(home, /Build the mathematical understanding, computational skills and research judgement/);
-  assert.match(home, /id="start"[^>]*href="studio\.html#\/push"[^>]*>Start learning/);
-  assert.match(home, /id="curriculum"[^>]*href="#paths"[^>]*>Explore the curriculum/);
+  assert.match(home, /The mathematics, mechanics and methods/);
+  assert.match(home, /Learn the mathematics, mechanics and computational methods/);
+  assert.match(home, /not a degree and not a certificate/);
+  assert.match(home, /id="start"[^>]*href="studio\.html#\/push"[^>]*>Enter Studio/);
+  assert.match(home, /id="curriculum"[^>]*href="courses\.html"[^>]*>Explore courses/);
+  assert.match(home, /id="research-entry"[^>]*href="#projects"[^>]*>Explore research/);
   assert.match(home, /id="launch"[^>]*href="studio\.html#\/push"[^>]*>Open Studio/);
   assert.match(home, /It is not open/);
   assert.match(home, /Physical system/);
   assert.match(home, /Mathematical model/);
   assert.match(home, /Numerical result/);
   assert.match(home, /not a result from a project/);
+  assert.equal(home.includes("Four paths stay planned"), false);
+  assert.equal(home.includes("Pathways 06, 07, and 08 are only partly open"), false);
+  const hero = home.slice(home.indexOf('<section class="hero">'), home.indexOf('id="method"'));
+  assert.equal(hero.includes("Engineering Mathematics and Computational Foundations"), false);
 });
 
 test("the method, curriculum, tools, and laboratories are marked honestly", () => {
@@ -194,4 +200,30 @@ test("academy navigation, contribution, and files resolve", () => {
   }
   assert.match(homeCss, /button:focus-visible/);
   assert.match(homeCss, /@media \(max-width: 860px\)/);
+});
+
+test("the footer lists every taught course", () => {
+  const block = home.match(/id="footer-courses"[\s\S]*?<\/nav>/);
+  assert.ok(block, "footer course nav is present");
+  for (const n of ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]) {
+    assert.match(block[0], new RegExp(`>Course ${n}<`));
+  }
+  assert.match(block[0], /courses\/14-research-software-reproducibility\/index\.html/);
+  const homeJs = readFileSync(new URL("../src/learn/home.js", import.meta.url), "utf8");
+  assert.match(homeJs, /paintFooterCourses/);
+  assert.match(homeJs, /COURSES\.filter/);
+});
+
+test("skip-link colours are locked above the course link rule", () => {
+  const css = readFileSync(new URL("../src/style.css", import.meta.url), "utf8");
+  const courseCss = readFileSync(new URL("../courses/01-engineering-foundations/css/course.css", import.meta.url), "utf8");
+  assert.match(css, /--skip-bg: #1c1915;/);
+  assert.match(css, /--skip-ink: #f4f1ea;/);
+  assert.match(css, /--faint: #84837f;/);
+  assert.match(css, /body\.course a\.skip/);
+  assert.match(css, /\[data-surface="editorial"\]/);
+  assert.match(css, /\[data-surface="laboratory"\]/);
+  assert.equal(css.includes("#6b6a66"), false);
+  assert.match(courseCss, /body\.course a\.skip/);
+  assert.match(courseCss, /var\(--skip-ink\)/);
 });

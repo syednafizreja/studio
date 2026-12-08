@@ -1,0 +1,171 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<!-- Generated from src/learn/research.js by src/learn/research-html.js. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShellForm form-finding and shell stability. Research</title>
+  <meta name="description" content="What does a seismic-aware shell shape cost in material, and when is form-finding not yet a stability result?">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="../../src/home.css">
+  <link rel="stylesheet" href="../../src/research.css">
+</head>
+<body class="home research" id="top" data-surface="editorial">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="mark" href="../../index.html">
+      <span class="mark-full">Computational Engineering Academy</span>
+      <span class="mark-short">Academy</span>
+    </a>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="go header-start" href="../../courses.html">Courses</a>
+    <nav id="site-nav" aria-label="Academy">
+      <a class="nav-link" href="../../index.html">Home</a>
+      <a class="nav-link" href="../../index.html#paths">Learning paths</a>
+      <a class="nav-link" href="../../courses.html">Courses</a>
+      <a class="nav-link" href="../../index.html#your-learning">My learning</a>
+      <a class="nav-link" href="../../index.html#laboratories">Laboratories</a>
+      <a class="nav-link" href="../../research.html" aria-current="page">Research</a>
+      <a class="nav-link" href="../../studio.html#/push">Studio</a>
+      <a class="nav-link" href="../../index.html#about">About</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="sheet">
+      <p class="kicker">Research project 03. Shells, form, and material carbon</p>
+      <h1>ShellForm form-finding and shell stability</h1>
+      <p class="lead research-lead">What does a seismic-aware shell shape cost in material, and when is form-finding not yet a stability result?</p>
+      <p class="meta">Shell form-finding. Computational form-finding study, readme-level on the paired result.</p>
+      <p class="revision">ShellForm commit 063352b and ShellLab commit 1375fb3, as recorded in the Academy evidence register. On 4 December 2026 each local checkout HEAD matched that commit. The remotes were not fetched for this page.</p>
+      <p class="revision">Audited revision <code>063352b3a0a092eb355f2bddf0a0a549a9ccf183</code>. ShellLab <code>1375fb3b4bcef5c38e7c2d82f7d1bb0638e903ca</code>.</p>
+      <div class="actions-row">
+        <a href="https://github.com/syednafizreja/ShellForm">ShellForm</a> <a href="https://github.com/syednafizreja/ShellLab">ShellLab</a>
+        <a href="../../research.html#shellform">Back to the index</a>
+      </div>
+
+      <h2>Research question</h2>
+      <p class="prose">What does a seismic-aware shell shape cost in material, and when is form-finding not yet a stability result?</p>
+
+      <h2>Engineering motivation</h2>
+      <p class="prose">A shape found for gravity can still need thickness once buckling or a seismic load case is admitted. Adding that load to the form-finding is a different step from proving the built shell.</p>
+
+      <h2>Model and assumptions</h2>
+      <ul class="prose">
+        <li>A force-density network, then a sized continuum shell. The readme describes gravity-only and seismic-aware strategies.</li>
+<li>Thickness is set by linear buckling for corner supports, or by a 50 mm minimum for edge supports, in that readme. Steel is set by the minimum ratio.</li>
+<li>ShellLab is a browser force-density solver for a rectangular plan. Its readme says the lateral load is the shape a seismic case pushes towards, and it is not a seismic check.</li>
+<li>No IFC or DXF writer was found in the ShellForm Python searched at this commit. Those exports belong to the ribs study.</li>
+      </ul>
+
+      <h2>Methodology</h2>
+      <ul class="prose">
+        <li>Force density, then CalculiX sizing, as the readme describes the workflow.</li>
+<li>The paired-carbon sentence below is the repository readme. fe.py and paper/numbers.md were not opened.</li>
+<li>A force-density residual below 2.5e-11 N is a readme verification statement. It was not rerun here.</li>
+      </ul>
+      <p class="prose">A step that was only planned is not a result. This page reports steps that were executed and files that were read.</p>
+
+      <h2>Evidence and results</h2>
+      <div class="tech">
+        <div class="table-scroll">
+          <table>
+            <caption>Stored results for ShellForm form-finding and shell stability. Each value keeps its sample and its source. None of these values was recomputed for this page.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Quantity</th>
+                <th scope="col">Value</th>
+                <th scope="col">Context</th>
+                <th scope="col">Source</th>
+                <th scope="col">Kind</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">Paired cells within 5 percent</th>
+              <td>79 of 84</td>
+              <td>The readme states 168 sized designs and 84 paired cells, and counts a difference below 5 percent as no meaningful difference under its preregistered rule.</td>
+              <td>ShellForm README at the audited commit. Not re-counted from an opened results file for this page.</td>
+              <td>Stated in the repository readme</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2>Verification and limitations</h2>
+      <ul class="limits">
+        <li>Form-finding equilibrium is not a sized shell, and a sized shell is not a fabrication test.</li>
+<li>The element formulation and paper/numbers.md were not opened. The 79 of 84 sentence stays a readme study-record.</li>
+<li>ShellLab's lateral load is not a seismic analysis and not a physical test.</li>
+<li>The readme names concept DOI 10.5281/zenodo.24084110. This page did not re-open the deposit.</li>
+      </ul>
+
+      <h2>Reproducibility</h2>
+      <ul class="prose">
+        <li>Public repositories at the audited revisions above.</li>
+<li>ShellLab can run a force-density network in the browser. That check is not the 168-design sizing loop.</li>
+<li>This page does not claim a one-click reproduction of the sizing campaign.</li>
+      </ul>
+
+      <h2>Research status</h2>
+      <p class="prose">Computational form-finding and sizing study. The paired result on this page is the repository's own readme statement.</p>
+      <p class="prose">Related courses are classroom work. They are not this study.</p>
+      <ul class="related">
+        <li><a href="../../courses/06-computational-geometry/index.html">Course 06, an educational surface, not this shell</a></li>
+<li><a href="../../courses/10-shell-mechanics/index.html">Course 10, shell mechanics</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="sheet footer-grid">
+      <div>
+        <p class="footer-name">Computational Engineering Academy</p>
+        <p>Syed Nafiz Reja Hasib. Research summaries on this site are readings of public repositories. They are not a degree and not a certificate.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../../index.html">Home</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#research">Research sequence</a>
+        <a href="../../research.html">Research hub</a>
+        <a href="../../courses.html">Courses</a>
+        <a href="../../studio.html#/push">Studio</a>
+      </nav>
+      <div class="footer-links">
+        <a href="https://github.com/syednafizreja/studio">GitHub</a>
+        <a href="../../LICENSE">MIT</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        <a href="https://orcid.org/0009-0002-7162-7890">ORCID</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var menu = document.getElementById("menu");
+      var nav = document.getElementById("site-nav");
+      function closeMenu() {
+        if (!menu || !nav) return;
+        nav.classList.remove("is-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.textContent = "Menu";
+      }
+      if (menu && nav) {
+        menu.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          menu.setAttribute("aria-expanded", open ? "true" : "false");
+          menu.textContent = open ? "Close" : "Menu";
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target.closest("a")) closeMenu();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeMenu();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

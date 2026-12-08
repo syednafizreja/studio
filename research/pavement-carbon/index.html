@@ -1,0 +1,198 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<!-- Generated from src/learn/research.js by src/learn/research-html.js. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pavement mechanics and carbon assessment. Research</title>
+  <meta name="description" content="How does a predicted life become an annualised carbon comparison for one lane?">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="../../src/home.css">
+  <link rel="stylesheet" href="../../src/research.css">
+</head>
+<body class="home research" id="top" data-surface="editorial">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="mark" href="../../index.html">
+      <span class="mark-full">Computational Engineering Academy</span>
+      <span class="mark-short">Academy</span>
+    </a>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="go header-start" href="../../courses.html">Courses</a>
+    <nav id="site-nav" aria-label="Academy">
+      <a class="nav-link" href="../../index.html">Home</a>
+      <a class="nav-link" href="../../index.html#paths">Learning paths</a>
+      <a class="nav-link" href="../../courses.html">Courses</a>
+      <a class="nav-link" href="../../index.html#your-learning">My learning</a>
+      <a class="nav-link" href="../../index.html#laboratories">Laboratories</a>
+      <a class="nav-link" href="../../research.html" aria-current="page">Research</a>
+      <a class="nav-link" href="../../studio.html#/push">Studio</a>
+      <a class="nav-link" href="../../index.html#about">About</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="sheet">
+      <p class="kicker">Research project 07. Constitutive models and pavement carbon</p>
+      <h1>Pavement mechanics and carbon assessment</h1>
+      <p class="lead research-lead">How does a predicted life become an annualised carbon comparison for one lane?</p>
+      <p class="meta">Pavement mechanics and embodied carbon. Computational pavement and carbon comparison.</p>
+      <p class="revision">Academy evidence register, commit 86d2952. On 4 December 2026 the local checkout HEAD was this commit. The remote was not fetched for this page.</p>
+      <p class="revision">Audited revision <code>86d2952cd8eaee9b2f02d19f0b51372ffee5d48c</code>.</p>
+      <div class="actions-row">
+        <a href="https://github.com/syednafizreja/nano-wma-pavement-carbon">nano-wma-pavement-carbon</a>
+        <a href="../../research.html#pavement">Back to the index</a>
+      </div>
+
+      <h2>Research question</h2>
+      <p class="prose">How does a predicted life become an annualised carbon comparison for one lane?</p>
+
+      <h2>Engineering motivation</h2>
+      <p class="prose">Dividing a production inventory by a predicted life can change the ranking even when the plant factor barely moves. The life model is then part of the carbon result.</p>
+
+      <h2>Model and assumptions</h2>
+      <ul class="prose">
+        <li>The readme and MODEL.md describe one lane-kilometre and an axisymmetric pavement idealisation.</li>
+<li>The finite-element assembly source was not line-read. The stored mesh object says 1,280 elements. That count was not regenerated.</li>
+<li>Annualised carbon follows the life the transfer functions predict. A transfer function is not a measurement of that pavement.</li>
+<li>No field-performance file was opened.</li>
+      </ul>
+
+      <h2>Methodology</h2>
+      <ul class="prose">
+        <li>The headline values were read from results/results.json. The study was not rerun.</li>
+<li>A stored Monte Carlo sample, n = 1500, seed 2026, is the uncertainty record used here.</li>
+<li>The readme rounds several JSON values. This page quotes the stored JSON and says where the readme rounds.</li>
+      </ul>
+      <p class="prose">A step that was only planned is not a result. This page reports steps that were executed and files that were read.</p>
+
+      <h2>Evidence and results</h2>
+      <div class="tech">
+        <div class="table-scroll">
+          <table>
+            <caption>Stored results for Pavement mechanics and carbon assessment. Each value keeps its sample and its source. None of these values was recomputed for this page.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Quantity</th>
+                <th scope="col">Value</th>
+                <th scope="col">Context</th>
+                <th scope="col">Source</th>
+                <th scope="col">Kind</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">Hot-mix life and year-15 rut</th>
+              <td>15.0 years and 10.0 mm</td>
+              <td>Stored hot-mix fatigue life and rut at 15 years.</td>
+              <td>results/results.json</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Nanosilica warm-mix life and year-15 rut</th>
+              <td>19.349 years and 5.607 mm</td>
+              <td>The readme rounds these to 19.3 years and 5.6 mm. Governing life is the same 19.349 years.</td>
+              <td>results/results.json</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Annualised A1-A3</th>
+              <td>4.414 t to 3.246 t</td>
+              <td>Per lane-kilometre per year. Stored change 26.47 percent. The readme rounds the pair to 4.41 t and 3.25 t, and the change to 26.5 percent.</td>
+              <td>results/results.json</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Monte Carlo change</th>
+              <td>13.88 percent to 42.91 percent</td>
+              <td>n = 1500, seed 2026. Spearman 0.827 on beta_f. The readme rounds the band to 14 to 43 percent.</td>
+              <td>results/results.json</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Warm mix without the nano benefit</th>
+              <td>9.709 years</td>
+              <td>Stored governing life of that counterfactual.</td>
+              <td>results/results.json</td>
+              <td>Computed and stored</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2>Verification and limitations</h2>
+      <ul class="limits">
+        <li>No field measurement was opened. The lives are model output.</li>
+<li>The finite-element assembly was not line-read, so this page does not describe element formulation beyond MODEL.md.</li>
+<li>The annualised figures are not a whole-life assessment of a built road.</li>
+<li>The repository readme describes a manuscript as under review. This page does not confirm a journal decision.</li>
+      </ul>
+
+      <h2>Reproducibility</h2>
+      <ul class="prose">
+        <li>Public repository at the audited revision above.</li>
+<li>The JSON file is the source of the numbers on this page.</li>
+<li>Rebuilding the mesh or the Monte Carlo sample needs that project's environment. This site does not start it.</li>
+      </ul>
+
+      <h2>Research status</h2>
+      <p class="prose">Computational pavement and annualised-carbon comparison. Not a field study.</p>
+      <p class="prose">Related courses are classroom work. They are not this study.</p>
+      <ul class="related">
+        <li><a href="../../courses/13-sustainable-engineering/index.html">Course 13, classroom inventory, not this pavement</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="sheet footer-grid">
+      <div>
+        <p class="footer-name">Computational Engineering Academy</p>
+        <p>Syed Nafiz Reja Hasib. Research summaries on this site are readings of public repositories. They are not a degree and not a certificate.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../../index.html">Home</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#research">Research sequence</a>
+        <a href="../../research.html">Research hub</a>
+        <a href="../../courses.html">Courses</a>
+        <a href="../../studio.html#/push">Studio</a>
+      </nav>
+      <div class="footer-links">
+        <a href="https://github.com/syednafizreja/studio">GitHub</a>
+        <a href="../../LICENSE">MIT</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        <a href="https://orcid.org/0009-0002-7162-7890">ORCID</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var menu = document.getElementById("menu");
+      var nav = document.getElementById("site-nav");
+      function closeMenu() {
+        if (!menu || !nav) return;
+        nav.classList.remove("is-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.textContent = "Menu";
+      }
+      if (menu && nav) {
+        menu.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          menu.setAttribute("aria-expanded", open ? "true" : "false");
+          menu.textContent = open ? "Close" : "Menu";
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target.closest("a")) closeMenu();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeMenu();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -2,6 +2,8 @@
    Browser laboratories. Every number comes from opt.js.
    These pages do not run Python, scikit-learn, OpenSees, CalculiX, or pymoo. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   LIMITS,
   carbonKg,
@@ -570,3 +572,5 @@ function draw() {
 }
 
 if (plot && readout) listen();
+
+if (typeof document !== "undefined") mountLaboratory(document);

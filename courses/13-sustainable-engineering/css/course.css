@@ -12,7 +12,7 @@ body.course ol.path a {
 body.course .svg-lab {
   width: 100%;
   height: auto;
-  background: var(--stage);
+  background: var(--lab-stage);
   border: 1px solid var(--rule);
 }
 

@@ -1,6 +1,8 @@
 /* MIT. Copyright 2026 Syed Nafiz Reja Hasib.
    Browser teaching calculations. Not NumPy, not an EPD database. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   BAR_FACTOR,
   CONCRETE_FACTOR,
@@ -392,3 +394,5 @@ function boot() {
 }
 
 if (typeof document !== "undefined") boot();
+
+if (typeof document !== "undefined") mountLaboratory(document);

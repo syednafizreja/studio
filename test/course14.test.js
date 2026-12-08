@@ -43,6 +43,32 @@ function read(file) {
   return readFileSync(file, "utf8");
 }
 
+test("the course index boots the shared learning shell", () => {
+  const html = read(path.join(course, "index.html"));
+  assert.match(html, /data-lesson="index"/);
+  assert.match(html, /id="progress"/);
+  assert.match(html, /src="js\/course\.js"/);
+  assert.match(html, /<footer>/);
+  assert.match(html, /class="course wide"/);
+  const lessons = [
+    "00-reproducible.html", "01-script.html", "02-anatomy.html", "03-git.html",
+    "04-commits.html", "05-configuration.html", "06-environments.html", "07-lockfiles.html",
+    "08-seeds.html", "09-hashes.html", "10-tests.html", "11-invariants.html",
+    "12-metamorphic.html", "13-notebooks.html", "14-logging.html", "15-ci.html",
+    "16-packaging.html", "17-manifest.html", "18-containers.html", "19-archive.html",
+    "20-capstone.html",
+  ];
+  const labs = [
+    "repository.html", "git.html", "config.html", "dependencies.html", "seed.html",
+    "hash.html", "tests.html", "invariants.html", "notebook.html", "ci.html",
+    "logging.html", "manifest.html", "audit.html", "capstone.html",
+  ];
+  assert.equal(lessons.length, 21);
+  assert.equal(labs.length, 14);
+  for (const file of lessons) assert.match(html, new RegExp(`lessons/${file}`));
+  for (const file of labs) assert.match(html, new RegExp(`labs/${file}`));
+});
+
 test("every lesson is present and linked", () => {
   assert.equal(problems.length, 21);
   assert.deepEqual(problems.map((item) => item.lessonId), [

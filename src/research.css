@@ -1,0 +1,169 @@
+/* MIT. Copyright 2026 Syed Nafiz Reja Hasib.
+   Research hub. Editorial reading, with a dark panel only for stored numbers. */
+
+body.research .research-lead {
+  max-width: 42rem;
+}
+
+body.research .theme-list,
+body.research .research-index,
+body.research .standard-list {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.research .theme-list li,
+body.research .research-index li,
+body.research .standard-list li {
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+body.research .research-index li:last-child,
+body.research .theme-list li:last-child,
+body.research .standard-list li:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+body.research .research-index h3 {
+  margin: 0.2rem 0 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+body.research .research-index h3 a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+body.research .research-index h3 a:hover {
+  border-bottom-color: var(--ink);
+}
+
+body.research .meta {
+  color: var(--muted);
+  margin: 0.35rem 0;
+}
+
+body.research .actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.7rem;
+}
+
+body.research .actions-row a {
+  color: var(--accent);
+}
+
+body.research h2 {
+  margin: 2.2rem 0 0.6rem;
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+body.research .prose {
+  max-width: 42rem;
+}
+
+body.research .limits {
+  max-width: 42rem;
+  padding-left: 1.15rem;
+}
+
+body.research .limits li {
+  margin: 0.45rem 0;
+}
+
+body.research .limits,
+body.research .limit-note {
+  color: var(--sand);
+}
+
+body.research .tech {
+  margin: 1rem 0 1.4rem;
+  padding: 1rem 1rem 0.4rem;
+  background: #09090a;
+  color: #ecebe8;
+}
+
+body.research .tech a {
+  color: #b6f4ff;
+}
+
+body.research .table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+body.research table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+body.research caption {
+  caption-side: top;
+  text-align: left;
+  padding: 0 0 0.75rem;
+  font-weight: 500;
+}
+
+body.research th,
+body.research td {
+  padding: 0.55rem 0.7rem;
+  border-top: 1px solid #2a2a2e;
+  text-align: left;
+  vertical-align: top;
+}
+
+body.research th {
+  font-weight: 500;
+  color: #c6b59a;
+}
+
+body.research .method-table {
+  min-width: 52rem;
+}
+
+body.research .method-wrap {
+  margin-top: 0.8rem;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+body.research .method-wrap th,
+body.research .method-wrap td {
+  border-top-color: var(--rule);
+}
+
+body.research .method-wrap th {
+  color: var(--sand);
+}
+
+body.research .related {
+  padding-left: 1.15rem;
+}
+
+body.research .revision {
+  max-width: 42rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  body.research h1 {
+    font-size: 1.85rem;
+  }
+
+  body.research .research-index h3 {
+    font-size: 1.2rem;
+  }
+}

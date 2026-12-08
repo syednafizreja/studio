@@ -2,6 +2,8 @@
    Browser pictures for Course 06. These functions are JavaScript.
    They do not run Python. A surface drawn here is not a form-found shell. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import * as geo from "./geometry.js";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -158,6 +160,16 @@ async function mountSolid(draw) {
   });
   canvas.addEventListener("pointerup", () => {
     pose.drag = null;
+  });
+  const reset = document.createElement("button");
+  reset.type = "button";
+  reset.id = "reset-view";
+  reset.textContent = "Reset view";
+  canvas.insertAdjacentElement("afterend", reset);
+  reset.addEventListener("click", () => {
+    pose.yaw = 0.8;
+    pose.pitch = 0.4;
+    render();
   });
   return { render };
 }
@@ -730,3 +742,5 @@ const LABS = {
 
 const id = document.body?.dataset.lab;
 if (id && LABS[id]) LABS[id]();
+
+if (typeof document !== "undefined") mountLaboratory(document);

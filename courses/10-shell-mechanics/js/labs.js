@@ -2,6 +2,8 @@
    Browser laboratories. Every number comes from shell.js.
    These pages do not run Python or CalculiX. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   E_PA,
   NU,
@@ -446,3 +448,5 @@ function draw() {
 
 draw();
 document.querySelectorAll("input").forEach((field) => field.addEventListener("input", draw));
+
+if (typeof document !== "undefined") mountLaboratory(document);

@@ -2,6 +2,8 @@
    Browser laboratories. Every number comes from materials.js.
    These pages do not run Python, OpenSees, or CalculiX. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   dissipation,
   elasticModuli,
@@ -498,3 +500,5 @@ document.querySelectorAll("input").forEach((field) => {
   field.addEventListener("input", draw);
 });
 draw();
+
+if (typeof document !== "undefined") mountLaboratory(document);

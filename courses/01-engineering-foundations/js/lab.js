@@ -1,6 +1,8 @@
 /* MIT. Copyright 2026 Syed Nafiz Reja Hasib.
    The drawing reads systemReport. It does not keep a second set of numbers. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   DRAW_AXIS,
   RESIDUAL_TOL_KN,
@@ -577,3 +579,5 @@ function boot() {
 }
 
 boot();
+
+if (typeof document !== "undefined") mountLaboratory(document);

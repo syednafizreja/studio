@@ -2,6 +2,8 @@
    Browser pictures for Course 05. These functions are JavaScript.
    They do not run Python. A member drawn here is not a building. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   BEAM_L_M,
   beamReactions,
@@ -310,3 +312,5 @@ function boot() {
 }
 
 if (typeof document !== "undefined") boot();
+
+if (typeof document !== "undefined") mountLaboratory(document);

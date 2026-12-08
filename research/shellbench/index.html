@@ -1,0 +1,193 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<!-- Generated from src/learn/research.js by src/learn/research-html.js. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShellBench whole-building embodied carbon. Research</title>
+  <meta name="description" content="Against one code-checked slab, how much can a thin-shell floor change whole-building material carbon, and on which boundary?">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="../../src/home.css">
+  <link rel="stylesheet" href="../../src/research.css">
+</head>
+<body class="home research" id="top" data-surface="editorial">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="mark" href="../../index.html">
+      <span class="mark-full">Computational Engineering Academy</span>
+      <span class="mark-short">Academy</span>
+    </a>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="go header-start" href="../../courses.html">Courses</a>
+    <nav id="site-nav" aria-label="Academy">
+      <a class="nav-link" href="../../index.html">Home</a>
+      <a class="nav-link" href="../../index.html#paths">Learning paths</a>
+      <a class="nav-link" href="../../courses.html">Courses</a>
+      <a class="nav-link" href="../../index.html#your-learning">My learning</a>
+      <a class="nav-link" href="../../index.html#laboratories">Laboratories</a>
+      <a class="nav-link" href="../../research.html" aria-current="page">Research</a>
+      <a class="nav-link" href="../../studio.html#/push">Studio</a>
+      <a class="nav-link" href="../../index.html#about">About</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="sheet">
+      <p class="kicker">Research project 02. Shells, form, and material carbon</p>
+      <h1>ShellBench whole-building embodied carbon</h1>
+      <p class="lead research-lead">Against one code-checked slab, how much can a thin-shell floor change whole-building material carbon, and on which boundary?</p>
+      <p class="meta">Shell floors and embodied carbon. Computational screening study.</p>
+      <p class="revision">Academy evidence register, commit e3a724f. On 4 December 2026 the local checkout HEAD was this commit. The remote was not fetched for this page.</p>
+      <p class="revision">Audited revision <code>e3a724f6978201f3c1474574c90f6dd814898170</code>.</p>
+      <div class="actions-row">
+        <a href="https://github.com/syednafizreja/ShellBench">ShellBench</a>
+        <a href="../../research.html#shellbench">Back to the index</a>
+      </div>
+
+      <h2>Research question</h2>
+      <p class="prose">Against one code-checked slab, how much can a thin-shell floor change whole-building material carbon, and on which boundary?</p>
+
+      <h2>Engineering motivation</h2>
+      <p class="prose">A saving measured on the floor alone can shrink once walls, columns, and the rest of the building stay in the sum. The study keeps both scales, on a declared A1-A3 boundary.</p>
+
+      <h2>Model and assumptions</h2>
+      <ul class="prose">
+        <li>Generated frames and shell floors. The base comparison is one code-checked conventional slab per building.</li>
+<li>A1-A3 in this code is quantity times the factor in data/carbon_factors.csv, summed per square metre of floor. The module does not split A1, A2, and A3.</li>
+<li>Concrete and rebar rows name GB/T 51366-2019 Table D.0.1. C40 at 340 kgCO2e/m3 is the mean of C30 at 295 and C50 at 385, labelled a judgement.</li>
+<li>The seismic path inspected in the register is an elastic response spectrum, not a nonlinear time history.</li>
+      </ul>
+
+      <h2>Methodology</h2>
+      <ul class="prose">
+        <li>Paired building comparisons and preregistered hypotheses.</li>
+<li>The Count chapter in Studio reads the stored marks. It does not calculate them.</li>
+<li>Pytest is named in the readme as 287 tests. This site did not run them.</li>
+      </ul>
+      <p class="prose">A step that was only planned is not a result. This page reports steps that were executed and files that were read.</p>
+
+      <h2>Evidence and results</h2>
+      <div class="tech">
+        <div class="table-scroll">
+          <table>
+            <caption>Stored results for ShellBench whole-building embodied carbon. Each value keeps its sample and its source. None of these values was recomputed for this page.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Quantity</th>
+                <th scope="col">Value</th>
+                <th scope="col">Context</th>
+                <th scope="col">Source</th>
+                <th scope="col">Kind</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">Whole-building median</th>
+              <td>0.0566346</td>
+              <td>Median S_b on 33 paired buildings, of which 32 are positive. Printed as 5.66 percent, and as 5.7 percent to one decimal place.</td>
+              <td>results/verdicts_summary.csv row base,H1</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Floor median</th>
+              <td>0.143377</td>
+              <td>Median S_f, printed as 14.3 percent. Same paired buildings and the same A1-A3 boundary.</td>
+              <td>results/verdicts_summary.csv row base,H1</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Range of whole-building S_b</th>
+              <td>-0.00331251 to 0.306756</td>
+              <td>One building rose by about 0.33 percent. The far value is not the headline median.</td>
+              <td>Same base,H1 row</td>
+              <td>Computed and stored</td>
+            </tr>
+<tr>
+              <th scope="row">Grade I left out</th>
+              <td>0.0565499</td>
+              <td>Median S_b on 26 buildings. Maximum 0.0963668.</td>
+              <td>results/verdicts_summary.csv row drop_grade_I,H1</td>
+              <td>Computed and stored</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2>Verification and limitations</h2>
+      <ul class="limits">
+        <li>The count is an A1-A3 material inventory at screening level. It is not a life-cycle total.</li>
+<li>It is not a seismic-safety claim. The inspected seismic path is elastic and spectral.</li>
+<li>The readme's hypothesis language is H1 partly supported, H2 not supported, H3 not supported, and H4 partly supported. The dossier also notes that H4 coverage failed its bar.</li>
+<li>Three of 36 buildings had no pair. paper/paper1/numbers.md was not opened.</li>
+<li>Code-level elastic checks are not a site measurement of carbon.</li>
+      </ul>
+
+      <h2>Reproducibility</h2>
+      <ul class="prose">
+        <li>Public repository at the audited revision above.</li>
+<li>The stored verdict file is the source of the medians on this page.</li>
+<li>A full regeneration is a long run in that repository. This site does not start it.</li>
+      </ul>
+
+      <h2>Research status</h2>
+      <p class="prose">Computational screening study of stored A1-A3 comparisons. Not a complete life-cycle assessment.</p>
+      <p class="prose">Related courses are classroom work. They are not this study.</p>
+      <ul class="related">
+        <li><a href="../../courses/13-sustainable-engineering/index.html">Course 13, a separate classroom inventory</a></li>
+<li><a href="../../studio.html#/cut">Studio Count chapter, a reading of the stored marks</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="sheet footer-grid">
+      <div>
+        <p class="footer-name">Computational Engineering Academy</p>
+        <p>Syed Nafiz Reja Hasib. Research summaries on this site are readings of public repositories. They are not a degree and not a certificate.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../../index.html">Home</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#research">Research sequence</a>
+        <a href="../../research.html">Research hub</a>
+        <a href="../../courses.html">Courses</a>
+        <a href="../../studio.html#/push">Studio</a>
+      </nav>
+      <div class="footer-links">
+        <a href="https://github.com/syednafizreja/studio">GitHub</a>
+        <a href="../../LICENSE">MIT</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        <a href="https://orcid.org/0009-0002-7162-7890">ORCID</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var menu = document.getElementById("menu");
+      var nav = document.getElementById("site-nav");
+      function closeMenu() {
+        if (!menu || !nav) return;
+        nav.classList.remove("is-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.textContent = "Menu";
+      }
+      if (menu && nav) {
+        menu.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          menu.setAttribute("aria-expanded", open ? "true" : "false");
+          menu.textContent = open ? "Close" : "Menu";
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target.closest("a")) closeMenu();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeMenu();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

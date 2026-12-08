@@ -2,6 +2,8 @@
    Browser laboratories. Every number comes from dynamics.js.
    These pages do not run Python or OpenSeesPy. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   DIAPHRAGM_FORCE_N,
   DIAPHRAGM_KA,
@@ -365,3 +367,5 @@ document.querySelectorAll("input, select").forEach((field) => {
   field.addEventListener("change", render);
 });
 render();
+
+if (typeof document !== "undefined") mountLaboratory(document);

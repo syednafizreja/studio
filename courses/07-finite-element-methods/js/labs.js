@@ -2,6 +2,8 @@
    Browser pictures for Course 07. These functions are JavaScript.
    They do not run Python. A picture here is a teaching model, not a building. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   BAR_A_M2,
   BAR_L_M,
@@ -483,3 +485,5 @@ document.querySelectorAll("input, select").forEach((node) => {
   node.addEventListener("change", paint);
 });
 paint();
+
+if (typeof document !== "undefined") mountLaboratory(document);

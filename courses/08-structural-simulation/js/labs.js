@@ -2,6 +2,8 @@
    Browser laboratories. Every number comes from sim.js.
    These pages do not run CalculiX or OpenSeesPy. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   BAR_A_M2,
   BAR_L_M,
@@ -329,3 +331,5 @@ function paint() {
 
 paint();
 document.querySelector(".controls")?.addEventListener("input", paint);
+
+if (typeof document !== "undefined") mountLaboratory(document);

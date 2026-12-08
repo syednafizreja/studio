@@ -10,8 +10,15 @@ body.course {
   min-height: 100%;
 }
 
-body.course .skip {
+body.course .skip,
+body.course a.skip {
   position: absolute;
+  background: var(--skip-bg);
+  color: var(--skip-ink);
+}
+
+body.course :is(main, h1, h2, h3, [id]) {
+  scroll-margin-top: 4.75rem;
 }
 
 body.course header.course-head {
@@ -22,13 +29,13 @@ body.course header.course-head {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
-  background: var(--bg);
+  background: var(--elevated);
 }
 
 body.course .progress {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-caption);
 }
 
 body.course ol.path {
@@ -70,6 +77,12 @@ body.course .sheet {
   margin: 0 auto;
 }
 
+body.course .sheet > p,
+body.course .sheet > ul,
+body.course .sheet > ol {
+  max-width: var(--measure);
+}
+
 body.course.lab .sheet,
 body.course.wide .sheet {
   width: min(76rem, calc(100% - 2.5rem));
@@ -78,34 +91,36 @@ body.course.wide .sheet {
 body.course h1 {
   max-width: 18em;
   margin: 0.3rem 0 0;
-  font-size: clamp(1.8rem, 1rem + 2vw, 2.7rem);
+  font-size: var(--text-page);
   font-weight: 500;
-  line-height: 1.1;
+  line-height: var(--lh-heading);
   letter-spacing: -0.03em;
 }
 
 body.course h2 {
   margin: 2.2rem 0 0.6rem;
-  font-size: 1.3rem;
+  font-size: var(--text-section);
   font-weight: 500;
-  line-height: 1.25;
+  line-height: var(--lh-heading);
 }
 
 body.course h3 {
   margin: 1.3rem 0 0.35rem;
   font-size: 1.05rem;
   font-weight: 500;
+  line-height: var(--lh-heading);
 }
 
 body.course p,
 body.course li,
 body.course dd {
-  line-height: 1.55;
+  line-height: var(--lh-body);
 }
 
 body.course .stand {
   margin: 1rem 0 0;
-  max-width: 40rem;
+  max-width: var(--measure);
+  font-size: var(--text-lead);
 }
 
 body.course .lesson-jump {
@@ -134,16 +149,19 @@ body.course figure {
 }
 
 body.course figure img,
-body.course figure svg {
+body.course figure svg,
+body.course .flow {
   display: block;
   width: 100%;
   height: auto;
-  background: var(--stage);
+  color: var(--lab-ink);
+  background: var(--lab-stage);
 }
 
 body.course figcaption {
   margin-top: 0.45rem;
   color: var(--muted);
+  font-size: var(--text-caption);
 }
 
 body.course table {
@@ -168,9 +186,11 @@ body.course pre {
   overflow-x: auto;
   margin: 0.8rem 0 1rem;
   padding: 0.9rem 1rem;
-  background: var(--stage);
+  color: var(--lab-ink);
+  background: var(--lab-stage);
   border: 1px solid var(--rule);
-  line-height: 1.5;
+  line-height: var(--lh-body);
+  white-space: pre;
 }
 
 body.course code {
@@ -240,6 +260,11 @@ body.course .check-result {
   min-height: 1.4em;
 }
 
+body.course .check-result[data-state="pass"],
+body.course .note[data-state="pass"] {
+  color: var(--success);
+}
+
 body.course .check-result[data-state="miss"],
 body.course .note[data-state="miss"] {
   color: var(--sand);
@@ -287,7 +312,7 @@ body.course .lab-layout {
 }
 
 body.course .view-wrap {
-  background: var(--stage);
+  background: var(--lab-stage);
   border: 1px solid var(--rule);
 }
 
@@ -342,8 +367,14 @@ body.course input:focus-visible,
 body.course select:focus-visible,
 body.course textarea:focus-visible,
 body.course summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+body.course:not(.lab):not([data-lab]):not([data-lesson="lab"]) input,
+body.course:not(.lab):not([data-lab]):not([data-lesson="lab"]) select,
+body.course:not(.lab):not([data-lab]):not([data-lesson="lab"]) textarea {
+  background: var(--elevated);
 }
 
 @media (max-width: 860px) {
@@ -377,4 +408,622 @@ body.course summary:focus-visible {
   body.course * {
     scroll-behavior: auto;
   }
+}
+
+/* Reading layout. Laboratories keep the dark computational surface. */
+
+body.course:not(.lab):not([data-lab]):not([data-lesson="lab"]) {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+body.course:not(.lab):not([data-lab]):not([data-lesson="lab"]) .sheet {
+  width: min(46rem, calc(100% - 2.5rem));
+}
+
+body.course:not(.lab):not([data-lab]):not([data-lesson="lab"]) .sheet > * {
+  min-width: 0;
+}
+
+body.course .crumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.45rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+body.course .crumb li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.45rem;
+  color: var(--faint);
+}
+
+body.course .crumb [aria-current="page"] {
+  color: var(--ink);
+}
+
+body.course .course-facts {
+  margin: 1.15rem 0 0.4rem;
+  padding-bottom: 0.2rem;
+}
+
+body.course .course-facts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.85rem 1.25rem;
+  margin: 0;
+}
+
+body.course .course-facts dt {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+body.course .course-facts dd {
+  margin: 0.15rem 0 0;
+}
+
+body.course .course-meter {
+  height: 0.4rem;
+  margin: 0.85rem 0 0;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+}
+
+body.course .course-meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+
+body.course .course-facts-note {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+body.course[data-reading="index"] .sheet > ol {
+  margin-top: 0.35rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+body.course[data-reading="index"] .sheet > ol > li {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+body.course .path-more {
+  margin-left: auto;
+}
+
+body.course .path-more summary {
+  min-height: 2.75rem;
+  color: var(--ink);
+}
+
+body.course .path-more ol.path {
+  width: 100%;
+  margin: 0.2rem 0 0.5rem;
+}
+
+body.course .lesson-outline button {
+  width: 100%;
+  text-align: left;
+}
+
+body.course .lesson-outline ol {
+  display: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.course .lesson-outline.is-open ol {
+  display: block;
+}
+
+body.course .lesson-outline a {
+  display: block;
+  padding: 0.4rem 0;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+body.course:not(.lab):not([data-lab]) pre.eq {
+  color: var(--ink);
+  background: var(--elevated);
+  border: 0;
+  border-left: 3px solid var(--rule-strong);
+  font-size: 1rem;
+  line-height: 1.6;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+body.course:not(.lab):not([data-lab]) .callout {
+  margin: 1rem 0;
+  padding: 0.1rem 0 0.1rem 0.85rem;
+  border-left: 3px solid var(--sand);
+  color: var(--ink);
+}
+
+body.course:not(.lab):not([data-lab]) :not(pre) > code {
+  background: var(--panel);
+  padding: 0.05em 0.28em;
+  font-size: 0.92em;
+}
+
+body.course .code-block {
+  --accent: #22d3ee;
+  --ink: var(--lab-ink);
+  margin: 0.9rem 0 1.1rem;
+  max-width: 100%;
+  background: var(--lab-stage);
+  color: var(--lab-ink);
+  border: 1px solid var(--rule);
+}
+
+body.course .code-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.15rem 0.7rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-caption);
+}
+
+body.course .code-block pre {
+  margin: 0;
+  border: 0;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+body.course .copy-code {
+  margin-left: auto;
+  color: var(--lab-ink);
+  border-color: var(--rule-strong);
+  background: transparent;
+}
+
+body.course .copy-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+body.course:not(.lab):not([data-lab]) .table-scroll {
+  max-width: 100%;
+  margin: 0.8rem 0 1rem;
+  overflow-x: auto;
+}
+
+body.course:not(.lab):not([data-lab]) table {
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  table-layout: auto;
+}
+
+body.course:not(.lab):not([data-lab]) th,
+body.course:not(.lab):not([data-lab]) td {
+  overflow-wrap: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+body.course .table-scroll:focus-visible {
+  outline: var(--focus-width) solid var(--accent);
+  outline-offset: var(--focus-offset);
+}
+
+body.course:not(.lab):not([data-lab]) .pager {
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+}
+
+body.course:not(.lab):not([data-lab]) .pager a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+body.course:not(.lab):not([data-lab]) figure img,
+body.course:not(.lab):not([data-lab]) figure svg {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+body.course a[href*="doi.org"],
+body.course a[href*="arxiv.org"] {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+  body.course:not(.lab):not([data-lab]):not([data-lesson="lab"]) .sheet {
+    width: min(46rem, calc(100% - 1.25rem));
+  }
+}
+
+@media (max-width: 1179px) {
+  body.course main:has(.lesson-jump) .lesson-outline {
+    display: none;
+  }
+}
+
+@media (min-width: 1180px) {
+  body.course[data-reading="lesson"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline),
+  body.course[data-reading="page"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) {
+    display: grid;
+    grid-template-columns: minmax(0, 46rem) minmax(11.5rem, 16rem);
+    column-gap: 2rem;
+    align-items: start;
+    justify-content: center;
+    width: min(64rem, calc(100% - 2.5rem));
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  body.course[data-reading="lesson"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) .sheet,
+  body.course[data-reading="page"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) .sheet {
+    width: auto;
+    max-width: 46rem;
+    margin: 0;
+  }
+
+  body.course .lesson-outline {
+    position: sticky;
+    top: 5rem;
+    align-self: start;
+    max-height: calc(100vh - 6rem);
+    margin-top: 0;
+    overflow: auto;
+  }
+
+  body.course .lesson-outline button {
+    display: none;
+  }
+
+  body.course .lesson-outline ol {
+    display: block;
+  }
+
+  body.course[data-reading="lesson"] main:has(.lesson-outline) .lesson-jump {
+    display: none;
+  }
+}
+
+/* Laboratory bench. The dark tokens stay the page tokens. */
+
+body.course.lab .sheet,
+body.course[data-lab] .sheet,
+body.course[data-lesson="lab"] .sheet {
+  width: min(76rem, calc(100% - 2.5rem));
+}
+
+body.course.lab header.course-head,
+body.course[data-lab] header.course-head,
+body.course[data-lesson="lab"] header.course-head {
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  padding: 0.65rem 1.25rem 0.45rem;
+}
+
+body.course.lab header.course-head nav,
+body.course[data-lab] header.course-head nav,
+body.course[data-lesson="lab"] header.course-head nav {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+body.course.lab ol.path,
+body.course[data-lab] ol.path,
+body.course[data-lesson="lab"] ol.path {
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.15rem 0 0;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+}
+
+body.course.lab ol.path a,
+body.course[data-lab] ol.path a,
+body.course[data-lesson="lab"] ol.path a {
+  width: auto;
+  min-height: 2.75rem;
+  padding: 0 0.65rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  white-space: nowrap;
+}
+
+body.course.lab ol.path a[aria-current="page"],
+body.course[data-lab] ol.path a[aria-current="page"],
+body.course[data-lesson="lab"] ol.path a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+body.course.lab .kicker,
+body.course[data-lab] .kicker,
+body.course[data-lesson="lab"] .kicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  align-items: baseline;
+  color: var(--accent);
+  font-size: var(--text-caption);
+}
+
+body.course .instrument-medium {
+  color: var(--muted);
+}
+
+body.course .instrument-medium::before {
+  content: "·";
+  margin-right: 0.75rem;
+  color: var(--faint);
+}
+
+body.course.lab h1,
+body.course[data-lab] h1,
+body.course[data-lesson="lab"] h1 {
+  max-width: 22em;
+  font-size: clamp(1.85rem, 1.35rem + 1.5vw, 2.65rem);
+}
+
+body.course.lab .callout,
+body.course[data-lab] .callout,
+body.course[data-lesson="lab"] .callout {
+  max-width: 40rem;
+  margin: 1.1rem 0 0;
+  padding: 0.05rem 0 0.05rem 0.85rem;
+  border-left: 2px solid var(--sand);
+  color: var(--muted);
+}
+
+body.course .lab-crumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.35rem;
+  margin: 0 0 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+
+body.course .lab-crumb li {
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+body.course .lab-crumb li + li::before {
+  content: "/";
+  margin-right: 0.35rem;
+  color: var(--faint);
+}
+
+body.course .lab-crumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+body.course .lab-crumb [aria-current="page"] {
+  color: var(--ink);
+}
+
+body.course .instrument {
+  display: grid;
+  grid-template-columns: minmax(16.5rem, 22rem) minmax(0, 1fr);
+  gap: 0.9rem 2rem;
+  align-items: start;
+  margin: 1.35rem 0 0.25rem;
+}
+
+body.course .instrument-lead,
+body.course .instrument-rail,
+body.course .instrument-limit {
+  grid-column: 1;
+  min-width: 0;
+}
+
+body.course .instrument-stage {
+  grid-column: 2;
+  grid-row: 1 / span 6;
+  align-self: start;
+  min-width: 0;
+}
+
+body.course .instrument-readout {
+  grid-column: 1;
+  min-width: 0;
+}
+
+body.course .instrument-note,
+body.course .instrument:not(:has(.instrument-rail, .instrument-lead)) .instrument-stage,
+body.course .instrument:not(:has(.instrument-rail, .instrument-lead)) .instrument-readout {
+  grid-column: 1 / -1;
+}
+
+body.course .instrument-stage {
+  display: grid;
+  gap: 0.75rem;
+  background: var(--stage);
+}
+
+body.course .instrument-rail {
+  padding-top: 0.15rem;
+}
+
+body.course .instrument-limit .callout {
+  margin-top: 0;
+}
+
+body.course .lab-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.4rem;
+  margin-top: 1.5rem;
+}
+
+body.course .lab-pager a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+body.course .instrument-value {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+body.course .instrument-kicker {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+body.course .instrument-note {
+  max-width: var(--measure);
+  color: var(--muted);
+}
+
+body.course .instrument-note > :first-child {
+  margin-top: 0;
+}
+
+body.course .instrument-stage .svg-lab,
+body.course .instrument-stage svg,
+body.course .instrument-stage canvas,
+body.course .instrument-stage .view-wrap,
+body.course .instrument-stage .gl {
+  width: 100%;
+  height: auto;
+  border: 0;
+  background: transparent;
+}
+
+body.course .instrument-stage .view-wrap {
+  background: var(--stage);
+}
+
+body.course .instrument-rail .controls,
+body.course .instrument-rail .lab-grid {
+  margin-top: 0;
+  grid-template-columns: 1fr;
+}
+
+body.course .instrument-rail .drag-strip {
+  height: auto;
+  min-height: 2.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  background: transparent;
+}
+
+body.course.lab .view-switch button,
+body.course.lab .orbit-keys button,
+body.course.lab .presets button,
+body.course[data-lesson="lab"] .view-switch button,
+body.course[data-lesson="lab"] .orbit-keys button,
+body.course[data-lesson="lab"] .presets button {
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  padding-left: 0;
+  padding-right: 0.35rem;
+}
+
+body.course.lab .presets button.primary,
+body.course[data-lesson="lab"] .presets button.primary {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+body.course .instrument-rail label {
+  color: var(--muted);
+  font-size: var(--text-caption);
+}
+
+body.course .instrument-rail input,
+body.course .instrument-rail select,
+body.course .instrument-rail textarea {
+  width: 100%;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+}
+
+body.course .instrument-rail input[type="range"] {
+  border-bottom: 0;
+  accent-color: var(--accent);
+}
+
+body.course .instrument-rail input[type="radio"],
+body.course .instrument-rail input[type="checkbox"] {
+  width: auto;
+  border: 0;
+  accent-color: var(--accent);
+}
+
+body.course .instrument-rail button {
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  padding-left: 0;
+  padding-right: 0.2rem;
+}
+
+body.course .instrument-rail button.primary {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+body.course .instrument-readout .step-readout,
+body.course .instrument-readout pre {
+  margin: 0;
+  padding: 0.95rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+@media (max-width: 860px) {
+  body.course.lab .sheet,
+  body.course[data-lab] .sheet,
+  body.course[data-lesson="lab"] .sheet {
+    width: min(76rem, calc(100% - 1.25rem));
+  }
+
+  body.course .instrument {
+    grid-template-columns: 1fr;
+  }
+
+  body.course .instrument-lead,
+  body.course .instrument-rail,
+  body.course .instrument-stage,
+  body.course .instrument-readout,
+  body.course .instrument-note,
+  body.course .instrument-limit {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  body.course .instrument-lead { order: 1; }
+  body.course .instrument-rail { order: 2; }
+  body.course .instrument-stage { order: 3; }
+  body.course .instrument-readout { order: 4; }
+  body.course .instrument-note { order: 5; }
+  body.course .instrument-limit { order: 6; }
 }

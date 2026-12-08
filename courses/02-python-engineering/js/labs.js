@@ -2,6 +2,8 @@
    Browser pictures for Course 02. These functions are JavaScript.
    They do not run Python. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   LOAD_CASES_KN,
   SPRING_F1_N,
@@ -311,3 +313,5 @@ const boots = {
 
 const name = document.body.dataset.lab;
 if (boots[name]) boots[name]();
+
+if (typeof document !== "undefined") mountLaboratory(document);

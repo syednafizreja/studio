@@ -1,0 +1,185 @@
+<!doctype html>
+<!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
+<!-- Generated from src/learn/research.js by src/learn/research-html.js. -->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ribs versus optimised thickness. Research</title>
+  <meta name="description" content="At equal volume, do stress-line ribs recover what an optimised thickness provides?">
+  <meta name="author" content="Syed Nafiz Reja Hasib">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../../src/style.css">
+  <link rel="stylesheet" href="../../src/home.css">
+  <link rel="stylesheet" href="../../src/research.css">
+</head>
+<body class="home research" id="top" data-surface="editorial">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="mark" href="../../index.html">
+      <span class="mark-full">Computational Engineering Academy</span>
+      <span class="mark-short">Academy</span>
+    </a>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <a class="go header-start" href="../../courses.html">Courses</a>
+    <nav id="site-nav" aria-label="Academy">
+      <a class="nav-link" href="../../index.html">Home</a>
+      <a class="nav-link" href="../../index.html#paths">Learning paths</a>
+      <a class="nav-link" href="../../courses.html">Courses</a>
+      <a class="nav-link" href="../../index.html#your-learning">My learning</a>
+      <a class="nav-link" href="../../index.html#laboratories">Laboratories</a>
+      <a class="nav-link" href="../../research.html" aria-current="page">Research</a>
+      <a class="nav-link" href="../../studio.html#/push">Studio</a>
+      <a class="nav-link" href="../../index.html#about">About</a>
+    </nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <article class="sheet">
+      <p class="kicker">Research project 04. Shells, form, and material carbon</p>
+      <h1>Ribs versus optimised thickness</h1>
+      <p class="lead research-lead">At equal volume, do stress-line ribs recover what an optimised thickness provides?</p>
+      <p class="meta">Shell stability. Closed computational comparison.</p>
+      <p class="revision">Academy evidence register, commit d2f850e, read from the local checkout P2_ribs_vs_thickness. On 4 December 2026 that checkout HEAD was this commit. The remote was not fetched for this page.</p>
+      <p class="revision">Audited revision <code>d2f850ea59ec9192327b754a081ee97ba751b9d8</code>.</p>
+      <div class="actions-row">
+        <a href="https://github.com/syednafizreja/stress-line-ribs-shell-buckling">stress-line-ribs-shell-buckling</a>
+        <a href="../../research.html#ribs">Back to the index</a>
+      </div>
+
+      <h2>Research question</h2>
+      <p class="prose">At equal volume, do stress-line ribs recover what an optimised thickness provides?</p>
+
+      <h2>Engineering motivation</h2>
+      <p class="prose">A drawing of principal-moment lines can look like a stiffener layout. The study fixes the question before the results: at equal concrete volume, how much of an optimised thickness gain do those ribs recover.</p>
+
+      <h2>Model and assumptions</h2>
+      <ul class="prose">
+        <li>The dossier describes a 12 m by 12 m form-found shell, rise 2.4 m, pinned on four edges, with self-weight plus 0.20 g sideways.</li>
+<li>Force density in this repository is its own module. The audit recorded that it does not import ShellForm. Course 10 records that the module imports ShellBench's form-finding. This page did not re-open the import lines.</li>
+<li>Linear buckling uses CalculiX S8R and B32R. A geometric nonlinear step exists as NLGEOM. The report says this CalculiX build ignores *STATIC, RIKS.</li>
+<li>IFC4 and DXF writers are in this study. They were not found in ShellForm.</li>
+      </ul>
+
+      <h2>Methodology</h2>
+      <ul class="prose">
+        <li>The hypothesis was written before the results. The report says it is not supported.</li>
+<li>CMA-ES searches the thickness field. That search was not rerun.</li>
+<li>This page quotes the printed linear headlines only. Nonlinear result files were not reopened for a new number.</li>
+      </ul>
+      <p class="prose">A step that was only planned is not a result. This page reports steps that were executed and files that were read.</p>
+
+      <h2>Evidence and results</h2>
+      <div class="tech">
+        <div class="table-scroll">
+          <table>
+            <caption>Stored results for Ribs versus optimised thickness. Each value keeps its sample and its source. None of these values was recomputed for this page.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Quantity</th>
+                <th scope="col">Value</th>
+                <th scope="col">Context</th>
+                <th scope="col">Source</th>
+                <th scope="col">Kind</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <th scope="row">Orthogonal grid against the uniform shell</th>
+              <td>+16.05 percent</td>
+              <td>Printed linear buckling headline, layout B.</td>
+              <td>report/report.md at the audited commit</td>
+              <td>Stated in the project report</td>
+            </tr>
+<tr>
+              <th scope="row">Optimised thickness against the uniform shell</th>
+              <td>+25.74 percent</td>
+              <td>Printed linear buckling headline, layout E.</td>
+              <td>report/report.md at the audited commit</td>
+              <td>Stated in the project report</td>
+            </tr>
+<tr>
+              <th scope="row">Stress-line ribs against the uniform shell</th>
+              <td>-31.10 percent</td>
+              <td>Printed linear buckling headline, layout D. The report says this layout recovers none of E's gain over the uniform shell.</td>
+              <td>report/report.md at the audited commit</td>
+              <td>Stated in the project report</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2>Verification and limitations</h2>
+      <ul class="limits">
+        <li>The hypothesis is not supported on the printed linear comparison.</li>
+<li>A linear factor is not the nonlinear check. This page does not supply a nonlinear factor.</li>
+<li>Equal volume is equal carbon only under the factor the report states, with reinforcement excluded. The report asks the author to confirm that factor.</li>
+<li>No fabrication test or physical shell is part of the record opened here.</li>
+<li>The campaign was not rerun for this page.</li>
+      </ul>
+
+      <h2>Reproducibility</h2>
+      <ul class="prose">
+        <li>Public repository at the audited revision above.</li>
+<li>The report is the source of the three headlines. Reading it is not the same as rerunning CalculiX.</li>
+<li>This page does not claim a one-click reproduction.</li>
+      </ul>
+
+      <h2>Research status</h2>
+      <p class="prose">Closed computational comparison. The printed linear result does not support the rib hypothesis.</p>
+      <p class="prose">Related courses are classroom work. They are not this study.</p>
+      <ul class="related">
+        <li><a href="../../courses/10-shell-mechanics/index.html">Course 10, shell mechanics, not this comparison</a></li>
+      </ul>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <div class="sheet footer-grid">
+      <div>
+        <p class="footer-name">Computational Engineering Academy</p>
+        <p>Syed Nafiz Reja Hasib. Research summaries on this site are readings of public repositories. They are not a degree and not a certificate.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../../index.html">Home</a>
+        <a href="../../index.html#projects">Projects</a>
+        <a href="../../index.html#research">Research sequence</a>
+        <a href="../../research.html">Research hub</a>
+        <a href="../../courses.html">Courses</a>
+        <a href="../../studio.html#/push">Studio</a>
+      </nav>
+      <div class="footer-links">
+        <a href="https://github.com/syednafizreja/studio">GitHub</a>
+        <a href="../../LICENSE">MIT</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        <a href="https://orcid.org/0009-0002-7162-7890">ORCID</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var menu = document.getElementById("menu");
+      var nav = document.getElementById("site-nav");
+      function closeMenu() {
+        if (!menu || !nav) return;
+        nav.classList.remove("is-open");
+        menu.setAttribute("aria-expanded", "false");
+        menu.textContent = "Menu";
+      }
+      if (menu && nav) {
+        menu.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          menu.setAttribute("aria-expanded", open ? "true" : "false");
+          menu.textContent = open ? "Close" : "Menu";
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target.closest("a")) closeMenu();
+        });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") closeMenu();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

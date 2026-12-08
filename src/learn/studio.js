@@ -21,6 +21,7 @@ function browserStorage() {
 }
 
 function bootStudio() {
+  document.body.dataset.surface = "laboratory";
   const section = document.getElementById("studio-map");
   if (!section) return;
   const ids = rooms.map((room) => room.id);

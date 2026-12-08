@@ -1,6 +1,8 @@
 /* MIT. Copyright 2026 Syed Nafiz Reja Hasib.
    Browser laboratories. They do not run Python, pytest, Git, Docker, or GitHub Actions. */
 
+import { mountLaboratory } from "../../../src/learn/laboratory.js";
+
 import {
   DEFAULTS,
   midspanDeflectionClosedM,
@@ -427,3 +429,5 @@ function wire() {
 }
 
 if (typeof document !== "undefined") wire();
+
+if (typeof document !== "undefined") mountLaboratory(document);
