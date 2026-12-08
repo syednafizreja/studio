@@ -42,6 +42,12 @@ test("the hero states the promise and the live boundary", () => {
   assert.match(home, /The mathematics, mechanics and methods/);
   assert.match(home, /Learn the mathematics, mechanics and computational methods/);
   assert.match(home, /not a degree and not a certificate/);
+  assert.match(home, /The pages are free/);
+  assert.match(home, /Begin with <a href="courses\/01-engineering-foundations\/index\.html">Course 01<\/a>/);
+  assert.match(home, /href="#your-learning"/);
+  assert.match(home, /Start with Course 01/);
+  assert.match(home, /Continue learning/);
+  assert.match(home, /Explore the curriculum/);
   assert.match(home, /id="start"[^>]*href="studio\.html#\/push"[^>]*>Enter Studio/);
   assert.match(home, /id="curriculum"[^>]*href="courses\.html"[^>]*>Explore courses/);
   assert.match(home, /id="research-entry"[^>]*href="#projects"[^>]*>Explore research/);

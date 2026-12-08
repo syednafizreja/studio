@@ -265,3 +265,7 @@ The catalogue tells a new learner to begin with Course 01. Studio is the picture
 ## 2026-12-08 — A published course is not the whole path
 
 Pathways 01 and 02 stay available to begin. Pathways 03 to 12 are partly open. Courses 15 and 16 stay published, so pathways 11 and 12 keep their links. Planned would hide those courses. Partly open means the course is open and the path is not finished. A design-code check, a research campaign, a validated material law, and a whole-life building assessment stay outside the courses. The supplemental AI thread is not a course. Keys `academy-course-01` through `academy-course-16` are unchanged. The forty-room Studio was not edited.
+
+## 2026-12-08 — The first screen names where to begin
+
+The homepage hero states that the pages are free, who they are for, and that a figure is checked against a hand value. Three doors follow: Course 01, the learning record in this browser, and the catalogue. Studio stays one click away and does not replace the lessons. The pathway list and the research figures remain on the same page because the tests still require those sentences there.

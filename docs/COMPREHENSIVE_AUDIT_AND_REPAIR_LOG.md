@@ -31,12 +31,12 @@ This file records defects found in the Computational Engineering Academy and wha
 - Severity: P2
 - Affected: `index.html`
 - Description: The first page still lists all 12 pathways, the method, the laboratories, and the research figures. A new visitor can find a start, and the page is longer than a first screen.
-- Evidence: The pathway section remains on the homepage after AUD-001. No new layout was shipped in this step.
-- Root cause: The page was built as one long editorial document.
-- Correction: none yet. Shortening it without moving the locked evidence would fail the homepage tests.
-- Test: not started.
-- Verification: open.
-- Remaining limitation: Accepted until a shorter homepage keeps the same claims on the catalogue and the research hub.
+- Evidence: The pathway section and the research figures remain below the hero. Tests in `test/home.test.js`, `test/catalogue.test.js`, and `test/research.test.js` require those sentences on `index.html`.
+- Root cause: The page was built as one long editorial document, and the tests read that document.
+- Correction: The hero now says the pages are free, who they are for, and that a figure is checked against a hand value. The three doors are Course 01, continue from this browser, and the catalogue. Studio remains the Enter Studio control.
+- Test: `node --test test/home.test.js test/catalogue.test.js test/research.test.js test/course.test.js test/progress.test.js` on 8 Dec 2026. 46 passed, 0 failed.
+- Verification: passed for the first-screen wording. The long lists below the hero were not removed.
+- Remaining limitation: The lists below the hero are still on the homepage. Moving them means pointing the same assertions at `courses.html` and `research.html`, not deleting the claims.
 
 ## AUD-004 — Release gates are not closed
 
