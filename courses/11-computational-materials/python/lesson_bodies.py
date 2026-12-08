@@ -675,7 +675,7 @@ def bodies() -> list[dict]:
             "checks": _form("static_bilinear_residual_N", "Bilinear static residual at the 500 MPa target, in newtons.", "1e-6", "4"),
             "mistakes": ["Changing the label to validated because pytest passed.", "Merging the two NiTi pathways in the report."],
             "research": [
-                "Read applications.html before the oral. Classroom model and source implementation stay on separate lines. The materials specialisation is not finished. It is not open as a completed materials path.",
+                "Read applications.html before the oral. Classroom model and source implementation stay on separate lines. A validated material law is not included. Course 11 is the whole materials path.",
             ],
             "summary": ["Defend the educational model. Name the experiment you did not run."],
             "next": "The oral and the assessment use the same evidence standard.",

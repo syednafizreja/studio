@@ -163,7 +163,7 @@ export function renderDashboard(model) {
   }
   const pathSection = h("section", { "aria-label": "Pathway progress" }, [
     h("h3", {}, ["Pathways"]),
-    h("p", { class: "learn-note" }, ["Pathway publication stays as published. Completing the courses that are open does not make a partly open pathway finished."]),
+    h("p", { class: "learn-note" }, ["Pathway publication stays as published. Every pathway is available now. Completing a course in this browser is still not a certificate."]),
     paths,
   ]);
   const byCourse = h("details", { class: "learn-fold" });

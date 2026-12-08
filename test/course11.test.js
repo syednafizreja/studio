@@ -113,7 +113,7 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   const home = read(path.join(root, "index.html"));
   assert.match(home, /courses\/11-computational-materials\/index\.html/);
   assert.match(home, /It is not open/);
-  assert.match(home, /data-state="partial"/);
+  assert.equal(home.includes('data-state="partial"'), false);
   assert.match(home, /Computational materials/);
   assert.equal(home.includes('data-state="development"'), false);
 });

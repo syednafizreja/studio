@@ -205,7 +205,7 @@ def index_page() -> str:
       <p class="kicker">Course 14</p>
       <h1>Research Software and Reproducibility</h1>
       <p class="stand">A script that runs and draws a plausible curve is not yet a research result. Another person should be able to see the question, the inputs, the method, the environment, the command, the outputs, and the limits.</p>
-      <p>Course 14 opens the first part of Pathway 10, Research software and reproducibility. The pathway is partly open and is not finished. The course introduces practices for a small computational experiment. It does not certify that every later project is reproducible, and it does not make you a professional software engineer. Pathway 09 stays partly open. Pathways 11 and 12 are available now as Courses 15 and 16. Publication is not offered here.</p>
+      <p>Course 14 opens the first part of Pathway 10, Research software and reproducibility. The pathway is available now. The course introduces practices for a small computational experiment. It does not certify that every later project is reproducible, and it does not make you a professional software engineer. Pathway 09 is available now. Pathways 11 and 12 are available now as Courses 15 and 16. Publication is not offered here.</p>
       <svg class="flow" viewBox="0 0 920 72" role="img" aria-label="Research question, inputs, configuration, code, tests, execution, results, provenance, report">
         <title>Workflow</title>
         <rect x="4" y="16" width="90" height="40" fill="none" stroke="#22d3ee"></rect>
@@ -297,7 +297,7 @@ def applications_page() -> str:
   <header class="course-head"><a class="mark" href="../../index.html">Academy</a><a class="mark" href="index.html">Course 14</a></header>
   <main id="main"><article class="sheet">
     <h1>Classroom model and source studies</h1>
-    <p>This page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that a study has been reproduced. Pathway 10 is partly open and is not finished. It is not open as a completed research-software qualification.</p>
+    <p>This page does not run Python. This course does not rerun the research repositories. Completing it is not a claim that a study has been reproduced. Pathway 10 is available now. It is not open as a completed research-software qualification.</p>
     <h2>Classroom model</h2>
     <p>The beam lives in <code>python/academy_repro</code>. Span 8 m. Uniform load 12000 N/m. Second moment 0.0002 m^4 as an input. Self-weight omitted. It is not a validated structure.</p>
     <h2>Source implementation</h2>

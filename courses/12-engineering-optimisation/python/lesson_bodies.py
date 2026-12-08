@@ -96,7 +96,7 @@ def bodies() -> list[dict]:
             ),
             "engineering": [
                 "The beam is simply supported, rectangular, and elastic. Live load is 40 kN/m. Self-weight is added. Nothing here is a code combination.",
-                "Pathway 08 opens with this course and is not finished. The course does not claim a completed optimisation programme.",
+                "Pathway 08 is available now. Course 12 is the whole path. The course does not claim a completed optimisation programme.",
             ],
             "worked": [
                 f"Reference section: mass {mass} kg, self-weight {self_w} N/m, peak moment {moment} kNm, stress {stress} MPa, deflection {deflect} mm, A1-A3 carbon {carbon} kgCO2e. The carbon boundary is the steel of this one beam.",

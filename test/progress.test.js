@@ -286,10 +286,10 @@ test("progress for one course does not invent progress for the others", () => {
   assert.equal(dest.courseId, "14");
   assert.equal(dest.lessonId, "20");
   const paths = summarisePathways(PATHWAYS, summaries);
-  const partial = paths.find((path) => path.id === "10");
-  assert.equal(partial.publication, "partial");
-  assert.match(partial.text, /^Partly open\./);
-  assert.equal(partial.text.includes("finished"), false);
+  const opened = paths.find((path) => path.id === "10");
+  assert.equal(opened.publication, "available");
+  assert.match(opened.text, /^Available now\./);
+  assert.equal(opened.text.includes("finished"), false);
 });
 
 test("a later read sees newer progress and does not rewrite the old keys", () => {
