@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img">
   <title>Four pieces. Forty rooms in five chapters. The whole-building median is 5.66 percent and the floor median is 14.3 percent. Sixteen taught courses are open. Pathways 01 and 02 are available to begin. All twelve pathways are available.</title>
-  <desc>Engineering Mathematics and Computational Foundations, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, Engineering Statics and Structural Mechanics I, Computational Geometry and Parametric Modelling for Engineers, Finite Element Methods from First Principles, Computational Structural Simulation with CalculiX and OpenSeesPy, Structural Dynamics and Earthquake Engineering, Shell Mechanics, Form-Finding and Structural Stability, Computational Materials and Constitutive Modelling, Engineering Optimisation and Uncertainty Quantification, Sustainable Engineering and Carbon Assessment, and Research Software and Reproducibility are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Pathways 01 and 02 are available to begin. All twelve pathways are available. No pathway is in development.</desc>
+  <desc>Engineering Mathematics and Computational Foundations, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, Engineering Statics and Structural Mechanics I, Computational Geometry and Parametric Modelling for Engineers, Finite Element Methods from First Principles, Computational Structural Simulation with CalculiX and OpenSeesPy, Structural Dynamics and Earthquake Engineering, Shell Mechanics, Form-Finding and Structural Stability, Computational Materials and Constitutive Modelling, Engineering Optimisation and Uncertainty Quantification, Sustainable Engineering and Carbon Assessment, Research Software and Reproducibility, Scientific Research and Publication, and Advanced Research Specialisations are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Pathways 01 and 02 are available to begin. All twelve pathways are available. No pathway is in development.</desc>
   <defs>
     <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M24 0 H0 V24" fill="none" stroke="#121a26" stroke-width="1"/>
@@ -80,35 +80,35 @@
       <rect width="278" height="448" rx="18" fill="#0c121b" stroke="#243246"/>
       <text class="index" x="18.0" y="36.0">03</text>
       <text class="title" x="18.0" y="72.0">Courses</text>
-      <text class="stat" x="18.0" y="118.0">14</text>
+      <text class="stat" x="18.0" y="118.0">16</text>
       <text class="note" x="18.0" y="146.0">taught</text>
       <path d="M48 250 L120 196 L196 250" class="member"/>
       <circle cx="120" cy="196" r="4" class="bead"/>
       <circle class="halo mover" cx="120" cy="196" r="8"><animate attributeName="opacity" values="0.15;0.45;0.15" dur="3.2s" repeatCount="indefinite"/></circle>
       <text class="note" x="18.0" y="328.0">foundations and Python</text>
-      <text class="note" x="18.0" y="356.0">through reproducibility</text>
+      <text class="note" x="18.0" y="356.0">through specialisation</text>
       <text class="sandnote" x="18.0" y="384.0">not a certificate</text>
     </g>
     <g transform="translate(902 56)">
       <rect width="278" height="448" rx="18" fill="#0c121b" stroke="#243246"/>
       <text class="index" x="18.0" y="36.0">04</text>
       <text class="title" x="18.0" y="72.0">Paths</text>
-      <text class="stat" x="18.0" y="118.0">2 of 12</text>
-      <text class="note" x="18.0" y="146.0">open to begin</text>
+      <text class="stat" x="18.0" y="118.0">12</text>
+      <text class="note" x="18.0" y="146.0">available</text>
       <circle cx="28" cy="224" r="4" fill="#9fd8dc"/>
       <circle cx="48" cy="224" r="4" fill="#9fd8dc"/>
-      <circle cx="68" cy="224" r="4" fill="#d2c0a0"/>
-      <circle cx="88" cy="224" r="4" fill="#d2c0a0"/>
-      <circle cx="108" cy="224" r="4" fill="#d2c0a0"/>
-      <circle cx="128" cy="224" r="4" fill="#d2c0a0"/>
-      <circle cx="148" cy="224" r="4" fill="#d2c0a0"/>
-      <circle cx="168" cy="224" r="4" fill="#d2c0a0"/>
-      <circle cx="188" cy="224" r="4" fill="#d2c0a0"/>
-      <circle cx="208" cy="224" r="4" fill="#7f93a3"/>
-      <circle cx="228" cy="224" r="4" fill="#7f93a3"/>
-      <circle cx="248" cy="224" r="4" fill="#7f93a3"/>
+      <circle cx="68" cy="224" r="4" fill="#9fd8dc"/>
+      <circle cx="88" cy="224" r="4" fill="#9fd8dc"/>
+      <circle cx="108" cy="224" r="4" fill="#9fd8dc"/>
+      <circle cx="128" cy="224" r="4" fill="#9fd8dc"/>
+      <circle cx="148" cy="224" r="4" fill="#9fd8dc"/>
+      <circle cx="168" cy="224" r="4" fill="#9fd8dc"/>
+      <circle cx="188" cy="224" r="4" fill="#9fd8dc"/>
+      <circle cx="208" cy="224" r="4" fill="#9fd8dc"/>
+      <circle cx="228" cy="224" r="4" fill="#9fd8dc"/>
+      <circle cx="248" cy="224" r="4" fill="#9fd8dc"/>
       <circle class="bead mover" r="3" cy="224"><animate attributeName="cx" values="28;28;248;248;28" keyTimes="0;0.35;0.5;0.85;1" dur="8s" repeatCount="indefinite"/></circle>
-      <text class="note" x="18.0" y="328.0">all 12 pathways available</text>
+      <text class="note" x="18.0" y="328.0">01 and 02 to begin</text>
       <text class="note" x="18.0" y="356.0">none left planned</text>
       <text class="sandnote" x="18.0" y="384.0">a name is not a course</text>
     </g>

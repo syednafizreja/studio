@@ -297,3 +297,7 @@ The lesson figure stays next to the stand. The header Continue link is the one c
 ## 2026-12-09 - All twelve pathways are available
 
 Pathways 03 to 12 were marked partial after their courses were published. That label was read as the course being unfinished. The courses are published, and each pathway has a destination, so all twelve pathways are now `available`. A limit such as "not a design-code check" or "not ShellForm" stays in the purpose. It is no longer a partly-open badge.
+
+## 2026-12-09 - The public README follows the registry
+
+The README and the three boards now state sixteen taught courses, 264 lessons, 175 laboratories, and twelve available pathways. Pathways 01 and 02 remain the two a learner begins. `scripts/make_readme_boards.py` reads those sentences from the homepage and from `pathways.html`. It no longer expects two open paths, eight partial paths, and two planned paths. The pieces board shows 16 and 12. `README.md` is stored with LF line endings so the heading check can see `# studio` at the start of the file.

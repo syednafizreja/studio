@@ -192,15 +192,22 @@ def load() -> dict[str, str]:
     if not paths:
         raise SystemExit("paths section missing")
     block_html = paths.group(0)
-    if "No pathway is in development" not in block_html:
+    for sentence in (
+        "Pathways 01 and 02 are available to begin.",
+        "All twelve pathways are available.",
+        "No path is planned.",
+    ):
+        if sentence not in block_html:
+            raise SystemExit(f"the pathway sentence changed: {sentence}")
+    if "partly open" in block_html or 'data-state="partial"' in block_html or 'data-state="planned"' in block_html:
+        raise SystemExit("a closed pathway badge returned to the paths section")
+    if "Sixteen taught courses" not in home:
+        raise SystemExit("the course count on the homepage changed")
+    pathway_page = (ROOT / "pathways.html").read_text(encoding="utf-8")
+    if "No pathway is in development" not in pathway_page:
         raise SystemExit("the development sentence changed")
-    open_paths = len(re.findall(r'data-state="now"', block_html))
-    partial_paths = len(re.findall(r'data-state="partial"', block_html))
-    planned_paths = len(re.findall(r'data-state="planned"', block_html))
-    if open_paths != 2 or partial_paths != 8 or planned_paths != 2:
-        raise SystemExit(
-            f"path counts changed: {open_paths} open, {partial_paths} partial, {planned_paths} planned"
-        )
+    if "All twelve pathways are available." not in pathway_page:
+        raise SystemExit("the pathway page no longer says all twelve are available")
 
     course = COURSE.read_text(encoding="utf-8")
     if f"<h1>{COURSE_TITLE}</h1>" not in course:
@@ -327,7 +334,7 @@ def hero(facts: dict[str, str]) -> str:
     assert_clear("hero")
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">
   <title>Forty rooms. The whole-building median is {facts["building"]} percent. The floor median is {facts["floor"]} percent, and 32 of 33 buildings are lighter.</title>
-  <desc>Five chapters: arrows, members, shape, thickness, and a count. {facts["quoted"]} percent is the whole-building median to one decimal place. The count is the ShellBench base case. It is not a life-cycle total. Sixteen taught courses are open, including {COURSE_TITLE}, linear algebra, statics, computational geometry, finite elements, structural simulation, structural dynamics, shell mechanics, computational materials, engineering optimisation, sustainable engineering, and research software. Pathways 01 and 02 are available to begin. Pathways 03 to 12 are partly open.</desc>
+  <desc>Five chapters: arrows, members, shape, thickness, and a count. {facts["quoted"]} percent is the whole-building median to one decimal place. The count is the ShellBench base case. It is not a life-cycle total. Sixteen taught courses are open, including {COURSE_TITLE}, linear algebra, statics, computational geometry, finite elements, structural simulation, structural dynamics, shell mechanics, computational materials, engineering optimisation, sustainable engineering, research software, publication, and specialisation. Pathways 01 and 02 are available to begin. All twelve pathways are available.</desc>
   {defs(width, height)}
   <style>{style()}</style>
   {chrome(width, height)}
@@ -395,7 +402,7 @@ def path_dots() -> str:
     parts = []
     for i in range(12):
         x = 28 + i * 20
-        fill = HOT if i < 2 else SAND if i < 9 else STEEL
+        fill = HOT
         parts.append(f'<circle cx="{x}" cy="224" r="4" fill="{fill}"/>')
     parts.append(
         '<circle class="bead mover" r="3" cy="224">'
@@ -465,12 +472,12 @@ def pieces(facts: dict[str, str]) -> str:
                 2,
                 "03",
                 "Courses",
-                "14",
+                "16",
                 "taught",
                 joint(),
                 [
                     ("note", "foundations and Python"),
-                    ("note", "through reproducibility"),
+                    ("note", "through specialisation"),
                     ("sandnote", "not a certificate"),
                 ],
             ),
@@ -478,11 +485,11 @@ def pieces(facts: dict[str, str]) -> str:
                 3,
                 "04",
                 "Paths",
-                "2 of 12",
-                "open to begin",
+                "12",
+                "available",
                 path_dots(),
                 [
-                    ("note", "03 to 12 partly open"),
+                    ("note", "01 and 02 to begin"),
                     ("note", "none left planned"),
                     ("sandnote", "a name is not a course"),
                 ],
@@ -497,8 +504,8 @@ def pieces(facts: dict[str, str]) -> str:
         "</circle>"
     )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">
-  <title>Four pieces. Forty rooms in five chapters. The whole-building median is {facts["building"]} percent and the floor median is {facts["floor"]} percent. Sixteen taught courses are open. Pathways 01 and 02 are available to begin. Pathways 03 to 12 are partly open.</title>
-  <desc>{COURSE_TITLE}, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, Engineering Statics and Structural Mechanics I, Computational Geometry and Parametric Modelling for Engineers, Finite Element Methods from First Principles, Computational Structural Simulation with CalculiX and OpenSeesPy, Structural Dynamics and Earthquake Engineering, Shell Mechanics, Form-Finding and Structural Stability, Computational Materials and Constitutive Modelling, Engineering Optimisation and Uncertainty Quantification, Sustainable Engineering and Carbon Assessment, and Research Software and Reproducibility are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Pathways 01 and 02 are available to begin. Pathways 03 to 12 are partly open. No pathway is in development.</desc>
+  <title>Four pieces. Forty rooms in five chapters. The whole-building median is {facts["building"]} percent and the floor median is {facts["floor"]} percent. Sixteen taught courses are open. Pathways 01 and 02 are available to begin. All twelve pathways are available.</title>
+  <desc>{COURSE_TITLE}, Python for Engineering and Scientific Computing, Engineering Mathematics I, Linear Algebra and Numerical Methods for Engineers, Engineering Statics and Structural Mechanics I, Computational Geometry and Parametric Modelling for Engineers, Finite Element Methods from First Principles, Computational Structural Simulation with CalculiX and OpenSeesPy, Structural Dynamics and Earthquake Engineering, Shell Mechanics, Form-Finding and Structural Stability, Computational Materials and Constitutive Modelling, Engineering Optimisation and Uncertainty Quantification, Sustainable Engineering and Carbon Assessment, Research Software and Reproducibility, Scientific Research and Publication, and Advanced Research Specialisations are the taught courses. The count is the ShellBench base case and does not calculate a building. 32 of 33 buildings are lighter. Pathways 01 and 02 are available to begin. All twelve pathways are available. No pathway is in development.</desc>
   {defs(width, height)}
   <style>{style()}</style>
   {chrome(width, height)}
@@ -521,7 +528,7 @@ def limits(facts: dict[str, str]) -> str:
         "The count reads stored marks. It does not calculate.",
         "Not a life-cycle total. Not a seismic-safety claim.",
         "Diagrid, ribs, and ShellForm are not lessons yet.",
-        "Pathways 03 to 12 are partly open.",
+        "All twelve pathways are available.",
     ]
     left = "\n      ".join(text(56, 118 + 42 * i, line, "sandnote", 16, "serif") for i, line in enumerate(lines))
     checks = [
@@ -538,7 +545,7 @@ def limits(facts: dict[str, str]) -> str:
     building = facts["building"]
     floor = facts["floor"]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">
-  <title>Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. Pathways 03 to 12 are partly open.</title>
+  <title>Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. All twelve pathways are available. Publication is not offered, and the studies are not rerun.</title>
   <desc>The quoted count remains {building} percent for the whole building and {floor} percent for the floor, in 32 of 33 buildings. The count is A1-A3 material at screening level. It is not a seismic-safety claim.</desc>
   {defs(width, height)}
   <style>{style()}</style>
@@ -594,7 +601,8 @@ def main() -> None:
         "prefers-reduced-motion",
         COURSE_TITLE,
         "ShellBench",
-        "2 of 12",
+        "All twelve pathways are available",
+        "Sixteen taught courses",
         "not a finite-element analysis",
     )
     missing = [item for item in required if item not in joined]
