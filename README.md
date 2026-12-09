@@ -30,7 +30,7 @@ The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <h
 | Course 12 | Design variables, a surrogate, and a candidate checked on the original beam model. Not a completed optimisation programme, and not the diagrid campaign. |
 | Course 13 | A functional unit, a boundary, and a synthetic member comparison. Not a building life-cycle assessment, and not a market ranking of steel and concrete. |
 | Course 14 | A configuration, a test, and a manifest for one classroom beam. Not a validated structure, and not a professional software qualification. |
-| Paths | Pathways 01 and 02 are available to begin. Pathways 03 to 12 are partly open. None is only named, and none is in development. |
+| Paths | Pathways 01 and 02 are available to begin. Pathways 03 to 12 are partly open. None is only named, and none is in development. A course stays available now when its pathway is partly open. |
 
 Drag the cyan tip. Drag empty space to look around. Try. A miss draws what is left, in sand, and keeps the lesson back. The next room stays shut until this one is done. Progress stays in this browser.
 

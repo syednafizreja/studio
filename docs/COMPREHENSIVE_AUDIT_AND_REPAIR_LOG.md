@@ -156,6 +156,23 @@ This file records defects found in the Computational Engineering Academy and wha
 - Evidence: Course 08 pytest on Python 3.15: 3 passed, 7 skipped. Six skips are "CalculiX ccx is not installed". One is missing `openseespy`. Course 09: 13 passed, 1 skipped, missing `openseespy`. Course 10: 5 passed, 3 skipped, CalculiX ccx is not installed. `ccx` is not on PATH.
 - Correction: none. A missing solver is a skip, not a pass and not a formula change.
 
+## AUD-018 — Pathway status was read as the course status
+
+- Severity: P1
+- Affected: `courses.html`, `pathways.html`, `index.html`, `README.md`
+- Description: Catalogue groups and the course map used the pathway badge "Partly open" above courses whose own publication is available. Pathways 11 and 12 are partial in `map.js`, with hrefs to Courses 15 and 16. They are not planned. The registry was not rewritten to match a table that disagreed with the file.
+- Correction: Course badges say "Course status: Available now". Pathway badges say "Pathway status: Available now" or "Pathway status: Partly open". The course filter no longer offers a pathway value.
+- Test: `node --test test/status.test.js test/catalogue.test.js test/home.test.js` after the edit. The status file passed. Catalogue and home passed in the same run as the course 05 and 08 files.
+- Remaining limitation: Not every lesson was re-opened in a browser after the badge change.
+
+## AUD-019 — Display headings used a line-height below 1
+
+- Severity: P1
+- Affected: `src/atlas/atlas.css`
+- Description: `.atlas-display` used line-height 0.98 and letter-spacing -0.03em. Pathway rows used an auto column that could collide with a long title.
+- Correction: Line-height 1.12, letter-spacing -0.015em, and a wrapping grid column. No overflow hidden.
+- Remaining limitation: Eight widths were not re-shot for all 264 lessons in this pass.
+
 ## AUD-017 — Notebooks were parsed and not executed
 
 - Severity: note

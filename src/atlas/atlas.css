@@ -1,7 +1,10 @@
 /* Living Engineering Atlas. Phase 1 surfaces. */
 
 body.home.atlas {
-  background: var(--bg);
+  background:
+    radial-gradient(42rem 24rem at 88% 0%, rgba(30, 58, 138, 0.16), transparent 62%),
+    radial-gradient(36rem 22rem at 0% 12%, rgba(15, 95, 120, 0.14), transparent 58%),
+    var(--bg);
 }
 
 body.home.atlas h1,
@@ -9,13 +12,13 @@ body[data-atlas="index"] h1,
 .atlas-display {
   font-family: var(--atlas-display);
   font-weight: 400;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
 }
 
 body.home.atlas .atlas-display {
   max-width: 12em;
   font-size: clamp(2.7rem, 1.1rem + 3.6vw, 4.75rem);
-  line-height: 0.98;
+  line-height: 1.12;
 }
 
 body.home.atlas .lead { max-width: 38rem; }
@@ -208,12 +211,31 @@ body[data-atlas="index"] .course-head {
 .course-map li,
 body.home.atlas .pathways li {
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1.4fr) auto;
+  grid-template-columns: 3rem minmax(0, 1fr) minmax(9rem, max-content);
   gap: 0.35rem 1rem;
-  align-items: baseline;
+  align-items: start;
   padding: 0.85rem 0;
   border-top: 1px solid var(--rule);
   background: transparent;
+}
+
+.course-map a,
+.course-map .status,
+.catalogue-list h3,
+.catalogue-group h2,
+body.home.atlas .pathways a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.status[data-kind="course"] {
+  color: var(--atlas-indigo);
+  font-weight: 600;
+}
+
+.status[data-kind="pathway"] {
+  color: var(--atlas-sand-text);
 }
 
 .course-glyph { width: 5.5rem; height: auto; }
@@ -225,6 +247,14 @@ body.home.atlas .pathways li {
   padding: 1.1rem 0;
   border-top: 1px solid var(--rule);
 }
+
+.catalogue-group {
+  margin: 1.75rem 0 0;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--atlas-indigo);
+}
+
+.catalogue-group > .status { margin-top: 0.2rem; }
 
 .catalogue-list .idx { grid-column: 2; color: var(--muted); font-family: var(--atlas-mono); }
 .catalogue-list .course-glyph { grid-column: 1; grid-row: 1 / span 4; }

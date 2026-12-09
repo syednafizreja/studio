@@ -1,5 +1,9 @@
 # Design direction
 
+The 9 Dec 2026 pass keeps the atlas and makes two things louder. Course publication and pathway publication use different sentences. The homepage ground is porcelain with a cobalt and teal wash, so the first screen is not a flat field. Display type no longer uses a line-height below 1.
+
+Pathways 11 and 12 stay partly open in the registry because Courses 15 and 16 are published and linked. That is not a planned path with no page.
+
 The Living Engineering Atlas is the presentation of the Computational Engineering Academy. Engineering is shown as a system a learner can change: a member, its supports, a load, the reaction, and the equation that ties them together.
 
 The Academy keeps its own name, its sixteen courses, its forty-room Studio, and its seven research studies. The new surface is not a second product.

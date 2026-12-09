@@ -68,7 +68,7 @@
           <div class="finder-field"><label for="subject-filter">Subject</label><select id="subject-filter" name="subject-filter"><option value="">All subjects</option><option value="Shells">Shells</option><option value="Materials">Materials</option><option value="Optimisation">Optimisation</option><option value="Carbon">Carbon</option><option value="Reproducibility">Reproducibility</option><option value="Publication">Publication</option><option value="Specialisation">Specialisation</option><option value="Foundations">Foundations</option><option value="Programming">Programming</option><option value="Calculus">Calculus</option><option value="Linear algebra">Linear algebra</option><option value="Statics">Statics</option><option value="Geometry">Geometry</option><option value="Finite elements">Finite elements</option><option value="Simulation">Simulation</option><option value="Dynamics">Dynamics</option></select></div>
           <div class="finder-field"><label for="level-filter">Learning level</label><select id="level-filter" name="level-filter"><option value="">All levels</option><option value="opening">Opening course</option><option value="continues">Continues from earlier courses</option></select></div>
           <div class="finder-field"><label for="prereq-filter">Prerequisite status</label><select id="prereq-filter" name="prereq-filter"><option value="">Any prerequisite status</option><option value="none">No named prerequisite</option><option value="named">Prerequisites named</option></select></div>
-          <div class="finder-field"><label for="status-filter">Published status</label><select id="status-filter" name="status-filter"><option value="">Any published status</option><option value="available">Available now</option><option value="partial">Partly open</option><option value="planned">Planned</option></select></div>
+          <div class="finder-field"><label for="status-filter">Course publication</label><select id="status-filter" name="status-filter"><option value="">Any published status</option><option value="available">Course available now</option><option value="planned">Planned</option></select></div>
           <div class="finder-field"><label for="tool-filter">Tools or methods</label><select id="tool-filter" name="tool-filter"><option value="">All tools</option><option value="CalculiX">CalculiX</option><option value="JavaScript">JavaScript</option><option value="OpenSeesPy">OpenSeesPy</option><option value="Python">Python</option><option value="Reading">Reading</option><option value="Three.js">Three.js</option></select></div>
           <button type="button" id="catalogue-reset">Reset</button>
           <p id="catalogue-count" aria-live="polite">16 courses</p>
@@ -80,21 +80,21 @@
         </noscript>
       </div>
     </section>
-    <div class="sheet"><h2>Course map</h2><p class="measure">Each number opens the course. The list below is the same registry, with search.</p><ol class="course-map"><li><span class="idx">01</span><a href="#pathway-group-01">Engineering and mathematical foundations</a><span class="status" data-state="now">Available now</span><span class="map-courses"><a href="courses/01-engineering-foundations/index.html">01</a> <a href="courses/03-calculus-differential-equations/index.html">03</a> <a href="courses/04-linear-algebra-numerical-methods/index.html">04</a></span></li><li><span class="idx">02</span><a href="#pathway-group-02">Programming and scientific computing</a><span class="status" data-state="now">Available now</span><span class="map-courses"><a href="courses/02-python-engineering/index.html">02</a></span></li><li><span class="idx">03</span><a href="#pathway-group-03">Computational geometry and parametric design</a><span class="status" data-state="partial">Partly open</span><span class="map-courses"><a href="courses/06-computational-geometry/index.html">06</a></span></li><li><span class="idx">04</span><a href="#pathway-group-04">Structural mechanics and numerical methods</a><span class="status" data-state="partial">Partly open</span><span class="map-courses"><a href="courses/05-statics-structural-mechanics/index.html">05</a> <a href="courses/10-shell-mechanics/index.html">10</a></span></li><li><span class="idx">05</span><a href="#pathway-group-05">Finite element methods</a><span class="status" data-state="partial">Partly open</span><span class="map-courses"><a href="courses/07-finite-element-methods/index.html">07</a> <a href="courses/08-structural-simulation/index.html">08</a></span></li><li><span class="idx">06</span><a href="#pathway-group-06">Computational materials</a><span class="status" data-state="partial">Partly open</span><span class="map-courses"><a href="courses/11-computational-materials/index.html">11</a></span></li><li><span class="idx">07</span><a href="#pathway-group-07">Seismic engineering</a><span class="status" data-state="partial">Partly open</span><span class="map-courses"><a href="courses/09-structural-dynamics/index.html">09</a></span></li><li><span class="idx">08</span><a href="#pathway-group-08">Optimisation and uncertainty</a><span class="status" data-state="partial">Partly open</span><span class="map-courses"><a href="courses/12-engineering-optimisation/index.html">12</a></span></li><li><span class="idx">09</span><a href="#pathway-group-09">Sustainable engineering and carbon assessment</a><span class="status" data-state="partial">Partly open</span><span class="map-courses"><a href="courses/13-sustainable-engineering/index.html">13</a></span></li><li><span class="idx">10</span><a href="#pathway-group-10">Research software and reproducibility</a><span class="status" data-state="partial">Partly open</span><span class="map-courses"><a href="courses/14-research-software-reproducibility/index.html">14</a></span></li><li><span class="idx">11</span><a href="#pathway-group-11">Scientific research and publication</a><span class="status" data-state="partial">Partly open</span><span class="map-courses"><a href="courses/15-scientific-research-publication/index.html">15</a></span></li><li><span class="idx">12</span><a href="#pathway-group-12">Advanced research specialisations</a><span class="status" data-state="partial">Partly open</span><span class="map-courses"><a href="courses/16-research-specialisations/index.html">16</a></span></li></ol></div>
+    <div class="sheet"><h2>Learning pathways</h2><p class="measure">This list is the twelve pathways, not the course publication status. A course below is available now even when its pathway is partly open. Each course number opens that course.</p><ol class="course-map"><li><span class="idx">01</span><a href="#pathway-group-01">Engineering and mathematical foundations</a><span class="status" data-kind="pathway" data-state="now">Pathway status: Available now</span><span class="map-courses"><a href="courses/01-engineering-foundations/index.html">01</a> <a href="courses/03-calculus-differential-equations/index.html">03</a> <a href="courses/04-linear-algebra-numerical-methods/index.html">04</a></span></li><li><span class="idx">02</span><a href="#pathway-group-02">Programming and scientific computing</a><span class="status" data-kind="pathway" data-state="now">Pathway status: Available now</span><span class="map-courses"><a href="courses/02-python-engineering/index.html">02</a></span></li><li><span class="idx">03</span><a href="#pathway-group-03">Computational geometry and parametric design</a><span class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</span><span class="map-courses"><a href="courses/06-computational-geometry/index.html">06</a></span></li><li><span class="idx">04</span><a href="#pathway-group-04">Structural mechanics and numerical methods</a><span class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</span><span class="map-courses"><a href="courses/05-statics-structural-mechanics/index.html">05</a> <a href="courses/10-shell-mechanics/index.html">10</a></span></li><li><span class="idx">05</span><a href="#pathway-group-05">Finite element methods</a><span class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</span><span class="map-courses"><a href="courses/07-finite-element-methods/index.html">07</a> <a href="courses/08-structural-simulation/index.html">08</a></span></li><li><span class="idx">06</span><a href="#pathway-group-06">Computational materials</a><span class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</span><span class="map-courses"><a href="courses/11-computational-materials/index.html">11</a></span></li><li><span class="idx">07</span><a href="#pathway-group-07">Seismic engineering</a><span class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</span><span class="map-courses"><a href="courses/09-structural-dynamics/index.html">09</a></span></li><li><span class="idx">08</span><a href="#pathway-group-08">Optimisation and uncertainty</a><span class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</span><span class="map-courses"><a href="courses/12-engineering-optimisation/index.html">12</a></span></li><li><span class="idx">09</span><a href="#pathway-group-09">Sustainable engineering and carbon assessment</a><span class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</span><span class="map-courses"><a href="courses/13-sustainable-engineering/index.html">13</a></span></li><li><span class="idx">10</span><a href="#pathway-group-10">Research software and reproducibility</a><span class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</span><span class="map-courses"><a href="courses/14-research-software-reproducibility/index.html">14</a></span></li><li><span class="idx">11</span><a href="#pathway-group-11">Scientific research and publication</a><span class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</span><span class="map-courses"><a href="courses/15-scientific-research-publication/index.html">15</a></span></li><li><span class="idx">12</span><a href="#pathway-group-12">Advanced research specialisations</a><span class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</span><span class="map-courses"><a href="courses/16-research-specialisations/index.html">16</a></span></li></ol></div>
     <div class="sheet catalogue-sheet" id="catalogue">
       <section class="catalogue-group" data-pathway="01" aria-labelledby="pathway-group-01">
         <h2 id="pathway-group-01"><span class="idx">01</span> Engineering and mathematical foundations</h2>
-        <p class="status" data-state="now">Available now</p>
+        <p class="status" data-kind="pathway" data-state="now">Pathway status: Available now</p>
         <ol class="catalogue-list">
           <li data-course="01" data-pathway="01" data-subject="Foundations" data-level="opening" data-prereq="none" data-publication="available" data-tools="JavaScript Python"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><line x1="14" y1="28" x2="40" y2="28" stroke="#9a3412" stroke-width="1.6"/><path d="M34 24 l8 4-8 4" fill="none" stroke="#9a3412" stroke-width="1.6"/><line x1="74" y1="28" x2="48" y2="28" stroke="#0f5f78" stroke-width="1.6"/><path d="M54 24 l-8 4 8 4" fill="none" stroke="#0f5f78" stroke-width="1.6"/><circle cx="44" cy="28" r="2.4" fill="#12202b"/></svg>
             <span class="idx">01</span>
             <h3><a href="courses/01-engineering-foundations/index.html">Engineering Mathematics and Computational Foundations</a></h3>
             <p class="catalogue-lead">From physical intuition to your first verified engineering program.</p>
             <p class="catalogue-meta">
-              <span>Pathway 01. Engineering and mathematical foundations. Available now</span>
+              <span>Pathway 01. Engineering and mathematical foundations. The pathway can be begun. The course is available now.</span>
               <span>9 lessons</span>
               <span>1 laboratory</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Foundations</span><span>Level: Opening course</span><span>Prerequisites: none named</span><span>Tools: JavaScript, Python</span><p class="path-action"><a href="courses/01-engineering-foundations/index.html">Open course</a></p>
           </li>
@@ -103,10 +103,10 @@
             <h3><a href="courses/03-calculus-differential-equations/index.html">Engineering Mathematics I: Calculus and differential equations</a></h3>
             <p class="catalogue-lead">Understand change, accumulation and the mathematical laws governing engineering systems.</p>
             <p class="catalogue-meta">
-              <span>Pathway 01. Engineering and mathematical foundations. Available now</span>
+              <span>Pathway 01. Engineering and mathematical foundations. The pathway can be begun. The course is available now.</span>
               <span>16 lessons</span>
               <span>10 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Calculus</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02</span><span>Tools: JavaScript</span><p class="path-action"><a href="courses/03-calculus-differential-equations/index.html">Open course</a></p>
           </li>
@@ -115,10 +115,10 @@
             <h3><a href="courses/04-linear-algebra-numerical-methods/index.html">Linear Algebra and Numerical Methods for Engineers</a></h3>
             <p class="catalogue-lead">From vectors and matrices to engineering systems, eigenvalues and computational solutions.</p>
             <p class="catalogue-meta">
-              <span>Pathway 01. Engineering and mathematical foundations. Available now</span>
+              <span>Pathway 01. Engineering and mathematical foundations. The pathway can be begun. The course is available now.</span>
               <span>16 lessons</span>
               <span>12 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Linear algebra</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02, Course 03</span><span>Tools: JavaScript</span><p class="path-action"><a href="courses/04-linear-algebra-numerical-methods/index.html">Open course</a></p>
           </li>
@@ -126,17 +126,17 @@
       </section>
       <section class="catalogue-group" data-pathway="02" aria-labelledby="pathway-group-02">
         <h2 id="pathway-group-02"><span class="idx">02</span> Programming and scientific computing</h2>
-        <p class="status" data-state="now">Available now</p>
+        <p class="status" data-kind="pathway" data-state="now">Pathway status: Available now</p>
         <ol class="catalogue-list">
           <li data-course="02" data-pathway="02" data-subject="Programming" data-level="continues" data-prereq="named" data-publication="available" data-tools="Python"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><path d="M18 16 h36 M18 28 h28 M18 40 h40" fill="none" stroke="#1e3a8a" stroke-width="1.6"/></svg>
             <span class="idx">02</span>
             <h3><a href="courses/02-python-engineering/index.html">Python for Engineering and Scientific Computing</a></h3>
             <p class="catalogue-lead">From your first Python program to reproducible engineering computations.</p>
             <p class="catalogue-meta">
-              <span>Pathway 02. Programming and scientific computing. Available now</span>
+              <span>Pathway 02. Programming and scientific computing. The pathway can be begun. The course is available now.</span>
               <span>14 lessons</span>
               <span>8 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Programming</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01</span><span>Tools: Python</span><p class="path-action"><a href="courses/02-python-engineering/index.html">Open course</a></p>
           </li>
@@ -144,17 +144,17 @@
       </section>
       <section class="catalogue-group" data-pathway="03" aria-labelledby="pathway-group-03">
         <h2 id="pathway-group-03"><span class="idx">03</span> Computational geometry and parametric design</h2>
-        <p class="status" data-state="partial">Partly open</p>
+        <p class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</p>
         <ol class="catalogue-list">
           <li data-course="06" data-pathway="03" data-subject="Geometry" data-level="continues" data-prereq="named" data-publication="available" data-tools="JavaScript Three.js"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><path d="M12 40 Q44 8 76 40" fill="none" stroke="#0f5f56" stroke-width="1.6"/><path d="M20 40 l8-6 8 6 8-6 8 6 8-6" fill="none" stroke="#1e3a8a" stroke-width="1.2"/></svg>
             <span class="idx">06</span>
             <h3><a href="courses/06-computational-geometry/index.html">Computational Geometry and Parametric Modelling for Engineers</a></h3>
             <p class="catalogue-lead">From coordinate systems and geometric equations to parametric structures and computational meshes.</p>
             <p class="catalogue-meta">
-              <span>Pathway 03. Computational geometry and parametric design. Partly open</span>
+              <span>Pathway 03. Computational geometry and parametric design. The pathway is partly open. The course is available now.</span>
               <span>16 lessons</span>
               <span>12 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Geometry</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02, Course 03, Course 04, Course 05</span><span>Tools: JavaScript, Three.js</span><p class="path-action"><a href="courses/06-computational-geometry/index.html">Open course</a></p>
           </li>
@@ -162,17 +162,17 @@
       </section>
       <section class="catalogue-group" data-pathway="04" aria-labelledby="pathway-group-04">
         <h2 id="pathway-group-04"><span class="idx">04</span> Structural mechanics and numerical methods</h2>
-        <p class="status" data-state="partial">Partly open</p>
+        <p class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</p>
         <ol class="catalogue-list">
           <li data-course="05" data-pathway="04" data-subject="Statics" data-level="continues" data-prereq="named" data-publication="available" data-tools="JavaScript"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><line x1="16" y1="24" x2="72" y2="24" stroke="#12202b" stroke-width="2"/><path d="M16 28 l-6 10 h12 z M72 28 l-6 10 h12 z" fill="none" stroke="#12202b" stroke-width="1.3"/><path d="M28 8 v12 M44 8 v12 M60 8 v12" fill="none" stroke="#9a3412" stroke-width="1.3"/></svg>
             <span class="idx">05</span>
             <h3><a href="courses/05-statics-structural-mechanics/index.html">Engineering Statics and Structural Mechanics I</a></h3>
             <p class="catalogue-lead">Understand how structures carry loads, develop internal forces, resist stress and deform.</p>
             <p class="catalogue-meta">
-              <span>Pathway 04. Structural mechanics and numerical methods. Partly open</span>
+              <span>Pathway 04. Structural mechanics and numerical methods. The pathway is partly open. The course is available now.</span>
               <span>16 lessons</span>
               <span>14 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Statics</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02, Course 03, Course 04</span><span>Tools: JavaScript</span><p class="path-action"><a href="courses/05-statics-structural-mechanics/index.html">Open course</a></p>
           </li>
@@ -181,10 +181,10 @@
             <h3><a href="courses/10-shell-mechanics/index.html">Shell Mechanics, Form-Finding and Structural Stability</a></h3>
             <p class="catalogue-lead">From curved geometry and force-density form-finding to finite element shell analysis and buckling.</p>
             <p class="catalogue-meta">
-              <span>Pathway 04. Structural mechanics and numerical methods. Partly open</span>
+              <span>Pathway 04. Structural mechanics and numerical methods. The pathway is partly open. The course is available now.</span>
               <span>20 lessons</span>
               <span>14 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Shells</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02, Course 03, Course 04, Course 05, Course 06, Course 07, Course 08, Course 09</span><span>Tools: JavaScript, CalculiX</span><p class="path-action"><a href="courses/10-shell-mechanics/index.html">Open course</a></p>
           </li>
@@ -192,17 +192,17 @@
       </section>
       <section class="catalogue-group" data-pathway="05" aria-labelledby="pathway-group-05">
         <h2 id="pathway-group-05"><span class="idx">05</span> Finite element methods</h2>
-        <p class="status" data-state="partial">Partly open</p>
+        <p class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</p>
         <ol class="catalogue-list">
           <li data-course="07" data-pathway="05" data-subject="Finite elements" data-level="continues" data-prereq="named" data-publication="available" data-tools="JavaScript"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><path d="M16 40 l20-26 20 26 z M36 14 l20 26 M56 40 l-20-10" fill="none" stroke="#1e3a8a" stroke-width="1.3"/></svg>
             <span class="idx">07</span>
             <h3><a href="courses/07-finite-element-methods/index.html">Finite Element Methods from First Principles</a></h3>
             <p class="catalogue-lead">Understand, derive, implement, verify and build your first finite element solver.</p>
             <p class="catalogue-meta">
-              <span>Pathway 05. Finite element methods. Partly open</span>
+              <span>Pathway 05. Finite element methods. The pathway is partly open. The course is available now.</span>
               <span>17 lessons</span>
               <span>12 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Finite elements</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02, Course 03, Course 04, Course 05, Course 06</span><span>Tools: JavaScript</span><p class="path-action"><a href="courses/07-finite-element-methods/index.html">Open course</a></p>
           </li>
@@ -211,10 +211,10 @@
             <h3><a href="courses/08-structural-simulation/index.html">Computational Structural Simulation with CalculiX and OpenSeesPy</a></h3>
             <p class="catalogue-lead">Turn geometry, materials, loads and boundary conditions into verified structural simulations.</p>
             <p class="catalogue-meta">
-              <span>Pathway 05. Finite element methods. Partly open</span>
+              <span>Pathway 05. Finite element methods. The pathway is partly open. The course is available now.</span>
               <span>19 lessons</span>
               <span>12 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Simulation</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02, Course 03, Course 04, Course 05, Course 06, Course 07</span><span>Tools: JavaScript, CalculiX, OpenSeesPy</span><p class="path-action"><a href="courses/08-structural-simulation/index.html">Open course</a></p>
           </li>
@@ -222,17 +222,17 @@
       </section>
       <section class="catalogue-group" data-pathway="06" aria-labelledby="pathway-group-06">
         <h2 id="pathway-group-06"><span class="idx">06</span> Computational materials</h2>
-        <p class="status" data-state="partial">Partly open</p>
+        <p class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</p>
         <ol class="catalogue-list">
           <li data-course="11" data-pathway="06" data-subject="Materials" data-level="continues" data-prereq="named" data-publication="available" data-tools="JavaScript Python"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><path d="M22 40 C22 18 66 18 66 30 C66 44 22 44 22 24" fill="none" stroke="#9a3412" stroke-width="1.5"/></svg>
             <span class="idx">11</span>
             <h3><a href="courses/11-computational-materials/index.html">Computational Materials and Constitutive Modelling</a></h3>
             <p class="catalogue-lead">From material behaviour and stress-strain relationships to thermodynamically consistent computational material models.</p>
             <p class="catalogue-meta">
-              <span>Pathway 06. Computational materials. Partly open</span>
+              <span>Pathway 06. Computational materials. The pathway is partly open. The course is available now.</span>
               <span>21 lessons</span>
               <span>14 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Materials</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02, Course 03, Course 04, Course 05, Course 06, Course 07, Course 08, Course 09, Course 10</span><span>Tools: JavaScript, Python</span><p class="path-action"><a href="courses/11-computational-materials/index.html">Open course</a></p>
           </li>
@@ -240,17 +240,17 @@
       </section>
       <section class="catalogue-group" data-pathway="07" aria-labelledby="pathway-group-07">
         <h2 id="pathway-group-07"><span class="idx">07</span> Seismic engineering</h2>
-        <p class="status" data-state="partial">Partly open</p>
+        <p class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</p>
         <ol class="catalogue-list">
           <li data-course="09" data-pathway="07" data-subject="Dynamics" data-level="continues" data-prereq="named" data-publication="available" data-tools="JavaScript OpenSeesPy"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><path d="M12 28 C22 8 30 8 40 28 S58 48 68 28 78 12 80 20" fill="none" stroke="#0f5f78" stroke-width="1.6"/></svg>
             <span class="idx">09</span>
             <h3><a href="courses/09-structural-dynamics/index.html">Structural Dynamics and Earthquake Engineering</a></h3>
             <p class="catalogue-lead">From a vibrating mass to nonlinear seismic analysis of structural systems.</p>
             <p class="catalogue-meta">
-              <span>Pathway 07. Seismic engineering. Partly open</span>
+              <span>Pathway 07. Seismic engineering. The pathway is partly open. The course is available now.</span>
               <span>21 lessons</span>
               <span>16 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Dynamics</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02, Course 03, Course 04, Course 05, Course 06, Course 07, Course 08</span><span>Tools: JavaScript, OpenSeesPy</span><p class="path-action"><a href="courses/09-structural-dynamics/index.html">Open course</a></p>
           </li>
@@ -258,17 +258,17 @@
       </section>
       <section class="catalogue-group" data-pathway="08" aria-labelledby="pathway-group-08">
         <h2 id="pathway-group-08"><span class="idx">08</span> Optimisation and uncertainty</h2>
-        <p class="status" data-state="partial">Partly open</p>
+        <p class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</p>
         <ol class="catalogue-list">
           <li data-course="12" data-pathway="08" data-subject="Optimisation" data-level="continues" data-prereq="named" data-publication="available" data-tools="JavaScript"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><line x1="18" y1="44" x2="18" y2="12" stroke="#12202b" stroke-width="1.2"/><line x1="18" y1="44" x2="74" y2="44" stroke="#12202b" stroke-width="1.2"/><circle cx="32" cy="34" r="2" fill="#1e3a8a"/><circle cx="46" cy="26" r="2" fill="#0f5f56"/><circle cx="60" cy="22" r="2" fill="#9a3412"/></svg>
             <span class="idx">12</span>
             <h3><a href="courses/12-engineering-optimisation/index.html">Engineering Optimisation and Uncertainty Quantification</a></h3>
             <p class="catalogue-lead">From design variables and constraints to surrogate-assisted, multi-objective engineering decisions under uncertainty.</p>
             <p class="catalogue-meta">
-              <span>Pathway 08. Optimisation and uncertainty. Partly open</span>
+              <span>Pathway 08. Optimisation and uncertainty. The pathway is partly open. The course is available now.</span>
               <span>21 lessons</span>
               <span>14 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Optimisation</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02, Course 03, Course 04, Course 05, Course 07, Course 08</span><span>Tools: JavaScript</span><p class="path-action"><a href="courses/12-engineering-optimisation/index.html">Open course</a></p>
           </li>
@@ -276,17 +276,17 @@
       </section>
       <section class="catalogue-group" data-pathway="09" aria-labelledby="pathway-group-09">
         <h2 id="pathway-group-09"><span class="idx">09</span> Sustainable engineering and carbon assessment</h2>
-        <p class="status" data-state="partial">Partly open</p>
+        <p class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</p>
         <ol class="catalogue-list">
           <li data-course="13" data-pathway="09" data-subject="Carbon" data-level="continues" data-prereq="named" data-publication="available" data-tools="JavaScript"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><rect x="20" y="14" width="48" height="30" fill="none" stroke="#0f5f56" stroke-width="1.4"/><path d="M20 24 h48 M34 14 v30" fill="none" stroke="#12202b" stroke-width="1"/></svg>
             <span class="idx">13</span>
             <h3><a href="courses/13-sustainable-engineering/index.html">Sustainable Engineering and Carbon Assessment</a></h3>
             <p class="catalogue-lead">From material quantities and environmental product declarations to life-cycle assessment and low-carbon structural design.</p>
             <p class="catalogue-meta">
-              <span>Pathway 09. Sustainable engineering and carbon assessment. Partly open</span>
+              <span>Pathway 09. Sustainable engineering and carbon assessment. The pathway is partly open. The course is available now.</span>
               <span>21 lessons</span>
               <span>14 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Carbon</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02, Course 03, Course 04, Course 05, Course 06, Course 07, Course 08, Course 09, Course 10, Course 11, Course 12</span><span>Tools: JavaScript</span><p class="path-action"><a href="courses/13-sustainable-engineering/index.html">Open course</a></p>
           </li>
@@ -294,17 +294,17 @@
       </section>
       <section class="catalogue-group" data-pathway="10" aria-labelledby="pathway-group-10">
         <h2 id="pathway-group-10"><span class="idx">10</span> Research software and reproducibility</h2>
-        <p class="status" data-state="partial">Partly open</p>
+        <p class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</p>
         <ol class="catalogue-list">
           <li data-course="14" data-pathway="10" data-subject="Reproducibility" data-level="continues" data-prereq="named" data-publication="available" data-tools="Python"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><path d="M24 14 h34 v28 H24 z M24 22 h34 M30 30 h16" fill="none" stroke="#1e3a8a" stroke-width="1.4"/></svg>
             <span class="idx">14</span>
             <h3><a href="courses/14-research-software-reproducibility/index.html">Research Software and Reproducibility</a></h3>
             <p class="catalogue-lead">A script that runs and draws a plausible curve is not yet a research result. Another person should be able to see the question, the inputs, the method, the environment, the command, the outputs, and the limits.</p>
             <p class="catalogue-meta">
-              <span>Pathway 10. Research software and reproducibility. Partly open</span>
+              <span>Pathway 10. Research software and reproducibility. The pathway is partly open. The course is available now.</span>
               <span>21 lessons</span>
               <span>14 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Reproducibility</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02, Course 03, Course 04, Course 05, Course 06, Course 07, Course 08, Course 09, Course 10, Course 11, Course 12, Course 13</span><span>Tools: Python</span><p class="path-action"><a href="courses/14-research-software-reproducibility/index.html">Open course</a></p>
           </li>
@@ -312,17 +312,17 @@
       </section>
       <section class="catalogue-group" data-pathway="11" aria-labelledby="pathway-group-11">
         <h2 id="pathway-group-11"><span class="idx">11</span> Scientific research and publication</h2>
-        <p class="status" data-state="partial">Partly open</p>
+        <p class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</p>
         <ol class="catalogue-list">
           <li data-course="15" data-pathway="11" data-subject="Publication" data-level="continues" data-prereq="named" data-publication="available" data-tools="JavaScript"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><path d="M26 12 h28 l10 10 v24 H26 z M54 12 v10 h10" fill="none" stroke="#12202b" stroke-width="1.4"/></svg>
             <span class="idx">15</span>
             <h3><a href="courses/15-scientific-research-publication/index.html">Scientific Research and Publication</a></h3>
             <p class="catalogue-lead">Write a claim another person can check, and say what the number does not establish. This course does not submit a paper.</p>
             <p class="catalogue-meta">
-              <span>Pathway 11. Scientific research and publication. Partly open</span>
+              <span>Pathway 11. Scientific research and publication. The pathway is partly open. The course is available now.</span>
               <span>8 lessons</span>
               <span>4 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Publication</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 01, Course 02, Course 05, Course 14</span><span>Tools: JavaScript</span><p class="path-action"><a href="courses/15-scientific-research-publication/index.html">Open course</a></p>
           </li>
@@ -330,17 +330,17 @@
       </section>
       <section class="catalogue-group" data-pathway="12" aria-labelledby="pathway-group-12">
         <h2 id="pathway-group-12"><span class="idx">12</span> Advanced research specialisations</h2>
-        <p class="status" data-state="partial">Partly open</p>
+        <p class="status" data-kind="pathway" data-state="partial">Pathway status: Partly open</p>
         <ol class="catalogue-list">
           <li data-course="16" data-pathway="12" data-subject="Specialisation" data-level="continues" data-prereq="named" data-publication="available" data-tools="Reading"><svg class="course-glyph" viewBox="0 0 88 56" aria-hidden="true" focusable="false"><path d="M18 16 h52 M18 28 h40 M18 40 h46" fill="none" stroke="#1e3a8a" stroke-width="1.4"/><circle cx="70" cy="40" r="2" fill="#0f5f56"/></svg>
             <span class="idx">16</span>
             <h3><a href="courses/16-research-specialisations/index.html">Advanced Research Specialisations</a></h3>
             <p class="catalogue-lead">Read every named specialisation against its classroom course and its research record. The studies are not rerun.</p>
             <p class="catalogue-meta">
-              <span>Pathway 12. Advanced research specialisations. Partly open</span>
+              <span>Pathway 12. Advanced research specialisations. The pathway is partly open. The course is available now.</span>
               <span>8 lessons</span>
               <span>4 laboratories</span>
-              <span class="status" data-state="now">Available now</span>
+              <span class="status" data-kind="course" data-state="now">Course status: Available now</span>
             </p>
             <span>Subject: Specialisation</span><span>Level: Continues from earlier courses</span><span>Prerequisites: Course 09, Course 10, Course 11, Course 12, Course 13, Course 15</span><span>Tools: Reading</span><p class="path-action"><a href="courses/16-research-specialisations/index.html">Open course</a></p>
           </li>
