@@ -10,7 +10,7 @@ Homepage, course catalogue, pathways, Course 01 overview, lesson 04 of Course 01
 
 The homepage at 1440 and 1920 px puts the headline beside the teaching beam. The beam is the Course 14 closed form. At 12000 N/m the figure reads 48 kN, 96 kN m, 72 MPa, and 15.238 mm, with the fraction 8/525 m. The night panel, the labelled load, and the assumption paragraph are one instrument, not a row of cards.
 
-The catalogue is a list with filters, not a grid of identical cards. Pathway status on that page matches the registry: pathways 01 and 02 available, 03 to 12 partly open.
+The catalogue is a list with filters, not a grid of identical cards. Pathway status on that page matches the registry: pathways 01 and 02 available, all 12 pathways available.
 
 The research hub leads with the limit: a stored number is not a measurement, and the Academy is not a degree. The seven dossier titles are the seven studies.
 

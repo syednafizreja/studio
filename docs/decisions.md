@@ -293,3 +293,7 @@ Courses 15 and 16 nested pages were loading `css/course.css` from the lesson or 
 The lesson figure stays next to the stand. The header Continue link is the one continue control. The article no longer repeats it. A number field on a lesson figure uses the night ink on `#10161c`, because the light course input rule was painting over it. Studio room names in the map stay on one line. Room order, starts, and `studio-arrows-cleared` are unchanged. The only studio script edit is the hint sentence in `src/app.js`.
 
 `.nojekyll` tells GitHub Pages to serve the files as they are. The sample PDFs in Course 02 and `courses/06-computational-geometry/samples/shell.svg` are not part of this release.
+
+## 2026-12-09 - All twelve pathways are available
+
+Pathways 03 to 12 were marked partial after their courses were published. That label was read as the course being unfinished. The courses are published, and each pathway has a destination, so all twelve pathways are now `available`. A limit such as "not a design-code check" or "not ShellForm" stays in the purpose. It is no longer a partly-open badge.

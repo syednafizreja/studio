@@ -17,7 +17,7 @@ A room hash on the homepage still redirects to `studio.html`. An empty Studio ha
 
 ## Where a fact lives
 
-Pathway status is generated from `PATHWAYS` in `src/learn/map.js` onto `pathways.html`. The homepage states the count: pathways 01 and 02 are available to begin, and pathways 03 to 12 are partly open. It does not repeat each purpose.
+Pathway status is generated from `PATHWAYS` in `src/learn/map.js` onto `pathways.html`. The homepage states the count: pathways 01 and 02 are available to begin, and pathways 03 to 12 are available. It does not repeat each purpose.
 
 The catalogue lists all sixteen courses from the same registry. Search matches the title and the lead. Filters add subject, learning level, prerequisite status, published status, and tool. The course map above the list is the same twelve paths.
 

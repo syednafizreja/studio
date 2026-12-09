@@ -16,7 +16,7 @@ The shell is the Living Engineering Atlas: porcelain learning pages, a night ins
 
 ## Inventory
 
-16 courses, 264 lessons, 175 laboratories, 12 pathways, 7 research dossiers, 0 supplemental AI modules, 40 Studio rooms. Pathways 01 and 02 are available to begin. Pathways 03 to 12 are partly open. Research entries in the learn map stay `planned` because the interactive campaign is not a page on this site.
+16 courses, 264 lessons, 175 laboratories, 12 pathways, 7 research dossiers, 0 supplemental AI modules, 40 Studio rooms. Pathways 01 and 02 are available to begin. All twelve pathways are available. Research entries in the learn map stay `planned` because the interactive campaign is not a page on this site.
 
 ## Design features that shipped
 

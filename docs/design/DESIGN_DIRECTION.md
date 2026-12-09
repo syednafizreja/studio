@@ -2,7 +2,7 @@
 
 The 9 Dec 2026 pass keeps the atlas and makes two things louder. Course publication and pathway publication use different sentences. The homepage ground is porcelain with a cobalt and teal wash, so the first screen is not a flat field. Display type no longer uses a line-height below 1.
 
-Pathways 11 and 12 stay partly open in the registry because Courses 15 and 16 are published and linked. That is not a planned path with no page.
+Pathways 11 and 12 stay available in the registry because Courses 15 and 16 are published and linked. That is not a planned path with no page.
 
 The Living Engineering Atlas is the presentation of the Computational Engineering Academy. Engineering is shown as a system a learner can change: a member, its supports, a load, the reaction, and the equation that ties them together.
 
@@ -28,6 +28,6 @@ Three actions sit under the headline: start from the beginning, explore the curr
 
 ## What this pass refuses
 
-No popularity, enrolment, grade, certificate, or XP. No invented solver result. No second copy of a pathway status. Pathways 01 and 02 are available to begin. Pathways 03 to 12 are partly open. That sentence is counted from the registry.
+No popularity, enrolment, grade, certificate, or XP. No invented solver result. No second copy of a pathway status. Pathways 01 and 02 are available to begin. All twelve pathways are available. That sentence is counted from the registry.
 
 Lesson pages and the 175 laboratory pages keep their current layouts. They will use this token file in a later pass. The forty-room engine is untouched.

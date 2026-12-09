@@ -132,7 +132,7 @@ test("labs disclaim the programs they do not run", () => {
   assert.match(home, /courses\/14-research-software-reproducibility\/index\.html/);
   assert.match(home, /Sixteen taught courses/);
   assert.match(home, /It is not open/);
-  assert.equal(home.includes('data-state="partial"'), true);
+  assert.equal(home.includes('data-state="partial"'), false);
   assert.match(pathways, /Research software and reproducibility/);
   assert.equal(home.includes('data-state="development"'), false);
   assert.equal(home.includes("The other three paths are planned"), false);
@@ -156,10 +156,10 @@ test("labs disclaim the programs they do not run", () => {
   ]) {
     assert.match(home, new RegExp(folder), folder);
   }
-  assert.match(pathways, /<span class="idx">09<\/span>[\s\S]{0,500}data-state="partial"/);
-  assert.match(pathways, /<span class="idx">10<\/span>[\s\S]{0,700}data-state="partial"/);
-  assert.match(pathways, /<span class="idx">11<\/span>[\s\S]{0,500}data-state="partial"/);
-  assert.match(pathways, /<span class="idx">12<\/span>[\s\S]{0,500}data-state="partial"/);
+  assert.match(pathways, /<span class="idx">09<\/span>[\s\S]{0,500}data-state="now"/);
+  assert.match(pathways, /<span class="idx">10<\/span>[\s\S]{0,700}data-state="now"/);
+  assert.match(pathways, /<span class="idx">11<\/span>[\s\S]{0,500}data-state="now"/);
+  assert.match(pathways, /<span class="idx">12<\/span>[\s\S]{0,500}data-state="now"/);
 });
 
 test("the oral bank has seven parts and the applications stay separate", () => {

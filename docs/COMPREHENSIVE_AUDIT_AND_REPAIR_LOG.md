@@ -156,6 +156,14 @@ This file records defects found in the Computational Engineering Academy and wha
 - Evidence: Course 08 pytest on Python 3.15: 3 passed, 7 skipped. Six skips are "CalculiX ccx is not installed". One is missing `openseespy`. Course 09: 13 passed, 1 skipped, missing `openseespy`. Course 10: 5 passed, 3 skipped, CalculiX ccx is not installed. `ccx` is not on PATH.
 - Correction: none. A missing solver is a skip, not a pass and not a formula change.
 
+## AUD-020 — Pathways 03 to 12 were labelled partly open after their courses were published
+
+- Severity: P1
+- Affected: `src/learn/map.js`, homepage, catalogue, pathway page, course pages, README, and the pathway badges
+- Description: The registry kept `publication: "partial"` for pathways 03 to 12. The pages repeated "partly open". The courses on those pathways are published and each pathway has a destination.
+- Correction: All twelve pathways are `available`. Badges say "Pathway status: Available now". Scope limits stay in the purpose text. They are not a closed-pathway badge.
+- Test: `node --test` on status, catalogue, home, learn, progress, and courses 05, 08, and 14. 72 passed.
+
 ## AUD-018 — Pathway status was read as the course status
 
 - Severity: P1

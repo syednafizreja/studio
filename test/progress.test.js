@@ -287,8 +287,8 @@ test("progress for one course does not invent progress for the others", () => {
   assert.equal(dest.lessonId, "20");
   const paths = summarisePathways(PATHWAYS, summaries);
   const opened = paths.find((path) => path.id === "10");
-  assert.equal(opened.publication, "partial");
-  assert.match(opened.text, /^Partly open\./);
+  assert.equal(opened.publication, "available");
+  assert.match(opened.text, /^Available now\./);
   assert.equal(opened.text.includes("finished"), false);
 });
 

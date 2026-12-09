@@ -46,8 +46,8 @@ test("every course belongs to one pathway and the catalogue quotes the registry"
 });
 
 test("pathway rows on the pathway page match the registry", () => {
-  assert.equal(PATHWAYS.filter((path) => path.publication === "available").map((path) => path.id).join(","), "01,02");
-  assert.equal(PATHWAYS.filter((path) => path.publication === "partial").map((path) => path.id).join(","), "03,04,05,06,07,08,09,10,11,12");
+  assert.equal(PATHWAYS.filter((path) => path.publication === "available").map((path) => path.id).join(","), "01,02,03,04,05,06,07,08,09,10,11,12");
+  assert.equal(PATHWAYS.filter((path) => path.publication === "partial").map((path) => path.id).join(","), "");
   assert.equal(pathwaysPage.includes("is the whole path"), false);
   assert.equal(catalogue.includes("is the whole path"), false);
   assert.equal(PATHWAYS.filter((path) => path.publication === "planned").map((path) => path.id).join(","), "");
