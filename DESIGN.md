@@ -17,7 +17,9 @@ Change colours, type, space, and corner radii at the top of `src/calm.css`, on `
 | `--accent` | The one blue, `#0056D2`, for Start and the current step |
 | `--accent-hover` | Button hover |
 | `--accent-soft` | The highlighted path row |
-| `--serif`, `--sans`, `--mono` | Type families |
+| `--serif` | `"Source Serif Pro", "Source Serif 4", Georgia, serif` |
+| `--sans` | `"IBM Plex Sans", "Segoe UI", system-ui, sans-serif` |
+| `--mono` | `"IBM Plex Mono", Consolas, monospace` |
 | `--text-display` and the other `--text-*` tokens | Type scale |
 | `--space-1` through `--space-7` | Spacing |
 | `--radius`, `--radius-card`, `--radius-row` | Corners |
