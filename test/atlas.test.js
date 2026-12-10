@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
+  beamNote,
   beamState,
   downwardDeflectionM,
   formatDeflection,
@@ -26,6 +27,9 @@ test("the homepage beam is the Course 14 closed form", () => {
   const mid = config.span_m / 2;
   assert.ok(Math.abs(downwardDeflectionM(config, mid) - midspanDeflectionClosedM(config)) < 1e-9);
   assert.ok(Math.abs(saggingMomentNm(config, mid) - midspanMomentNm(config.span_m, config.load_N_per_m)) < 1e-9);
+  assert.match(beamNote(12000), /Load 12 kN\/m\. Midspan moment 96 kN m\./);
+  assert.match(beamNote(18000), /Midspan moment 144 kN m\./);
+  assert.equal(beamNote(12000).includes("\u2014"), false);
 });
 
 test("atlas pages keep the registry and avoid a dash that the house style rejects", () => {

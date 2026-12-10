@@ -8,13 +8,25 @@
   <meta name="description" content="Learn the mathematics, mechanics and computational methods behind the courses and the research studies on this site.">
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://syednafizreja.github.io/studio/">
+  <meta name="theme-color" content="#1e3a8a">
   <meta property="og:title" content="Computational Engineering Academy">
   <meta property="og:description" content="Free pages from a first force to a research reading. Studio does not replace the lessons. A mark is not a certificate.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://syednafizreja.github.io/studio/">
+  <meta property="og:image" content="https://syednafizreja.github.io/studio/assets/og.png">
+  <meta property="og:image:alt" content="Computational Engineering Academy. Understand the forces. Build the model. Discover the behaviour.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Computational Engineering Academy">
+  <meta name="twitter:description" content="Free pages from a first force to a research reading. Studio does not replace the lessons. A mark is not a certificate.">
+  <meta name="twitter:image" content="https://syednafizreja.github.io/studio/assets/og.png">
+  <link rel="preload" href="vendor/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <script>
+    try {
+      if (localStorage.getItem("academy-welcome") === "seen") document.documentElement.classList.add("welcome-seen");
+    } catch (e) {}
     window.studioRoomOrder = ["push","still","match","slant","two","weight","shove","joint","rope","slack","stick","tie","across","floor","roller","pin","sag","kink","arch","thrust","bound","crossing","vault","edge","depth","middle","root","plumb","dent","spare","rib","pile","cut","whole","pair","rose","far","flat","bare","held"];
     (function () {
       function redirectRoom() {
@@ -34,7 +46,7 @@
   <link rel="stylesheet" href="src/atlas/atlas.css">
   <link rel="stylesheet" href="src/ui/ui.css">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"LearningResource","name":"Computational Engineering Academy","description":"Free pages from a first force to a research reading.","isAccessibleForFree":true,"url":"https://syednafizreja.github.io/studio/","inLanguage":"en-GB"}
+    {"@context":"https://schema.org","@type":"LearningResource","name":"Computational Engineering Academy","description":"Free pages from a first force to a research reading.","isAccessibleForFree":true,"url":"https://syednafizreja.github.io/studio/","inLanguage":"en-GB","author":{"@type":"Person","name":"Syed Nafiz Reja Hasib","url":"https://orcid.org/0009-0002-7162-7890"}}
   </script>
 </head>
 <body class="home atlas" id="top" data-surface="editorial" data-welcome="1">
@@ -56,8 +68,17 @@
       <a class="nav-link" href="research.html">Research</a>
       <a class="nav-link" href="#about">About</a>
     </nav>
+    <div class="chrome-tools" id="chrome-tools"></div>
   </header>
   <main id="main" tabindex="-1">
+    <aside class="welcome" id="welcome" aria-labelledby="welcome-title">
+      <p id="welcome-title" class="welcome-title">How to begin</p>
+      <p id="welcome-text">The Academy is a set of free pages. Studio is the picture of a force. The courses calculate the same ideas. Studio does not replace the lessons.</p>
+      <p class="welcome-actions">
+        <button type="button" data-welcome="next">Next</button>
+        <button type="button" data-welcome="skip">Skip</button>
+      </p>
+    </aside>
     <section class="hero">
       <div class="atlas-hero">
         <div>
@@ -65,7 +86,6 @@
           <h1 class="atlas-display">Understand the forces. Build the model. Discover the behaviour.</h1>
           <p class="lead">Learn the mathematics, mechanics and computational methods behind the courses and the research studies on this site. This is not a degree and not a certificate.</p>
           <p class="stand">The pages are free. Begin with <a href="courses/01-engineering-foundations/index.html">Course 01</a>. <a href="#your-learning">Continue</a> uses the record already in this browser. The catalogue is the full list. Studio is the picture of the first ideas. It does not replace the lessons.</p>
-          <div id="start-here"></div>
           <div class="actions">
             <a class="go" id="begin" href="courses/01-engineering-foundations/index.html">Start from the beginning</a>
             <a class="go" id="curriculum" href="courses.html">Explore the curriculum</a>
@@ -73,8 +93,14 @@
           </div>
           <p class="quiet-row"><a id="research-entry" href="#projects">Explore research</a></p>
         </div>
-        <div class="instrument" id="beam-instrument">
+        <div class="instrument" id="beam-instrument" data-plate="system">
           <p class="kicker">Educational model</p>
+          <p id="beam-note">Load 12 kN/m. Midspan moment 96 kN m. Span stays 8 m. The moment follows M = w L² / 8.</p>
+          <div class="plate-steps" role="group" aria-label="What to look at">
+            <button type="button" data-plate="system" aria-pressed="true">Physical system</button>
+            <button type="button" data-plate="model" aria-pressed="false">Mathematical model</button>
+            <button type="button" data-plate="result" aria-pressed="false">Numerical result</button>
+          </div>
           <div id="beam-figure"><svg class="beam-svg" viewBox="0 0 680 268" role="img" aria-labelledby="beam-title beam-desc">
     <title id="beam-title">Simply supported beam with a uniform load</title>
     <desc id="beam-desc">A pin at the left and a roller at the right carry a uniform downward load. Upward reactions balance the load. A dashed curve is the downward displacement, exaggerated so it can be seen. A second plot is the sagging moment. Educational closed form, not a measured structure.</desc>
@@ -106,6 +132,7 @@
     <text x="558" y="76" text-anchor="middle" fill="#93c5fd" font-family="Consolas, ui-monospace, monospace" font-size="11">96 kN m at midspan</text>
   </svg></div>
           <p class="eq-panel">M = w L<sup>2</sup> / 8</p>
+          <p class="beam-invite">Move the load. The drawing, the equation, and the readouts use one closed form.</p>
           <div class="beam-controls">
             <label for="beam-load">Uniform load
               <input id="beam-load" type="range" min="1000" max="30000" step="500" value="12000">
@@ -160,6 +187,23 @@
       </div>
     </section>
 
+    <section class="band try-check" id="try-check" aria-labelledby="try-check-title">
+      <div class="sheet">
+        <p class="kicker">A first check</p>
+        <h2 id="try-check-title">Nothing else pushes the point. Which force leaves it still?</h2>
+        <p class="measure">Same check as the first Studio rooms. Same judge as the tests. A choice here does not clear a room, and it is not a certificate.</p>
+        <form id="opening-check">
+          <fieldset>
+            <legend>Choose a force</legend>
+            <label><input type="radio" name="still" value="push"> A force of length 1 along x</label>
+            <label><input type="radio" name="still" value="none"> No force</label>
+          </fieldset>
+          <button type="submit">Check</button>
+        </form>
+        <p id="opening-check-status" role="status"></p>
+      </div>
+    </section>
+
     <section class="band" id="method" aria-labelledby="philosophy">
       <div class="sheet">
         <p class="kicker">The educational method</p>
@@ -193,6 +237,7 @@
         <p class="kicker">Learning paths</p>
         <h2 id="pathways">From a first force to a specialisation</h2>
         <p class="measure">Pathways 01 and 02 are available to begin. All twelve pathways are available. No path is planned. A pathway status is not a course status. Every taught course is available now. The courses and the status of each path are on the pathway page, taken from the registry.</p>
+        <div id="start-here"></div>
         <p class="status" data-kind="pathway" data-state="now">Pathway status: Available now</p>
         <p class="actions"><a class="go" href="pathways.html">Open the learning paths</a></p>
       </div>

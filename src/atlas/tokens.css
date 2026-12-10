@@ -3,12 +3,13 @@
    A force, a support, or a result is never identified by colour alone. */
 
 :root {
-  --atlas-porcelain: #e4eef6;
-  --atlas-paper: #f4f8fb;
-  --atlas-ink: #102033;
-  --atlas-soft: #3e5160;
-  --atlas-line: #c5d2dc;
-  --atlas-line-strong: #8aa0b0;
+  --atlas-porcelain: #f3efe6;
+  --atlas-paper: #faf7f2;
+  --atlas-ink: #1c1915;
+  --atlas-soft: #4a453e;
+  --atlas-line: #ddd4c6;
+  --atlas-line-strong: #b7ad9e;
+  --focus: #1e3a8a;
   --atlas-indigo: #1e3a8a;
   --atlas-indigo-deep: #172e6e;
   --atlas-cyan-text: #0f5f78;
@@ -37,7 +38,7 @@ body.home.atlas,
 body.course[data-atlas="index"] {
   --bg: var(--atlas-porcelain);
   --elevated: var(--atlas-paper);
-  --panel: #dfe8ef;
+  --panel: #e7e1d6;
   --ink: var(--atlas-ink);
   --muted: var(--atlas-soft);
   --faint: var(--atlas-soft);
@@ -47,6 +48,7 @@ body.course[data-atlas="index"] {
   --sand: var(--atlas-sand-text);
   --success: var(--atlas-teal-text);
   --error: var(--atlas-coral-text);
+  --focus: var(--atlas-focus);
   color-scheme: light;
 }
 
@@ -66,6 +68,7 @@ body.course[data-atlas="index"] {
     --sand: #e7c7a1;
     --success: #d5f5ee;
     --error: #fdba74;
+    --focus: var(--atlas-focus-night);
     color-scheme: dark;
   }
 }
@@ -75,7 +78,7 @@ html[data-theme="light"] body.home.atlas,
 html[data-theme="light"] body.course[data-atlas="index"] {
   --bg: var(--atlas-porcelain);
   --elevated: var(--atlas-paper);
-  --panel: #dfe8ef;
+  --panel: #e7e1d6;
   --ink: var(--atlas-ink);
   --muted: var(--atlas-soft);
   --faint: var(--atlas-soft);
@@ -85,6 +88,7 @@ html[data-theme="light"] body.course[data-atlas="index"] {
   --sand: var(--atlas-sand-text);
   --success: var(--atlas-teal-text);
   --error: var(--atlas-coral-text);
+  --focus: var(--atlas-focus);
   color-scheme: light;
 }
 
@@ -103,5 +107,6 @@ html[data-theme="night"] body.course[data-atlas="index"] {
   --sand: #e7c7a1;
   --success: #d5f5ee;
   --error: #fdba74;
+  --focus: var(--atlas-focus-night);
   color-scheme: dark;
 }

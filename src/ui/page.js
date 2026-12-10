@@ -32,6 +32,18 @@ function tools(doc) {
   return slot;
 }
 
+function appliedTheme(doc) {
+  const explicit = doc.documentElement.dataset.theme;
+  if (explicit === "light" || explicit === "night") return explicit;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "light";
+}
+
+function paintThemeButton(button, doc) {
+  const night = appliedTheme(doc) === "night";
+  button.textContent = night ? "Light page" : "Dark page";
+  button.setAttribute("aria-pressed", night ? "true" : "false");
+}
+
 export function mountTheme(doc = document) {
   const store = storage();
   const saved = store ? store.getItem(THEME_KEY) : "";
@@ -39,12 +51,16 @@ export function mountTheme(doc = document) {
   const button = doc.createElement("button");
   button.type = "button";
   button.className = "theme-toggle";
-  button.textContent = doc.documentElement.dataset.theme === "night" ? "Light page" : "Dark page";
+  paintThemeButton(button, doc);
   button.addEventListener("click", () => {
-    const next = doc.documentElement.dataset.theme === "night" ? "light" : "night";
+    const next = appliedTheme(doc) === "night" ? "light" : "night";
     doc.documentElement.dataset.theme = next;
-    button.textContent = next === "night" ? "Light page" : "Dark page";
+    paintThemeButton(button, doc);
     if (store) store.setItem(THEME_KEY, next);
+  });
+  const query = window.matchMedia("(prefers-color-scheme: dark)");
+  query.addEventListener("change", () => {
+    if (!doc.documentElement.dataset.theme) paintThemeButton(button, doc);
   });
   tools(doc).append(button);
 }
@@ -56,28 +72,49 @@ export function mountHelp(doc = document) {
 export function mountWelcome(doc = document) {
   if (!doc.body || doc.body.dataset.welcome !== "1") return;
   const store = storage();
-  if (store && store.getItem(WELCOME_KEY) === "seen") return;
-  const dialog = doc.createElement("div");
-  dialog.className = "welcome";
-  dialog.setAttribute("role", "dialog");
-  dialog.setAttribute("aria-labelledby", "welcome-title");
-  const title = doc.createElement("h2");
-  title.id = "welcome-title";
-  title.textContent = "How to begin";
   const steps = [
     "The Academy is a set of free pages. Studio is the picture of a force. The courses calculate the same ideas. Studio does not replace the lessons.",
     "The recommended path starts with Studio chapter 1, then Course 01. A later chapter does not finish a pathway.",
     "The record stays on this device. You can download it and open it on another device. A card is a personal learning record, not a certificate.",
   ];
+  let dialog = doc.getElementById("welcome");
+  if (store && store.getItem(WELCOME_KEY) === "seen") {
+    if (dialog) dialog.remove();
+    return;
+  }
+  if (!dialog) {
+    dialog = doc.createElement("aside");
+    dialog.id = "welcome";
+    dialog.className = "welcome";
+    dialog.setAttribute("aria-labelledby", "welcome-title");
+    const title = doc.createElement("p");
+    title.id = "welcome-title";
+    title.className = "welcome-title";
+    title.textContent = "How to begin";
+    const text = doc.createElement("p");
+    text.id = "welcome-text";
+    text.textContent = steps[0];
+    const actions = doc.createElement("p");
+    actions.className = "welcome-actions";
+    const next = doc.createElement("button");
+    next.type = "button";
+    next.dataset.welcome = "next";
+    next.textContent = "Next";
+    const skip = doc.createElement("button");
+    skip.type = "button";
+    skip.dataset.welcome = "skip";
+    skip.textContent = "Skip";
+    actions.append(next, skip);
+    dialog.append(title, text, actions);
+    const main = doc.querySelector("main");
+    if (main) main.prepend(dialog);
+    else doc.body.append(dialog);
+  }
+  const text = dialog.querySelector("#welcome-text") || dialog.querySelector("p:not(.welcome-title):not(.welcome-actions)");
+  const next = dialog.querySelector("[data-welcome='next']");
+  const skip = dialog.querySelector("[data-welcome='skip']");
+  if (!text || !next || !skip) return;
   let index = 0;
-  const text = doc.createElement("p");
-  text.textContent = steps[0];
-  const next = doc.createElement("button");
-  next.type = "button";
-  next.textContent = "Next";
-  const skip = doc.createElement("button");
-  skip.type = "button";
-  skip.textContent = "Skip";
   const close = () => {
     if (store) store.setItem(WELCOME_KEY, "seen");
     dialog.remove();
@@ -91,9 +128,9 @@ export function mountWelcome(doc = document) {
     }
   });
   skip.addEventListener("click", close);
-  dialog.append(title, text, next, skip);
-  doc.body.append(dialog);
-  skip.focus();
+  doc.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && dialog.isConnected) close();
+  });
 }
 
 export function mountPath(doc = document) {
@@ -108,6 +145,7 @@ export function mountInstall(doc = document) {
   button.className = "install-app";
   button.hidden = true;
   button.textContent = "Install this page";
+  button.setAttribute("aria-label", "Install this page");
   let prompt = null;
   window.addEventListener("beforeinstallprompt", (event) => {
     event.preventDefault();
@@ -164,6 +202,7 @@ export function mountNameAndExport(doc = document) {
   const file = doc.createElement("input");
   file.type = "file";
   file.accept = "application/json";
+  file.setAttribute("aria-label", "Open a saved record");
   file.addEventListener("change", async () => {
     const chosen = file.files && file.files[0];
     if (!chosen) return;

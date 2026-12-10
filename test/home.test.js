@@ -53,6 +53,10 @@ test("the hero states the promise and the live boundary", () => {
   assert.match(home, /id="curriculum"[^>]*href="courses\.html"[^>]*>Explore the curriculum/);
   assert.match(home, /id="research-entry"[^>]*href="#projects"[^>]*>Explore research/);
   assert.match(home, /id="launch"[^>]*href="studio\.html#\/push"[^>]*>Open the Studio/);
+  assert.match(home, /id="opening-check"/);
+  assert.match(home, /id="beam-note"/);
+  assert.match(home, /does not clear a room, and it is not a certificate/);
+  assert.match(home, /Move the load/);
   assert.match(home, /src\/atlas\/beam-model\.js|src\/atlas\/beam-stage\.js/);
   assert.match(home, /It is not open/);
   assert.match(home, /Physical system/);

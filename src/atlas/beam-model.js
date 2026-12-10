@@ -64,6 +64,12 @@ export function formatStressMPa(pascals) {
   return `${trim(pascals / 1e6, 3)} MPa`;
 }
 
+export function beamNote(loadNPerM = BEAM_LOAD_DEFAULT) {
+  const state = beamState(loadNPerM);
+  const kn = trim(state.config.load_N_per_m / 1000, 3);
+  return `Load ${kn} kN/m. Midspan moment ${formatMoment(state.moment)}. Span stays ${state.config.span_m} m. The moment follows M = w L\u00b2 / 8.`;
+}
+
 export function formatDeflection(metres) {
   const mm = metres * 1000;
   const published = Math.abs(metres - PUBLISHED_DEFLECTION_M) < 1e-12;
@@ -115,8 +121,8 @@ export function beamSvg(loadNPerM = BEAM_LOAD_DEFAULT) {
     <title id="beam-title">Simply supported beam with a uniform load</title>
     <desc id="beam-desc">A pin at the left and a roller at the right carry a uniform downward load. Upward reactions balance the load. A dashed curve is the downward displacement, exaggerated so it can be seen. A second plot is the sagging moment. Educational closed form, not a measured structure.</desc>
     <rect x="8" y="8" width="664" height="252" fill="none" stroke="#2c3b48"/>
+    <g class="plate-system">
     <text x="72" y="32" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="12">Physical system</text>
-    <text x="468" y="32" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="12">Sagging moment</text>
     <line x1="${x0}" y1="${yBeam}" x2="${x1}" y2="${yBeam}" stroke="#e7eef3" stroke-width="3"/>
     <path d="${points.map((point, index) => `${index === 0 ? "M" : "L"}${point}`).join(" ")}" fill="none" stroke="#67e8f9" stroke-width="2" stroke-dasharray="5 4"/>
     <path d="M${x0} ${yBeam + 8} l-14 22 h28 z" fill="none" stroke="#e7eef3" stroke-width="1.6"/>
@@ -137,12 +143,16 @@ export function beamSvg(loadNPerM = BEAM_LOAD_DEFAULT) {
     <text x="${(x0 + x1) / 2}" y="248" text-anchor="middle" fill="#67e8f9" font-family="Consolas, ui-monospace, monospace" font-size="11">deflection, exaggerated</text>
     <text x="64" y="248" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">pin</text>
     <text x="392" y="248" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">roller</text>
+    </g>
+    <g class="plate-moment">
+    <text x="468" y="32" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="12">Sagging moment</text>
     <line x1="${c0}" y1="${base}" x2="${c1}" y2="${base}" stroke="#c5d2dc" stroke-width="1"/>
     <line x1="${c0}" y1="${base}" x2="${c0}" y2="${top - 8}" stroke="#c5d2dc" stroke-width="1"/>
     <text x="${c0 + 8}" y="${top + 4}" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">M</text>
     <text x="${c1 - 8}" y="${base + 16}" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">x</text>
     <path d="${chart.map((point, index) => `${index === 0 ? "M" : "L"}${point}`).join(" ")}" fill="none" stroke="#93c5fd" stroke-width="2"/>
     <text x="${(c0 + c1) / 2}" y="${top + 28}" text-anchor="middle" fill="#93c5fd" font-family="Consolas, ui-monospace, monospace" font-size="11">${esc(formatMoment(state.moment))} at midspan</text>
+    </g>
   </svg>`;
 }
 

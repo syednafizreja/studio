@@ -121,12 +121,14 @@ function footer(depth) {
   </script>`;
 }
 
-function documentPage({ depth, title, description, main }) {
+function documentPage({ depth, title, description, url, main }) {
   const css = asset("src/style.css", depth);
   const homeCss = asset("src/home.css", depth);
   const researchCss = asset("src/research.css", depth);
   const tokens = asset("src/atlas/tokens.css", depth);
   const atlas = asset("src/atlas/atlas.css", depth);
+  const font = asset("vendor/fonts/geist.woff2", depth);
+  const image = "https://syednafizreja.github.io/studio/assets/og.png";
   return `<!doctype html>
 <!-- Educational text CC BY 4.0, Syed Nafiz Reja Hasib. The script is MIT. -->
 <!-- Generated from src/learn/research.js by src/learn/research-html.js. -->
@@ -138,6 +140,19 @@ function documentPage({ depth, title, description, main }) {
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="light">
+  <link rel="canonical" href="${esc(url)}">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${esc(url)}">
+  <meta property="og:image" content="${image}">
+  <meta property="og:image:alt" content="${esc(title)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${image}">
+  <link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="${css}">
   <link rel="stylesheet" href="${homeCss}">
@@ -359,6 +374,7 @@ export function documents() {
       depth: 0,
       title: "Research. Computational Engineering Academy",
       description: "Seven computational engineering studies, with the audited revision, the stored results, and the limits of each record.",
+      url: "https://syednafizreja.github.io/studio/research.html",
       main: hubMain(),
     }),
   };
@@ -367,6 +383,7 @@ export function documents() {
       depth: 2,
       title: `${project.title}. Research`,
       description: project.question,
+      url: `https://syednafizreja.github.io/studio/research/${project.slug}/`,
       main: detailMain(project),
     });
   }

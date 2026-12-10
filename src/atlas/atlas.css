@@ -1,14 +1,13 @@
 /* Living Engineering Atlas. Phase 1 surfaces. */
 
 body.home.atlas {
-  background:
-    radial-gradient(42rem 24rem at 88% 0%, rgba(30, 58, 138, 0.16), transparent 62%),
-    radial-gradient(36rem 22rem at 0% 12%, rgba(15, 95, 120, 0.14), transparent 58%),
-    var(--bg);
+  background: var(--bg);
 }
 
 body.home.atlas h1,
+body.home.atlas h2,
 body[data-atlas="index"] h1,
+body[data-atlas="index"] h2,
 .atlas-display {
   font-family: var(--atlas-display);
   font-weight: 400;
@@ -26,12 +25,11 @@ body.home.atlas .lead { max-width: 38rem; }
 .atlas-hero {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(18rem, 1.08fr);
-  gap: 2rem 2.5rem;
+  gap: 2.5rem 3rem;
   align-items: center;
-  width: min(90rem, calc(100% - 2.5rem));
+  width: min(90rem, calc(100% - 3rem));
   margin: 0 auto;
-  min-height: calc(100vh - 5.5rem);
-  padding: 1.5rem 0 2.5rem;
+  padding: 2rem 0 3rem;
 }
 
 .instrument {
@@ -40,7 +38,7 @@ body.home.atlas .lead { max-width: 38rem; }
   background: var(--atlas-night);
   border: 1px solid var(--atlas-night-line);
   box-shadow: var(--atlas-shadow);
-  padding: 0.85rem 0.85rem 1rem;
+  padding: 1rem 1rem 1.25rem;
 }
 
 .instrument::before,
@@ -59,6 +57,49 @@ body.home.atlas .lead { max-width: 38rem; }
 .instrument .kicker { color: var(--atlas-night-soft); }
 
 .beam-svg { display: block; width: 100%; height: auto; }
+
+.plate-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+
+.plate-steps button {
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  color: var(--atlas-night-ink);
+  background: transparent;
+  border: 1px solid var(--atlas-night-line);
+  font: inherit;
+  cursor: pointer;
+}
+
+.plate-steps button[aria-pressed="true"] {
+  border-color: var(--atlas-response);
+  color: var(--atlas-response);
+}
+
+.instrument[data-plate="system"] .plate-moment,
+.instrument[data-plate="result"] .plate-system,
+.instrument[data-plate="result"] .plate-moment { opacity: 0.28; }
+
+.eq-panel,
+.readout,
+.beam-svg { outline: 2px solid transparent; outline-offset: 4px; }
+
+.instrument[data-plate="model"] .eq-panel { outline-color: var(--atlas-relation); }
+.instrument[data-plate="result"] .readout { outline-color: var(--atlas-reaction); }
+
+#beam-note,
+.beam-invite {
+  margin: 0.75rem 0 0;
+  color: var(--atlas-night-ink);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+#beam-note { min-height: 2.8rem; }
 
 .beam-controls {
   display: flex;
@@ -298,9 +339,27 @@ body.research td {
 }
 
 body.home.atlas a.go {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--rule-strong);
+}
+
+body.home.atlas a.header-start,
+body.home.atlas .actions a.go:first-child {
   background: var(--atlas-indigo);
   color: #fff;
   border-color: var(--atlas-indigo);
+}
+
+body.home.atlas a.header-start:hover,
+body.home.atlas .actions a.go:first-child:hover {
+  background: var(--atlas-indigo-deep);
+  border-color: var(--atlas-indigo-deep);
+}
+
+body.home.atlas .actions a.go:not(:first-child):hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 body.home.atlas a.go.quiet,
@@ -351,6 +410,7 @@ body.home.atlas .quiet-row a {
   .finder { grid-template-columns: 1fr; }
   .atlas-hero,
   .crumbs { width: min(90rem, calc(100% - 1.5rem)); }
+  .atlas-hero { padding: 1.5rem 0 2rem; gap: 1.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -359,7 +419,12 @@ body.home.atlas .quiet-row a {
   .atlas-hero { transition: none; }
 }
 
-body.home.atlas :focus-visible {
-  outline: 2px solid var(--atlas-focus);
+body.home.atlas :focus-visible,
+body[data-atlas="index"] :focus-visible {
+  outline: 2px solid var(--focus, var(--atlas-focus));
   outline-offset: 2px;
+}
+
+body.home.atlas .instrument :focus-visible {
+  outline-color: var(--atlas-focus-night);
 }
