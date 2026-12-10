@@ -26,8 +26,10 @@ body.home .mark-full { white-space: nowrap; }
 body.home .mark-short { display: none; }
 
 body.home .menu {
-  display: none;
-  grid-area: menu;
+  display: inline-flex;
+  grid-area: tools;
+  align-items: center;
+  justify-content: center;
   min-height: 2.75rem;
   padding: 0 0.8rem;
   color: var(--ink);
@@ -53,8 +55,15 @@ body.home header nav {
 }
 
 body.home .chrome-tools {
-  grid-area: tools;
-  margin-left: 0;
+  display: none;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+body.home header:has(#menu[aria-expanded="true"]) .chrome-tools {
+  display: flex;
 }
 
 body.home .nav-link {
@@ -141,6 +150,13 @@ body.home .quiet {
 }
 
 body.home .quiet:hover { border-bottom-color: var(--ink); }
+
+body.home .quiet-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-top: 0.75rem;
+}
 
 body.home :is(section, .band, [id]) {
   scroll-margin-top: 5.25rem;
@@ -590,26 +606,24 @@ body.home button:focus-visible {
 }
 
 @media (max-width: 860px) {
-  body.home .mark-full { display: none; }
-  body.home .mark-short { display: inline; }
+  body.home .mark-full { display: inline; font-size: 1rem; }
+  body.home .mark-short { display: none; }
   body.home header {
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     grid-template-areas:
-      "mark menu start"
-      "nav nav nav"
-      "tools tools tools";
+      "mark mark mark"
+      "menu . start"
+      "nav nav nav";
   }
-  body.home .menu { display: inline-flex; justify-self: end; }
-  body.home .header-start { margin-left: 0; }
-  body.home header nav,
-  body.home .chrome-tools { display: none; }
+  body.home .menu { grid-area: menu; justify-self: start; }
+  body.home .header-start { margin-left: 0; justify-self: end; }
+  body.home header nav { display: none; }
   body.home header nav {
     flex-direction: column;
     align-items: flex-start;
     padding-bottom: 0.35rem;
   }
-  body.home header nav.is-open,
-  body.home header:has(nav.is-open) .chrome-tools { display: flex; }
+  body.home header nav.is-open { display: flex; }
   body.home .nav-link { min-height: 2.5rem; padding: 0; }
   body.home .tools li,
   body.home .study dl { grid-template-columns: 1fr; }
@@ -977,39 +991,35 @@ body.home summary:focus-visible {
   body.home .studies > .sand { grid-column: 1 / -1; }
 }
 
-html.welcome-seen .welcome { display: none; }
-
-body.home .welcome {
-  position: static;
-  inset: auto;
-  z-index: 1;
+body.home .welcome-tip {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: auto;
+  z-index: 6;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.25rem 1.5rem;
-  align-items: center;
-  width: min(90rem, calc(100% - 3rem));
-  max-width: none;
-  margin: 1.25rem auto 0;
-  padding: 0.75rem 0 0.75rem 1rem;
-  background: transparent;
-  border: 0;
-  border-left: 3px solid var(--accent);
-  box-shadow: none;
-}
-
-body.home .welcome-title {
-  margin: 0;
-  font-weight: 500;
-}
-
-body.home .welcome p { margin: 0.25rem 0 0; }
-
-body.home .welcome-actions {
-  display: flex;
   gap: 0.5rem;
-  grid-column: 2;
-  grid-row: 1 / span 2;
+  width: min(22rem, calc(100% - 2rem));
+  max-width: none;
   margin: 0;
+  padding: 0.85rem 1rem;
+  background: var(--elevated);
+  border: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--accent);
+  box-shadow: 0 12px 28px rgba(28, 25, 21, 0.12);
+}
+
+body.home .welcome-tip p { margin: 0; }
+
+body.home .welcome-tip button {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  font: inherit;
+  cursor: pointer;
 }
 
 body.home .try-check fieldset {
@@ -1041,12 +1051,6 @@ body.home .try-check button {
   cursor: pointer;
 }
 
-@media (max-width: 640px) {
-  body.home .welcome {
-    grid-template-columns: 1fr;
-    width: min(90rem, calc(100% - 1.5rem));
-  }
-  body.home .welcome-actions { grid-column: 1; grid-row: auto; }
+@media (prefers-reduced-motion: reduce) {
+  body.home .welcome-tip { box-shadow: none; }
 }
-
-html.welcome-seen body.home .welcome { display: none; }

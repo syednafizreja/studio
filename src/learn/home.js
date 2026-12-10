@@ -119,13 +119,15 @@ const COURSE_FILTERS = [
 ];
 
 function paintHeaderContinue(store, ids) {
-  const link = document.querySelector("[data-continue='primary']");
-  if (!link || link.closest("#learn-dashboard")) return null;
+  const links = [...document.querySelectorAll("[data-continue='primary']")].filter((link) => !link.closest("#learn-dashboard"));
+  if (!links.length) return null;
   const bundle = loadBundle(store, COURSES, ids);
   const destination = resolveContinue(COURSES, bundle);
-  link.href = destination.href;
-  link.textContent = destination.label;
-  link.setAttribute("aria-label", destination.ariaLabel);
+  for (const link of links) {
+    link.href = destination.href;
+    link.textContent = destination.label;
+    link.setAttribute("aria-label", destination.ariaLabel);
+  }
   return destination;
 }
 

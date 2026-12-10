@@ -72,64 +72,37 @@ export function mountHelp(doc = document) {
 export function mountWelcome(doc = document) {
   if (!doc.body || doc.body.dataset.welcome !== "1") return;
   const store = storage();
-  const steps = [
-    "The Academy is a set of free pages. Studio is the picture of a force. The courses calculate the same ideas. Studio does not replace the lessons.",
-    "The recommended path starts with Studio chapter 1, then Course 01. A later chapter does not finish a pathway.",
-    "The record stays on this device. You can download it and open it on another device. A card is a personal learning record, not a certificate.",
-  ];
-  let dialog = doc.getElementById("welcome");
-  if (store && store.getItem(WELCOME_KEY) === "seen") {
-    if (dialog) dialog.remove();
-    return;
-  }
-  if (!dialog) {
-    dialog = doc.createElement("aside");
-    dialog.id = "welcome";
-    dialog.className = "welcome";
-    dialog.setAttribute("aria-labelledby", "welcome-title");
-    const title = doc.createElement("p");
-    title.id = "welcome-title";
-    title.className = "welcome-title";
-    title.textContent = "How to begin";
-    const text = doc.createElement("p");
-    text.id = "welcome-text";
-    text.textContent = steps[0];
-    const actions = doc.createElement("p");
-    actions.className = "welcome-actions";
-    const next = doc.createElement("button");
-    next.type = "button";
-    next.dataset.welcome = "next";
-    next.textContent = "Next";
-    const skip = doc.createElement("button");
-    skip.type = "button";
-    skip.dataset.welcome = "skip";
-    skip.textContent = "Skip";
-    actions.append(next, skip);
-    dialog.append(title, text, actions);
-    const main = doc.querySelector("main");
-    if (main) main.prepend(dialog);
-    else doc.body.append(dialog);
-  }
-  const text = dialog.querySelector("#welcome-text") || dialog.querySelector("p:not(.welcome-title):not(.welcome-actions)");
-  const next = dialog.querySelector("[data-welcome='next']");
-  const skip = dialog.querySelector("[data-welcome='skip']");
-  if (!text || !next || !skip) return;
-  let index = 0;
+  const parked = doc.getElementById("welcome");
+  if (parked) parked.remove();
+  if (store && store.getItem(WELCOME_KEY) === "seen") return;
+  let tip = null;
   const close = () => {
     if (store) store.setItem(WELCOME_KEY, "seen");
-    dialog.remove();
+    if (tip) tip.remove();
   };
-  next.addEventListener("click", () => {
-    index += 1;
-    if (index >= steps.length) close();
-    else {
-      text.textContent = steps[index];
-      if (index === steps.length - 1) next.textContent = "Done";
-    }
-  });
-  skip.addEventListener("click", close);
+  const show = () => {
+    if (tip || (store && store.getItem(WELCOME_KEY) === "seen")) return;
+    tip = doc.createElement("aside");
+    tip.id = "welcome";
+    tip.className = "welcome-tip";
+    tip.setAttribute("role", "status");
+    const text = doc.createElement("p");
+    text.textContent = "Start the lessons in Course 01. Your place stays in this browser.";
+    const dismiss = doc.createElement("button");
+    dismiss.type = "button";
+    dismiss.textContent = "Got it";
+    dismiss.addEventListener("click", close);
+    tip.append(text, dismiss);
+    doc.body.append(tip);
+  };
+  const arm = (node, type) => {
+    if (!node) return;
+    node.addEventListener(type, show, { once: true });
+  };
+  arm(doc.getElementById("beam-load"), "input");
+  doc.querySelectorAll("#beam-instrument [data-plate]").forEach((button) => arm(button, "click"));
   doc.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && dialog.isConnected) close();
+    if (event.key === "Escape") close();
   });
 }
 

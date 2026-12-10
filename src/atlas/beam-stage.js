@@ -17,7 +17,10 @@ function paint(load) {
   const note = document.getElementById("beam-note");
   if (figure) figure.innerHTML = beamSvg(load);
   if (readout) readout.innerHTML = readoutList(load);
-  if (value) value.textContent = `${load.toLocaleString("en-GB")} N/m`;
+  if (value) {
+    const kn = load / 1000;
+    value.textContent = `${kn.toLocaleString("en-GB", { maximumFractionDigits: 3 })} kN/m`;
+  }
   if (note) note.textContent = beamNote(load);
 }
 
