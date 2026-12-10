@@ -1,7 +1,6 @@
 /* MIT. Copyright 2026 Syed Nafiz Reja Hasib.
    Catalogue groupings taken from the course pages and the registry.
-   Beginner, undergraduate, and graduate on the homepage describe viva
-   questions. They are not course levels. */
+   Beginner, undergraduate, and graduate are not course levels. */
 
 export const COURSE_META = Object.freeze({
   "01": { subject: "Foundations", level: "opening", tools: ["JavaScript", "Python"] },

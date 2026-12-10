@@ -24,6 +24,6 @@ The site is static HTML, CSS, and ES modules. These are the Phase 1 pieces. Name
 | Footnote | Figcaptions and the teaching-model paragraph |
 | Catalogue filters | `#course-search`, `#pathway-filter`, `#subject-filter`, `#level-filter`, `#prereq-filter`, `#status-filter`, `#tool-filter` in `src/learn/catalogue.js` |
 
-`src/atlas/meta.js` holds subject, level, and tool labels taken from the course pages. "Opening course" is Course 01. Every other course is "Continues from earlier courses" because `recommends` names earlier courses. Beginner, undergraduate, and graduate remain the viva words on the homepage. They are not course levels.
+`src/atlas/meta.js` holds subject, level, and tool labels taken from the course pages. "Opening course" is Course 01. Every other course is "Continues from earlier courses" because `recommends` names earlier courses. Beginner, undergraduate, and graduate are not course levels.
 
 Shared behaviour for the beam is `src/atlas/beam-stage.js`. It only updates the figure and the readout. It does not write `academy-learn-v1` or `studio-arrows-cleared`.

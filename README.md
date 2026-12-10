@@ -6,7 +6,7 @@ Computational Engineering Academy. Understand the forces. Build the model. Disco
 
 Sixteen taught courses, 264 lessons, and 175 laboratories are open. The pages are free. Begin with [Course 01](https://syednafizreja.github.io/studio/courses/01-engineering-foundations/). The [catalogue](https://syednafizreja.github.io/studio/courses.html) is the full list. Studio is forty rooms in five chapters. It does not replace the lessons.
 
-The homepage figure is the Course 14 teaching beam. Span 8 m. Uniform load 12000 N/m. E = 210 GPa. I = 0.0002 m^4. Depth 0.3 m. Each reaction is 48 kN. The midspan moment is 96 kN m. The bending stress is 72 MPa. The downward deflection is 8/525 m. Self-weight is omitted. The page calls the Course 14 closed form. It is not a finite-element model, not the Course 05 beam, and not a measured structure.
+The Course 14 teaching beam is drawn in the course, not on the Academy homepage. Span 8 m. Uniform load 12000 N/m. E = 210 GPa. I = 0.0002 m^4. Depth 0.3 m. Each reaction is 48 kN. The midspan moment is 96 kN m. The bending stress is 72 MPa. The downward deflection is 8/525 m. Self-weight is omitted. The page calls the Course 14 closed form. It is not a finite-element model, not the Course 05 beam, and not a measured structure.
 
 The count in the forty rooms reads the ShellBench base case, stored in [`src/rooms.js`](src/rooms.js). It does not calculate a building. The whole-building median is 5.66%. The floor median is 14.3%. In 32 of 33 buildings the shell floor is lighter. 5.7% is that median to one decimal place. The boundary is A1-A3 material per square metre of floor, at screening level, on one code-checked slab per building. It is not a life-cycle total, and it is not a seismic-safety claim.
 
@@ -51,7 +51,7 @@ Drag the cyan tip. Drag empty space to look around. Try. A miss draws what is le
 
 **Count.** How to read one published result. These rooms do not teach the diagrid study, the ribs study, or ShellForm.
 
-The homepage names the tool families and the source studies. A name in that list is not a course, and it is not a claim that a learner has mastered the tool. The source count is [ShellBench](https://github.com/syednafizreja/ShellBench).
+The research pages name the source studies. A tool named on a course is not a claim that a learner has mastered it. The source count is [ShellBench](https://github.com/syednafizreja/ShellBench).
 
 ## Limits
 
@@ -88,12 +88,14 @@ research.html       seven research dossiers
 studio.html         the forty-room lesson
 courses/            01-engineering-foundations through 16-research-specialisations
 src/                the room engine and src/learn/map.js
-src/atlas/          the homepage beam and the lesson figures
+src/atlas/          the Course 14 teaching beam and the lesson figures
 test/               node --test
 scripts/make_readme_boards.py         the three boards on this page
 assets/             hero.svg, pieces.svg, limits.svg
 vendor/             three.js and Geist
 ```
+
+Homepage colours, type, spacing, and the six path steps are in [DESIGN.md](DESIGN.md). The tokens are the custom properties on `body.calm` in [`src/calm.css`](src/calm.css). Edit `ol.path` in `index.html` to change the steps.
 
 Lessons, the catalogue, the pathway page, and the research pages use a light page. Laboratories and `studio.html` stay dark. A theme control can repaint an editorial page. It does not change the colour-scheme meta tag. GitHub Pages serves the main branch. There is no build.
 

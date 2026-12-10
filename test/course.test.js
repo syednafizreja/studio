@@ -132,7 +132,8 @@ test("the homepage links the course and leaves Studio in place", () => {
   const home = read(new URL("../index.html", import.meta.url));
   const lesson = read(new URL("../studio.html", import.meta.url));
   assert.match(home, /courses\/01-engineering-foundations\/index\.html/);
-  assert.match(home, /courses\/01-engineering-foundations\/labs\/vectors\.html/);
+  const courseIndex = read(new URL("../courses/01-engineering-foundations/index.html", import.meta.url));
+  assert.match(courseIndex, /labs\/vectors\.html/);
   assert.match(home, /href="studio\.html#\/push"/);
   assert.match(lesson, /src="src\/app\.js"/);
   assert.equal(home.includes("src/app.js"), false);

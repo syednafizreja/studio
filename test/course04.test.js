@@ -88,13 +88,12 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   const studio = read(path.join(root, "studio.html"));
   assert.equal(studio.includes("04-linear-algebra-numerical-methods"), false);
   assert.equal(studio.includes("linalg.js"), false);
-  const home = read(path.join(root, "index.html"));
+  const home = read(path.join(root, "courses.html"));
   assert.match(home, /courses\/04-linear-algebra-numerical-methods\/index\.html/);
   assert.match(home, /courses\/03-calculus-differential-equations\/index\.html/);
   assert.match(home, /courses\/02-python-engineering\/index\.html/);
   assert.match(home, /courses\/01-engineering-foundations\/index\.html/);
   assert.match(home, /studio\.html#\/push/);
-  assert.match(home, /It is not open/);
   assert.equal(home.includes('data-state="development"'), false);
 });
 

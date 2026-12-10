@@ -110,11 +110,10 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   const studio = read(path.join(root, "studio.html"));
   assert.equal(studio.includes("10-shell-mechanics"), false);
   assert.equal(studio.includes("shell.js"), false);
-  const home = read(path.join(root, "index.html"));
+  const home = read(path.join(root, "courses.html"));
   assert.match(home, /courses\/10-shell-mechanics\/index\.html/);
-  assert.match(home, /It is not open/);
   assert.equal(home.includes('data-state="partial"'), false);
-  assert.match(home, /Shell stability and buckling/);
+  assert.match(read(path.join(course, "index.html")), /finite element shell analysis and buckling/);
   assert.equal(home.includes('data-state="development"'), false);
   const questions = read(path.join(course, "questions.html"));
   const asked = questions.match(/class="question"/g) || [];
