@@ -8,12 +8,20 @@
   <meta name="description" content="Learn the mathematics, mechanics and computational methods behind the courses and the research studies on this site.">
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="light">
+  <link rel="canonical" href="https://syednafizreja.github.io/studio/">
+  <meta name="theme-color" content="#F6F1E7">
   <meta property="og:title" content="Computational Engineering Academy">
   <meta property="og:description" content="Free pages from a first force to a research reading. Studio does not replace the lessons. A mark is not a certificate.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://syednafizreja.github.io/studio/">
+  <meta property="og:image" content="https://syednafizreja.github.io/studio/assets/og.png">
+  <meta property="og:image:alt" content="Computational Engineering Academy. Understand the forces. Build the model. Discover the behaviour.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Computational Engineering Academy">
+  <meta name="twitter:description" content="Free pages from a first force to a research reading. Studio does not replace the lessons. A mark is not a certificate.">
+  <meta name="twitter:image" content="https://syednafizreja.github.io/studio/assets/og.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%230056D2' stroke-width='2'/%3E%3C/svg%3E">
   <script>
     window.studioRoomOrder = ["push","still","match","slant","two","weight","shove","joint","rope","slack","stick","tie","across","floor","roller","pin","sag","kink","arch","thrust","bound","crossing","vault","edge","depth","middle","root","plumb","dent","spare","rib","pile","cut","whole","pair","rose","far","flat","bare","held"];
     (function () {
@@ -27,756 +35,98 @@
       window.addEventListener("hashchange", redirectRoom);
     })();
   </script>
-  <link rel="stylesheet" href="src/style.css">
-  <link rel="stylesheet" href="src/home.css">
-  <link rel="stylesheet" href="src/learn/learn.css">
-  <link rel="stylesheet" href="src/atlas/tokens.css">
-  <link rel="stylesheet" href="src/atlas/atlas.css">
-  <link rel="stylesheet" href="src/ui/ui.css">
+  <link rel="stylesheet" href="src/calm.css">
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"LearningResource","name":"Computational Engineering Academy","description":"Free pages from a first force to a research reading.","isAccessibleForFree":true,"url":"https://syednafizreja.github.io/studio/","inLanguage":"en-GB"}
+    {"@context":"https://schema.org","@type":"LearningResource","name":"Computational Engineering Academy","description":"Free pages from a first force to a research reading.","isAccessibleForFree":true,"url":"https://syednafizreja.github.io/studio/","inLanguage":"en-GB","author":{"@type":"Person","name":"Syed Nafiz Reja Hasib","url":"https://orcid.org/0009-0002-7162-7890"}}
   </script>
 </head>
-<body class="home atlas" id="top" data-surface="editorial" data-welcome="1">
+<body class="calm" id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header>
-    <a class="mark" href="#top">
-      <span class="mark-full">Computational Engineering Academy</span>
-      <span class="mark-short">Academy</span>
-    </a>
-    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <a class="go header-start" data-continue="primary" href="courses.html">Continue</a>
-    <nav id="site-nav" aria-label="Academy">
-      <a class="nav-link" href="#top" aria-current="page">Home</a>
-      <a class="nav-link" href="courses.html">Courses</a>
-      <a class="nav-link" href="pathways.html">Learning paths</a>
-      <a class="nav-link" href="#laboratories">Laboratories</a>
-      <a class="nav-link" href="learning.html">Your learning</a>
-      <a class="nav-link" href="studio.html#/push">Studio</a>
-      <a class="nav-link" href="research.html">Research</a>
-      <a class="nav-link" href="#about">About</a>
+  <header class="wrap topbar">
+    <a class="mark" href="#top">Computational Engineering Academy</a>
+    <button class="menu-btn" id="menu" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Academy">
+      <a href="#top" aria-current="page">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="pathways.html">Learning paths</a>
+      <a href="studio.html">Laboratories</a>
+      <a href="learning.html" id="your-learning">Your learning</a>
+      <a href="studio.html#/push">Studio</a>
+      <a href="research.html">Research</a>
+      <a href="#about">About</a>
     </nav>
   </header>
-  <main id="main" tabindex="-1">
-    <section class="hero">
-      <div class="atlas-hero">
-        <div>
-          <p class="kicker">Computational Engineering Academy</p>
-          <h1 class="atlas-display">Understand the forces. Build the model. Discover the behaviour.</h1>
-          <p class="lead">Learn the mathematics, mechanics and computational methods behind the courses and the research studies on this site. This is not a degree and not a certificate.</p>
-          <p class="stand">The pages are free. Begin with <a href="courses/01-engineering-foundations/index.html">Course 01</a>. <a href="#your-learning">Continue</a> uses the record already in this browser. The catalogue is the full list. Studio is the picture of the first ideas. It does not replace the lessons.</p>
-          <div id="start-here"></div>
-          <div class="actions">
-            <a class="go" id="begin" href="courses/01-engineering-foundations/index.html">Start from the beginning</a>
-            <a class="go" id="curriculum" href="courses.html">Explore the curriculum</a>
-            <a class="go js-start" id="launch" href="studio.html#/push">Open the Studio</a>
-          </div>
-          <p class="quiet-row"><a id="research-entry" href="#projects">Explore research</a></p>
-        </div>
-        <div class="instrument" id="beam-instrument">
-          <p class="kicker">Educational model</p>
-          <div id="beam-figure"><svg class="beam-svg" viewBox="0 0 680 268" role="img" aria-labelledby="beam-title beam-desc">
-    <title id="beam-title">Simply supported beam with a uniform load</title>
-    <desc id="beam-desc">A pin at the left and a roller at the right carry a uniform downward load. Upward reactions balance the load. A dashed curve is the downward displacement, exaggerated so it can be seen. A second plot is the sagging moment. Educational closed form, not a measured structure.</desc>
-    <rect x="8" y="8" width="664" height="252" fill="none" stroke="#2c3b48"/>
-    <text x="72" y="32" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="12">Physical system</text>
-    <text x="468" y="32" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="12">Sagging moment</text>
-    <line x1="72" y1="148" x2="430" y2="148" stroke="#e7eef3" stroke-width="3"/>
-    <path d="M72.00,148.00 L83.19,154.19 L94.38,160.31 L105.56,166.29 L116.75,172.07 L127.94,177.60 L139.13,182.83 L150.31,187.70 L161.50,192.18 L172.69,196.21 L183.88,199.78 L195.06,202.85 L206.25,205.40 L217.44,207.40 L228.63,208.84 L239.81,209.71 L251.00,210.00 L262.19,209.71 L273.38,208.84 L284.56,207.40 L295.75,205.40 L306.94,202.85 L318.13,199.78 L329.31,196.21 L340.50,192.18 L351.69,187.70 L362.88,182.83 L374.06,177.60 L385.25,172.07 L396.44,166.29 L407.63,160.31 L418.81,154.19 L430.00,148.00" fill="none" stroke="#67e8f9" stroke-width="2" stroke-dasharray="5 4"/>
-    <path d="M72 156 l-14 22 h28 z" fill="none" stroke="#e7eef3" stroke-width="1.6"/>
-    <path d="M50 184 h44 M56 190 h32" fill="none" stroke="#e7eef3" stroke-width="1.4"/>
-    <path d="M430 156 l-14 22 h28 z" fill="none" stroke="#e7eef3" stroke-width="1.6"/>
-    <circle cx="430" cy="184" r="5" fill="none" stroke="#e7eef3" stroke-width="1.6"/>
-    <path d="M412 194 h36" fill="none" stroke="#e7eef3" stroke-width="1.4"/>
-    <line x1="114.96000000000001" y1="58" x2="114.96000000000001" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M110.96000000000001 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/><line x1="172.24" y1="58" x2="172.24" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M168.24 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/><line x1="229.52" y1="58" x2="229.52" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M225.52 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/><line x1="286.79999999999995" y1="58" x2="286.79999999999995" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M282.79999999999995 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/><line x1="344.08" y1="58" x2="344.08" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M340.08 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/><line x1="387.04" y1="58" x2="387.04" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M383.04 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/>
-    <text x="251" y="52" text-anchor="middle" fill="#fdba74" font-family="Consolas, ui-monospace, monospace" font-size="12">load 12 kN/m</text>
-    <line x1="72" y1="210" x2="72" y2="166" stroke="#5eead4" stroke-width="1.8"/>
-    <path d="M67 176 l5-10 5 10" fill="none" stroke="#5eead4" stroke-width="1.8"/>
-    <text x="126" y="228" text-anchor="start" fill="#5eead4" font-family="Consolas, ui-monospace, monospace" font-size="11">reaction 48 kN</text>
-    <line x1="430" y1="218" x2="430" y2="176" stroke="#5eead4" stroke-width="1.8"/>
-    <path d="M425 186 l5-10 5 10" fill="none" stroke="#5eead4" stroke-width="1.8"/>
-    <text x="251" y="248" text-anchor="middle" fill="#67e8f9" font-family="Consolas, ui-monospace, monospace" font-size="11">deflection, exaggerated</text>
-    <text x="64" y="248" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">pin</text>
-    <text x="392" y="248" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">roller</text>
-    <line x1="468" y1="188" x2="648" y2="188" stroke="#c5d2dc" stroke-width="1"/>
-    <line x1="468" y1="188" x2="468" y2="40" stroke="#c5d2dc" stroke-width="1"/>
-    <text x="476" y="52" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">M</text>
-    <text x="640" y="204" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">x</text>
-    <path d="M468.00,188.00 L473.63,171.05 L479.25,155.19 L484.88,140.42 L490.50,126.75 L496.13,114.17 L501.75,102.69 L507.38,92.30 L513.00,83.00 L518.63,74.80 L524.25,67.69 L529.88,61.67 L535.50,56.75 L541.13,52.92 L546.75,50.19 L552.38,48.55 L558.00,48.00 L563.63,48.55 L569.25,50.19 L574.88,52.92 L580.50,56.75 L586.13,61.67 L591.75,67.69 L597.38,74.80 L603.00,83.00 L608.63,92.30 L614.25,102.69 L619.88,114.17 L625.50,126.75 L631.13,140.42 L636.75,155.19 L642.38,171.05 L648.00,188.00" fill="none" stroke="#93c5fd" stroke-width="2"/>
-    <text x="558" y="76" text-anchor="middle" fill="#93c5fd" font-family="Consolas, ui-monospace, monospace" font-size="11">96 kN m at midspan</text>
-  </svg></div>
-          <p class="eq-panel">M = w L<sup>2</sup> / 8</p>
-          <div class="beam-controls">
-            <label for="beam-load">Uniform load
-              <input id="beam-load" type="range" min="1000" max="30000" step="500" value="12000">
-            </label>
-            <output id="beam-load-value" for="beam-load">12000 N/m</output>
-            <button type="button" id="beam-load-down">Less</button>
-            <button type="button" id="beam-load-up">More</button>
-            <button type="button" id="beam-reset">Reset view</button>
-          </div>
-          <div id="beam-readout"><dl class="readout"><div><dt>Left reaction</dt><dd>48 kN</dd></div><div><dt>Right reaction</dt><dd>48 kN</dd></div><div><dt>Midspan moment</dt><dd>96 kN m</dd></div><div><dt>Bending stress</dt><dd>72 MPa</dd></div><div><dt>Downward deflection</dt><dd>15.238 mm downward (8/525 m)</dd></div></dl></div>
-          <ol class="legend">
-            <li><span class="swatch load"></span> Load, labelled</li>
-            <li><span class="swatch reaction"></span> Reaction, labelled</li>
-            <li><span class="swatch deflection"></span> Deflection, labelled</li>
-            <li><span class="swatch moment"></span> Moment curve, labelled</li>
-          </ol>
-          <ol class="legend">
-            <li>Physical system</li>
-            <li>Mathematical model</li>
-            <li>Numerical result</li>
-          </ol>
-          <p class="assumption">The drawing is the physical system. The equation is the mathematical model. The readouts are the numerical result. They use the same closed form. Span 8 m. E = 210 GPa. I = 0.0002 m<sup>4</sup>. Depth 0.3 m. Uniform load. Self-weight is omitted. Displacement is positive downward and the sagging moment is positive. The shape is exaggerated so the movement can be seen. This is the Course 14 teaching beam. It is not a finite-element model, not Course 05, and not a measured structure. This is a teaching figure. It is not a result from a project. Changing the load uses the same functions as <a href="courses/14-research-software-reproducibility/index.html">Course 14</a>. Without JavaScript the figure stays at 12000 N/m.</p>
+  <main id="main">
+    <section class="wrap hero">
+      <div class="intro">
+        <h1>Understand the forces. Build the model. Discover the behaviour.</h1>
+        <p class="lede">Begin with Course 01. The six steps are in order, so you can see what to do first and what comes next.</p>
+        <div class="start-row">
+          <a class="btn" href="courses/01-engineering-foundations/index.html">Start from the beginning <span class="arrow" aria-hidden="true">&#8594;</span></a>
+          <p class="start-note">A force, a member, and a value you can check by hand.</p>
+          <p class="routes">Already teaching or researching? <a href="research.html">Go to research</a>.</p>
         </div>
       </div>
-    </section>
-
-    <section class="band door-band" aria-label="Where to start">
-      <div class="sheet">
-        <ol class="door">
-          <li>
-            <a href="courses/01-engineering-foundations/index.html">
-              <span class="kicker">Begin</span>
-              <span class="door-title">Start with Course 01</span>
-              <span>A force, a member, and a value you can check by hand.</span>
-            </a>
+      <aside class="path-card" aria-labelledby="path-title">
+        <div class="path-head">
+          <h2 id="path-title">Your path</h2>
+          <p>Six steps, in order.</p>
+        </div>
+        <ol class="path">
+          <li class="is-start">
+            <span class="num">01</span>
+            <div>
+              <p class="path-name">Physical understanding</p>
+              <p class="path-meta">Start here &#183; <a href="courses/01-engineering-foundations/index.html">Course 01</a></p>
+            </div>
           </li>
           <li>
-            <a href="#your-learning">
-              <span class="kicker">Return</span>
-              <span class="door-title">Continue learning</span>
-              <span>The last lesson stored in this browser. A visit is not a completed lesson.</span>
-            </a>
+            <span class="num">02</span>
+            <div><p class="path-name">Mathematical formulation</p></div>
           </li>
           <li>
-            <a href="courses.html">
-              <span class="kicker">Catalogue</span>
-              <span class="door-title">Explore the curriculum</span>
-              <span>Sixteen courses, each available now. Pathways 01 and 02 can be begun. All twelve pathways are available.</span>
-            </a>
+            <span class="num">03</span>
+            <div><p class="path-name">Computational implementation</p></div>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <div><p class="path-name">Engineering simulation</p></div>
+          </li>
+          <li>
+            <span class="num">05</span>
+            <div><p class="path-name">Verification and validation</p></div>
+          </li>
+          <li>
+            <span class="num">06</span>
+            <div><p class="path-name">Research and defence</p></div>
           </li>
         </ol>
-      </div>
-    </section>
-
-    <section class="band" id="method" aria-labelledby="philosophy">
-      <div class="sheet">
-        <p class="kicker">The educational method</p>
-        <h2 id="philosophy">From the physics to the defence</h2>
-        <p class="measure promise">Understand the physics. Derive the mathematics. Implement the model. Use the engineering tools. Verify the results. Interpret the research. Defend the decisions.</p>
-        <ol class="cycle">
-          <li><span class="step-no">01</span><h3>Physical understanding</h3></li>
-          <li><span class="step-no">02</span><h3>Mathematical formulation</h3></li>
-          <li><span class="step-no">03</span><h3>Computational implementation</h3></li>
-          <li><span class="step-no">04</span><h3>Engineering simulation</h3></li>
-          <li><span class="step-no">05</span><h3>Verification and validation</h3></li>
-          <li><span class="step-no">06</span><h3>Research and defence</h3></li>
-        </ol>
-        <details class="learn-fold">
-          <summary>What each step asks</summary>
-          <ol class="cycle-notes">
-            <li><p><strong>Physical understanding.</strong> Name the body, the supports, and the load before a symbol. A later equation has to describe this system. A symbol with no body behind it cannot be checked.</p></li>
-            <li><p><strong>Mathematical formulation.</strong> Write the relation, the units, the assumptions, and one value worked by hand. A program that cannot be compared with that hand value has no first check.</p></li>
-            <li><p><strong>Computational implementation.</strong> Make a small program compute the relation, and make a failure readable. The engineering tool is only as trustworthy as the code that calls it.</p></li>
-            <li><p><strong>Engineering simulation.</strong> Ask the same question of a member model, a mesh, or a time history. A picture on a screen is not yet evidence. The model that runs has to be the model that was written down.</p></li>
-            <li><p><strong>Verification and validation.</strong> Verification asks whether the equations were solved. Validation asks whether the model is the right one for the decision. Two plots that agree are not yet either of those.</p></li>
-            <li><p><strong>Research and defence.</strong> Interpret the number, state the limit, and answer a follow-up that changes one assumption. Without that defence the number is not a research claim.</p></li>
-          </ol>
-        </details>
-        <p class="stand">Studio is the first step, as a picture you can move. Sixteen taught courses are open. The catalogue is the list. Course 15 opens a research-publication path. Publication is not offered here.</p>
-      </div>
-    </section>
-
-    <section class="band" id="paths" aria-labelledby="pathways">
-      <div class="sheet">
-        <p class="kicker">Learning paths</p>
-        <h2 id="pathways">From a first force to a specialisation</h2>
-        <p class="measure">Pathways 01 and 02 are available to begin. All twelve pathways are available. No path is planned. A pathway status is not a course status. Every taught course is available now. The courses and the status of each path are on the pathway page, taken from the registry.</p>
-        <p class="status" data-kind="pathway" data-state="now">Pathway status: Available now</p>
-        <p class="actions"><a class="go" href="pathways.html">Open the learning paths</a></p>
-      </div>
-    </section>
-
-    <section class="band" id="catalogue-entry" aria-labelledby="catalogue-heading">
-      <div class="sheet">
-        <p class="kicker">Courses</p>
-        <h2 id="catalogue-heading">Sixteen taught courses</h2>
-<ol class="selected-courses"><li><a href="courses/01-engineering-foundations/index.html"><strong>Course 01. Engineering Mathematics and Computational Foundations</strong><span>From physical intuition to your first verified engineering program.</span></a></li><li><a href="courses/05-statics-structural-mechanics/index.html"><strong>Course 05. Engineering Statics and Structural Mechanics I</strong><span>Understand how structures carry loads, develop internal forces, resist stress and deform.</span></a></li><li><a href="courses/07-finite-element-methods/index.html"><strong>Course 07. Finite Element Methods from First Principles</strong><span>Understand, derive, implement, verify and build your first finite element solver.</span></a></li><li><a href="courses/14-research-software-reproducibility/index.html"><strong>Course 14. Research Software and Reproducibility</strong><span>A script that runs and draws a plausible curve is not yet a research result. Another person should be able to see the question, the inputs, the method, the environment, the command, the outputs, and the limits.</span></a></li></ol>
-        <p class="measure">Sixteen taught courses are available now. Pathways 01 and 02 are available to begin. All twelve pathways are available. A design-code check or a research campaign can still sit outside a course. That does not make the course itself available.</p>
-        <p class="actions"><a class="go" href="courses.html">Open the course catalogue</a></p>
-      </div>
-    </section>
-
-    <section class="band" id="tools" aria-labelledby="tool-heading">
-      <div class="sheet">
-        <p class="kicker">Software and tools</p>
-        <h2 id="tool-heading">Where a tool sits in the work</h2>
-        <p class="measure">The families below are the tools of the wider programme and of the source studies. JavaScript and three.js are what Studio uses today. This repository also uses Git, GitHub, and GitHub Actions. Course 14 teaches a small version of that habit. The site workflow is not the course, and a green badge is not a scientific result.</p>
-        <ol class="tools">
-          <li><h3>Programming</h3></li>
-          <li><h3>Simulation</h3></li>
-          <li><h3>Design and geometry</h3></li>
-          <li><h3>Visualisation</h3></li>
-          <li><h3>Optimisation and machine learning</h3></li>
-          <li><h3>Research and reproducibility</h3></li>
-        </ol>
-        <details class="learn-fold">
-          <summary>Where each family sits</summary>
-          <ol class="cycle-notes">
-            <li><p><strong>Programming.</strong> Write the relation so a test can fail it. Python, JavaScript, Jupyter, NumPy, SciPy, pandas, Matplotlib, pytest.</p></li>
-            <li><p><strong>Simulation.</strong> Ask a member model, a shell, or a time history the question the mathematics already asked. OpenSeesPy, CalculiX, Gmsh.</p></li>
-            <li><p><strong>Design and geometry.</strong> Hold a shape to a few parameters before a mesh exists. Rhino, Grasshopper, FreeCAD, Karamba3D.</p></li>
-            <li><p><strong>Visualisation.</strong> See the model and the result without treating the picture as the check. Three.js, ParaView, PyVista.</p></li>
-            <li><p><strong>Optimisation and machine learning.</strong> Let a cheap model propose. Keep the expensive model as the check. scikit-learn, PyTorch, Gaussian processes, NSGA-II, CMA-ES.</p></li>
-            <li><p><strong>Research and reproducibility.</strong> Leave a record that another person can re-run, cite, and argue with. Git, GitHub, GitHub Actions, LaTeX, Zenodo.</p></li>
-          </ol>
-        </details>
-        <p class="sand measure">A name in this list is not a course, and it is not a claim that a learner has mastered the tool. <a href="courses/08-structural-simulation/index.html">Course 08</a> teaches elementary CalculiX and OpenSeesPy models. That course is not the research studies below.</p>
-      </div>
-    </section>
-
-    <section class="band" id="laboratories" aria-labelledby="labs">
-      <div class="sheet">
-        <p class="kicker">The laboratory that is open</p>
-        <h2 id="labs">Interactive laboratories</h2>
-        <h3 class="stand" id="open-now">Studio</h3>
-        <p class="measure">Studio is the foundation laboratory. Five chapters, eight rooms in each, forty rooms. Drag the cyan handle, then press Try. The picture and the tests share one check. A later room stays shut until the rooms before it are cleared. Progress stays in this browser under the existing saved record. It is not a grade.</p>
-        <details class="learn-fold"><summary>Five chapters</summary><ol class="index chapters-now">
-          <li>
-            <span class="idx">01</span>
-            <h3><a href="studio.html#/push">Arrows</a></h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>A force, and a point that stays when the forces cancel.</p>
-          </li>
-          <li>
-            <span class="idx">02</span>
-            <h3><a href="studio.html#/rope">Members</a></h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>What a rope, a stick, the ground, a roller, and a pin will carry.</p>
-          </li>
-          <li>
-            <span class="idx">03</span>
-            <h3><a href="studio.html#/sag">Shape</a></h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>The shape that carries a load: a cable, an arch, then the start of a shell.</p>
-          </li>
-          <li>
-            <span class="idx">04</span>
-            <h3><a href="studio.html#/depth">Thickness</a></h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>Where a span needs depth, and where the shape means it needs very little.</p>
-          </li>
-          <li>
-            <span class="idx">05</span>
-            <h3><a href="studio.html#/cut">Count</a></h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>How to read the ShellBench result. The diagrid study, the ribs study, and ShellForm are not lessons here yet.</p>
-          </li>
-        </ol></details>
-        <figure class="bench">
-          <svg viewBox="0 0 640 168" role="img" aria-labelledby="equilibrium">
-            <title id="equilibrium">A point held by two opposite forces</title>
-            <line x1="72" y1="84" x2="292" y2="84" stroke="#9aa3ab" stroke-width="2"/>
-            <path d="M278 76l22 8-22 8" fill="none" stroke="#9aa3ab" stroke-width="2"/>
-            <line x1="568" y1="84" x2="348" y2="84" stroke="#22d3ee" stroke-width="2"/>
-            <path d="M362 76l-22 8 22 8" fill="none" stroke="#22d3ee" stroke-width="2"/>
-            <circle cx="320" cy="84" r="5" fill="#ecebe8"/>
-          </svg>
-          <figcaption>Grey is a force already there. Cyan is the force you set. The point stays when they cancel. This is the control in the first rooms.</figcaption>
-        </figure>
-        <div class="actions">
-          <a class="go" id="launch" href="studio.html#/push">Open Studio</a>
-        </div>
-        <details class="learn-fold">
-          <summary>Course laboratories</summary>
-        <h3 class="stand" id="vector-lab">Vector laboratory</h3>
-        <p class="measure">The course laboratory is separate from Studio. It draws up to three forces, their components, the resultant, and the equilibrium residual. The numbers come from the same calculation as the tests. It is a teaching model of a joint, not a building analysis.</p>
-        <div class="actions">
-          <a class="quiet" href="courses/01-engineering-foundations/labs/vectors.html">Open the vector laboratory</a>
-        </div>
-        <h3 class="stand" id="calculus-labs">Calculus laboratories</h3>
-        <p class="measure">The calculus laboratories are calculated in the page. They are teaching models, not a building analysis. The page does not run Python.</p>
-        <div class="actions">
-          <a class="quiet" href="courses/03-calculus-differential-equations/labs/functions.html">Open the function laboratory</a>
-          <a class="quiet" href="courses/03-calculus-differential-equations/labs/oscillator.html">Open the oscillator laboratory</a>
-        </div>
-        <h3 class="stand" id="linear-algebra-labs">Linear algebra laboratories</h3>
-        <p class="measure">The linear algebra laboratories are calculated in the page. They are a spring-chain teaching model, not a finite-element analysis. The page does not run Python.</p>
-        <div class="actions">
-          <a class="quiet" href="courses/04-linear-algebra-numerical-methods/labs/elimination.html">Open the elimination laboratory</a>
-          <a class="quiet" href="courses/04-linear-algebra-numerical-methods/labs/conditioning.html">Open the conditioning laboratory</a>
-        </div>
-        <h3 class="stand" id="statics-labs">Statics laboratories</h3>
-        <p class="measure">The statics laboratories are calculated in the page. They are a beam and a truss teaching model, not a finite-element analysis. The page does not run Python.</p>
-        <div class="actions">
-          <a class="quiet" href="courses/05-statics-structural-mechanics/labs/shear-moment.html">Open the shear and moment laboratory</a>
-          <a class="quiet" href="courses/05-statics-structural-mechanics/labs/joints.html">Open the truss joint laboratory</a>
-        </div>
-        <h3 class="stand" id="geometry-labs">Geometry laboratories</h3>
-        <p class="measure">The geometry laboratories are calculated in the page from the same functions as the tests. They are an educational shell, not a form-found surface and not a finite-element analysis. The page does not run Python and does not run Gmsh. A two-dimensional figure remains when WebGL is unavailable.</p>
-        <div class="actions">
-          <a class="quiet" href="courses/06-computational-geometry/labs/coordinates.html">Open the coordinate laboratory</a>
-          <a class="quiet" href="courses/06-computational-geometry/labs/shell.html">Open the shell laboratory</a>
-        </div>
-        <h3 class="stand" id="simulation-labs">Simulation laboratories</h3>
-        <p class="measure">The simulation laboratories calculate the teaching model in the page. They do not run CalculiX or OpenSeesPy. The page does not run Python.</p>
-        <div class="actions">
-          <a class="quiet" href="courses/08-structural-simulation/labs/truss.html">Open the bar and truss laboratory</a>
-          <a class="quiet" href="courses/08-structural-simulation/labs/buckle.html">Open the Euler load laboratory</a>
-        </div>
-        <h3 class="stand" id="after">Course laboratories</h3>
-        <p class="measure" id="shut">These laboratories are published in the courses. Studio does not repeat them as extra rooms. <a href="courses/10-shell-mechanics/index.html">Course 10</a> is an educational shell, and it is not ShellForm. A design-code shell, a recorded ground-motion suite, and a building life-cycle assessment sit outside the courses.</p>
-        <ul class="index planned-labs">
-          <li>
-            <h3>Beam and frame mechanics</h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>Equilibrium of a member with bend, then a small frame. <a href="courses/05-statics-structural-mechanics/index.html">Course 05</a> is that course. It is not a finite-element analysis.</p>
-          </li>
-          <li>
-            <h3>Computational geometry</h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>A constraint, then one parameter. <a href="courses/06-computational-geometry/index.html">Course 06</a> is that course. The educational shell is not ShellForm.</p>
-          </li>
-          <li>
-            <h3>Mesh generation</h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>A mesh that can preserve a mistake. The mesh laboratories in <a href="courses/06-computational-geometry/labs/quality.html">Course 06</a> inspect nodes, connectivity, and triangle measures. A mesh is not a finite-element analysis.</p>
-          </li>
-          <li>
-            <h3>Finite element analysis</h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>A bar, a truss, a beam, and a plane-stress triangle checked by hand before a solver is trusted. <a href="courses/07-finite-element-methods/index.html">Course 07</a> is that course. It is not a shell analysis and not a design-code check.</p>
-          </li>
-          <li>
-            <h3>Structural simulation</h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>Elementary CalculiX decks and OpenSeesPy models, checked by hand where the formulations match. <a href="courses/08-structural-simulation/index.html">Course 08</a> is that course. A design-code shell, a research buckling campaign, and a ground-motion record are not.</p>
-          </li>
-          <li>
-            <h3>Shell stability and buckling</h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>Curvature, force density, an S8R check, and a classical buckling formula. <a href="courses/10-shell-mechanics/index.html">Course 10</a> is that course. It is not ShellForm, and it is not a measured shell capacity.</p>
-          </li>
-          <li>
-            <h3>Seismic response</h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>A teaching spectrum and a small response history. <a href="courses/09-structural-dynamics/labs/spectrum.html">Course 09</a> is that laboratory. A design spectrum and a recorded suite are not included.</p>
-          </li>
-          <li>
-            <h3>Constitutive behaviour</h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>What a material law claims about energy and dissipation. <a href="courses/11-computational-materials/labs/dissipation.html">Course 11</a> is that laboratory. A validated alloy is not included.</p>
-          </li>
-          <li>
-            <h3>Optimisation</h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>A search that still has to be checked by the original model. <a href="courses/12-engineering-optimisation/labs/design.html">Course 12</a> is that laboratory. The page does not run pymoo. Course 12 is published. The path is available.</p>
-          </li>
-          <li>
-            <h3>Carbon assessment</h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>A functional unit, a boundary, and a synthetic member inventory. <a href="courses/13-sustainable-engineering/labs/functional.html">Course 13</a> is that laboratory. The page does not run OpenLCA. A building life-cycle assessment is not included.</p>
-          </li>
-          <li>
-            <h3>Reproducibility</h3>
-            <p class="status" data-state="now">Available now</p>
-            <p>A configuration, a test, and a manifest. <a href="courses/14-research-software-reproducibility/labs/audit.html">Course 14</a> is that laboratory. The page does not run pytest, Git, Docker, or GitHub Actions. A passing badge is not a validated beam.</p>
-          </li>
-        </ul>
-        </details>
-      </div>
-    </section>
-
-    <section class="band" id="projects" aria-labelledby="studies">
-      <div class="sheet">
-        <p class="kicker">Studies, not courses</p>
-        <h2 id="studies">Research projects</h2>
-        <p class="measure">Seven source studies are published here. The page states the question, the methods, and the tools. It does not restate a result the lesson does not already quote. The Academy dossier is the research hub page for that study. An interactive module of a full research campaign is not a page on this site.</p>
-        <p class="measure"><a href="research.html">Open the research hub</a> for the audited revision, the stored results, and the limits of each study.</p>
-        <div class="studies">
-        <article class="study">
-          <div>
-            <h3>Diaphragm nonlinear seismic verification</h3>
-            <p class="study-link"><a href="https://github.com/syednafizreja/diaphragm-rom-seismic">diaphragm-rom-seismic</a></p>
-          </div>
-          <details class="learn-fold">
-            <summary>Question, methods, and limits</summary>
-          <dl>
-            <dt>Engineering question</dt>
-            <dd>When a floor acts as a diaphragm, what does a frame model miss, and what does a nonlinear time history still have to show?</dd>
-            <dt>Main methods</dt>
-            <dd>Continuum diaphragm models set against frame idealisations, then nonlinear time history. The public repository also records diaphragm stiffness, whole-building carbon, and a search.</dd>
-            <dt>Tools involved</dt>
-            <dd>OpenSeesPy and CalculiX, in that repository. Course 08 teaches elementary models in both packages. This seismic study is not that course.</dd>
-            <dt>Learning outcome</dt>
-            <dd>Name what a rigid-floor assumption removes, and separate a converged analysis from a validated design.</dd>
-            <dt>Educational status</dt>
-            <dd>Source research is public at <a href="https://github.com/syednafizreja/diaphragm-rom-seismic">diaphragm-rom-seismic</a>. The inspected record is on the <a href="research/diaphragm-rom-seismic/index.html">research hub</a>. The hub page is the record. A campaign model of the repository is outside this site.</dd>
-          </dl>
-          </details>
-        </article>
-
-        <article class="study">
-          <div>
-            <h3>ShellBench whole-building embodied carbon</h3>
-            <p class="study-link"><a href="https://github.com/syednafizreja/ShellBench">ShellBench</a></p>
-            <p class="study-figures">In 32 of 33 buildings the shell floor lowers whole-building carbon, by a median of 5.7%. That 5.7% is the 5.66% median written to one decimal place. The floor alone is 14.3%.</p>
-          </div>
-          <details class="learn-fold">
-            <summary>Question, methods, and limits</summary>
-          <dl>
-            <dt>Engineering question</dt>
-            <dd>Against a slab, how much can a thin-shell floor change whole-building material carbon, and on which boundary?</dd>
-            <dt>Main methods</dt>
-            <dd>Generated frames, shell floors, and preregistered verdicts. The Count chapter reads a stored result. It does not calculate one. In 32 of 33 buildings the shell floor lowers whole-building carbon, by a median of 5.7%. That 5.7% is the 5.66% median written to one decimal place. The floor alone is 14.3%.</dd>
-            <dt>Tools involved</dt>
-            <dd>Python and CalculiX in the source study. Studio only displays the stored marks.</dd>
-            <dt>Learning outcome</dt>
-            <dd>Quote the median with the boundary, and refuse a life-cycle or seismic-safety claim the count does not make.</dd>
-            <dt>Educational status</dt>
-            <dd>Source research is public at <a href="https://github.com/syednafizreja/ShellBench">ShellBench</a>. The inspected record is on the <a href="research/shellbench/index.html">research hub</a>. Interactive module: the Count chapter reads this stored result and is open. Course 13 teaches a separate classroom inventory and does not rerun this count. A whole-building life-cycle assessment is not open.</dd>
-          </dl>
-          </details>
-        </article>
-        <p class="sand measure" id="count-note">The ShellBench count is an A1-A3 material count at screening level, on one code-checked slab per building. It is not a life-cycle total, and it is not a seismic-safety claim.</p>
-
-        <article class="study">
-          <div>
-            <h3>ShellForm form-finding and shell stability</h3>
-            <p class="study-link"><a href="https://github.com/syednafizreja/ShellForm">ShellForm</a> <a href="https://github.com/syednafizreja/ShellLab">ShellLab</a></p>
-          </div>
-          <details class="learn-fold">
-            <summary>Question, methods, and limits</summary>
-          <dl>
-            <dt>Engineering question</dt>
-            <dd>What does a seismic-aware shell shape cost in material, and when is form-finding not yet a stability result?</dd>
-            <dt>Main methods</dt>
-            <dd>Force-density form-finding, member sizing, and an A1-A3 comparison. ShellLab checks the force-density step in the browser. This page does not restate the study's factors.</dd>
-            <dt>Tools involved</dt>
-            <dd>Python and CalculiX in ShellForm. ShellLab is the browser check. Studio does not teach either repository.</dd>
-            <dt>Learning outcome</dt>
-            <dd>Separate equilibrium of a network from a sized shell, and from a claim about stability.</dd>
-            <dt>Educational status</dt>
-            <dd>Source research is public at <a href="https://github.com/syednafizreja/ShellForm">ShellForm</a> and <a href="https://github.com/syednafizreja/ShellLab">ShellLab</a>. The inspected record is on the <a href="research/shellform/index.html">research hub</a>. The hub page is the record. A campaign model of the repository is outside this site.</dd>
-          </dl>
-          </details>
-        </article>
-
-        <article class="study">
-          <div>
-            <h3>Ribs versus optimised thickness</h3>
-            <p class="study-link"><a href="https://github.com/syednafizreja/stress-line-ribs-shell-buckling">stress-line-ribs-shell-buckling</a></p>
-          </div>
-          <details class="learn-fold">
-            <summary>Question, methods, and limits</summary>
-          <dl>
-            <dt>Engineering question</dt>
-            <dd>At equal volume, do stress-line ribs recover what an optimised thickness provides?</dd>
-            <dt>Main methods</dt>
-            <dd>Form-finding, a thickness layout, linear buckling, and a geometric nonlinear check. The factors stay in the repository. This page does not restate them.</dd>
-            <dt>Tools involved</dt>
-            <dd>CalculiX, Gmsh, and CMA-ES in that study. They are not a course here.</dd>
-            <dt>Learning outcome</dt>
-            <dd>Equal material is not equal resistance, and a linear factor is not the nonlinear check.</dd>
-            <dt>Educational status</dt>
-            <dd>Source research is public at <a href="https://github.com/syednafizreja/stress-line-ribs-shell-buckling">stress-line-ribs-shell-buckling</a>. The inspected record is on the <a href="research/ribs-versus-thickness/index.html">research hub</a>. The hub page is the record. A campaign model of the repository is outside this site.</dd>
-          </dl>
-          </details>
-        </article>
-
-        <article class="study">
-          <div>
-            <h3>Diagrid seismic optimisation</h3>
-            <p class="study-link"><a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a></p>
-          </div>
-          <details class="learn-fold">
-            <summary>Question, methods, and limits</summary>
-          <dl>
-            <dt>Engineering question</dt>
-            <dd>How should a diagrid canopy be chosen when drift and carbon are both in the decision?</dd>
-            <dt>Main methods</dt>
-            <dd>Nonlinear analysis, a Gaussian-process surrogate, and an NSGA-II search. The fuse elements in the structural model are not the one-dimensional NiTi return map.</dd>
-            <dt>Tools involved</dt>
-            <dd>OpenSeesPy and PyTorch, in the public repository. Course 08 teaches an elementary OpenSeesPy frame. This optimisation study is not that course. <a href="courses/12-engineering-optimisation/lessons/19-diagrid.html">Course 12</a> reads the public source and does not rerun the campaign.</dd>
-            <dt>Learning outcome</dt>
-            <dd>A surrogate may propose a design. The nonlinear model still has to check it. A constitutive law and a fuse element are different objects.</dd>
-            <dt>Educational status</dt>
-            <dd>Source research is public at <a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a>. The inspected record is on the <a href="research/diagrid-seismic-opt/index.html">research hub</a>. <a href="courses/12-engineering-optimisation/lessons/19-diagrid.html">Course 12</a> is a reading of that source. Course 12 is the classroom reading. The optimisation campaign stays in the repository and is not rerun here.</dd>
-          </dl>
-          </details>
-        </article>
-
-        <article class="study">
-          <div>
-            <h3>NiTi constitutive modelling</h3>
-            <p class="study-link"><a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a></p>
-          </div>
-          <details class="learn-fold">
-            <summary>Question, methods, and limits</summary>
-          <dl>
-            <dt>Engineering question</dt>
-            <dd>What does a one-dimensional isothermal return map claim, and how would one identify it?</dd>
-            <dt>Main methods</dt>
-            <dd>A return map and an identification of that law. The diagrid frame does not integrate this map. There is no separate public repository for the return map.</dd>
-            <dt>Tools involved</dt>
-            <dd>Python, in the diagrid repository. The identification is part of that source. <a href="courses/11-computational-materials/index.html">Course 11</a> teaches an educational reimplementation. It does not rerun that fit.</dd>
-            <dt>Learning outcome</dt>
-            <dd>A fitted curve is not yet a material law, and this law is not the structural fuse.</dd>
-            <dt>Educational status</dt>
-            <dd>Source research sits in <a href="https://github.com/syednafizreja/diagrid-seismic-opt">diagrid-seismic-opt</a>. The inspected record is on the <a href="research/niti-constitutive/index.html">research hub</a>. The hub page is the record. A campaign model of the repository is outside this site.</dd>
-          </dl>
-          </details>
-        </article>
-
-        <article class="study">
-          <div>
-            <h3>Pavement mechanics and carbon assessment</h3>
-            <p class="study-link"><a href="https://github.com/syednafizreja/nano-wma-pavement-carbon">nano-wma-pavement-carbon</a></p>
-          </div>
-          <details class="learn-fold">
-            <summary>Question, methods, and limits</summary>
-          <dl>
-            <dt>Engineering question</dt>
-            <dd>How does a predicted life become an annualised carbon comparison for one lane?</dd>
-            <dt>Main methods</dt>
-            <dd>An axisymmetric pavement model and an A1-A3 account annualised by that life. This page reports no field measurement, and it does not restate the repository's figures.</dd>
-            <dt>Tools involved</dt>
-            <dd>The pavement repository and its carbon account. The finite-element model is part of that source. It is not taught here.</dd>
-            <dt>Learning outcome</dt>
-            <dd>Service life and annual carbon answer different questions, and a model is not a pavement that was built.</dd>
-            <dt>Educational status</dt>
-            <dd>Source research is public at <a href="https://github.com/syednafizreja/nano-wma-pavement-carbon">nano-wma-pavement-carbon</a>. The inspected record is on the <a href="research/pavement-carbon/index.html">research hub</a>. The hub page is the record. A campaign model of the repository is outside this site.</dd>
-          </dl>
-          </details>
-        </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="research" aria-labelledby="publication">
-      <div class="sheet">
-        <p class="kicker">From project to publication</p>
-        <h2 id="publication">The research sequence</h2>
-        <p class="measure">A study becomes a paper only by walking this sequence with evidence. The software in the tool list can sit inside several of these steps. It does not replace them.</p>
-        <ol class="sequence">
-          <li>Research question</li>
-          <li>Literature review</li>
-          <li>Hypothesis</li>
-          <li>Mathematical formulation</li>
-          <li>Model construction</li>
-          <li>Verification</li>
-          <li>Validation</li>
-          <li>Parametric investigation</li>
-          <li>Interpretation</li>
-          <li>Manuscript</li>
-          <li>Peer review</li>
-          <li>Defence</li>
-        </ol>
-        <p class="sand measure">Publication requires novelty, evidence, and methodological rigour. Advanced software does not supply those. The Academy does not offer admission to a degree, and it does not offer publication.</p>
-
-        <h2 id="defence">Interview and viva preparation</h2>
-        <p class="measure">An oral defence is a check that the person can change one assumption and still say what the model means. Completing a tutorial is not a proficiency. Clearing a room is a record in this browser. It is not research-grade practice, it is not a grade, and it is not a certificate.</p>
-        <details class="learn-fold">
-          <summary>Questions and levels</summary>
-        <div class="viva-grid">
-          <div>
-            <h3>Questions the work has to answer</h3>
-            <ol class="questions">
-              <li>Why did you select this method?</li>
-              <li>What assumptions does your model make?</li>
-              <li>How did you verify the numerical result?</li>
-              <li>What could make the result wrong?</li>
-              <li>What alternatives did you consider?</li>
-              <li>How would you improve or extend the research?</li>
-            </ol>
-          </div>
-          <div>
-            <h3>From a first question to a research question</h3>
-            <ol class="levels">
-              <li>
-                <h3>Beginner</h3>
-                <p>Name the object, and say what the picture shows.</p>
-              </li>
-              <li>
-                <h3>Undergraduate</h3>
-                <p>State the assumption, and produce the hand check.</p>
-              </li>
-              <li>
-                <h3>Graduate</h3>
-                <p>Name an alternative that was set aside, and the decision it would change.</p>
-              </li>
-              <li>
-                <h3>Research</h3>
-                <p>Answer the six questions above, including what could make the result wrong, and what the next study would have to add.</p>
-              </li>
-            </ol>
-          </div>
-        </div>
-        </details>
-        <p class="stand">The first rooms train the beginner question. They do not train the research question. That progression is planned. It is not open.</p>
-      </div>
-    </section>
-
-    <section class="band" id="your-learning" aria-labelledby="your-learning-heading">
-      <div class="sheet">
-        <p class="kicker">In this browser</p>
-        <h2 id="your-learning-heading">Your learning</h2>
-        <p class="measure">Progress is stored in this browser only. It is not sent to an account. It is not a grade, not a certificate, and not a qualification. A visit is not a completed lesson. Clearing site data removes the record.</p>
-        <div id="academy-progress"></div>
-        <div id="record-tools"></div>
-        <p id="storage-note" role="status"></p>
-        <p class="actions"><a class="go" href="learning.html">Open your learning</a></p>
-      </div>
-    </section>
-
-    <section class="band" id="how" aria-labelledby="how-heading">
-      <div class="sheet">
-        <p class="kicker">How this site works</p>
-        <h2 id="how-heading">A local check, not a credential</h2>
-        <p class="measure">Try runs the same check the tests use. Verification details shows the condition, the residual, and the tolerance. The pages do not run Python, CalculiX, or OpenSees.</p>
-        <p class="measure">The record stays on this device. Download it if you want a copy on another device. Nothing is uploaded. A card is a personal learning record. It is not a certificate, a grade, or proof that a solver ran.</p>
-        <p class="measure">Studio shows the force. The course writes the equation. Clearing a room does not complete a lesson, and a later Studio chapter does not finish a pathway.</p>
-      </div>
-    </section>
-
-    <section class="band" id="about" aria-labelledby="about-heading">
-      <div class="sheet">
-        <p class="kicker">About</p>
-        <h2 id="about-heading">Open source and contribution</h2>
-        <p class="measure prose" id="licence">A comprehensive open-source education programme teaching computational design, mechanics and sustainable engineering from fundamental concepts to advanced research.</p>
-        <p class="measure prose">Code is <a href="LICENSE">MIT</a>. The lesson text, and the educational prose on this page, are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cite <a href="CITATION.cff">CITATION.cff</a>, version 0.5.0. The citation names the laboratory software, Studio. The repository is <a href="https://github.com/syednafizreja/studio">syednafizreja/studio</a>. three.js and Geist keep their own licences in <a href="vendor/three/LICENSE">vendor/three</a> and <a href="vendor/fonts/LICENSE-OFL.txt">vendor/fonts</a>.</p>
-        <p class="stand">A correction is an issue or a pull request that names the file and the sentence. A new laboratory needs a picture and a check the tests can share. Suggest either on <a href="https://github.com/syednafizreja/studio">GitHub</a>. Research repositories stay in their own licences. Teaching a study does not copy its history into Studio.</p>
-      </div>
+      </aside>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="sheet footer-grid">
-      <div>
-        <p class="footer-name">Computational Engineering Academy</p>
-        <p>Syed Nafiz Reja Hasib. Cite <a href="CITATION.cff">CITATION.cff</a>, Studio version 0.5.0.</p>
-      </div>
-      <nav aria-label="Footer">
-        <a href="#your-learning">Your learning</a>
-        <a href="courses.html">Courses</a>
-        <a href="pathways.html">Learning paths</a>
-        <a href="#laboratories">Laboratories</a>
-        <a href="#projects">Projects</a>
-        <a href="#research">Research</a>
-        <a href="research.html">Research hub</a>
-        <a href="#defence">Oral defence</a>
-        <a href="#about">About</a>
-        <a href="studio.html#/push">Studio</a>
-      </nav>
-      <nav aria-label="Courses" id="footer-courses">
-        <a href="courses/01-engineering-foundations/index.html">Course 01</a>
-        <a href="courses/02-python-engineering/index.html">Course 02</a>
-        <a href="courses/03-calculus-differential-equations/index.html">Course 03</a>
-        <a href="courses/04-linear-algebra-numerical-methods/index.html">Course 04</a>
-        <a href="courses/05-statics-structural-mechanics/index.html">Course 05</a>
-        <a href="courses/06-computational-geometry/index.html">Course 06</a>
-        <a href="courses/07-finite-element-methods/index.html">Course 07</a>
-        <a href="courses/08-structural-simulation/index.html">Course 08</a>
-        <a href="courses/09-structural-dynamics/index.html">Course 09</a>
-        <a href="courses/10-shell-mechanics/index.html">Course 10</a>
-        <a href="courses/11-computational-materials/index.html">Course 11</a>
-        <a href="courses/12-engineering-optimisation/index.html">Course 12</a>
-        <a href="courses/13-sustainable-engineering/index.html">Course 13</a>
-        <a href="courses/14-research-software-reproducibility/index.html">Course 14</a>
-        <a href="courses/15-scientific-research-publication/index.html">Course 15</a>
-        <a href="courses/16-research-specialisations/index.html">Course 16</a>
-      </nav>
-      <div class="footer-links">
-        <a href="https://github.com/syednafizreja/studio">GitHub</a>
-        <a href="LICENSE">MIT</a>
-        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-        <a href="https://orcid.org/0009-0002-7162-7890">ORCID</a>
-        <a href="https://syednafizreja.github.io/">Portfolio</a>
-      </div>
-    </div>
+  <footer class="wrap" id="about">
+    <span>Free pages for learning computational engineering. Not a degree and not a certificate.</span>
+    <span><a href="https://github.com/syednafizreja/studio">syednafizreja/studio</a> &#183; <a href="LICENSE">MIT</a> &#183; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   </footer>
-  <script type="module" src="src/ui/page.js"></script>
-  <script type="module" src="src/atlas/beam-stage.js"></script>
-  <script type="module" src="src/learn/home.js"></script>
   <script>
     (function () {
-      var order = window.studioRoomOrder;
-      var starts = document.querySelectorAll(".js-start");
-      if (order && starts.length) {
-        var cleared = [];
-        try {
-          var saved = JSON.parse(localStorage.getItem("studio-arrows-cleared") || "[]");
-          if (Array.isArray(saved)) cleared = saved;
-        } catch (e) {
-          cleared = [];
-        }
-        function openAt(index) {
-          return index === 0 || cleared.indexOf(order[index - 1]) !== -1;
-        }
-        var next = 0;
-        var unfinished = false;
-        for (var i = 0; i < order.length; i++) {
-          if (!openAt(i)) break;
-          next = i;
-          if (cleared.indexOf(order[i]) === -1) {
-            unfinished = true;
-            break;
-          }
-        }
-        if (!(next === 0 && cleared.indexOf(order[0]) === -1)) {
-          var label = unfinished ? "Continue in Studio" : "Return to the last room";
-          var href = "studio.html#/" + order[next];
-          starts.forEach(function (link) {
-            link.textContent = label;
-            link.setAttribute("href", href);
-          });
-        }
-      }
-
       var menu = document.getElementById("menu");
       var nav = document.getElementById("site-nav");
-      function closeMenu() {
-        if (!menu || !nav) return;
-        nav.classList.remove("is-open");
-        menu.setAttribute("aria-expanded", "false");
-        menu.textContent = "Menu";
-      }
-      if (menu && nav) {
-        menu.addEventListener("click", function () {
-          var open = nav.classList.toggle("is-open");
-          menu.setAttribute("aria-expanded", open ? "true" : "false");
-          menu.textContent = open ? "Close" : "Menu";
-        });
-        nav.addEventListener("click", function (event) {
-          if (event.target.closest("a")) closeMenu();
-        });
-        document.addEventListener("keydown", function (event) {
-          if (event.key === "Escape") closeMenu();
-        });
-      }
-
-      var navLinks = document.querySelectorAll("#site-nav a[href^='#']");
-      var marks = [];
-      navLinks.forEach(function (item) {
-        var section = document.getElementById(item.getAttribute("href").slice(1));
-        if (section) marks.push({ link: item, section: section });
+      if (!menu || !nav) return;
+      menu.addEventListener("click", function () {
+        var open = nav.classList.toggle("is-open");
+        menu.setAttribute("aria-expanded", open ? "true" : "false");
+        menu.textContent = open ? "Close" : "Menu";
       });
-      function markNav() {
-        if (!marks.length) return;
-        var current = marks[0];
-        marks.forEach(function (item) {
-          if (item.section.getBoundingClientRect().top <= 96) current = item;
-        });
-        var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-        if (atEnd) current = marks[marks.length - 1];
-        marks.forEach(function (item) {
-          if (item === current) item.link.setAttribute("aria-current", "location");
-          else item.link.removeAttribute("aria-current");
-        });
-      }
-      markNav();
-      window.addEventListener("scroll", markNav, { passive: true });
+      nav.addEventListener("click", function (event) {
+        if (event.target.closest("a")) {
+          nav.classList.remove("is-open");
+          menu.setAttribute("aria-expanded", "false");
+          menu.textContent = "Menu";
+        }
+      });
     })();
+    /* The Studio record key stays studio-arrows-cleared. This page does not draw the rooms. */
   </script>
 </body>
 </html>

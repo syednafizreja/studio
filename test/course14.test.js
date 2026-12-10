@@ -127,11 +127,10 @@ test("labs disclaim the programs they do not run", () => {
   const studio = read(path.join(root, "studio.html"));
   assert.equal(studio.includes("14-research-software-reproducibility"), false);
   assert.equal(studio.includes("repro.js"), false);
-  const home = read(path.join(root, "index.html"));
+  const home = read(path.join(root, "courses.html"));
   const pathways = read(path.join(root, "pathways.html"));
   assert.match(home, /courses\/14-research-software-reproducibility\/index\.html/);
   assert.match(home, /Sixteen taught courses/);
-  assert.match(home, /It is not open/);
   assert.equal(home.includes('data-state="partial"'), false);
   assert.match(pathways, /Research software and reproducibility/);
   assert.equal(home.includes('data-state="development"'), false);

@@ -99,9 +99,8 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   const studio = read(path.join(root, "studio.html"));
   assert.equal(studio.includes("09-structural-dynamics"), false);
   assert.equal(studio.includes("dynamics.js"), false);
-  const home = read(path.join(root, "index.html"));
+  const home = read(path.join(root, "courses.html"));
   assert.match(home, /courses\/09-structural-dynamics\/index\.html/);
-  assert.match(home, /It is not open/);
   assert.equal(home.includes('data-state="partial"'), false);
   assert.equal(home.includes('data-state="development"'), false);
   const questions = read(path.join(course, "questions.html"));

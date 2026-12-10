@@ -158,6 +158,7 @@ export function helpDrawer() {
   button.type = "button";
   button.className = "help-open";
   button.textContent = "?";
+  button.setAttribute("aria-label", "Help");
   button.setAttribute("aria-expanded", "false");
   button.setAttribute("aria-controls", "help-panel");
   const panel = document.createElement("div");

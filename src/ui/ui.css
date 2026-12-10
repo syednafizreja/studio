@@ -228,6 +228,41 @@ body:has(.workbench) {
 .diagnostic,
 .course-progress { margin: 1rem 0; }
 
+body.course header.course-head .chrome-tools {
+  order: 4;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 0 0 0 0.5rem;
+}
+
+body.course header.course-head nav {
+  flex: 1 0 100%;
+  order: 5;
+}
+
+body.course header.course-head ol.path { margin-left: 0; }
+
+body.course .learn-header-continue { margin-left: auto; }
+
+.diagnostic {
+  width: min(46rem, calc(100% - 2.5rem));
+  margin: 1.5rem auto;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: var(--elevated);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+}
+
+.diagnostic fieldset {
+  margin: 1rem 0 0;
+  padding: 0.75rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.diagnostic legend { padding: 0; font-weight: 500; }
+
 .diagnostic label,
 .record-tools label { display: flex; gap: 0.5rem; align-items: center; min-height: 2.75rem; }
 

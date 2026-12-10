@@ -1,6 +1,7 @@
 /* MIT. Copyright 2026 Syed Nafiz Reja Hasib. */
 
 import { chapters, rooms } from "../rooms.js";
+import { STUDIO_DIAGNOSTIC, gradeDiagnostic } from "./diagnostic.js";
 import {
   applyReview,
   itemStatus,
@@ -118,13 +119,15 @@ const COURSE_FILTERS = [
 ];
 
 function paintHeaderContinue(store, ids) {
-  const link = document.querySelector("[data-continue='primary']");
-  if (!link || link.closest("#learn-dashboard")) return null;
+  const links = [...document.querySelectorAll("[data-continue='primary']")].filter((link) => !link.closest("#learn-dashboard"));
+  if (!links.length) return null;
   const bundle = loadBundle(store, COURSES, ids);
   const destination = resolveContinue(COURSES, bundle);
-  link.href = destination.href;
-  link.textContent = destination.label;
-  link.setAttribute("aria-label", destination.ariaLabel);
+  for (const link of links) {
+    link.href = destination.href;
+    link.textContent = destination.label;
+    link.setAttribute("aria-label", destination.ariaLabel);
+  }
   return destination;
 }
 
@@ -184,8 +187,29 @@ function paintRecord(store, ids, host) {
   if (actions.childElementCount) host.append(actions);
 }
 
+function mountOpeningCheck() {
+  const form = document.getElementById("opening-check");
+  const status = document.getElementById("opening-check-status");
+  const item = STUDIO_DIAGNOSTIC[0];
+  if (!form || !status || !item) return;
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const chosen = form.querySelector(`input[name="${item.id}"]:checked`);
+    if (!chosen) {
+      status.textContent = "Choose one, then check.";
+      return;
+    }
+    const graded = gradeDiagnostic([item], { [item.id]: chosen.value });
+    const row = graded[0];
+    status.textContent = row && row.ok
+      ? "That holds. Nothing else pushes, so the force you add is zero. Open Studio and move a force with your hand."
+      : "Not this one. The point stays when the forces cancel. Nothing else pushes here, so add no force.";
+  });
+}
+
 function bootHome() {
   document.body.dataset.surface = "editorial";
+  mountOpeningCheck();
   paintFooterCourses();
   const store = browserStorage();
   const ids = roomIds();

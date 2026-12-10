@@ -33,12 +33,8 @@ test("the public research pages match the registry", () => {
 test("every study keeps its question, revision, limits, and repository", () => {
   const hub = pages["research.html"];
   const home = read("index.html");
-  assert.match(home, /id="projects"/);
-  assert.match(home, /id="research"/);
   assert.match(home, /href="research\.html"/);
-  assert.match(home, /id="research-entry"[^>]*href="#projects"/);
   for (const project of PROJECTS) {
-    assert.equal(home.includes(project.title), true, project.title);
     assert.equal(hub.includes(project.title), true, project.title);
     assert.equal(hub.includes(project.question), true, project.question);
     assert.equal(hub.includes(project.classification), true, project.classification);

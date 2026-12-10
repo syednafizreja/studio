@@ -4,7 +4,7 @@
   font-family: "Geist";
   src: url("../vendor/fonts/geist.woff2") format("woff2");
   font-weight: 100 900;
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {
@@ -245,6 +245,14 @@ header {
   margin: 0;
   color: var(--muted);
   font-size: var(--text-caption);
+}
+
+body.home .kicker,
+body.course .kicker {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 h1 {

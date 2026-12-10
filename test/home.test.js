@@ -42,27 +42,18 @@ test("the root page is the academy and keeps room hashes", () => {
 test("the hero states the promise and the live boundary", () => {
   assert.match(home, /Understand the forces\. Build the model\. Discover the behaviour\./);
   assert.match(home, /Learn the mathematics, mechanics and computational methods/);
-  assert.match(home, /not a degree and not a certificate/);
-  assert.match(home, /The pages are free/);
-  assert.match(home, /Begin with <a href="courses\/01-engineering-foundations\/index\.html">Course 01<\/a>/);
-  assert.match(home, /href="#your-learning"/);
-  assert.match(home, /Start with Course 01/);
-  assert.match(home, /Continue learning/);
-  assert.match(home, /Explore the curriculum/);
+  assert.match(home, /Not a degree and not a certificate/);
+  assert.match(home, /Begin with Course 01/);
+  assert.match(home, /The six steps are in order/);
   assert.match(home, /Start from the beginning/);
-  assert.match(home, /id="curriculum"[^>]*href="courses\.html"[^>]*>Explore the curriculum/);
-  assert.match(home, /id="research-entry"[^>]*href="#projects"[^>]*>Explore research/);
-  assert.match(home, /id="launch"[^>]*href="studio\.html#\/push"[^>]*>Open the Studio/);
-  assert.match(home, /src\/atlas\/beam-model\.js|src\/atlas\/beam-stage\.js/);
-  assert.match(home, /It is not open/);
-  assert.match(home, /Physical system/);
-  assert.match(home, /Mathematical model/);
-  assert.match(home, /Numerical result/);
-  assert.match(home, /not a result from a project/);
+  assert.match(home, /href="courses\/01-engineering-foundations\/index\.html"/);
+  assert.match(home, /A force, a member, and a value you can check by hand/);
+  assert.match(home, /Go to research/);
+  assert.match(home, /href="research\.html"/);
+  assert.match(home, /Your path/);
+  assert.equal(home.includes("src/atlas/beam-stage.js"), false);
+  assert.equal(home.includes("id=\"beam-note\""), false);
   assert.equal(home.includes("Four paths stay planned"), false);
-  assert.equal(home.includes("Pathways 06, 07, and 08 are only partly open"), false);
-  const hero = home.slice(home.indexOf('<section class="hero">'), home.indexOf('id="method"'));
-  assert.equal(hero.includes("Engineering Mathematics and Computational Foundations"), false);
 });
 
 test("the method, curriculum, tools, and laboratories are marked honestly", () => {
@@ -73,24 +64,11 @@ test("the method, curriculum, tools, and laboratories are marked honestly", () =
     "Engineering simulation",
     "Verification and validation",
     "Research and defence",
-    "Available now",
-    "A force, and a point that stays when the forces cancel",
-    "ShellForm are not lessons here yet",
-    "Beam and frame mechanics",
-    "Computational geometry",
-    "Mesh generation",
-    "Finite element analysis",
-    "Shell stability and buckling",
-    "Seismic response",
-    "Constitutive behaviour",
-    "Optimisation",
-    "OpenSeesPy",
-    "CalculiX",
-    "Gmsh",
-    "not a course, and it is not a claim that a learner has mastered the tool",
   ]) {
     assert.equal(home.includes(label), true, label);
   }
+  const roomsText = readFileSync(new URL("../src/rooms.js", import.meta.url), "utf8");
+  assert.match(roomsText, /ShellForm are not lessons here yet/);
   assert.equal(home.includes('data-state="development"'), false);
   for (const label of [
     "Engineering and mathematical foundations",
@@ -112,13 +90,14 @@ test("the method, curriculum, tools, and laboratories are marked honestly", () =
     assert.equal(pathways.includes(label), true, label);
   }
   assert.equal(pathways.includes('data-state="development"'), false);
-  assert.match(home, /href="studio\.html#\/rope"/);
-  assert.match(home, /href="studio\.html#\/sag"/);
-  assert.match(home, /href="studio\.html#\/depth"/);
-  assert.match(home, /href="studio\.html#\/cut"/);
+  assert.match(home, /href="studio\.html#\/push"/);
+  assert.match(roomsText, /id: "rope"/);
 });
 
-test("projects, publication, and the viva stay inside the evidence", () => {
+test("projects stay on the research pages", () => {
+  const hub = readFileSync(new URL("../research.html", import.meta.url), "utf8");
+  const roomsText = readFileSync(new URL("../src/rooms.js", import.meta.url), "utf8");
+  const calm = readFileSync(new URL("../src/calm.css", import.meta.url), "utf8");
   for (const label of [
     "Diaphragm nonlinear seismic verification",
     "ShellBench whole-building embodied carbon",
@@ -127,15 +106,6 @@ test("projects, publication, and the viva stay inside the evidence", () => {
     "Diagrid seismic optimisation",
     "NiTi constitutive modelling",
     "Pavement mechanics and carbon assessment",
-    "Engineering question",
-    "Main methods",
-    "Tools involved",
-    "Learning outcome",
-    "Educational status",
-    "Source research",
-    "Academy dossier",
-    "not a page on this site",
-    "Interactive module",
     "https://github.com/syednafizreja/diaphragm-rom-seismic",
     "https://github.com/syednafizreja/ShellBench",
     "https://github.com/syednafizreja/ShellForm",
@@ -143,46 +113,30 @@ test("projects, publication, and the viva stay inside the evidence", () => {
     "https://github.com/syednafizreja/stress-line-ribs-shell-buckling",
     "https://github.com/syednafizreja/diagrid-seismic-opt",
     "https://github.com/syednafizreja/nano-wma-pavement-carbon",
-    "5.66%",
-    "14.3%",
-    "one decimal place",
-    "5.7%",
-    "32 of 33",
-    "A1-A3",
-    "not a life-cycle total",
-    "not a seismic-safety claim",
-    "not the one-dimensional NiTi return map",
-    "not the structural fuse",
-    "Research question",
-    "Literature review",
-    "Hypothesis",
-    "Model construction",
-    "Verification",
-    "Validation",
-    "Parametric investigation",
-    "Interpretation",
-    "Manuscript",
-    "Peer review",
-    "Defence",
-    "novelty, evidence, and methodological rigour",
-    "Why did you select this method?",
-    "What assumptions does your model make?",
-    "How did you verify the numerical result?",
-    "What could make the result wrong?",
-    "What alternatives did you consider?",
-    "How would you improve or extend the research?",
-    "Beginner",
-    "Undergraduate",
-    "Graduate",
-    "not a certificate",
-    "not a proficiency",
   ]) {
-    assert.equal(home.includes(label), true, label);
+    assert.equal(hub.includes(label), true, label);
   }
+  for (const label of ["5.66%", "14.3%", "one decimal place", "5.7%", "32 of 33", "A1-A3", "not a life-cycle total", "not a seismic-safety claim"]) {
+    assert.equal(roomsText.includes(label), true, label);
+  }
+  assert.match(home, /not a certificate/);
+  assert.match(home, /<ol class="path">/);
+  assert.match(home, /href="src\/calm\.css"/);
+  assert.match(calm, /--paper:\s*#f6f1e7/);
+  assert.match(calm, /--ink:\s*#1c1917/);
+  assert.match(calm, /--accent:\s*#0056d2/);
+  assert.match(calm, /--accent-hover:/);
+  assert.match(calm, /--accent-soft:/);
+  assert.match(calm, /--serif:/);
+  assert.match(calm, /--space-1:/);
+  assert.match(calm, /--radius:/);
+  const rules = calm.slice(calm.indexOf("body.calm *,"));
+  assert.equal(/#[0-9a-fA-F]{3,8}/.test(rules), false);
   assert.equal(home.includes("Erasmus"), false);
   assert.equal(home.includes("docs/"), false);
   assert.equal(home.includes("laboratories.html"), false);
   assert.equal(home.includes("projects.html"), false);
+  assert.equal(home.includes("beam-stage"), false);
 });
 
 test("academy navigation, contribution, and files resolve", () => {
@@ -190,14 +144,12 @@ test("academy navigation, contribution, and files resolve", () => {
     "Home",
     "Learning paths",
     "Laboratories",
-    "Projects",
     "Research",
     "About",
     "https://github.com/syednafizreja/studio",
     "https://orcid.org/0009-0002-7162-7890",
     "CC BY 4.0",
     ">MIT<",
-    "version 0.5.0",
     "aria-controls=\"site-nav\"",
     "prefers-reduced-motion",
   ]) {
@@ -216,7 +168,8 @@ test("academy navigation, contribution, and files resolve", () => {
 });
 
 test("the footer lists every taught course", () => {
-  const block = home.match(/id="footer-courses"[\s\S]*?<\/nav>/);
+  const catalogue = readFileSync(new URL("../courses.html", import.meta.url), "utf8");
+  const block = catalogue.match(/id="footer-courses"[\s\S]*?<\/nav>/);
   assert.ok(block, "footer course nav is present");
   for (const n of ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16"]) {
     assert.match(block[0], new RegExp(`>Course ${n}<`));
