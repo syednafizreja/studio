@@ -36,7 +36,7 @@ test("every study keeps its question, revision, limits, and repository", () => {
   assert.match(home, /id="projects"/);
   assert.match(home, /id="research"/);
   assert.match(home, /href="research\.html"/);
-  assert.match(home, /id="research-entry"[^>]*href="#projects"/);
+  assert.match(home, /id="research-entry"[^>]*href="research\.html"/);
   for (const project of PROJECTS) {
     assert.equal(home.includes(project.title), true, project.title);
     assert.equal(hub.includes(project.title), true, project.title);

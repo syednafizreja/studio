@@ -242,6 +242,7 @@ function labelPager(doc, article, course, lessonId) {
       link.setAttribute("aria-label", `Previous lesson: ${neighbours.previous.title}`);
     } else if (neighbours.next && href.endsWith(neighbours.next.file)) {
       link.dataset.dir = "next";
+      link.textContent = "Next lesson";
       link.setAttribute("aria-label", `Next lesson: ${neighbours.next.title}`);
     } else if (href.endsWith("index.html")) {
       link.dataset.dir = "index";

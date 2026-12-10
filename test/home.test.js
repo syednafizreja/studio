@@ -52,7 +52,7 @@ test("the hero states the promise and the live boundary", () => {
   assert.match(home, /id="begin"[^>]*data-continue="primary"[^>]*href="courses\.html"[^>]*>Start learning/);
   assert.match(home, /class="go header-start" data-continue="primary" href="courses\.html">Start learning/);
   assert.match(home, /id="curriculum"[^>]*href="courses\.html"[^>]*>Explore the curriculum/);
-  assert.match(home, /id="research-entry"[^>]*href="#projects"[^>]*>Explore research/);
+  assert.match(home, /id="research-entry"[^>]*href="research\.html"[^>]*>Research dossiers/);
   assert.match(home, /id="launch"[^>]*href="studio\.html#\/push"[^>]*>Open the Studio/);
   assert.match(home, /id="opening-check"/);
   assert.match(home, /id="beam-note"/);

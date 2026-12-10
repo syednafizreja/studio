@@ -41,20 +41,7 @@ body.home.atlas .lead { max-width: 38rem; }
   padding: 0.75rem 0.85rem 0.9rem;
 }
 
-.instrument::before,
-.instrument::after {
-  content: "";
-  position: absolute;
-  width: 0.7rem;
-  height: 0.7rem;
-  border: 1px solid var(--atlas-night-soft);
-  pointer-events: none;
-}
-
-.instrument::before { top: 0.45rem; left: 0.45rem; border-right: 0; border-bottom: 0; }
-.instrument::after { right: 0.45rem; bottom: 0.45rem; border-left: 0; border-top: 0; }
-
-.instrument .kicker { color: var(--atlas-night-soft); }
+.instrument .kicker { color: var(--atlas-night-ink); }
 
 .beam-svg { display: block; width: 100%; height: auto; }
 
@@ -70,14 +57,17 @@ body.home.atlas .lead { max-width: 38rem; }
   padding: 0 0.8rem;
   color: var(--atlas-night-ink);
   background: transparent;
-  border: 1px solid var(--atlas-night-line);
+  border: 1px solid #4d6274;
   font: inherit;
   cursor: pointer;
 }
 
+.plate-steps button:hover { border-color: var(--atlas-night-ink); }
+
 .plate-steps button[aria-pressed="true"] {
   border-color: var(--atlas-response);
-  color: var(--atlas-response);
+  color: var(--atlas-night);
+  background: var(--atlas-response);
 }
 
 .instrument[data-plate="system"] .plate-moment,
@@ -113,8 +103,8 @@ body.home.atlas .lead { max-width: 38rem; }
   display: grid;
   gap: 0.35rem;
   flex: 1 1 14rem;
-  color: var(--atlas-night-soft);
-  font-size: 0.85rem;
+  color: var(--atlas-night-ink);
+  font-size: 0.95rem;
 }
 
 .beam-controls input[type="range"] {
@@ -127,7 +117,8 @@ body.home.atlas .lead { max-width: 38rem; }
 
 .beam-controls input[type="range"]::-webkit-slider-runnable-track {
   height: 4px;
-  background: #4d6274;
+  background: #8aa0b0;
+  border-radius: 999px;
 }
 
 .beam-controls input[type="range"]::-webkit-slider-thumb {
@@ -191,10 +182,21 @@ body.home.atlas .lead { max-width: 38rem; }
 .readout div { min-width: 0; }
 
 .readout dt {
-  color: var(--atlas-night-soft);
-  font-size: 0.75rem;
+  color: #e7eef3;
+  font-size: 0.8rem;
   letter-spacing: 0.02em;
 }
+
+.eq-gloss {
+  display: none;
+  margin: 0.35rem 0 0;
+  max-width: 40rem;
+  color: #e7eef3;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.instrument[data-plate="model"] .eq-gloss { display: block; }
 
 .readout dd {
   margin: 0.1rem 0 0;

@@ -134,23 +134,23 @@ export function beamSvg(loadNPerM = BEAM_LOAD_DEFAULT) {
       const x = x0 + width * t;
       return `<line x1="${x}" y1="58" x2="${x}" y2="132" stroke="#fdba74" stroke-width="1.6"/><path d="M${x - 4} 124 l4 10 4-10" fill="none" stroke="#fdba74" stroke-width="1.6"/>`;
     }).join("")}
-    <text x="${(x0 + x1) / 2}" y="52" text-anchor="middle" fill="#fdba74" font-family="Consolas, ui-monospace, monospace" font-size="12">load ${esc(loadLabel)}</text>
+    <text x="${(x0 + x1) / 2}" y="52" text-anchor="middle" fill="#fdba74" font-family="Consolas, ui-monospace, monospace" font-size="14">load ${esc(loadLabel)}</text>
     <line x1="${x0}" y1="${yBeam + 62}" x2="${x0}" y2="${yBeam + 18}" stroke="#5eead4" stroke-width="1.8"/>
     <path d="M${x0 - 5} ${yBeam + 28} l5-10 5 10" fill="none" stroke="#5eead4" stroke-width="1.8"/>
-    <text x="${x0 + 54}" y="228" text-anchor="start" fill="#5eead4" font-family="Consolas, ui-monospace, monospace" font-size="11">reaction ${esc(reaction)}</text>
+    <text x="${x0 + 54}" y="228" text-anchor="start" fill="#5eead4" font-family="Consolas, ui-monospace, monospace" font-size="13">reaction ${esc(reaction)}</text>
     <line x1="${x1}" y1="${yBeam + 70}" x2="${x1}" y2="${yBeam + 28}" stroke="#5eead4" stroke-width="1.8"/>
     <path d="M${x1 - 5} ${yBeam + 38} l5-10 5 10" fill="none" stroke="#5eead4" stroke-width="1.8"/>
-    <text x="${(x0 + x1) / 2}" y="248" text-anchor="middle" fill="#67e8f9" font-family="Consolas, ui-monospace, monospace" font-size="11">deflection, exaggerated</text>
-    <text x="${x0 - 8}" y="248" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">pin</text>
-    <text x="${x1 - 16}" y="248" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">roller</text>
+    <text x="${(x0 + x1) / 2}" y="248" text-anchor="middle" fill="#67e8f9" font-family="Consolas, ui-monospace, monospace" font-size="13">deflection, exaggerated</text>
+    <text x="${x0 - 8}" y="248" fill="#e7eef3" font-family="Consolas, ui-monospace, monospace" font-size="13">pin</text>
+    <text x="${x1 - 16}" y="248" fill="#e7eef3" font-family="Consolas, ui-monospace, monospace" font-size="13">roller</text>
     </g>
     <g class="plate-moment">
-    <text x="${c0}" y="22" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="12">Sagging moment</text>
-    <text x="${(c0 + c1) / 2}" y="${peakLabelY}" text-anchor="middle" fill="#93c5fd" font-family="Consolas, ui-monospace, monospace" font-size="11">${esc(formatMoment(state.moment))} at midspan</text>
-    <line x1="${c0}" y1="${base}" x2="${c1}" y2="${base}" stroke="#c5d2dc" stroke-width="1"/>
-    <line x1="${c0}" y1="${base}" x2="${c0}" y2="${top - 8}" stroke="#c5d2dc" stroke-width="1"/>
-    <text x="${c0 + 10}" y="${peakLabelY}" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">M</text>
-    <text x="${c1 - 8}" y="${base + 16}" fill="#c5d2dc" font-family="Consolas, ui-monospace, monospace" font-size="11">x</text>
+    <text x="${c0}" y="22" fill="#e7eef3" font-family="Consolas, ui-monospace, monospace" font-size="14">Sagging moment</text>
+    <text x="${(c0 + c1) / 2}" y="${peakLabelY}" text-anchor="middle" fill="#e0f2fe" font-family="Consolas, ui-monospace, monospace" font-size="13">${esc(formatMoment(state.moment))} at midspan</text>
+    <line x1="${c0}" y1="${base}" x2="${c1}" y2="${base}" stroke="#d5dee6" stroke-width="1"/>
+    <line x1="${c0}" y1="${base}" x2="${c0}" y2="${top - 8}" stroke="#d5dee6" stroke-width="1"/>
+    <text x="${c0 + 10}" y="${peakLabelY}" fill="#e7eef3" font-family="Consolas, ui-monospace, monospace" font-size="13">M</text>
+    <text x="${c1 - 8}" y="${base + 16}" fill="#e7eef3" font-family="Consolas, ui-monospace, monospace" font-size="13">x</text>
     <path d="${chart.map((point, index) => `${index === 0 ? "M" : "L"}${point}`).join(" ")}" fill="none" stroke="#93c5fd" stroke-width="2"/>
     </g>
   </svg>`;
