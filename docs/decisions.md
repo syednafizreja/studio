@@ -308,3 +308,7 @@ Before this pass, Try wrote one sentence into the feedback line. The first three
 
 The record still uses `studio-arrows-cleared`, `academy-learn-v1`, and `academy-course-01` through `academy-course-16`. IndexedDB mirrors them. A downloaded JSON file can be opened on another device. A skip is stored apart from a cleared room and is not mastery. A card reads "Personal learning record. Not a certificate." The hash is FNV-1a, not SHA-256. The pages do not upload the record.
 
+## 2026-12-10 - The Studio is a bench beside the picture
+
+On a wide screen the force picture stays on the left and the live check, the task, and Try stay in a panel beside it. On a narrow screen they stack, and the picture keeps a bounded height so the buttons are not covered. Help and the theme control sit in the header instead of over the page. The pass and fail rule is unchanged.
+

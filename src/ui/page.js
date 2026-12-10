@@ -20,6 +20,18 @@ function siteRoot() {
   return new URL("../../", import.meta.url);
 }
 
+function tools(doc) {
+  const existing = doc.getElementById("chrome-tools");
+  if (existing) return existing;
+  const header = doc.querySelector("header");
+  if (!header) return doc.body;
+  const slot = doc.createElement("div");
+  slot.id = "chrome-tools";
+  slot.className = "chrome-tools";
+  header.append(slot);
+  return slot;
+}
+
 export function mountTheme(doc = document) {
   const store = storage();
   const saved = store ? store.getItem(THEME_KEY) : "";
@@ -34,11 +46,11 @@ export function mountTheme(doc = document) {
     button.textContent = next === "night" ? "Light page" : "Dark page";
     if (store) store.setItem(THEME_KEY, next);
   });
-  doc.body.append(button);
+  tools(doc).append(button);
 }
 
 export function mountHelp(doc = document) {
-  doc.body.append(helpDrawer());
+  tools(doc).append(helpDrawer());
 }
 
 export function mountWelcome(doc = document) {
@@ -109,7 +121,7 @@ export function mountInstall(doc = document) {
     button.hidden = true;
     prompt = null;
   });
-  doc.body.append(button);
+  tools(doc).append(button);
 }
 
 export function mountWorker() {

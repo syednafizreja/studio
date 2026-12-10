@@ -30,8 +30,9 @@
     <a class="mark" href="index.html">Academy</a>
     <nav class="chapters" id="chapters" aria-label="Chapters"></nav>
     <ol class="path" id="path" aria-label="Rooms"></ol>
+    <div class="chrome-tools" id="chrome-tools"></div>
   </header>
-  <div class="studio-layout">
+  <div class="workbench">
     <div class="stage-column">
       <div id="stage" tabindex="0" role="application" aria-label="A point in space" aria-describedby="readout"></div>
       <div class="nudge" role="group" aria-label="Move the force you set">
@@ -44,8 +45,8 @@
       </div>
       <p class="look-note">Drag empty space to look around. Arrow keys and these buttons move the force you set. Shift with up or down moves it in depth.</p>
     </div>
+    <div class="bench-panel">
     <aside id="readout" aria-live="polite" aria-label="Force readout"></aside>
-  </div>
   <section class="lesson" aria-labelledby="title">
     <p class="kicker" id="kicker"></p>
     <p class="place" id="place"></p>
@@ -77,6 +78,8 @@
     <p class="hint" id="hint"></p>
     <p id="storage-note" role="status"></p>
   </section>
+    </div>
+  </div>
   <div id="tour" class="overlay" hidden role="dialog" aria-labelledby="tour-title">
     <h2 id="tour-title">This room</h2>
     <p>The cyan handle is the force you set. The word Yours names it in the readout.</p>
