@@ -3,6 +3,7 @@
 
 import { chapters, rooms } from "../rooms.js";
 import { loadBundle, nextStudioRoom, studioFrontier, studioRoomOpen } from "./engine.js";
+import { readRecord } from "./record.js";
 import { renderStudioMap } from "./view.js";
 
 function browserStorage() {
@@ -26,12 +27,15 @@ function bootStudio() {
   if (!section) return;
   const ids = rooms.map((room) => room.id);
   const paint = () => {
-    const bundle = loadBundle(browserStorage(), [], ids);
+    const store = browserStorage();
+    const bundle = loadBundle(store, [], ids);
     const cleared = bundle.legacy.studio;
+    const skips = readRecord(store).skips;
+    const access = cleared.concat(skips);
     let currentId = location.hash.replace(/^#\/?/, "");
-    if (!studioRoomOpen(ids, cleared, currentId)) currentId = studioFrontier(ids, cleared) || ids[0];
+    if (!studioRoomOpen(ids, access, currentId)) currentId = studioFrontier(ids, access) || ids[0];
     const current = rooms.find((room) => room.id === currentId) || rooms[0];
-    const next = nextStudioRoom(ids, cleared, current.id);
+    const next = nextStudioRoom(ids, access, current.id);
     const nextRoom = next ? rooms.find((room) => room.id === next.id) : null;
     section.replaceChildren(renderStudioMap({
       cleared: cleared.length,
@@ -48,9 +52,12 @@ function bootStudio() {
           rooms: group.map((room) => ({
             title: room.title,
             label: room.id,
+            objective: room.objective,
             href: `#/${room.id}`,
             current: room.id === current.id,
-            locked: !studioRoomOpen(ids, cleared, room.id),
+            cleared: cleared.includes(room.id),
+            skipped: skips.includes(room.id) && !cleared.includes(room.id),
+            locked: !studioRoomOpen(ids, access, room.id),
           })),
         };
       }),

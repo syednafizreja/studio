@@ -1,8 +1,24 @@
 import { constrain, HOLD, judge } from "./balance.js";
+import { CHAPTER_CHECKS, explainTry, hintAt, liveReadout } from "./learn/explain.js";
+import { STUDIO_DIAGNOSTIC, STUDIO_SKIP_IDS, gradeDiagnostic } from "./learn/diagnostic.js";
+import {
+  addSkip,
+  cardModel,
+  noteCheck,
+  queueMirror,
+  readRecord,
+  readStudioIds,
+  recordHash,
+  rememberStudioClear,
+  writeRecord,
+} from "./learn/record.js";
 import { chapters, rooms } from "./rooms.js";
 import { createStage } from "./stage.js";
+import { downloadCard, fillFeedback, fillReadout, fillVerification } from "./ui/widgets.js";
 
 const KEY = "studio-arrows-cleared";
+const TOUR_KEY = "academy-studio-tour";
+const DIAGNOSTIC_KEY = "academy-diagnostic-studio";
 const FLIGHT = 1.6;
 
 const kicker = document.getElementById("kicker");
@@ -17,40 +33,79 @@ const chaptersNav = document.getElementById("chapters");
 const tryButton = document.getElementById("try");
 const resetButton = document.getElementById("reset");
 const nextButton = document.getElementById("next");
+const hintButton = document.getElementById("hint-next");
+const hintText = document.getElementById("hint-text");
 const stageHost = document.getElementById("stage");
 const hint = document.getElementById("hint");
+const readout = document.getElementById("readout");
+const verification = document.getElementById("verification-body");
+const equationButton = document.getElementById("show-equation");
+const exampleButton = document.getElementById("show-example");
+const equation = document.getElementById("equation");
+const example = document.getElementById("example");
+const formal = document.getElementById("formal");
+const chapterButton = document.getElementById("chapter-check");
+const cardButton = document.getElementById("card");
+const storageNote = document.getElementById("storage-note");
+const tour = document.getElementById("tour");
+const diagnostic = document.getElementById("diagnostic");
 
-let stage;
+let stage = null;
 try {
   stage = createStage(stageHost);
 } catch {
-  prompt.textContent = "This room needs WebGL, which this browser did not start.";
+  prompt.textContent = "This room needs WebGL, which this browser did not start. The numbers below still run the same check.";
 }
 let cleared = load();
+let skips = loadSkips();
 let room = rooms[0];
 let student = room.start.slice();
 let outcome = null;
+let hintLevel = -1;
 
 if (stage) {
   stage.onStudent = (vector) => {
     student = vector.slice();
+    paintReadout();
   };
+}
+
+function browserStore() {
+  return window.localStorage;
 }
 
 function load() {
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
-    return Array.isArray(saved) ? saved.filter((id) => rooms.some((item) => item.id === id)) : [];
+    return readStudioIds(browserStore()).filter((id) => rooms.some((item) => item.id === id));
   } catch {
     return [];
   }
 }
 
-function save() {
+function loadSkips() {
   try {
-    localStorage.setItem(KEY, JSON.stringify(cleared));
+    return readRecord(browserStore()).skips.filter((id) => rooms.some((item) => item.id === id));
   } catch {
-    // A private window may refuse storage. The room still plays.
+    return [];
+  }
+}
+
+function save(roomId, result) {
+  try {
+    if (roomId) rememberStudioClear(browserStore(), cleared, roomId);
+    else browserStore().setItem(KEY, JSON.stringify(cleared));
+    if (result) {
+      writeRecord(browserStore(), noteCheck(readRecord(browserStore()), {
+        id: room.id,
+        at: Date.now(),
+        ok: Boolean(result.ok),
+        residual: result.leftover,
+        tolerance: room.check.tolerance,
+      }));
+    }
+    queueMirror(browserStore());
+  } catch {
+    if (storageNote) storageNote.textContent = "Storage is limited to this browser. The room still plays.";
   }
 }
 
@@ -58,9 +113,13 @@ function indexOf(id) {
   return rooms.findIndex((item) => item.id === id);
 }
 
+function opened(id) {
+  return cleared.includes(id) || skips.includes(id);
+}
+
 function canOpen(item) {
   const index = indexOf(item.id);
-  return index === 0 || cleared.includes(rooms[index - 1].id);
+  return index === 0 || opened(rooms[index - 1].id);
 }
 
 function chapterRooms(id) {
@@ -80,6 +139,14 @@ function frontier(id) {
 function roomFromHash() {
   const id = location.hash.replace(/^#\/?/, "");
   return rooms.find((item) => item.id === id) || null;
+}
+
+function statusWord(item) {
+  if (cleared.includes(item.id)) return "Cleared";
+  if (skips.includes(item.id)) return "Skipped";
+  if (!canOpen(item)) return "Locked";
+  if (item.id === room.id) return "Current";
+  return "Open";
 }
 
 function paintChapters() {
@@ -107,24 +174,28 @@ function paintPath() {
     const li = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
+    const word = statusWord(item);
     button.textContent = String(index + 1);
-    button.title = item.title;
-    button.setAttribute("aria-label", `${item.title}${cleared.includes(item.id) ? ", done" : ""}`);
+    button.title = `${item.title}. ${word}`;
+    button.setAttribute("aria-label", `${item.title}, ${word}`);
     const open = canOpen(item);
     button.disabled = !open;
     if (item.id === room.id) button.setAttribute("aria-current", "step");
     if (cleared.includes(item.id)) button.dataset.state = "done";
+    if (skips.includes(item.id) && !cleared.includes(item.id)) button.dataset.state = "skipped";
     button.addEventListener("click", () => openRoom(item.id, true));
     li.appendChild(button);
     path.appendChild(li);
   });
 }
 
-function missLine(result) {
-  const line = room.miss && room.miss[result.reason];
-  if (line) return line;
-  if (room.goal.type === "reach") return "The point missed the ring.";
-  return `The point still has a push. What is left has length ${result.leftover.toFixed(2)}.`;
+function paintReadout() {
+  if (!readout) return;
+  fillReadout(readout, liveReadout(room, student));
+}
+
+function reducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 function paintCopy() {
@@ -141,38 +212,60 @@ function paintCopy() {
   title.textContent = room.title;
   learn.textContent = room.learn;
   prompt.textContent = room.prompt;
-  const handle = room.picture === "count" ? "The cyan handle moves the pile or the line." : "The cyan handle is the force you set.";
-  hint.textContent = `${handle} Move it with the pointer, or click the view and use the arrow keys. Drag empty space to look around. Press Try.`;
+  const handle = room.picture === "count" ? "The cyan handle moves the pile or the line." : "The cyan handle is the force you set. The word Yours names it.";
+  hint.textContent = `${handle} Move it with the pointer, the buttons, or the arrow keys. Drag empty space to look around. Press Try.`;
   const showResult = outcome !== null;
   feedback.hidden = !showResult;
   caveat.hidden = !(showResult && outcome.ok);
-  if (showResult && outcome.ok) {
-    feedback.textContent = room.done;
-    feedback.className = "";
-    caveat.textContent = room.caveat;
-  } else if (showResult) {
-    feedback.className = "sand";
-    feedback.textContent = missLine(outcome);
+  formal.hidden = !(showResult && outcome.ok);
+  if (showResult) {
+    const told = explainTry(room, outcome, student);
+    fillFeedback(feedback, told);
+    fillVerification(verification, told);
+    caveat.textContent = outcome.ok ? room.caveat : "";
+    formal.textContent = outcome.ok ? room.statement : "";
   } else {
     feedback.textContent = "";
+    formal.textContent = "";
+    fillVerification(verification, {
+      condition: room.check.condition,
+      residualText: "Press Try.",
+      residual: null,
+      tolerance: room.check.tolerance,
+    });
   }
   const last = indexOf(room.id) === rooms.length - 1;
   const earned = cleared.includes(room.id);
   nextButton.hidden = last || !earned;
   tryButton.disabled = false;
   resetButton.disabled = false;
+  equationButton.hidden = !room.check.equation;
+  exampleButton.hidden = !room.example;
+  equation.hidden = true;
+  example.hidden = true;
+  equation.textContent = room.check.equation;
+  example.textContent = room.example;
+  chapterButton.hidden = !(chapterDone && onLast);
+  cardButton.hidden = !chapterDone;
+  paintReadout();
+  if (stageHost) stageHost.setAttribute("aria-describedby", "readout");
 }
 
 function present() {
   outcome = null;
+  hintLevel = -1;
+  hintText.textContent = "";
   const next = constrain(room.start, room);
-  student = next || room.start.slice();
-  stage.load(room, student);
-  stage.setStudent(student);
+  student = (next || room.start).slice();
+  if (stage) {
+    stage.load(room, student);
+    stage.setStudent(student);
+  }
   paintChapters();
   paintPath();
   paintCopy();
-  stage.element.setAttribute("aria-label", room.prompt);
+  if (stage) stage.element.setAttribute("aria-label", room.prompt);
+  else stageHost.setAttribute("aria-label", room.prompt);
 }
 
 function openRoom(id, push) {
@@ -186,19 +279,17 @@ function openRoom(id, push) {
     history.replaceState(null, "", hash);
   }
   present();
+  if (room.id === "push") showTour();
 }
 
 function finishTry(result) {
   outcome = result;
-  if (result.ok && !cleared.includes(room.id)) {
-    cleared = cleared.concat(room.id);
-    save();
-  }
+  if (result.ok && !cleared.includes(room.id)) cleared = cleared.concat(room.id);
+  save(result.ok ? room.id : null, result);
   paintChapters();
   paintPath();
   paintCopy();
-  if (result.ok && !nextButton.hidden) nextButton.focus();
-  else if (!result.ok && room.goal.type === "count") stageHost.focus();
+  feedback.focus();
 }
 
 function keepsStill(result) {
@@ -216,13 +307,15 @@ function sandForce(result) {
 }
 
 function onTry() {
-  if (stage.isFlying()) return;
+  if (stage && stage.isFlying()) return;
   const next = constrain(student, room);
   if (next) student = next;
-  stage.setStudent(student);
+  if (stage) stage.setStudent(student);
   const result = judge(room.goal, room.fixed, student);
-  stage.showLeftover(sandForce(result));
-  stage.showMembers(room.goal.type === "form" ? result.members : null);
+  if (stage) {
+    stage.showLeftover(sandForce(result));
+    stage.showMembers(room.goal.type === "form" ? result.members : null);
+  }
   const seconds = room.goal.type === "reach" ? room.goal.seconds : FLIGHT;
   const stop = (position) => {
     if (!result.ok || room.goal.type !== "reach") return false;
@@ -232,8 +325,8 @@ function onTry() {
     const dz = position[2] - z;
     return Math.hypot(dx, dy, dz) <= room.goal.radius;
   };
-  if (keepsStill(result)) {
-    stage.place([0, 0, 0]);
+  if (!stage || keepsStill(result) || reducedMotion()) {
+    if (stage) stage.place([0, 0, 0]);
     finishTry(result);
     return;
   }
@@ -246,8 +339,19 @@ function onReset() {
   stageHost.focus();
 }
 
+function nudgeBy(dx, dy, dz) {
+  if (stage && stage.isFlying()) return;
+  if (stage) stage.nudge(dx, dy, dz);
+  else {
+    const next = constrain([student[0] + dx, student[1] + dy, student[2] + dz], room);
+    student = (next || student).slice();
+    paintReadout();
+  }
+}
+
 function onKey(event) {
-  if (event.target instanceof HTMLButtonElement) return;
+  if (event.target instanceof HTMLButtonElement || event.target instanceof HTMLInputElement) return;
+  if (event.target instanceof HTMLTextAreaElement) return;
   const step = event.shiftKey ? 0.1 : 0.08;
   const bind = {
     ArrowRight: [step, 0, 0],
@@ -262,27 +366,133 @@ function onKey(event) {
   const move = bind[event.key];
   if (!move) return;
   event.preventDefault();
-  stage.nudge(move[0], move[1], move[2]);
+  nudgeBy(move[0], move[1], move[2]);
 }
 
-if (stage) {
-  tryButton.addEventListener("click", onTry);
-  resetButton.addEventListener("click", onReset);
-  nextButton.addEventListener("click", () => {
-    const index = indexOf(room.id);
-    if (rooms[index + 1]) openRoom(rooms[index + 1].id, true);
+function showTour() {
+  if (!tour || localStorage.getItem(TOUR_KEY) === "seen") return;
+  tour.hidden = false;
+}
+
+function showDiagnostic() {
+  if (!diagnostic || localStorage.getItem(DIAGNOSTIC_KEY) === "seen") return;
+  diagnostic.hidden = false;
+}
+
+function cardFor(title) {
+  const record = readRecord(browserStore());
+  const model = cardModel({
+    name: record.name,
+    date: new Date().toISOString().slice(0, 10),
+    title,
+    hash: recordHash(record, cleared),
   });
-  window.addEventListener("hashchange", () => {
-    const fromHash = roomFromHash();
-    if (fromHash && canOpen(fromHash)) {
-      if (fromHash.id !== room.id) openRoom(fromHash.id, false);
-      return;
+  downloadCard(model);
+}
+
+tryButton.addEventListener("click", onTry);
+resetButton.addEventListener("click", onReset);
+nextButton.addEventListener("click", () => {
+  const index = indexOf(room.id);
+  if (rooms[index + 1]) openRoom(rooms[index + 1].id, true);
+});
+hintButton.addEventListener("click", () => {
+  hintLevel += 1;
+  const hintState = hintAt(room, hintLevel);
+  hintLevel = hintState.index;
+  hintText.textContent = hintState.last
+    ? `${hintState.text} That is the last hint.`
+    : hintState.text;
+});
+equationButton.addEventListener("click", () => {
+  equation.hidden = !equation.hidden;
+});
+exampleButton.addEventListener("click", () => {
+  example.hidden = !example.hidden;
+});
+chapterButton.addEventListener("click", () => {
+  const check = CHAPTER_CHECKS[room.chapter];
+  if (!check) return;
+  const result = judge(check.goal, check.fixed, check.student);
+  const told = explainTry({ ...room, check: { ...room.check, condition: check.prompt } }, result, check.student);
+  fillFeedback(feedback, { ...told, text: `${check.title} ${told.ok ? "Passed." : "Did not pass."} ${told.text}` });
+  feedback.hidden = false;
+  fillVerification(verification, told);
+  try {
+    writeRecord(browserStore(), noteCheck(readRecord(browserStore()), {
+      id: check.id,
+      at: Date.now(),
+      ok: result.ok,
+      residual: result.leftover,
+      tolerance: room.check.tolerance,
+    }));
+    queueMirror(browserStore());
+  } catch {
+    if (storageNote) storageNote.textContent = "Storage is limited to this browser.";
+  }
+  feedback.focus();
+});
+cardButton.addEventListener("click", () => {
+  const chapter = chapters.find((item) => item.id === room.chapter);
+  const title = cleared.length === rooms.length
+    ? "All forty Studio rooms"
+    : `Studio chapter. ${chapter.title}`;
+  cardFor(title);
+});
+document.querySelectorAll("[data-nudge]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const [dx, dy, dz] = button.dataset.nudge.split(",").map(Number);
+    nudgeBy(dx, dy, dz);
+  });
+});
+if (tour) {
+  document.getElementById("tour-close").addEventListener("click", () => {
+    localStorage.setItem(TOUR_KEY, "seen");
+    tour.hidden = true;
+    stageHost.focus();
+  });
+}
+if (diagnostic) {
+  const form = document.getElementById("diagnostic-form");
+  document.getElementById("diagnostic-close").addEventListener("click", () => {
+    localStorage.setItem(DIAGNOSTIC_KEY, "seen");
+    diagnostic.hidden = true;
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const answers = {};
+    for (const item of STUDIO_DIAGNOSTIC) {
+      const chosen = form.querySelector(`input[name="${item.id}"]:checked`);
+      answers[item.id] = chosen ? chosen.value : "";
     }
-    openRoom(room.id, false);
+    const graded = gradeDiagnostic(STUDIO_DIAGNOSTIC, answers);
+    const status = document.getElementById("diagnostic-status");
+    if (graded.every((item) => item.ok)) {
+      skips = [...new Set(skips.concat(STUDIO_SKIP_IDS))];
+      writeRecord(browserStore(), addSkip(readRecord(browserStore()), STUDIO_SKIP_IDS));
+      queueMirror(browserStore());
+      localStorage.setItem(DIAGNOSTIC_KEY, "seen");
+      status.textContent = "The opening rooms are recorded as skipped, not cleared. The next room is open.";
+      paintChapters();
+      paintPath();
+    } else {
+      const line = graded.filter((item) => !item.ok).map((item) => `${item.id} residual ${item.residual}`).join(". ");
+      status.textContent = `Not skipped. ${line}.`;
+    }
   });
-  window.addEventListener("keydown", onKey);
-
-  const requested = roomFromHash();
-  if (requested && canOpen(requested)) openRoom(requested.id, false);
-  else openRoom(rooms[0].id, false);
 }
+
+window.addEventListener("hashchange", () => {
+  const fromHash = roomFromHash();
+  if (fromHash && canOpen(fromHash)) {
+    if (fromHash.id !== room.id) openRoom(fromHash.id, false);
+    return;
+  }
+  openRoom(room.id, false);
+});
+window.addEventListener("keydown", onKey);
+
+const requested = roomFromHash();
+if (requested && canOpen(requested)) openRoom(requested.id, false);
+else openRoom(rooms[0].id, false);
+showDiagnostic();

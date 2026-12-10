@@ -4,14 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Studio</title>
-  <meta name="description" content="A lesson from one force on a point, through what a member will carry, to the shape and the depth of a span, then how to read one published carbon result.">
+  <meta name="description" content="Forty rooms from one force on a point to a reading of one published carbon result. The check is local. A cleared room is not a certificate.">
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="Studio. Computational Engineering Academy">
+  <meta property="og:description" content="Forty rooms. The same check as the tests. A cleared room is a personal record, not a certificate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://syednafizreja.github.io/studio/studio.html">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="src/style.css">
   <link rel="stylesheet" href="src/learn/learn.css">
+  <link rel="stylesheet" href="src/ui/ui.css">
   <script type="importmap">
     { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"LearningResource","name":"Studio","description":"Forty rooms from a force on a point to a stored carbon reading.","isAccessibleForFree":true,"url":"https://syednafizreja.github.io/studio/studio.html","inLanguage":"en-GB"}
   </script>
 </head>
 <body>
@@ -22,23 +31,85 @@
     <nav class="chapters" id="chapters" aria-label="Chapters"></nav>
     <ol class="path" id="path" aria-label="Rooms"></ol>
   </header>
-  <div id="stage" tabindex="0" role="application" aria-label="A point in space"></div>
+  <div class="studio-layout">
+    <div class="stage-column">
+      <div id="stage" tabindex="0" role="application" aria-label="A point in space" aria-describedby="readout"></div>
+      <div class="nudge" role="group" aria-label="Move the force you set">
+        <button type="button" data-nudge="-0.08,0,0">Left</button>
+        <button type="button" data-nudge="0.08,0,0">Right</button>
+        <button type="button" data-nudge="0,0.08,0">Up</button>
+        <button type="button" data-nudge="0,-0.08,0">Down</button>
+        <button type="button" data-nudge="0,0,0.08">Out</button>
+        <button type="button" data-nudge="0,0,-0.08">In</button>
+      </div>
+      <p class="look-note">Drag empty space to look around. Arrow keys and these buttons move the force you set. Shift with up or down moves it in depth.</p>
+    </div>
+    <aside id="readout" aria-live="polite" aria-label="Force readout"></aside>
+  </div>
   <section class="lesson" aria-labelledby="title">
     <p class="kicker" id="kicker"></p>
     <p class="place" id="place"></p>
     <h1 id="title"></h1>
     <p class="learn" id="learn"></p>
     <p class="prompt" id="prompt"></p>
-    <p class="feedback" id="feedback" aria-live="polite" hidden></p>
+    <div class="toggles">
+      <button id="show-equation" type="button" hidden>Show the equation</button>
+      <button id="show-example" type="button" hidden>Show a worked example</button>
+    </div>
+    <p id="equation" hidden></p>
+    <p id="example" hidden></p>
+    <div class="feedback" id="feedback" tabindex="-1" aria-live="polite" hidden></div>
+    <p id="formal" hidden></p>
     <p class="sand" id="caveat" hidden></p>
+    <details id="verification">
+      <summary>Verification details</summary>
+      <dl id="verification-body"></dl>
+    </details>
     <div class="actions">
       <button id="try" type="button">Try</button>
+      <button id="hint-next" type="button">Hint</button>
       <button id="reset" type="button">Reset</button>
       <button id="next" type="button" hidden>Next</button>
+      <button id="chapter-check" type="button" hidden>Personal check</button>
+      <button id="card" type="button" hidden>Download record card</button>
     </div>
+    <p id="hint-text" aria-live="polite"></p>
     <p class="hint" id="hint"></p>
+    <p id="storage-note" role="status"></p>
   </section>
+  <div id="tour" class="overlay" hidden role="dialog" aria-labelledby="tour-title">
+    <h2 id="tour-title">This room</h2>
+    <p>The cyan handle is the force you set. The word Yours names it in the readout.</p>
+    <p>Move it with the pointer, the buttons, or the arrow keys. Drag empty space to look around.</p>
+    <p>Try runs the same check as the tests. A miss names the leftover component. The tolerance is in Verification details.</p>
+    <button id="tour-close" type="button">Start</button>
+  </div>
+  <div id="diagnostic" class="overlay" hidden role="dialog" aria-labelledby="diagnostic-title">
+    <h2 id="diagnostic-title">Already know a force?</h2>
+    <p>Three checks use the same judge() as the rooms. A pass records the opening rooms as skipped, not cleared. You can leave this closed.</p>
+    <form id="diagnostic-form">
+      <fieldset>
+        <legend>Nothing else pushes the point. Which force leaves it still?</legend>
+        <label><input type="radio" name="still" value="push"> A force of length 1 along x</label>
+        <label><input type="radio" name="still" value="none"> No force</label>
+      </fieldset>
+      <fieldset>
+        <legend>A fixed force is [1, 0, 0]. Which student force cancels it?</legend>
+        <label><input type="radio" name="match" value="same"> Another force [1, 0, 0]</label>
+        <label><input type="radio" name="match" value="opposite"> The opposite force [-1, 0, 0]</label>
+      </fieldset>
+      <fieldset>
+        <legend>A force [0, -1, 0] points down. Which force holds the point?</legend>
+        <label><input type="radio" name="weight" value="down"> Another downward force</label>
+        <label><input type="radio" name="weight" value="up"> An equal upward force</label>
+      </fieldset>
+      <button type="submit">Check</button>
+      <button id="diagnostic-close" type="button">Not now</button>
+      <p id="diagnostic-status" role="status"></p>
+    </form>
+  </div>
   <section class="studio-map" id="studio-map" aria-labelledby="studio-map-heading"></section>
+  <script type="module" src="src/ui/page.js"></script>
   <script type="module" src="src/learn/studio.js"></script>
   <script type="module" src="src/app.js"></script>
 </body>

@@ -1,0 +1,168 @@
+/* Shared controls. Colour names a role. A word names it as well. */
+
+.start-here {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 1.25rem;
+  padding: 1rem;
+  border: 2px solid var(--accent);
+  background: var(--elevated);
+}
+
+.start-here ol {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.start-here a {
+  font-weight: 600;
+}
+
+.start-here span {
+  display: block;
+  color: var(--muted);
+}
+
+.progress-ring {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+
+.ring {
+  width: 4.5rem;
+  height: 4.5rem;
+  transform: rotate(-90deg);
+}
+
+.ring-track,
+.ring-value {
+  fill: none;
+  stroke-width: 3;
+}
+
+.ring-track { stroke: var(--rule-strong); }
+.ring-value { stroke: var(--accent); }
+
+.studio-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 18rem);
+  min-height: 16rem;
+}
+
+body:has(.studio-layout) {
+  display: block;
+  height: auto;
+  min-height: 100%;
+}
+
+.stage-column { display: flex; flex-direction: column; min-height: 16rem; }
+.stage-column #stage { height: min(58vh, 28rem); min-height: 16rem; flex: none; }
+
+#readout {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 1px solid var(--rule);
+  background: var(--elevated);
+}
+
+.readout-list { display: grid; gap: 0.5rem; margin: 0; }
+.readout-list div { display: grid; gap: 0.15rem; }
+.readout-list dt { color: var(--muted); font-size: var(--text-caption); }
+.readout-list dd { margin: 0; font-family: var(--atlas-mono, Consolas, ui-monospace, monospace); }
+
+.nudge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+
+.nudge button,
+.toggles button,
+.theme-toggle,
+.help-open,
+.install-app,
+.card-actions button,
+.overlay button,
+.diagnostic button {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.9rem;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  cursor: pointer;
+}
+
+.look-note,
+#hint-text,
+#equation,
+#example,
+#formal,
+#storage-note { margin: 0.35rem 0; max-width: var(--measure); }
+
+.toggles { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.path button[data-state="done"] { border-style: double; }
+.path button[data-state="skipped"] { border-style: dashed; }
+.path button:disabled { border-style: dotted; }
+
+.room-objective,
+.status-word { display: block; }
+
+.overlay,
+.welcome,
+.help-drawer #help-panel {
+  position: fixed;
+  z-index: 6;
+  max-width: 28rem;
+  margin: 1rem;
+  padding: 1rem;
+  background: var(--elevated);
+  color: var(--ink);
+  border: 2px solid var(--accent);
+}
+
+.overlay,
+.welcome { inset: auto 1rem 1rem 1rem; }
+
+.help-open,
+.theme-toggle,
+.install-app { position: fixed; z-index: 5; }
+.help-open { right: 1rem; bottom: 1rem; }
+.theme-toggle { left: 1rem; bottom: 1rem; }
+.install-app { left: 1rem; bottom: 4.5rem; }
+
+.diagnostic,
+.course-progress { margin: 1rem 0; }
+
+.diagnostic label,
+.record-tools label { display: flex; gap: 0.5rem; align-items: center; min-height: 2.75rem; }
+
+.feedback { display: grid; gap: 0.35rem; }
+.feedback.sand { border-left: 4px solid var(--sand); padding-left: 0.75rem; }
+.feedback:not(.sand) { border-left: 4px solid var(--ink); padding-left: 0.75rem; }
+
+@media (max-width: 800px) {
+  .studio-layout { grid-template-columns: 1fr; }
+  #readout { border-left: 0; border-top: 1px solid var(--rule); }
+}
+
+@media (prefers-contrast: more) {
+  :root { --focus-width: 3px; }
+  .start-here,
+  .overlay,
+  .welcome,
+  button,
+  .actions a { outline: 1px solid var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-value { transition: none; }
+}

@@ -186,8 +186,8 @@ header {
 }
 
 .path button {
-  width: 2rem;
-  height: 2rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   color: var(--muted);
   background: transparent;
@@ -293,4 +293,8 @@ h1 {
 @media (max-width: 640px) {
   .path { margin-left: 0; }
   h1 { font-size: 1.05rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

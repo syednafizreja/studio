@@ -8,6 +8,11 @@
   <meta name="description" content="Learn the mathematics, mechanics and computational methods behind the courses and the research studies on this site.">
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="light">
+  <meta property="og:title" content="Computational Engineering Academy">
+  <meta property="og:description" content="Free pages from a first force to a research reading. Studio does not replace the lessons. A mark is not a certificate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://syednafizreja.github.io/studio/">
+  <link rel="manifest" href="manifest.json">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <script>
     window.studioRoomOrder = ["push","still","match","slant","two","weight","shove","joint","rope","slack","stick","tie","across","floor","roller","pin","sag","kink","arch","thrust","bound","crossing","vault","edge","depth","middle","root","plumb","dent","spare","rib","pile","cut","whole","pair","rose","far","flat","bare","held"];
@@ -27,8 +32,12 @@
   <link rel="stylesheet" href="src/learn/learn.css">
   <link rel="stylesheet" href="src/atlas/tokens.css">
   <link rel="stylesheet" href="src/atlas/atlas.css">
+  <link rel="stylesheet" href="src/ui/ui.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"LearningResource","name":"Computational Engineering Academy","description":"Free pages from a first force to a research reading.","isAccessibleForFree":true,"url":"https://syednafizreja.github.io/studio/","inLanguage":"en-GB"}
+  </script>
 </head>
-<body class="home atlas" id="top" data-surface="editorial">
+<body class="home atlas" id="top" data-surface="editorial" data-welcome="1">
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <a class="mark" href="#top">
@@ -56,6 +65,7 @@
           <h1 class="atlas-display">Understand the forces. Build the model. Discover the behaviour.</h1>
           <p class="lead">Learn the mathematics, mechanics and computational methods behind the courses and the research studies on this site. This is not a degree and not a certificate.</p>
           <p class="stand">The pages are free. Begin with <a href="courses/01-engineering-foundations/index.html">Course 01</a>. <a href="#your-learning">Continue</a> uses the record already in this browser. The catalogue is the full list. Studio is the picture of the first ideas. It does not replace the lessons.</p>
+          <div id="start-here"></div>
           <div class="actions">
             <a class="go" id="begin" href="courses/01-engineering-foundations/index.html">Start from the beginning</a>
             <a class="go" id="curriculum" href="courses.html">Explore the curriculum</a>
@@ -613,7 +623,20 @@
         <p class="kicker">In this browser</p>
         <h2 id="your-learning-heading">Your learning</h2>
         <p class="measure">Progress is stored in this browser only. It is not sent to an account. It is not a grade, not a certificate, and not a qualification. A visit is not a completed lesson. Clearing site data removes the record.</p>
+        <div id="academy-progress"></div>
+        <div id="record-tools"></div>
+        <p id="storage-note" role="status"></p>
         <p class="actions"><a class="go" href="learning.html">Open your learning</a></p>
+      </div>
+    </section>
+
+    <section class="band" id="how" aria-labelledby="how-heading">
+      <div class="sheet">
+        <p class="kicker">How this site works</p>
+        <h2 id="how-heading">A local check, not a credential</h2>
+        <p class="measure">Try runs the same check the tests use. Verification details shows the condition, the residual, and the tolerance. The pages do not run Python, CalculiX, or OpenSees.</p>
+        <p class="measure">The record stays on this device. Download it if you want a copy on another device. Nothing is uploaded. A card is a personal learning record. It is not a certificate, a grade, or proof that a solver ran.</p>
+        <p class="measure">Studio shows the force. The course writes the equation. Clearing a room does not complete a lesson, and a later Studio chapter does not finish a pathway.</p>
       </div>
     </section>
 
@@ -672,6 +695,7 @@
       </div>
     </div>
   </footer>
+  <script type="module" src="src/ui/page.js"></script>
   <script type="module" src="src/atlas/beam-stage.js"></script>
   <script type="module" src="src/learn/home.js"></script>
   <script>

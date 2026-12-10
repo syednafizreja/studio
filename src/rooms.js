@@ -1,6 +1,8 @@
 // Lesson text: CC BY 4.0, Syed Nafiz Reja Hasib.
 // Up is +y. A fixed entry is one push, [x, y, z].
 
+import { ROOM_GUIDE } from "./learn/room-guide.js";
+
 export const chapters = [
   { id: "arrows", title: "Arrows", place: "Part 1. A force, and a point that stays when the forces cancel." },
   { id: "members", title: "Members", place: "Part 2. What a rope, a stick, the ground, a roller, and a pin will carry." },
@@ -9,7 +11,7 @@ export const chapters = [
   { id: "count", title: "Count", place: "Part 5. How to read the ShellBench result. The diagrid study, the ribs study, and ShellForm are not lessons here yet." },
 ];
 
-export const rooms = [
+const roomList = [
   {
     id: "push",
     chapter: "arrows",
@@ -839,3 +841,9 @@ export const rooms = [
     },
   },
 ];
+
+export const rooms = roomList.map((room) => {
+  const guide = ROOM_GUIDE[room.id];
+  if (!guide) throw new Error(`Missing room guide: ${room.id}`);
+  return { ...room, ...guide };
+});

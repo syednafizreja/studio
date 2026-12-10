@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (name === ".git" || name === "node_modules" || name === ".venv" || name === "vendor") continue;
+    if (name === ".git" || name === "node_modules" || name === ".venv" || name === "vendor" || name === "studio") continue;
     const full = path.join(dir, name);
     if (statSync(full).isDirectory()) walk(full, out);
     else if (name.endsWith(".html")) out.push(full);

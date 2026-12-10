@@ -174,6 +174,11 @@ export function ensureSkipTarget(doc) {
   main.tabIndex = -1;
 }
 
+export function verificationCopy(text) {
+  if (!/residual/i.test(String(text || ""))) return "";
+  return "The residual is the number this page already shows. The tolerance is the one stated on the page. This disclosure does not invent a second check.";
+}
+
 export function mountLaboratory(doc) {
   const body = doc?.body;
   if (!body || !isLaboratoryBody(body.className, body.dataset)) return false;
@@ -234,6 +239,16 @@ export function mountLaboratory(doc) {
       if (!node.hasAttribute?.("aria-live")) node.setAttribute("aria-live", "polite");
       readout.append(node);
     });
+    const note = verificationCopy(readout.textContent);
+    if (note) {
+      const details = doc.createElement("details");
+      const summary = doc.createElement("summary");
+      summary.textContent = "Verification details";
+      const copy = doc.createElement("p");
+      copy.textContent = note;
+      details.append(summary, copy);
+      readout.append(details);
+    }
     bench.append(readout);
   }
   if (limitNodes.length) {

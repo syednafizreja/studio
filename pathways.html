@@ -8,12 +8,21 @@
   <meta name="description" content="Twelve learning paths from the course registry. Pathways 01 and 02 can be begun. All twelve pathways are available.">
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="light">
+  <meta property="og:title" content="Learning paths. Computational Engineering Academy">
+  <meta property="og:description" content="Twelve pathways. Pathways 01 and 02 are where a learner begins. A pathway status is not a course status.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://syednafizreja.github.io/studio/pathways.html">
+  <link rel="manifest" href="manifest.json">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%231e3a8a' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="src/style.css">
   <link rel="stylesheet" href="src/home.css">
   <link rel="stylesheet" href="src/learn/learn.css">
   <link rel="stylesheet" href="src/atlas/tokens.css">
   <link rel="stylesheet" href="src/atlas/atlas.css">
+  <link rel="stylesheet" href="src/ui/ui.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"LearningResource","name":"Learning paths","isAccessibleForFree":true,"url":"https://syednafizreja.github.io/studio/pathways.html","inLanguage":"en-GB"}
+  </script>
 </head>
 <body class="home atlas" id="top" data-surface="editorial">
   <a class="skip" href="#main">Skip to content</a>
@@ -36,6 +45,10 @@
     </nav>
   </header>
   <main id="main">
+    <div id="start-here"></div>
+    <div id="academy-progress"></div>
+    <div id="record-tools"></div>
+    <p id="storage-note" role="status"></p>
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span aria-current="page">Learning paths</span></nav>
     <section class="hero">
       <div class="sheet">
@@ -191,5 +204,7 @@
       }
     })();
   </script>
+  <script type="module" src="src/ui/page.js"></script>
+  <script type="module" src="src/learn/home.js"></script>
 </body>
 </html>

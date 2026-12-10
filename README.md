@@ -95,7 +95,19 @@ assets/             hero.svg, pieces.svg, limits.svg
 vendor/             three.js and Geist
 ```
 
-Lessons, the catalogue, the pathway page, and the research pages use a light page. Laboratories and `studio.html` stay dark. GitHub Pages serves the main branch. There is no build.
+Lessons, the catalogue, the pathway page, and the research pages use a light page. Laboratories and `studio.html` stay dark. A theme control can repaint an editorial page. It does not change the colour-scheme meta tag. GitHub Pages serves the main branch. There is no build.
+
+## Architecture
+
+The pass and the picture still share `src/balance.js`. `judge()` decides a room. `src/learn/explain.js` only turns that result into words, a residual, and the tolerance. Room objectives and hints live in `src/learn/room-guide.js`. They do not change a goal.
+
+The personal record is `src/learn/record.js`. IndexedDB database `academy-record` mirrors the existing keys. Those keys keep their names: `studio-arrows-cleared`, `academy-learn-v1`, and `academy-course-01` through `academy-course-16`. A downloadable JSON file is the copy for another device. A skip is not mastery. A card is a personal learning record, not a certificate. The hash on a card is FNV-1a. It is not SHA-256.
+
+`manifest.json` and `sw.js` cache the shell: the homepage, the catalogue, the pathways, Studio, the course indexes, the shared scripts, Geist, and vendored three.js. Lesson pages are cached when opened. If storage or WebGL fails, the page says so and the numerical check still runs where it can.
+
+```bash
+node --test
+```
 
 ## Citation
 

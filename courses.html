@@ -8,12 +8,21 @@
   <meta name="description" content="Sixteen taught courses in mathematics, mechanics and computational methods. Search the catalogue or filter by pathway.">
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="light">
+  <meta property="og:title" content="Courses. Computational Engineering Academy">
+  <meta property="og:description" content="Sixteen taught courses. Begin with Course 01. A browser mark is not a certificate.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://syednafizreja.github.io/studio/courses.html">
+  <link rel="manifest" href="manifest.json">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="src/style.css">
   <link rel="stylesheet" href="src/home.css">
   <link rel="stylesheet" href="src/learn/learn.css">
   <link rel="stylesheet" href="src/atlas/tokens.css">
   <link rel="stylesheet" href="src/atlas/atlas.css">
+  <link rel="stylesheet" href="src/ui/ui.css">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"LearningResource","name":"Course catalogue","isAccessibleForFree":true,"url":"https://syednafizreja.github.io/studio/courses.html","inLanguage":"en-GB"}
+  </script>
 </head>
 <body class="home catalogue atlas" id="top" data-surface="editorial">
   <a class="skip" href="#course-search">Skip to search</a>
@@ -36,6 +45,10 @@
     </nav>
   </header>
   <main>
+    <div id="start-here"></div>
+    <div id="academy-progress"></div>
+    <div id="record-tools"></div>
+    <p id="storage-note" role="status"></p>
     <section class="hero catalogue-hero">
       <div class="sheet">
         <p class="kicker">Computational Engineering Academy</p>
@@ -391,6 +404,7 @@
       </div>
     </div>
   </footer>
+  <script type="module" src="src/ui/page.js"></script>
   <script type="module" src="src/learn/home.js"></script>
   <script type="module" src="src/learn/catalogue.js"></script>
   <script>

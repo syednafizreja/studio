@@ -301,3 +301,10 @@ Pathways 03 to 12 were marked partial after their courses were published. That l
 ## 2026-12-09 - The public README follows the registry
 
 The README and the three boards now state sixteen taught courses, 264 lessons, 175 laboratories, and twelve available pathways. Pathways 01 and 02 remain the two a learner begins. `scripts/make_readme_boards.py` reads those sentences from the homepage and from `pathways.html`. It no longer expects two open paths, eight partial paths, and two planned paths. The pieces board shows 16 and 12. `README.md` is stored with LF line endings so the heading check can see `# studio` at the start of the file.
+
+## 2026-12-10 - Studio explains the check, and the record can move
+
+Before this pass, Try wrote one sentence into the feedback line. The first three rooms did not show a live residual. After this pass, `push`, `still`, and `match` keep the same goals. A miss names the leftover component. A pass states why and links the lesson. Verification details shows the condition, the residual, and the tolerance. `HOLD` is still 0.18. `judge()` is still the check.
+
+The record still uses `studio-arrows-cleared`, `academy-learn-v1`, and `academy-course-01` through `academy-course-16`. IndexedDB mirrors them. A downloaded JSON file can be opened on another device. A skip is stored apart from a cleared room and is not mastery. A card reads "Personal learning record. Not a certificate." The hash is FNV-1a, not SHA-256. The pages do not upload the record.
+

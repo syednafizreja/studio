@@ -1,6 +1,6 @@
 /* MIT. Copyright 2026 Syed Nafiz Reja Hasib. */
 
-import { rooms } from "../rooms.js";
+import { chapters, rooms } from "../rooms.js";
 import {
   applyReview,
   itemStatus,
@@ -36,6 +36,18 @@ import {
   summarisePathways,
 } from "./progress.js";
 import { renderAcademyMap, renderDashboard, renderReviews } from "./view.js";
+import {
+  cardModel,
+  clearsThisWeek,
+  dayKey,
+  noteDay,
+  queueMirror,
+  readRecord,
+  recordHash,
+  streakCount,
+  writeRecord,
+} from "./record.js";
+import { downloadCard, progressRing } from "../ui/widgets.js";
 
 const BANKS = {
   "01": () => import("./bank-01.js"),
@@ -116,6 +128,62 @@ function paintHeaderContinue(store, ids) {
   return destination;
 }
 
+function paintPublic(store, ids) {
+  const host = document.getElementById("academy-progress");
+  if (!host || !store) return;
+  try {
+    paintRecord(store, ids, host);
+  } catch {
+    const note = document.getElementById("storage-note");
+    if (note) note.textContent = "Storage is limited to this browser. The pages still open.";
+  }
+}
+
+function paintRecord(store, ids, host) {
+  const bundle = loadBundle(store, COURSES, ids);
+  const summaries = COURSES.map((course) => summariseCourse(course, bundle.learn, bundle.legacy.courses[course.id]));
+  const before = readRecord(store);
+  const record = noteDay(before, Date.now());
+  if (record.days.length !== before.days.length) {
+    writeRecord(store, record);
+    queueMirror(store);
+  }
+  const lessonTotal = summaries.reduce((count, summary) => count + summary.totals.lessonTotal, 0);
+  const lessonDone = summaries.reduce((count, summary) => count + summary.totals.marked + summary.totals.mastery, 0);
+  host.replaceChildren(
+    progressRing({ done: bundle.legacy.studio.length, total: ids.length, label: "Studio rooms cleared. Cleared is not a certificate." }),
+    progressRing({ done: lessonDone, total: lessonTotal, label: "Lessons marked or mastered in this browser" }),
+  );
+  const local = document.createElement("p");
+  local.textContent = `Streak ${streakCount(record.days, dayKey(Date.now()))} days in this browser. Rooms cleared this week: ${clearsThisWeek(record.clears, Date.now())}. This stays on this device.`;
+  host.append(local);
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
+  const offer = (label, title) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.addEventListener("click", () => downloadCard(cardModel({
+      name: record.name,
+      date: dayKey(Date.now()),
+      title,
+      hash: recordHash(record, bundle.legacy.studio),
+    })));
+    actions.append(button);
+  };
+  for (const chapter of chapters) {
+    const group = rooms.filter((item) => item.chapter === chapter.id);
+    if (group.every((item) => bundle.legacy.studio.includes(item.id))) offer(`Card: ${chapter.title}`, `Studio chapter. ${chapter.title}`);
+  }
+  if (bundle.legacy.studio.length === ids.length) offer("Card: all forty rooms", "All forty Studio rooms");
+  for (const summary of summaries) {
+    if (["01", "02", "03", "04"].includes(summary.course.id) && summary.state === "completed") {
+      offer(`Card: ${summary.course.short}`, summary.course.title);
+    }
+  }
+  if (actions.childElementCount) host.append(actions);
+}
+
 function bootHome() {
   document.body.dataset.surface = "editorial";
   paintFooterCourses();
@@ -126,9 +194,11 @@ function bootHome() {
   const reviews = document.getElementById("learn-reviews");
   if (!dashboard || !map) {
     paintHeaderContinue(store, ids);
+    paintPublic(store, ids);
     window.addEventListener("storage", (event) => {
       if (!event.key || event.key === LEARN_KEY || event.key === STUDIO_KEY || event.key.startsWith("academy-course-")) {
         paintHeaderContinue(store, ids);
+        paintPublic(store, ids);
       }
     });
     return;
@@ -240,6 +310,7 @@ function bootHome() {
     if (reviews) {
       reviews.replaceChildren(renderReviews(cards, (id, answer) => answerReview(id, answer)));
     }
+    paintPublic(store, ids);
     if (queue.length && !banksRequested) {
       banksRequested = true;
       problemsFor(queue.map((item) => item.id)).then((loaded) => {

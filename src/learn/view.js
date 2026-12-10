@@ -410,6 +410,14 @@ function disclosure(summary, text, open) {
   ]);
 }
 
+function statusWord(room) {
+  if (room.cleared) return "Cleared";
+  if (room.skipped) return "Skipped";
+  if (room.locked) return "Locked";
+  if (room.current) return "Current";
+  return "Open";
+}
+
 export function renderStudioMap(model) {
   const root = h("div", {});
   root.append(
@@ -423,23 +431,29 @@ export function renderStudioMap(model) {
     root.append(h("p", {}, [chapter.place]));
     const row = h("ol", { class: "learn-rooms" });
     for (const room of chapter.rooms) {
+      const word = statusWord(room);
+      const objective = room.objective ? h("span", { class: "room-objective" }, [room.objective]) : "";
       if (room.locked) {
         row.append(h("li", {}, [
           h("button", {
             type: "button",
             class: "studio-room",
             disabled: "disabled",
-            "aria-label": `${room.title}, locked`,
+            "aria-label": `${room.title}, ${word}`,
           }, [room.label]),
+          h("span", { class: "status-word" }, [word]),
+          objective,
         ]));
       } else {
         row.append(h("li", {}, [
           h("a", {
             class: "studio-room",
             href: room.href,
-            "aria-label": room.current ? `${room.title}, current room` : room.title,
+            "aria-label": `${room.title}, ${word}`,
             ...(room.current ? { "aria-current": "true" } : {}),
           }, [room.label]),
+          h("span", { class: "status-word" }, [word]),
+          objective,
         ]));
       }
     }
