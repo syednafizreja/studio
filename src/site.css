@@ -26,6 +26,8 @@ html body {
   background: var(--site-paper);
   color: var(--site-ink);
   font-family: var(--site-sans);
+  font-size: 1rem;
+  line-height: 1.55;
 }
 
 html body h1,
@@ -37,17 +39,21 @@ html body .atlas-display {
   color: var(--site-ink);
 }
 
-html body.home h1,
-html body.home .atlas-display,
+html body.home.atlas h1,
+html body.home.atlas .atlas-display,
+html body.course h1:not(#title),
 html body.research h1 {
   font-size: clamp(2.4rem, 3.3vw, 3rem);
   line-height: 1.06;
+  font-weight: 400;
   max-width: 18em;
 }
 
-html body.course h1 {
-  font-size: clamp(2.15rem, 1.5rem + 1.6vw, 2.75rem);
-  line-height: 1.08;
+html body .bench-panel h1,
+html body #title {
+  font-size: 1.65rem;
+  line-height: 1.15;
+  max-width: none;
 }
 
 html body .lead,
@@ -166,6 +172,11 @@ html body.course a.learn-header-continue {
 }
 
 /* Lesson and room strip under the site header. */
+
+html body header.is-retired,
+html body.course header.course-head.is-retired {
+  display: none;
+}
 
 html body header.tool-bar,
 html body header.course-head {
@@ -402,11 +413,116 @@ html body .lesson-outline a {
 
 html body .lesson-outline a:hover { color: var(--site-accent); }
 
+html body .lesson-bar {
+  width: auto;
+  max-width: 100%;
+  margin: 1rem 0 0;
+}
+
+html body .lesson-bar .progress {
+  margin: 0 0 0.55rem;
+  color: var(--site-muted);
+  font-size: 0.86rem;
+}
+
+html body .lesson-bar ol.path,
+html body .studio-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.55rem;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: var(--site-surface);
+  border: 1px solid var(--site-rule);
+  border-radius: 16px;
+}
+
+html body .lesson-bar ol.path a,
+html body .studio-nav .path button,
+html body .studio-nav .chapters button {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid var(--site-rule-2);
+  background: var(--site-surface);
+  color: var(--site-muted);
+  text-decoration: none;
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 0.78rem;
+}
+
+html body .studio-nav .chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
+html body .studio-nav .chapters button {
+  width: auto;
+  min-width: 36px;
+  padding: 0 0.7rem;
+  border-radius: 18px;
+  font-family: var(--site-sans);
+  font-size: 0.86rem;
+}
+
+html body .lesson-bar ol.path a[aria-current="page"],
+html body .studio-nav .path button[aria-current="step"],
+html body .studio-nav .chapters button[aria-current="page"] {
+  background: var(--site-accent);
+  border-color: var(--site-accent);
+  color: var(--site-on-accent);
+}
+
+html body.home .pathways {
+  background: var(--site-surface);
+  border: 1px solid var(--site-rule);
+  border-radius: 16px;
+  padding: 0.35rem 0.85rem 0.5rem;
+}
+
+html body.home .pathways .idx {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--site-rule-2);
+  background: var(--site-surface);
+  font-family: Consolas, ui-monospace, monospace;
+  font-size: 0.78rem;
+  color: var(--site-muted);
+}
+
+html body.course article.sheet > ol {
+  list-style: none;
+  margin: 0.4rem 0 1.2rem;
+  padding: 0.35rem 0.85rem;
+  background: var(--site-surface);
+  border: 1px solid var(--site-rule);
+  border-radius: 16px;
+}
+
+html body.course article.sheet > ol > li {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--site-rule);
+}
+
+html body.course article.sheet > ol > li:first-child { border-top: 0; }
+
 html body .lesson-outline a[aria-current="true"] {
   color: var(--site-ink);
   font-weight: 600;
-  box-shadow: inset 2px 0 0 var(--site-accent);
-  padding-left: 0.45rem;
+  background: var(--site-accent-soft);
+  box-shadow: none;
+  border-radius: 10px;
+  padding: 0.2rem 0.45rem;
 }
 
 html body.course .pager {
@@ -505,10 +621,15 @@ html body .visual-check {
 }
 
 html body .visual-predict button,
-html body .visual-check button {
+html body .visual-check button,
+html body .learn-check button[type="button"] {
   flex: 1 1 8.5rem;
   white-space: nowrap;
   justify-content: center;
+  background: transparent;
+  color: var(--site-ink);
+  border: 1px solid var(--site-rule-2);
+  border-radius: 4px;
 }
 
 html body .visual-controls input,
@@ -689,9 +810,18 @@ html body #diagnostic label {
   white-space: nowrap;
 }
 
-html body details.diagnostic {
-  margin: 1.5rem 0;
+html body details.diagnostic,
+html body .studio-check {
+  position: static;
+  width: auto;
+  max-width: none;
+  margin: 0.85rem 1rem 1rem;
   padding: 0.4rem 1.15rem 0.9rem;
+  background: var(--site-surface);
+  color: var(--site-ink);
+  border: 1px solid var(--site-rule);
+  border-radius: 16px;
+  box-shadow: none;
 }
 
 html body details.diagnostic summary {

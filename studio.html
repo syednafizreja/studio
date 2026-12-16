@@ -79,7 +79,6 @@
       <button id="try" type="button">Try</button>
       <button id="hint-next" type="button">Hint</button>
       <button id="reset" type="button">Reset</button>
-      <button id="diagnostic-open" type="button">Already know a force?</button>
       <button id="next" type="button" hidden>Next</button>
       <button id="chapter-check" type="button" hidden>Personal check</button>
       <button id="card" type="button" hidden>Download record card</button>
@@ -97,8 +96,8 @@
     <p>Try runs the same check as the tests. A miss names the leftover component. The tolerance is in Verification details.</p>
     <button id="tour-close" type="button">Start</button>
   </div>
-  <div id="diagnostic" class="overlay" hidden role="dialog" aria-labelledby="diagnostic-title">
-    <h2 id="diagnostic-title">Already know a force?</h2>
+  <details id="diagnostic" class="diagnostic studio-check">
+    <summary id="diagnostic-title">Already know a force?</summary>
     <p>Three checks use the same judge() as the rooms. A pass records the opening rooms as skipped, not cleared. You can leave this closed.</p>
     <form id="diagnostic-form">
       <fieldset>
@@ -120,7 +119,7 @@
       <button id="diagnostic-close" type="button">Not now</button>
       <p id="diagnostic-status" role="status"></p>
     </form>
-  </div>
+  </details>
   <section class="studio-map" id="studio-map" aria-labelledby="studio-map-heading"></section>
   <footer class="site-footer">
     <span>Free pages for learning computational engineering. Not a degree and not a certificate.</span>

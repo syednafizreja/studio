@@ -374,11 +374,6 @@ function showTour() {
   tour.hidden = false;
 }
 
-function showDiagnostic() {
-  if (!diagnostic) return;
-  diagnostic.hidden = false;
-}
-
 function cardFor(title) {
   const record = readRecord(browserStore());
   const model = cardModel({
@@ -456,7 +451,8 @@ if (diagnostic) {
   const form = document.getElementById("diagnostic-form");
   document.getElementById("diagnostic-close").addEventListener("click", () => {
     localStorage.setItem(DIAGNOSTIC_KEY, "seen");
-    diagnostic.hidden = true;
+    if (diagnostic.tagName === "DETAILS") diagnostic.open = false;
+    else diagnostic.hidden = true;
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -495,4 +491,3 @@ window.addEventListener("keydown", onKey);
 const requested = roomFromHash();
 if (requested && canOpen(requested)) openRoom(requested.id, false);
 else openRoom(rooms[0].id, false);
-document.getElementById("diagnostic-open")?.addEventListener("click", showDiagnostic);

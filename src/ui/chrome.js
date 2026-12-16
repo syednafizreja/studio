@@ -116,14 +116,33 @@ function insertHeader(doc) {
   if (skip) skip.insertAdjacentElement("afterend", header);
   else doc.body.prepend(header);
   const existing = doc.querySelector("header.course-head, header:not(.site-head)");
-  if (existing) {
+  if (existing && existing.classList.contains("course-head")) {
     existing.classList.add("tool-bar");
-    existing.setAttribute("role", "region");
-    if (!existing.getAttribute("aria-label")) {
-      existing.setAttribute("aria-label", existing.classList.contains("course-head") ? "Course progress" : "Studio rooms");
-    }
   }
+  parkStudioWork(doc, existing);
   wireMenu(doc, header);
+}
+
+function parkStudioWork(doc, oldHeader) {
+  const chapters = doc.getElementById("chapters");
+  const path = doc.getElementById("path");
+  const work = doc.querySelector(".workbench");
+  if (!chapters && !path) return;
+  const bar = doc.createElement("div");
+  bar.className = "studio-nav";
+  if (chapters) bar.append(chapters);
+  if (path) bar.append(path);
+  if (work) work.before(bar);
+  const check = doc.getElementById("diagnostic");
+  const bench = doc.querySelector(".bench-panel");
+  if (check && bench) {
+    check.classList.remove("overlay");
+    check.hidden = false;
+    bench.append(check);
+  }
+  const opener = doc.getElementById("diagnostic-open");
+  if (opener) opener.remove();
+  if (oldHeader && !oldHeader.classList.contains("course-head")) oldHeader.classList.add("is-retired");
 }
 
 export function mountSiteChrome(doc = document) {

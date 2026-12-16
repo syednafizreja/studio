@@ -203,7 +203,6 @@ function message(text) {
 }
 
 export function bootShell(doc = document) {
-  mountTheme(doc);
   mountHelp(doc);
   mountWelcome(doc);
   mountPath(doc);

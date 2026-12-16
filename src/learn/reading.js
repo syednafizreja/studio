@@ -226,15 +226,21 @@ function addOutline(doc, article) {
   mark();
 }
 
-function tuckLessonPath(doc) {
+export function relocateCourseBar(doc) {
   const header = doc.querySelector("header.course-head");
-  const path = header?.querySelector("ol.path");
-  if (!header || !path || path.closest(".path-more")) return;
-  const details = el(doc, "details", { class: "path-more" });
-  const summary = el(doc, "summary", {});
-  summary.textContent = "All lessons";
-  details.append(summary, path);
-  header.append(details);
+  const main = doc.getElementById("main");
+  if (!header || !main || header.dataset.moved === "1") return;
+  const bar = el(doc, "div", { class: "lesson-bar" });
+  const progress = header.querySelector("#progress");
+  const path = header.querySelector("ol.path");
+  if (progress) bar.append(progress);
+  if (path) bar.append(path);
+  if (!bar.childElementCount) return;
+  const hero = main.querySelector(".overview-grid") || main.querySelector("h1");
+  if (hero) hero.after(bar);
+  else main.prepend(bar);
+  header.dataset.moved = "1";
+  header.classList.add("is-retired");
 }
 
 function labelPager(doc, article, course, lessonId) {
@@ -363,7 +369,6 @@ export function applyReading(doc, options = {}) {
   enhanceCode(doc, article);
   if (kind === "index") addFacts(doc, article, course, options.totals);
   if (kind === "lesson" || kind === "page") {
-    tuckLessonPath(doc);
     addOutline(doc, article);
   }
   if (kind === "lesson" && course) labelPager(doc, article, course, doc.body.dataset.lesson || "");

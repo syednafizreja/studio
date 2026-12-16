@@ -29,7 +29,7 @@ import {
   siteRootFromPath,
 } from "./map.js";
 import { resolveContinue, summariseCourse } from "./progress.js";
-import { applyReading, readingKind, refreshProgress } from "./reading.js";
+import { applyReading, readingKind, refreshProgress, relocateCourseBar } from "./reading.js";
 import { renderCoursePanel, renderLessonChrome, renderMastery, renderReviews } from "./view.js";
 import { mountSiteChrome } from "../ui/chrome.js";
 
@@ -183,6 +183,7 @@ export async function bootLearning() {
     const totalsFor = (source) => progressTotals([course], (_courseId, id) => itemStatus(source.learn, source.legacy.courses[course.id], course.id, id));
     let totals = totalsFor(bundle);
     applyReading(document, { course, totals, kind });
+    relocateCourseBar(document);
     if (kind === "index") paintIndex(course, bundle);
     refreshProgress(document, totals);
     const repaintHeader = () => bindHeaderContinue(loadBundle(store, COURSES, []));
