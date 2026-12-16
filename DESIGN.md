@@ -1,6 +1,6 @@
 # Homepage design
 
-The Academy homepage is `index.html`. Its look lives in `src/calm.css`, and only `body.calm` uses it. Course, lesson, and research pages keep their own sheets.
+The Academy homepage is `index.html`. Its look lives in `src/calm.css`, and only `body.calm` uses it. Other pages load `src/site.css` from `src/style.css` and use these same tokens for the header, footer, type, buttons, and cards. The homepage markup stays as it is.
 
 ## Tokens
 

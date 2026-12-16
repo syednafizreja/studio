@@ -57,7 +57,15 @@ function markPath(record) {
 function writeProgress(record) {
   const node = document.getElementById("progress");
   if (!node) return;
-  node.textContent = "Progress stays in this browser. A mark is not a certificate.";
+  const id = document.body?.dataset?.lesson || "";
+  const onLesson = LESSONS.some((lesson) => lesson.id === id);
+  if (onLesson) {
+    const marked = record.complete.includes(id);
+    node.textContent = `Lesson ${id} of ${LESSONS.length}. ${marked ? "Marked." : "Not marked."}`;
+    return;
+  }
+  const done = LESSONS.filter((lesson) => record.complete.includes(lesson.id)).length;
+  node.textContent = `${done} of ${LESSONS.length} lessons marked in this browser.`;
 }
 
 function gradeForm(form, result) {

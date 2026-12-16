@@ -1,19 +1,13 @@
 /* MIT. Copyright 2026 Syed Nafiz Reja Hasib.
-   Course index: the recommended path, a progress ring, and the Course 01 diagnostic. */
+   Course index: the Course 01 opening check. Progress stays in the course header. */
 
-import { itemStatus, loadBundle } from "../learn/engine.js";
-import { courseById } from "../learn/map.js";
 import { COURSE01_SKIP_IDS, course01Items, gradeCourse01 } from "../learn/diagnostic.js";
-import { RECOMMENDED_PATH } from "../learn/path.js";
 import {
   addSkip,
-  masteryFromSkip,
   queueMirror,
   readRecord,
   writeRecord,
 } from "../learn/record.js";
-import { pathList, progressRing } from "./widgets.js";
-
 function storage() {
   try {
     return window.localStorage;
@@ -30,14 +24,8 @@ function courseIdFromPath() {
 function mountDiagnostic(doc, store) {
   if (courseIdFromPath() !== "01") return;
   if (readRecord(store).skips.includes(COURSE01_SKIP_IDS[0])) return;
-  const host = doc.createElement("section");
-  host.className = "diagnostic";
-  host.setAttribute("aria-labelledby", "diagnostic-title");
-  const title = doc.createElement("h2");
-  title.id = "diagnostic-title";
-  title.textContent = "Already know the opening?";
   const lead = doc.createElement("p");
-  lead.textContent = "Three checks use the Course 01 helpers. A pass records those lessons as skipped, not mastered. You can skip this.";
+  lead.textContent = "Three checks use the same calculations as the opening lessons. A pass records those lessons as skipped, not mastered. You can skip this.";
   const form = doc.createElement("form");
   const items = course01Items();
   for (const item of items) {
@@ -59,12 +47,14 @@ function mountDiagnostic(doc, store) {
   const submit = doc.createElement("button");
   submit.type = "submit";
   submit.textContent = "Check";
+  const details = doc.createElement("details");
+  details.className = "diagnostic";
   const dismiss = doc.createElement("button");
   dismiss.type = "button";
   dismiss.textContent = "Not now";
   const result = doc.createElement("p");
   result.setAttribute("role", "status");
-  dismiss.addEventListener("click", () => host.remove());
+  dismiss.addEventListener("click", () => details.remove());
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const answers = {};
@@ -83,48 +73,19 @@ function mountDiagnostic(doc, store) {
     }
   });
   form.append(submit, dismiss, result);
-  host.append(title, lead, form);
+  const summary = doc.createElement("summary");
+  summary.textContent = "Already know the opening?";
+  details.append(summary, lead, form);
   const main = doc.getElementById("main");
-  if (main) main.prepend(host);
+  const panel = doc.getElementById("learn-course-panel");
+  const stand = doc.querySelector("main .stand");
+  if (panel) panel.insertAdjacentElement("afterend", details);
+  else if (stand) stand.insertAdjacentElement("afterend", details);
+  else if (main) main.append(details);
 }
 
 function boot(doc = document) {
   const store = storage();
-  const root = new URL("../../", import.meta.url);
-  const main = doc.getElementById("main");
-  if (main && !doc.getElementById("start-here")) {
-    const host = doc.createElement("div");
-    host.id = "start-here";
-    host.append(pathList(RECOMMENDED_PATH, root));
-    main.prepend(host);
-  }
-  if (main && store) {
-    const id = courseIdFromPath();
-    const course = id ? courseById(id) : null;
-    const bundle = loadBundle(store, course ? [course] : [], []);
-    const summaryHost = doc.createElement("div");
-    summaryHost.className = "course-progress";
-    const marked = course
-      ? course.lessons.filter((lesson) => {
-        const status = itemStatus(bundle.learn, bundle.legacy.courses[course.id], course.id, lesson.id);
-        return status === "completed" || status === "mastery";
-      }).length
-      : 0;
-    const record = readRecord(store);
-    const skipped = COURSE01_SKIP_IDS.filter((key) => record.skips.includes(key)).length;
-    summaryHost.append(progressRing({
-      done: course ? Math.min(course.lessons.length, marked) : 0,
-      total: course ? course.lessons.length : 0,
-      label: "Lessons with a stored mark in this browser",
-    }));
-    if (id === "01" && skipped) {
-      const note = doc.createElement("p");
-      note.textContent = `${skipped} opening lessons skipped. Skipped is not mastered. A skip is not a certificate.`;
-      summaryHost.append(note);
-    }
-    if (masteryFromSkip()) summaryHost.dataset.mastery = "skip";
-    main.prepend(summaryHost);
-  }
   if (store) mountDiagnostic(doc, store);
 }
 

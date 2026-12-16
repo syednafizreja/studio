@@ -212,7 +212,7 @@ function paintCopy() {
   title.textContent = room.title;
   learn.textContent = room.learn;
   prompt.textContent = room.prompt;
-  const handle = room.picture === "count" ? "The cyan handle moves the pile or the line." : "The cyan handle is the force you set. The word Yours names it.";
+  const handle = room.picture === "count" ? "The blue handle moves the pile or the line." : "The blue handle is the force you set. The word Yours names it.";
   hint.textContent = `${handle} Move it with the pointer, the buttons, or the arrow keys. Drag empty space to look around. Press Try.`;
   const showResult = outcome !== null;
   feedback.hidden = !showResult;
@@ -374,11 +374,6 @@ function showTour() {
   tour.hidden = false;
 }
 
-function showDiagnostic() {
-  if (!diagnostic || localStorage.getItem(DIAGNOSTIC_KEY) === "seen") return;
-  diagnostic.hidden = false;
-}
-
 function cardFor(title) {
   const record = readRecord(browserStore());
   const model = cardModel({
@@ -456,7 +451,8 @@ if (diagnostic) {
   const form = document.getElementById("diagnostic-form");
   document.getElementById("diagnostic-close").addEventListener("click", () => {
     localStorage.setItem(DIAGNOSTIC_KEY, "seen");
-    diagnostic.hidden = true;
+    if (diagnostic.tagName === "DETAILS") diagnostic.open = false;
+    else diagnostic.hidden = true;
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -495,4 +491,3 @@ window.addEventListener("keydown", onKey);
 const requested = roomFromHash();
 if (requested && canOpen(requested)) openRoom(requested.id, false);
 else openRoom(rooms[0].id, false);
-showDiagnostic();

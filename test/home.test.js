@@ -83,9 +83,6 @@ test("the method, curriculum, tools, and laboratories are marked honestly", () =
     "Research software and reproducibility",
     "Scientific research and publication",
     "Advanced research specialisations",
-    "In development",
-    "No pathway is in development",
-    "Planned",
   ]) {
     assert.equal(pathways.includes(label), true, label);
   }

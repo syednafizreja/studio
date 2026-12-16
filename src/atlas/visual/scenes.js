@@ -44,11 +44,11 @@ const scenes = {
       svg: svg(`<text x="40" y="40" fill="#c5d2dc">mass ${num(mass, 1)} kg</text><text x="40" y="120" fill="#e7eef3">weight ${num(weight, 1)} N</text><text x="40" y="170" fill="#fdba74">${num(mass * 10, 0)} mm = ${num(metres, 3)} m</text>`, "Mass, weight, and a millimetre conversion"),
       controls: slider(set, "mass", "Mass", "kg", mass, 1, 200, 1),
       rows: [["Weight", `${num(weight, 2)} N`], ["Length check", `${num(mass * 10, 0)} mm is ${num(metres, 3)} m`]],
-      equation: "W = m g. The conversion uses convertUnit.",
+      equation: "W = m g. Convert the units before you add.",
       explain: specText("Changing the mass changes the weight. The millimetre row is the same mass number times 10, converted to metres."),
       assumptions: "g is the course constant inside weightN. A kilogram is not added to a metre.",
       misconception: "A bigger number of millimetres is not a bigger physical length than the metre it converts to.",
-      predict: choice("If the mass doubles, the weight", "up", "The course function is linear in mass, so the weight doubles."),
+      predict: choice("If the mass doubles, the weight", "up", "Weight is proportional to mass, so the weight doubles."),
     }, state);
   },
   vector: (state, set) => {
@@ -137,7 +137,7 @@ const scenes = {
       explain: "A heavier mass at the same stiffness oscillates more slowly.",
       assumptions: "The stiffness stays at the course default. This is not a building.",
       misconception: "Stiffness and mass do not do the same job. Raising mass lowers the frequency.",
-      predict: choice("If the mass increases, the frequency", "down", "The course function has sqrt(k/m), so a larger mass lowers the frequency."),
+      predict: choice("If the mass increases, the frequency", "down", "Frequency follows the square root of k/m, so a larger mass lowers it."),
     }, state);
   },
   matrix: (state, set) => {
@@ -149,7 +149,7 @@ const scenes = {
       rows: [["k11", num(local[0][0], 0)], ["k12", num(local[0][1], 0)]],
       equation: "springLocal puts k on the diagonal and minus k off it.",
       explain: "The matrix is the spring, not a picture of a building.",
-      assumptions: "The stiffness has to be positive. The course function throws otherwise.",
+      assumptions: "The stiffness has to be positive. A zero or negative stiffness is rejected.",
       misconception: "A matrix with a large corner entry is not automatically well conditioned.",
       predict: choice("If k doubles, the off-diagonal entry", "down", "The off-diagonal entry is minus k, so it becomes more negative. Its magnitude doubles."),
     }, state);
@@ -198,7 +198,7 @@ const scenes = {
       explain: "Shear stress is largest at the outside of a round shaft in this formula.",
       assumptions: "The shaft stays round and elastic in the formula.",
       misconception: "Torque is not an axial force. The stress it produces here is shear.",
-      predict: choice("If the torque increases, the shear stress", "up", "The course function is linear in torque."),
+      predict: choice("If the torque increases, the shear stress", "up", "Shear stress is proportional to torque."),
     }, state);
   },
   bending: (state, set) => {
@@ -213,7 +213,7 @@ const scenes = {
       explain: "Stress is zero at the centre and largest at the extreme fibre in this formula.",
       assumptions: "Plane sections and linear elastic bending. Not a code check.",
       misconception: "The average axial stress is a different formula. Bending stress changes with y.",
-      predict: choice("Moving from the centre to the edge makes the bending stress", "up", "The course function is linear in y."),
+      predict: choice("Moving from the centre to the edge makes the bending stress", "up", "Bending stress is proportional to the distance from the centre."),
     }, state);
   },
   energy: (state, set) => {
@@ -496,7 +496,7 @@ function model(fields, state) {
     check: fields.check || {
       prompt: "Which statement matches the figure?",
       options: [
-        { id: "model", label: "The numbers come from the course function named above.", because: "Yes. The figure and the readout call that function." },
+        { id: "model", label: "The numbers come from the relation in the equation line.", because: "Yes. The figure and the readout use that relation." },
         { id: "solver", label: "The page has run an external solver.", because: "No. The page does not run that solver. The sentence in the equation line says which function ran." },
       ],
     },
@@ -564,5 +564,5 @@ function curve(fn, a, b, mark) {
 }
 
 function specText() {
-  return "The course function is named in the equation line. The figure uses that function only.";
+  return "The figure uses the same relation as the equation line.";
 }

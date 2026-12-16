@@ -3,31 +3,31 @@
    A force, a support, or a result is never identified by colour alone. */
 
 :root {
-  --atlas-porcelain: #f3efe6;
-  --atlas-paper: #faf7f2;
-  --atlas-ink: #1c1915;
-  --atlas-soft: #4a453e;
-  --atlas-line: #ddd4c6;
-  --atlas-line-strong: #b7ad9e;
-  --focus: #1e3a8a;
-  --atlas-indigo: #1e3a8a;
-  --atlas-indigo-deep: #172e6e;
-  --atlas-cyan-text: #0f5f78;
-  --atlas-coral-text: #9a3412;
-  --atlas-teal-text: #0f5f56;
+  --atlas-porcelain: #f6f1e7;
+  --atlas-paper: #fffdf8;
+  --atlas-ink: #1c1917;
+  --atlas-soft: #4e5563;
+  --atlas-line: #ddd8cc;
+  --atlas-line-strong: #c9c3b5;
+  --focus: #0056d2;
+  --atlas-indigo: #0056d2;
+  --atlas-indigo-deep: #0047b3;
+  --atlas-cyan-text: #0056d2;
+  --atlas-coral-text: #1c1917;
+  --atlas-teal-text: #0056d2;
   --atlas-sand-text: #7a4a1e;
-  --atlas-night: #10161c;
-  --atlas-night-2: #18222c;
-  --atlas-night-ink: #e7eef3;
-  --atlas-night-soft: #c5d2dc;
-  --atlas-night-line: #2c3b48;
-  --atlas-load: #fdba74;
-  --atlas-response: #67e8f9;
-  --atlas-reaction: #5eead4;
-  --atlas-relation: #93c5fd;
-  --atlas-focus: #1e3a8a;
-  --atlas-focus-night: #67e8f9;
-  --atlas-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --atlas-night: #f6f1e7;
+  --atlas-night-2: #fffdf8;
+  --atlas-night-ink: #1c1917;
+  --atlas-night-soft: #4e5563;
+  --atlas-night-line: #ddd8cc;
+  --atlas-load: #1c1917;
+  --atlas-response: #0056d2;
+  --atlas-reaction: #1c1917;
+  --atlas-relation: #0056d2;
+  --atlas-focus: #0056d2;
+  --atlas-focus-night: #0056d2;
+  --atlas-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --atlas-mono: Consolas, "Cascadia Mono", ui-monospace, monospace;
   --atlas-math: Cambria, "Cambria Math", Georgia, serif;
   --atlas-shadow: 0 18px 40px rgba(16, 22, 28, 0.16);
@@ -38,7 +38,7 @@ body.home.atlas,
 body.course[data-atlas="index"] {
   --bg: var(--atlas-porcelain);
   --elevated: var(--atlas-paper);
-  --panel: #e7e1d6;
+  --panel: #f6f1e7;
   --ink: var(--atlas-ink);
   --muted: var(--atlas-soft);
   --faint: var(--atlas-soft);
@@ -56,20 +56,20 @@ body.course[data-atlas="index"] {
   [data-surface="editorial"].atlas,
   body.home.atlas,
   body.course[data-atlas="index"] {
-    --bg: var(--atlas-night);
-    --elevated: var(--atlas-night-2);
-    --panel: #22303c;
-    --ink: var(--atlas-night-ink);
-    --muted: var(--atlas-night-soft);
-    --faint: #b7c6d2;
-    --rule: var(--atlas-night-line);
-    --rule-strong: #4d6274;
-    --accent: var(--atlas-focus-night);
-    --sand: #e7c7a1;
-    --success: #d5f5ee;
-    --error: #fdba74;
-    --focus: var(--atlas-focus-night);
-    color-scheme: dark;
+    --bg: var(--atlas-porcelain);
+    --elevated: var(--atlas-paper);
+    --panel: #f6f1e7;
+    --ink: var(--atlas-ink);
+    --muted: var(--atlas-soft);
+    --faint: var(--atlas-soft);
+    --rule: var(--atlas-line);
+    --rule-strong: var(--atlas-line-strong);
+    --accent: var(--atlas-indigo);
+    --sand: var(--atlas-sand-text);
+    --success: var(--atlas-indigo);
+    --error: var(--atlas-ink);
+    --focus: var(--atlas-focus);
+    color-scheme: light;
   }
 }
 
@@ -78,7 +78,7 @@ html[data-theme="light"] body.home.atlas,
 html[data-theme="light"] body.course[data-atlas="index"] {
   --bg: var(--atlas-porcelain);
   --elevated: var(--atlas-paper);
-  --panel: #e7e1d6;
+  --panel: #f6f1e7;
   --ink: var(--atlas-ink);
   --muted: var(--atlas-soft);
   --faint: var(--atlas-soft);
@@ -95,18 +95,18 @@ html[data-theme="light"] body.course[data-atlas="index"] {
 html[data-theme="night"] [data-surface="editorial"].atlas,
 html[data-theme="night"] body.home.atlas,
 html[data-theme="night"] body.course[data-atlas="index"] {
-  --bg: var(--atlas-night);
-  --elevated: var(--atlas-night-2);
-  --panel: #22303c;
-  --ink: var(--atlas-night-ink);
-  --muted: var(--atlas-night-soft);
-  --faint: #b7c6d2;
-  --rule: var(--atlas-night-line);
-  --rule-strong: #4d6274;
-  --accent: var(--atlas-focus-night);
-  --sand: #e7c7a1;
-  --success: #d5f5ee;
-  --error: #fdba74;
-  --focus: var(--atlas-focus-night);
-  color-scheme: dark;
+  --bg: var(--atlas-porcelain);
+  --elevated: var(--atlas-paper);
+  --panel: #f6f1e7;
+  --ink: var(--atlas-ink);
+  --muted: var(--atlas-soft);
+  --faint: var(--atlas-soft);
+  --rule: var(--atlas-line);
+  --rule-strong: var(--atlas-line-strong);
+  --accent: var(--atlas-indigo);
+  --sand: var(--atlas-sand-text);
+  --success: var(--atlas-indigo);
+  --error: var(--atlas-ink);
+  --focus: var(--atlas-focus);
+  color-scheme: light;
 }

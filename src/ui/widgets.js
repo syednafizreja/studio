@@ -185,7 +185,7 @@ export function helpDrawer() {
   const copy = document.createElement("div");
   copy.append(
     paragraph("Arrow keys move the force you set. Shift with up or down moves it in depth. Drag empty space to look around. The on-screen buttons repeat the same moves."),
-    paragraph("Try runs the same check as the tests. Verification details shows the condition, the residual, and the tolerance. Cyan marks your force. Sand marks a miss. The words Yours, Fixed, and Left over name them as well."),
+    paragraph("Try runs the same check as the tests. Verification details shows the condition, the residual, and the tolerance. Blue marks your force. Sand marks a miss. The words Yours, Fixed, and Left over name them as well."),
     paragraph("Progress stays in this browser. You can download the record and open it on another device. Nothing is uploaded."),
     paragraph(CARD_CAPTION),
   );

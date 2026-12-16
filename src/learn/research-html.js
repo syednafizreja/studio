@@ -42,11 +42,11 @@ function chrome(depth, current) {
   return { home, courses, research, studio, here };
 }
 
-function header(depth, current) {
+function header(depth, current, crumbTitle = "") {
   const { home, courses, research, studio, here } = chrome(depth, current);
   const pathways = hrefFor("pathways.html", depth);
   const learning = hrefFor("learning.html", depth);
-  const labs = `${home}#laboratories`;
+  const labs = hrefFor("studio.html", depth);
   const about = `${home}#about`;
   return `<a class="skip" href="#main">Skip to content</a>
   <header>
@@ -67,32 +67,14 @@ function header(depth, current) {
       <a class="nav-link" href="${about}">About</a>
     </nav>
   </header>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="${home}">Home</a> / <a href="${research}">Research</a></nav>`;
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="${home}">Home</a> / ${current === "research" && depth < 2 ? `<span aria-current="page">Research</span>` : `<a href="${research}">Research</a>${crumbTitle ? ` / <span aria-current="page">${esc(crumbTitle)}</span>` : ""}`}</nav>`;
 }
 
 function footer(depth) {
-  const { home, courses, research, studio } = chrome(depth, "");
+  const { home } = chrome(depth, "");
   return `<footer class="site-footer">
-    <div class="sheet footer-grid">
-      <div>
-        <p class="footer-name">Computational Engineering Academy</p>
-        <p>Syed Nafiz Reja Hasib. Research summaries on this site are readings of public repositories. They are not a degree and not a certificate.</p>
-      </div>
-      <nav aria-label="Footer">
-        <a href="${home}">Home</a>
-        <a href="${home}#projects">Projects</a>
-        <a href="${home}#research">Research sequence</a>
-        <a href="${research}">Research hub</a>
-        <a href="${courses}">Courses</a>
-        <a href="${studio}">Studio</a>
-      </nav>
-      <div class="footer-links">
-        <a href="https://github.com/syednafizreja/studio">GitHub</a>
-        <a href="${hrefFor("LICENSE", depth)}">MIT</a>
-        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-        <a href="https://orcid.org/0009-0002-7162-7890">ORCID</a>
-      </div>
-    </div>
+    <span>Free pages for learning computational engineering. Not a degree and not a certificate.</span>
+    <span><a href="https://github.com/syednafizreja/studio">syednafizreja/studio</a> &#183; <a href="${hrefFor("LICENSE", depth)}">MIT</a> &#183; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   </footer>
   <script>
     (function () {
@@ -121,7 +103,7 @@ function footer(depth) {
   </script>`;
 }
 
-function documentPage({ depth, title, description, url, main }) {
+function documentPage({ depth, title, description, url, main, crumbTitle = "" }) {
   const css = asset("src/style.css", depth);
   const homeCss = asset("src/home.css", depth);
   const researchCss = asset("src/research.css", depth);
@@ -141,7 +123,7 @@ function documentPage({ depth, title, description, url, main }) {
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="${esc(url)}">
-  <meta name="theme-color" content="#1e3a8a">
+  <meta name="theme-color" content="#F6F1E7">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="website">
@@ -153,7 +135,7 @@ function documentPage({ depth, title, description, url, main }) {
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${image}">
   <link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%230056D2' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="${css}">
   <link rel="stylesheet" href="${homeCss}">
   <link rel="stylesheet" href="${researchCss}">
@@ -161,7 +143,7 @@ function documentPage({ depth, title, description, url, main }) {
   <link rel="stylesheet" href="${atlas}">
 </head>
 <body class="home research atlas" id="top" data-surface="editorial">
-  ${header(depth, "research")}
+  ${header(depth, "research", crumbTitle)}
   <main id="main" tabindex="-1">
 ${main}
   </main>
@@ -215,10 +197,10 @@ function hubMain() {
       <div class="sheet">
         <p class="kicker">Computational Engineering Research</p>
         <h1>Evidence, method, and limit.</h1>
-        <p class="lead research-lead">Seven public computational studies, each tied to a source repository and an audited revision. A stored number is not a laboratory measurement. A repository is not a journal paper. This Academy is not a university and not a degree.</p>
+        <p class="lead research-lead">Seven public computational studies, each tied to a source repository and an audited revision. A stored number is not a laboratory measurement. A repository is not a journal paper.</p>
         <div class="actions">
           <a class="go" href="#index">Project index</a>
-          <a class="go quiet" href="index.html#projects">Homepage studies</a>
+          <a class="go quiet" href="courses.html">Course catalogue</a>
         </div>
       </div>
     </section>
@@ -382,6 +364,7 @@ export function documents() {
     pages[`research/${project.slug}/index.html`] = documentPage({
       depth: 2,
       title: `${project.title}. Research`,
+      crumbTitle: project.title,
       description: project.question,
       url: `https://syednafizreja.github.io/studio/research/${project.slug}/`,
       main: detailMain(project),

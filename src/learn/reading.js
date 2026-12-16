@@ -94,7 +94,7 @@ async function copyText(doc, value) {
 }
 
 function addBreadcrumb(doc, article, course, kind) {
-  if (article.querySelector(".crumb")) return;
+  if (article.querySelector(".crumb") || doc.querySelector(".crumbs")) return;
   const header = doc.querySelector("header.course-head");
   const marks = [...(header?.querySelectorAll("a.mark") || [])];
   const academy = marks[0];
@@ -102,7 +102,7 @@ function addBreadcrumb(doc, article, course, kind) {
   const root = siteRootFromPath(doc.location?.pathname || "");
   const items = [];
   items.push(el(doc, "li", {}, [
-    el(doc, "a", { href: academy?.getAttribute("href") || `${root}index.html` }, [doc.createTextNode(academy?.textContent?.trim() || "Academy")]),
+    el(doc, "a", { href: academy?.getAttribute("href") || `${root}index.html` }, [doc.createTextNode("Home")]),
   ]));
   const here = kind === "index"
     ? (course?.short || courseLink?.textContent?.trim() || "Course")
@@ -160,7 +160,7 @@ function addFacts(doc, article, course, totals) {
   const fill = el(doc, "span", { class: "course-meter-fill" });
   fill.style.width = `${fraction}%`;
   meter.append(fill);
-  const note = text(doc, "p", "The bar counts lessons marked or mastered. A visit is not a mark. Opening a laboratory does not mark a lesson. A mark is not a certificate.", { class: "course-facts-note" });
+  const note = text(doc, "p", "The bar counts lessons marked or mastered. A visit is not a mark.", { class: "course-facts-note" });
   const section = el(doc, "section", { class: "course-facts", "aria-label": "Course facts" }, [dl, meter, note]);
   const stand = article.querySelector(".stand") || article.querySelector("h1");
   (stand || article).after(section);
@@ -207,17 +207,45 @@ function addOutline(doc, article) {
   const main = article.closest("main");
   if (main) main.append(nav);
   else article.after(nav);
+  const links = [...list.querySelectorAll("a")];
+  const heads = links.map((link) => doc.getElementById(link.getAttribute("href").slice(1))).filter(Boolean);
+  if (!heads.length || !doc.defaultView) return;
+  const mark = () => {
+    const line = doc.defaultView.innerHeight * 0.28;
+    let current = heads[0];
+    for (const head of heads) {
+      if (head.getBoundingClientRect().top <= line) current = head;
+    }
+    for (const link of links) {
+      const on = link.getAttribute("href") === `#${current.id}`;
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  doc.defaultView.addEventListener("scroll", mark, { passive: true });
+  mark();
 }
 
-function tuckLessonPath(doc) {
+export function relocateCourseBar(doc) {
   const header = doc.querySelector("header.course-head");
-  const path = header?.querySelector("ol.path");
-  if (!header || !path || path.closest(".path-more")) return;
-  const details = el(doc, "details", { class: "path-more" });
-  const summary = el(doc, "summary", {});
-  summary.textContent = "All lessons";
-  details.append(summary, path);
-  header.append(details);
+  const main = doc.getElementById("main");
+  if (!header || !main || header.dataset.moved === "1") return;
+  const bar = el(doc, "div", { class: "lesson-bar" });
+  const progress = header.querySelector("#progress");
+  const path = header.querySelector("ol.path");
+  if (progress) bar.append(progress);
+  if (path) bar.append(path);
+  if (!bar.childElementCount) return;
+  const article = main.querySelector("article") || main;
+  const lessonId = doc.body?.dataset?.lesson || "";
+  const title = article.querySelector("h1");
+  const onLesson = lessonId && lessonId !== "index" && lessonId !== "lab";
+  const laboratory = doc.body.classList.contains("lab") || doc.body.dataset.lab || lessonId === "lab";
+  if (onLesson && title) title.insertAdjacentElement("afterend", bar);
+  else if (laboratory) article.before(bar);
+  else article.prepend(bar);
+  header.dataset.moved = "1";
+  header.classList.add("is-retired");
 }
 
 function labelPager(doc, article, course, lessonId) {
@@ -242,7 +270,7 @@ function labelPager(doc, article, course, lessonId) {
       link.setAttribute("aria-label", `Previous lesson: ${neighbours.previous.title}`);
     } else if (neighbours.next && href.endsWith(neighbours.next.file)) {
       link.dataset.dir = "next";
-      link.textContent = "Next lesson";
+      link.textContent = `Next: ${neighbours.next.title}`;
       link.setAttribute("aria-label", `Next lesson: ${neighbours.next.title}`);
     } else if (href.endsWith("index.html")) {
       link.dataset.dir = "index";
@@ -253,7 +281,7 @@ function labelPager(doc, article, course, lessonId) {
     if ([...pager.querySelectorAll("a")].some((link) => (link.getAttribute("href") || "").endsWith(href.replace("../", "")))) continue;
     if (dir === "index" && [...pager.querySelectorAll("a")].some((link) => (link.getAttribute("href") || "").endsWith("index.html"))) continue;
     const link = el(doc, "a", { href, "data-dir": dir, "aria-label": label });
-    link.textContent = dir === "previous" ? "Previous lesson" : dir === "next" ? "Next lesson" : "Course index";
+    link.textContent = dir === "previous" ? "Previous lesson" : dir === "next" ? `Next: ${neighbours.next.title}` : "Course index";
     if (dir === "previous") pager.prepend(link);
     else pager.append(link);
   }
@@ -325,7 +353,15 @@ export function refreshProgress(doc, totals) {
     if (fill) fill.style.width = `${fraction}%`;
   }
   const node = doc.querySelector("#progress");
-  if (node) node.textContent = `${sentence.text} This is not a grade and not a certificate.`;
+  if (node) {
+    const lessonId = doc.body?.dataset?.lesson || "";
+    const onLesson = lessonId && lessonId !== "index" && lessonId !== "lab";
+    if (onLesson && sentence.total) {
+      const current = doc.querySelector(`ol.path a[data-id="${lessonId}"]`);
+      const marked = current?.dataset?.state === "done" || current?.dataset?.state === "mastery";
+      node.textContent = `Lesson ${lessonId} of ${sentence.total}. ${marked ? "Marked." : "Not marked."}`;
+    } else node.textContent = "";
+  }
 }
 
 export function applyReading(doc, options = {}) {
@@ -346,7 +382,6 @@ export function applyReading(doc, options = {}) {
   enhanceCode(doc, article);
   if (kind === "index") addFacts(doc, article, course, options.totals);
   if (kind === "lesson" || kind === "page") {
-    tuckLessonPath(doc);
     addOutline(doc, article);
   }
   if (kind === "lesson" && course) labelPager(doc, article, course, doc.body.dataset.lesson || "");

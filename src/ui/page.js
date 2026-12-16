@@ -3,6 +3,7 @@
 
 import { RECOMMENDED_PATH } from "../learn/path.js";
 import { downloadBundle, hydrate, readRecord, writeRecord } from "../learn/record.js";
+import { mountSiteChrome } from "./chrome.js";
 import { helpDrawer, pathList } from "./widgets.js";
 
 const THEME_KEY = "academy-theme";
@@ -40,7 +41,7 @@ function appliedTheme(doc) {
 
 function paintThemeButton(button, doc) {
   const night = appliedTheme(doc) === "night";
-  button.textContent = night ? "Light page" : "Dark page";
+  button.textContent = night ? "Switch to light theme" : "Switch to dark theme";
   button.setAttribute("aria-pressed", night ? "true" : "false");
 }
 
@@ -175,6 +176,7 @@ export function mountNameAndExport(doc = document) {
   const file = doc.createElement("input");
   file.type = "file";
   file.accept = "application/json";
+  file.className = "record-file";
   file.setAttribute("aria-label", "Open a saved record");
   file.addEventListener("change", async () => {
     const chosen = file.files && file.files[0];
@@ -183,10 +185,15 @@ export function mountNameAndExport(doc = document) {
     const payload = JSON.parse(await chosen.text());
     importBundle(store, payload);
     queueMirror(store);
-    host.append(message("Record opened on this device. It is still not a certificate."));
+    host.append(message("Record opened on this device."));
   });
+  const opener = doc.createElement("button");
+  opener.type = "button";
+  opener.className = "record-open";
+  opener.textContent = "Open a saved record";
+  opener.addEventListener("click", () => file.click());
   label.append(input);
-  host.append(label, button, file);
+  host.append(label, button, opener, file);
 }
 
 function message(text) {
@@ -196,7 +203,6 @@ function message(text) {
 }
 
 export function bootShell(doc = document) {
-  mountTheme(doc);
   mountHelp(doc);
   mountWelcome(doc);
   mountPath(doc);
@@ -204,6 +210,7 @@ export function bootShell(doc = document) {
   mountWorker();
   mountRecordNote(doc);
   mountNameAndExport(doc);
+  mountSiteChrome(doc);
 }
 
 if (typeof document !== "undefined") bootShell();

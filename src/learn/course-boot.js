@@ -29,8 +29,9 @@ import {
   siteRootFromPath,
 } from "./map.js";
 import { resolveContinue, summariseCourse } from "./progress.js";
-import { applyReading, readingKind, refreshProgress } from "./reading.js";
+import { applyReading, readingKind, refreshProgress, relocateCourseBar } from "./reading.js";
 import { renderCoursePanel, renderLessonChrome, renderMastery, renderReviews } from "./view.js";
+import { mountSiteChrome } from "../ui/chrome.js";
 
 const BANKS = {
   "01": () => import("./bank-01.js"),
@@ -169,6 +170,7 @@ export async function bootLearning() {
   if (typeof document === "undefined") return;
   try {
     markSurface();
+    mountSiteChrome(document);
     const main = document.getElementById("main");
     if (main && !main.hasAttribute("tabindex")) main.tabIndex = -1;
     ensureCss();
@@ -179,9 +181,10 @@ export async function bootLearning() {
     const store = browserStorage();
     let bundle = loadBundle(store, COURSES, []);
     const totalsFor = (source) => progressTotals([course], (_courseId, id) => itemStatus(source.learn, source.legacy.courses[course.id], course.id, id));
-    if (kind === "index") paintIndex(course, bundle);
     let totals = totalsFor(bundle);
     applyReading(document, { course, totals, kind });
+    relocateCourseBar(document);
+    if (kind === "index") paintIndex(course, bundle);
     refreshProgress(document, totals);
     const repaintHeader = () => bindHeaderContinue(loadBundle(store, COURSES, []));
     repaintHeader();
@@ -323,21 +326,21 @@ function paintIndex(course, bundle) {
     (stand || document.querySelector("main h1") || document.body).insertAdjacentElement("afterend", host);
   }
   const summary = summariseCourse(course, bundle.learn, bundle.legacy.courses[course.id]);
-  const destination = resolveContinue(COURSES, bundle);
   const local = resolveContinue(COURSES, bundle, { courseId: course.id });
-  const localLesson = local.lessonTitle ? `${local.courseShort}. ${local.lessonTitle}` : local.label;
+  const first = course.lessons[0];
+  const starting = summary.state === "not-started" || !local.lessonId;
   host.replaceChildren(renderCoursePanel({
-    sentence: summary.sentence.text,
+    sentence: "",
     recommends: course.recommends.map((id) => {
       const earlier = courseById(id);
       return { href: here(courseHref(earlier)), title: earlier.short };
     }),
-    continueHref: here(destination.href),
-    continueLabel: destination.label,
-    continueAria: destination.ariaLabel,
-    localHref: local.lessonId && local.href !== destination.href ? here(local.href) : "",
-    localLabel: local.lessonTitle ? `This course: ${localLesson}` : local.label,
-    localAria: local.ariaLabel,
+    continueHref: starting ? `lessons/${first.file}` : here(local.href),
+    continueLabel: starting ? "Start learning" : "Continue",
+    continueAria: starting ? `Start ${course.short}. ${first.title}.` : local.ariaLabel,
+    localHref: "",
+    localLabel: "",
+    localAria: "",
     lessons: summary.lessons.map((lesson) => ({
       id: lesson.id,
       title: lesson.title,

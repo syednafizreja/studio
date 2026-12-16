@@ -2,7 +2,7 @@
    Public research record. Numbers are copied from the Academy evidence
    register and the project dossiers. This module does not recompute them. */
 
-export const RESEARCH_SCOPE = "The public index is the seven studies already named on the Academy homepage. A hand-calculation frame readme and a plate height-map were inspected separately and are not listed here. Cyclic laboratory records for NiTi were not opened.";
+export const RESEARCH_SCOPE = "The public index is the seven studies on this research page. A hand-calculation frame readme and a plate height-map were inspected separately and are not listed here. Cyclic laboratory records for NiTi were not opened.";
 
 export const THEMES = Object.freeze([
   {

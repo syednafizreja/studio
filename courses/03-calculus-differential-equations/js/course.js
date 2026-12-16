@@ -83,7 +83,14 @@ function writeProgress(record) {
   const node = document.querySelector("#progress");
   if (!node) return;
   const done = LESSONS.filter((lesson) => record.complete.includes(lesson[0])).length;
-  node.textContent = `${done} of ${LESSONS.length} lessons marked in this browser. This is not a grade and not a certificate.`;
+  const id = document.body?.dataset?.lesson || "";
+  const onLesson = LESSONS.some((lesson) => lesson.id === id);
+  if (onLesson) {
+    const marked = record.complete.includes(id);
+    node.textContent = `Lesson ${id} of ${LESSONS.length}. ${marked ? "Marked." : "Not marked."}`;
+    return;
+  }
+  node.textContent = `${done} of ${LESSONS.length} lessons marked in this browser.`;
 }
 
 function gradeForm(form, result) {

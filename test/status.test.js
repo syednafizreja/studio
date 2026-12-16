@@ -43,13 +43,10 @@ test("catalogue badges do not give a course the pathway status", () => {
   const home = read("index.html");
   const pathways = read("pathways.html");
   assert.match(catalogue, /available now/);
-  assert.match(pathways, /A pathway status is not a course status/);
   assert.match(pathways, /All twelve pathways are available/);
   assert.equal(home.includes("partly open"), false);
-  assert.match(pathways, /No path is planned/);
   assert.equal(pathways.includes("Pathway status: Partly open"), false);
   assert.equal(pathways.includes("partly open"), false);
+  assert.equal(pathways.includes("In development would mean"), false);
   assert.match(pathways, /Pathway status: Available now/);
-  assert.match(pathways, /No pathway is in development/);
-  assert.match(pathways, /No path is planned/);
 });

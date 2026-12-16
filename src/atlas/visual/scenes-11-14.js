@@ -457,7 +457,7 @@ function model(fields, state) {
     check: fields.check || {
       prompt: "Which statement matches the figure?",
       options: [
-        { id: "model", label: "The numbers come from the course function named above.", because: "Yes. The figure and the readout call that function." },
+        { id: "model", label: "The numbers come from the relation in the equation line.", because: "Yes. The figure and the readout use that relation." },
         { id: "solver", label: "The page has run an external solver or a full LCA.", because: "No. The assumptions line says what was not run." },
       ],
     },
