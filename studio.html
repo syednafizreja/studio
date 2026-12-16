@@ -53,6 +53,13 @@
         <button type="button" data-nudge="0,0,-0.08">In</button>
       </div>
       <p class="look-note">Drag empty space to look around. Arrow keys and these buttons move the force you set. Shift with up or down moves it in depth.</p>
+      <div id="tour" class="overlay" hidden role="dialog" aria-labelledby="tour-title">
+        <h2 id="tour-title">This room</h2>
+        <p>The blue handle is the force you set. The word Yours names it in the readout.</p>
+        <p>Move it with the pointer, the buttons, or the arrow keys. Drag empty space to look around.</p>
+        <p>Try runs the same check as the tests. A miss names the leftover component. The tolerance is in Verification details.</p>
+        <button id="tour-close" type="button">Start</button>
+      </div>
     </div>
     <div class="bench-panel">
     <aside id="readout" aria-live="polite" aria-label="Force readout"></aside>
@@ -88,13 +95,6 @@
     <p id="storage-note" role="status"></p>
   </section>
     </div>
-  </div>
-  <div id="tour" class="overlay" hidden role="dialog" aria-labelledby="tour-title">
-    <h2 id="tour-title">This room</h2>
-    <p>The blue handle is the force you set. The word Yours names it in the readout.</p>
-    <p>Move it with the pointer, the buttons, or the arrow keys. Drag empty space to look around.</p>
-    <p>Try runs the same check as the tests. A miss names the leftover component. The tolerance is in Verification details.</p>
-    <button id="tour-close" type="button">Start</button>
   </div>
   <details id="diagnostic" class="diagnostic studio-check">
     <summary id="diagnostic-title">Already know a force?</summary>

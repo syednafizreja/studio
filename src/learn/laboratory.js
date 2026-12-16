@@ -335,7 +335,8 @@ function breadcrumb(doc, place, current) {
     const link = doc.createElement("a");
     link.href = mark.getAttribute("href");
     const label = mark.textContent.trim();
-    link.textContent = place && index === 1 ? `${place.short}. ${place.title}` : label;
+    const home = index === 0 && /(?:^|\/)index\.html$/.test(mark.getAttribute("href") || "");
+    link.textContent = home ? "Home" : place && index === 1 ? `${place.short}. ${place.title}` : label;
     item.append(link);
     list.append(item);
   });
