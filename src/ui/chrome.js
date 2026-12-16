@@ -116,7 +116,13 @@ function insertHeader(doc) {
   if (skip) skip.insertAdjacentElement("afterend", header);
   else doc.body.prepend(header);
   const existing = doc.querySelector("header.course-head, header:not(.site-head)");
-  if (existing) existing.classList.add("tool-bar");
+  if (existing) {
+    existing.classList.add("tool-bar");
+    existing.setAttribute("role", "region");
+    if (!existing.getAttribute("aria-label")) {
+      existing.setAttribute("aria-label", existing.classList.contains("course-head") ? "Course progress" : "Studio rooms");
+    }
+  }
   wireMenu(doc, header);
 }
 

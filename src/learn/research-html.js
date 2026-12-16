@@ -80,8 +80,8 @@ function footer(depth) {
       </div>
       <nav aria-label="Footer">
         <a href="${home}">Home</a>
-        <a href="${home}#projects">Projects</a>
-        <a href="${home}#research">Research sequence</a>
+        <a href="${research}#index">Project index</a>
+        <a href="${research}#themes">Research themes</a>
         <a href="${research}">Research hub</a>
         <a href="${courses}">Courses</a>
         <a href="${studio}">Studio</a>
@@ -218,7 +218,7 @@ function hubMain() {
         <p class="lead research-lead">Seven public computational studies, each tied to a source repository and an audited revision. A stored number is not a laboratory measurement. A repository is not a journal paper. This Academy is not a university and not a degree.</p>
         <div class="actions">
           <a class="go" href="#index">Project index</a>
-          <a class="go quiet" href="index.html#projects">Homepage studies</a>
+          <a class="go quiet" href="courses.html">Course catalogue</a>
         </div>
       </div>
     </section>
