@@ -907,13 +907,12 @@ html body .visual-stage svg text {
   fill: #f6f1e7;
 }
 
-@media (max-width: 800px) {
-  html body #tour.overlay {
-    position: static;
-    inset: auto;
-    margin: 0.75rem var(--site-gutter) 1rem;
-    max-width: none;
-  }
+html body #tour.overlay {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  max-width: none;
+  margin: 0.75rem 1rem 1rem;
 }
 
 @media (max-width: 1090px) {
