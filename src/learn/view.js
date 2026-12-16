@@ -290,6 +290,11 @@ function answerControl(side, id) {
 export function renderCoursePanel(model) {
   const root = h("section", { class: "learn-panel", "aria-label": "Course progress" });
   root.append(h("p", {}, [model.sentence]));
+  if (model.continueHref) {
+    root.append(h("p", { class: "learn-actions" }, [
+      primaryLink(model.continueHref, model.continueLabel, model.continueAria),
+    ]));
+  }
   root.append(h("p", { class: "learn-note" }, [
     "Marking a lesson records completion. A mastery check is separate. A visit is not a mark.",
   ]));
@@ -298,11 +303,6 @@ export function renderCoursePanel(model) {
       "Recommended first: ",
       ...model.recommends.flatMap((item, index) => [index ? ", " : "", link(item.href, item.title)]),
       ". The lesson stays open if you skip ahead.",
-    ]));
-  }
-  if (model.continueHref) {
-    root.append(h("p", { class: "learn-actions" }, [
-      primaryLink(model.continueHref, model.continueLabel, model.continueAria),
     ]));
   }
   if (model.localHref && model.localHref !== model.continueHref) {

@@ -94,7 +94,7 @@ async function copyText(doc, value) {
 }
 
 function addBreadcrumb(doc, article, course, kind) {
-  if (article.querySelector(".crumb")) return;
+  if (article.querySelector(".crumb") || doc.querySelector(".crumbs")) return;
   const header = doc.querySelector("header.course-head");
   const marks = [...(header?.querySelectorAll("a.mark") || [])];
   const academy = marks[0];
@@ -102,7 +102,7 @@ function addBreadcrumb(doc, article, course, kind) {
   const root = siteRootFromPath(doc.location?.pathname || "");
   const items = [];
   items.push(el(doc, "li", {}, [
-    el(doc, "a", { href: academy?.getAttribute("href") || `${root}index.html` }, [doc.createTextNode(academy?.textContent?.trim() || "Academy")]),
+    el(doc, "a", { href: academy?.getAttribute("href") || `${root}index.html` }, [doc.createTextNode("Home")]),
   ]));
   const here = kind === "index"
     ? (course?.short || courseLink?.textContent?.trim() || "Course")

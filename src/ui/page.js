@@ -3,6 +3,7 @@
 
 import { RECOMMENDED_PATH } from "../learn/path.js";
 import { downloadBundle, hydrate, readRecord, writeRecord } from "../learn/record.js";
+import { mountSiteChrome } from "./chrome.js";
 import { helpDrawer, pathList } from "./widgets.js";
 
 const THEME_KEY = "academy-theme";
@@ -204,6 +205,7 @@ export function bootShell(doc = document) {
   mountWorker();
   mountRecordNote(doc);
   mountNameAndExport(doc);
+  mountSiteChrome(doc);
 }
 
 if (typeof document !== "undefined") bootShell();

@@ -1,4 +1,4 @@
-const CACHE = "academy-shell-v1";
+const CACHE = "academy-shell-v2";
 const SHELL = [
   "./",
   "./index.html",
@@ -8,6 +8,8 @@ const SHELL = [
   "./learning.html",
   "./manifest.json",
   "./src/style.css",
+  "./src/site.css",
+  "./src/ui/chrome.js",
   "./src/home.css",
   "./src/ui/ui.css",
   "./src/atlas/tokens.css",

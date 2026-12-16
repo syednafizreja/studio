@@ -46,7 +46,7 @@ function header(depth, current) {
   const { home, courses, research, studio, here } = chrome(depth, current);
   const pathways = hrefFor("pathways.html", depth);
   const learning = hrefFor("learning.html", depth);
-  const labs = `${home}#laboratories`;
+  const labs = hrefFor("studio.html", depth);
   const about = `${home}#about`;
   return `<a class="skip" href="#main">Skip to content</a>
   <header>
@@ -141,7 +141,7 @@ function documentPage({ depth, title, description, url, main }) {
   <meta name="author" content="Syed Nafiz Reja Hasib">
   <meta name="color-scheme" content="light">
   <link rel="canonical" href="${esc(url)}">
-  <meta name="theme-color" content="#1e3a8a">
+  <meta name="theme-color" content="#F6F1E7">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="website">
@@ -153,7 +153,7 @@ function documentPage({ depth, title, description, url, main }) {
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${image}">
   <link rel="preload" href="${font}" as="font" type="font/woff2" crossorigin>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 16h14M16 8l8 8-8 8' fill='none' stroke='%230056D2' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="${css}">
   <link rel="stylesheet" href="${homeCss}">
   <link rel="stylesheet" href="${researchCss}">

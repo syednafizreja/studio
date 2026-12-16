@@ -16,15 +16,7 @@ function walk(dir, out = []) {
   return out;
 }
 
-export function expectedScheme(rel, html) {
-  const norm = rel.replace(/\\/g, "/");
-  if (norm === "studio.html") return "dark";
-  const body = (html.match(/<body\b[^>]*>/i) || [""])[0];
-  const lesson = (body.match(/data-lesson="([^"]*)"/) || [])[1] || "";
-  const classes = (body.match(/class="([^"]*)"/) || [])[1] || "";
-  if (norm.includes("/labs/") || classes.split(/\s+/).includes("lab") || /data-lab=/.test(body) || lesson === "lab") {
-    return "dark";
-  }
+export function expectedScheme() {
   return "light";
 }
 

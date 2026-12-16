@@ -2,14 +2,14 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { HOLD, constrain, countState, dot, sectionState, simulate, step } from "./balance.js";
 
-const GREY = 0x9aa3ab;
-const CYAN = 0x22d3ee;
-const SAND = 0xc6b59a;
-const INK = 0xecebe8;
-const AXIS = 0x6b6a66;
-const MEMBER = 0x8a8680;
-const BLOCK = 0x9aa3ab;
-const FAINT = 0x3a3c42;
+const GREY = 0x4e5563;
+const CYAN = 0x0056d2;
+const SAND = 0x7a4a1e;
+const INK = 0x1c1917;
+const AXIS = 0x4e5563;
+const MEMBER = 0x3f4756;
+const BLOCK = 0x4e5563;
+const FAINT = 0xc9c3b5;
 const PAINT = { member: MEMBER, block: BLOCK, sand: SAND, faint: FAINT };
 
 function arrowGroup(color) {
@@ -162,7 +162,7 @@ function rail(radius) {
 export function createStage(container) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x09090a, 1);
+  renderer.setClearColor(0xf6f1e7, 1);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
 
@@ -175,7 +175,7 @@ export function createStage(container) {
   controls.maxDistance = 8;
   controls.target.set(0, 0, 0);
 
-  scene.add(new THREE.HemisphereLight(0xf4f3ef, 0x14161a, 0.85));
+  scene.add(new THREE.HemisphereLight(0xfffdf8, 0xc9c3b5, 0.95));
   const key = new THREE.DirectionalLight(0xffffff, 1.15);
   key.position.set(3, 5, 2);
   scene.add(key);

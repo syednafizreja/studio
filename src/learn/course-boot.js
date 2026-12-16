@@ -31,6 +31,7 @@ import {
 import { resolveContinue, summariseCourse } from "./progress.js";
 import { applyReading, readingKind, refreshProgress } from "./reading.js";
 import { renderCoursePanel, renderLessonChrome, renderMastery, renderReviews } from "./view.js";
+import { mountSiteChrome } from "../ui/chrome.js";
 
 const BANKS = {
   "01": () => import("./bank-01.js"),
@@ -169,6 +170,7 @@ export async function bootLearning() {
   if (typeof document === "undefined") return;
   try {
     markSurface();
+    mountSiteChrome(document);
     const main = document.getElementById("main");
     if (main && !main.hasAttribute("tabindex")) main.tabIndex = -1;
     ensureCss();

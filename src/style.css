@@ -1,3 +1,6 @@
+/* Shared sheet for every page except the homepage. The homepage is body.calm in calm.css. */
+@import url("./site.css");
+
 /* Studio. One accent for the arrow the student owns. Sand for a miss and a limit. */
 
 @font-face {
@@ -8,7 +11,15 @@
 }
 
 :root {
-  --font: "Geist", system-ui, sans-serif;
+  --font: "Geist", "Segoe UI", system-ui, sans-serif;
+  --sans: "Geist", "Segoe UI", system-ui, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --paper: #f6f1e7;
+  --surface: #fffdf8;
+  --ink-2: #3f4756;
+  --on-accent: #fff;
+  --accent-hover: #0047b3;
+  --accent-soft: #e7eefc;
   --text-caption: 0.8125rem;
   --text-body: 1rem;
   --text-lead: 1.125rem;
@@ -28,43 +39,43 @@
   --control-min: 2.75rem;
   --focus-width: 2px;
   --focus-offset: 2px;
-  --lab-bg: #0d0d0e;
-  --lab-stage: #09090a;
-  --lab-ink: #ecebe8;
+  --lab-bg: #1c1917;
+  --lab-stage: #1c1917;
+  --lab-ink: #f6f1e7;
   --skip-bg: #1c1915;
   --skip-ink: #f4f1ea;
-  --bg: #0d0d0e;
-  --stage: #09090a;
-  --elevated: #0d0d0e;
-  --panel: #09090a;
-  --ink: #ecebe8;
-  --muted: #8d8c88;
+  --bg: #f6f1e7;
+  --stage: #fffdf8;
+  --elevated: #fffdf8;
+  --panel: #f6f1e7;
+  --ink: #1c1917;
+  --muted: #4e5563;
   --faint: #84837f;
-  --rule: #222225;
-  --rule-strong: #34343a;
-  --accent: #22d3ee;
-  --sand: #c6b59a;
-  --success: #ecebe8;
-  --error: #c6b59a;
-  color-scheme: dark;
+  --rule: #ddd8cc;
+  --rule-strong: #c9c3b5;
+  --accent: #0056d2;
+  --sand: #7a4a1e;
+  --success: #0056d2;
+  --error: #1c1917;
+  color-scheme: light;
 }
 
 html:has(body.home),
 html:has(body.course:not(.lab):not([data-lab]):not([data-lesson="lab"])),
 [data-surface="editorial"] {
-  --bg: #f4f1ea;
-  --elevated: #fffcf7;
-  --panel: #ebe6dc;
-  --ink: #1c1915;
-  --muted: #4a453e;
-  --faint: #534e46;
-  --rule: #d9d2c5;
-  --rule-strong: #c4bbaa;
-  --accent: #0b5f76;
-  --sand: #7a4f24;
-  --success: #1f6b45;
-  --error: #9f2d2d;
-  --stage: #09090a;
+  --bg: #f6f1e7;
+  --elevated: #fffdf8;
+  --panel: #f6f1e7;
+  --ink: #1c1917;
+  --muted: #4e5563;
+  --faint: #4e5563;
+  --rule: #ddd8cc;
+  --rule-strong: #c9c3b5;
+  --accent: #0056d2;
+  --sand: #7a4a1e;
+  --success: #0056d2;
+  --error: #1c1917;
+  --stage: #fffdf8;
   color-scheme: light;
 }
 
@@ -72,20 +83,20 @@ html:has(body.lab),
 html:has(body[data-lab]),
 html:has(body[data-lesson="lab"]),
 [data-surface="laboratory"] {
-  --bg: #0d0d0e;
-  --stage: #09090a;
-  --elevated: #0d0d0e;
-  --panel: #09090a;
-  --ink: #ecebe8;
-  --muted: #8d8c88;
-  --faint: #84837f;
-  --rule: #222225;
-  --rule-strong: #34343a;
-  --accent: #22d3ee;
-  --sand: #c6b59a;
-  --success: #ecebe8;
-  --error: #c6b59a;
-  color-scheme: dark;
+  --bg: #f6f1e7;
+  --stage: #fffdf8;
+  --elevated: #fffdf8;
+  --panel: #f6f1e7;
+  --ink: #1c1917;
+  --muted: #4e5563;
+  --faint: #4e5563;
+  --rule: #ddd8cc;
+  --rule-strong: #c9c3b5;
+  --accent: #0056d2;
+  --sand: #7a4a1e;
+  --success: #0056d2;
+  --error: #1c1917;
+  color-scheme: light;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

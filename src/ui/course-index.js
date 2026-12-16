@@ -1,19 +1,13 @@
 /* MIT. Copyright 2026 Syed Nafiz Reja Hasib.
-   Course index: the recommended path, a progress ring, and the Course 01 diagnostic. */
+   Course index: the Course 01 opening check. Progress stays in the course header. */
 
-import { itemStatus, loadBundle } from "../learn/engine.js";
-import { courseById } from "../learn/map.js";
 import { COURSE01_SKIP_IDS, course01Items, gradeCourse01 } from "../learn/diagnostic.js";
-import { RECOMMENDED_PATH } from "../learn/path.js";
 import {
   addSkip,
-  masteryFromSkip,
   queueMirror,
   readRecord,
   writeRecord,
 } from "../learn/record.js";
-import { pathList, progressRing } from "./widgets.js";
-
 function storage() {
   try {
     return window.localStorage;
@@ -90,41 +84,6 @@ function mountDiagnostic(doc, store) {
 
 function boot(doc = document) {
   const store = storage();
-  const root = new URL("../../", import.meta.url);
-  const main = doc.getElementById("main");
-  if (main && !doc.getElementById("start-here")) {
-    const host = doc.createElement("div");
-    host.id = "start-here";
-    host.append(pathList(RECOMMENDED_PATH, root));
-    main.prepend(host);
-  }
-  if (main && store) {
-    const id = courseIdFromPath();
-    const course = id ? courseById(id) : null;
-    const bundle = loadBundle(store, course ? [course] : [], []);
-    const summaryHost = doc.createElement("div");
-    summaryHost.className = "course-progress";
-    const marked = course
-      ? course.lessons.filter((lesson) => {
-        const status = itemStatus(bundle.learn, bundle.legacy.courses[course.id], course.id, lesson.id);
-        return status === "completed" || status === "mastery";
-      }).length
-      : 0;
-    const record = readRecord(store);
-    const skipped = COURSE01_SKIP_IDS.filter((key) => record.skips.includes(key)).length;
-    summaryHost.append(progressRing({
-      done: course ? Math.min(course.lessons.length, marked) : 0,
-      total: course ? course.lessons.length : 0,
-      label: "Lessons with a stored mark in this browser",
-    }));
-    if (id === "01" && skipped) {
-      const note = doc.createElement("p");
-      note.textContent = `${skipped} opening lessons skipped. Skipped is not mastered. A skip is not a certificate.`;
-      summaryHost.append(note);
-    }
-    if (masteryFromSkip()) summaryHost.dataset.mastery = "skip";
-    main.prepend(summaryHost);
-  }
   if (store) mountDiagnostic(doc, store);
 }
 
