@@ -177,7 +177,10 @@ html body.course a.learn-header-continue {
 /* Lesson and room strip under the site header. */
 
 html body header.is-retired,
-html body.course header.course-head.is-retired {
+html body.course header.course-head.is-retired,
+html body.course.lab header.course-head.is-retired,
+html body.course[data-lab] header.course-head.is-retired,
+html body.course[data-lesson="lab"] header.course-head.is-retired {
   display: none;
 }
 
@@ -420,6 +423,14 @@ html body .lesson-bar {
   width: auto;
   max-width: 100%;
   margin: 1rem 0 0;
+}
+
+html body.course.lab .lesson-bar,
+html body.course[data-lab] .lesson-bar,
+html body.course[data-lesson="lab"] .lesson-bar {
+  width: min(76rem, calc(100% - 2.5rem));
+  margin: 0.75rem auto 0;
+  box-sizing: border-box;
 }
 
 html body .lesson-bar .progress {
@@ -868,20 +879,40 @@ html body details.diagnostic summary {
   }
 }
 
+html body .visual-grid { min-width: 0; }
+
+@media (max-width: 860px) {
+  html body .visual-grid { grid-template-columns: minmax(0, 1fr); }
+  html body .visual-copy,
+  html body .visual-side,
+  html body .visual-predict,
+  html body .visual-check {
+    min-width: 0;
+    max-width: 100%;
+  }
+  html body.course article.sheet {
+    min-width: 0;
+    overflow-x: auto;
+  }
+}
+
+html body .visual-side {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
 html body .visual-stage svg text {
   font-size: 18px;
   fill: #f6f1e7;
 }
 
-@media (min-width: 1180px) {
-  html body.course[data-reading="lesson"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline),
-  html body.course[data-reading="page"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) {
-    width: min(var(--site-wrap), 100%);
-    max-width: var(--site-wrap);
-    padding-left: var(--site-gutter);
-    padding-right: var(--site-gutter);
-    box-sizing: border-box;
-    justify-content: start;
+@media (max-width: 800px) {
+  html body #tour.overlay {
+    position: static;
+    inset: auto;
+    margin: 0.75rem var(--site-gutter) 1rem;
+    max-width: none;
   }
 }
 

@@ -236,7 +236,14 @@ export function relocateCourseBar(doc) {
   if (progress) bar.append(progress);
   if (path) bar.append(path);
   if (!bar.childElementCount) return;
-  main.prepend(bar);
+  const article = main.querySelector("article") || main;
+  const lessonId = doc.body?.dataset?.lesson || "";
+  const title = article.querySelector("h1");
+  const onLesson = lessonId && lessonId !== "index" && lessonId !== "lab";
+  const laboratory = doc.body.classList.contains("lab") || doc.body.dataset.lab || lessonId === "lab";
+  if (onLesson && title) title.insertAdjacentElement("afterend", bar);
+  else if (laboratory) article.before(bar);
+  else article.prepend(bar);
   header.dataset.moved = "1";
   header.classList.add("is-retired");
 }

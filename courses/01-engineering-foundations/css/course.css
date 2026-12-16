@@ -689,6 +689,23 @@ body.course a[href*="arxiv.org"] {
     margin-left: auto;
   }
 
+  body.course[data-reading="lesson"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) > .sheet,
+  body.course[data-reading="page"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) > .sheet,
+  body.course[data-reading="lesson"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) > article,
+  body.course[data-reading="page"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) > article {
+    grid-column: 1;
+    grid-row: 1;
+    width: auto;
+    max-width: 46rem;
+    margin: 0;
+  }
+
+  body.course[data-reading="lesson"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) > .lesson-outline,
+  body.course[data-reading="page"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) > .lesson-outline {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
   body.course[data-reading="lesson"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) .sheet,
   body.course[data-reading="page"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) .sheet {
     width: auto;

@@ -3,6 +3,8 @@
    It does not change a calculation, an identifier, or a progress key. */
 
 import { LABS, courseFromPath } from "./map.js";
+import { relocateCourseBar } from "./reading.js";
+import { mountSiteChrome } from "../ui/chrome.js";
 
 export function classTokens(el) {
   if (!el) return [];
@@ -182,6 +184,8 @@ export function verificationCopy(text) {
 export function mountLaboratory(doc) {
   const body = doc?.body;
   if (!body || !isLaboratoryBody(body.className, body.dataset)) return false;
+  mountSiteChrome(doc);
+  relocateCourseBar(doc);
   ensureSkipTarget(doc);
   const sheet = doc.querySelector("article.sheet");
   if (!sheet) return false;
