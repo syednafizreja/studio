@@ -158,7 +158,9 @@ function paintRecord(store, ids, host) {
     progressRing({ done: lessonDone, total: lessonTotal, label: "Lessons marked or mastered in this browser" }),
   );
   const local = document.createElement("p");
-  local.textContent = `Streak ${streakCount(record.days, dayKey(Date.now()))} days in this browser. Rooms cleared this week: ${clearsThisWeek(record.clears, Date.now())}. This stays on this device.`;
+  const streak = streakCount(record.days, dayKey(Date.now()));
+  const dayWord = streak === 1 ? "day" : "days";
+  local.textContent = `Streak: ${streak} ${dayWord} in this browser. Rooms cleared this week: ${clearsThisWeek(record.clears, Date.now())}. This stays on this device.`;
   host.append(local);
   const actions = document.createElement("div");
   actions.className = "card-actions";

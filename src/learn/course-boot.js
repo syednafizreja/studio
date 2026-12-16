@@ -181,9 +181,9 @@ export async function bootLearning() {
     const store = browserStorage();
     let bundle = loadBundle(store, COURSES, []);
     const totalsFor = (source) => progressTotals([course], (_courseId, id) => itemStatus(source.learn, source.legacy.courses[course.id], course.id, id));
-    if (kind === "index") paintIndex(course, bundle);
     let totals = totalsFor(bundle);
     applyReading(document, { course, totals, kind });
+    if (kind === "index") paintIndex(course, bundle);
     refreshProgress(document, totals);
     const repaintHeader = () => bindHeaderContinue(loadBundle(store, COURSES, []));
     repaintHeader();

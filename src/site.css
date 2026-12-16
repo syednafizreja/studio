@@ -402,6 +402,13 @@ html body .lesson-outline a {
 
 html body .lesson-outline a:hover { color: var(--site-accent); }
 
+html body .lesson-outline a[aria-current="true"] {
+  color: var(--site-ink);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--site-accent);
+  padding-left: 0.45rem;
+}
+
 html body.course .pager {
   justify-content: space-between;
   gap: 0.75rem;
@@ -456,8 +463,8 @@ html body[data-atlas="index"] .course-figure svg {
 
 /* Lesson figures keep light strokes, so their panel stays ink. */
 html body .visual-side {
-  color: var(--site-paper);
-  background: var(--site-ink);
+  color: #f6f1e7;
+  background: #1c1917;
   border: 1px solid var(--site-rule);
   border-radius: var(--site-radius-card);
   color-scheme: dark;
@@ -467,14 +474,41 @@ html body .visual-controls label,
 html body .visual-readout dt,
 html body .visual-note,
 html body .visual-feedback {
-  color: var(--site-paper);
+  color: #f6f1e7;
+}
+
+html body .visual-side input,
+html body .visual-controls input,
+html body .visual-readout dd {
+  color: #f6f1e7;
+  background: transparent;
+  border-color: #c9c3b5;
+  font-size: 1.05rem;
+}
+
+html body .visual-readout dd {
+  font-variant-numeric: tabular-nums;
 }
 
 html body .visual-controls input[type="number"],
 html body .visual-controls input[type="text"] {
   background: var(--site-ink);
   color: var(--site-paper);
-  border-color: var(--site-rule-2);
+  border: 1px solid var(--site-rule-2);
+  min-height: 2.75rem;
+  padding: 0.35rem 0.55rem;
+}
+
+html body .visual-predict,
+html body .visual-check {
+  align-items: stretch;
+}
+
+html body .visual-predict button,
+html body .visual-check button {
+  flex: 1 1 8.5rem;
+  white-space: nowrap;
+  justify-content: center;
 }
 
 html body .visual-controls input,
@@ -580,6 +614,130 @@ html body .footer-tools button {
 }
 
 html body.home main { padding-bottom: 3rem; }
+
+html body a { color: var(--site-accent); }
+
+html body footer a,
+html body .site-footer a { color: var(--site-muted); }
+
+html body.course.wide:not(.lab):not([data-lab]):not([data-lesson="lab"]) article.sheet,
+html body.home .sheet.sheet,
+html body.course article.sheet,
+html body .crumbs,
+html body .crumb,
+html body header.site-head,
+html body.home header,
+html body header.tool-bar,
+html body footer,
+html body .site-footer {
+  width: min(var(--site-wrap), 100%);
+  max-width: var(--site-wrap);
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+html body.course.wide:not(.lab):not([data-lab]):not([data-lesson="lab"]) article.sheet,
+html body.home .sheet.sheet,
+html body.course article.sheet,
+html body header.site-head,
+html body.home header,
+html body header.tool-bar,
+html body footer,
+html body .site-footer {
+  padding-left: var(--site-gutter);
+  padding-right: var(--site-gutter);
+}
+
+html body .ring-track { stroke: var(--site-muted); }
+html body .ring-value { stroke: var(--site-accent); }
+
+html body .record-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+html body .record-open,
+html body #diagnostic-open {
+  background: transparent;
+  color: var(--site-ink);
+  border: 1px solid var(--site-rule-2);
+  border-radius: var(--site-radius);
+  font: inherit;
+  cursor: pointer;
+}
+
+html body .diagnostic fieldset,
+html body #diagnostic fieldset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+html body .diagnostic label,
+html body #diagnostic label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+html body details.diagnostic {
+  margin: 1.5rem 0;
+  padding: 0.4rem 1.15rem 0.9rem;
+}
+
+html body details.diagnostic summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-theme="night"],
+html[data-theme="night"]:has(body.home),
+html[data-theme="night"]:has(body.course) {
+  --site-paper: #1c1917;
+  --site-surface: #1c1917;
+  --site-ink: #f6f1e7;
+  --site-ink-2: #f6f1e7;
+  --site-muted: #f6f1e7;
+  --site-rule: color-mix(in srgb, #f6f1e7 28%, #1c1917);
+  --site-rule-2: color-mix(in srgb, #f6f1e7 45%, #1c1917);
+  --site-accent: #0056d2;
+  --bg: #1c1917;
+  --stage: #1c1917;
+  --elevated: #1c1917;
+  --panel: #1c1917;
+  --ink: #f6f1e7;
+  --muted: #f6f1e7;
+  --rule: color-mix(in srgb, #f6f1e7 28%, #1c1917);
+  --rule-strong: color-mix(in srgb, #f6f1e7 45%, #1c1917);
+  --accent: #0056d2;
+  color-scheme: dark;
+}
+
+html body .visual-stage svg text {
+  font-size: 18px;
+  fill: #f6f1e7;
+}
+
+@media (min-width: 1180px) {
+  html body.course[data-reading="lesson"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline),
+  html body.course[data-reading="page"]:not(.lab):not([data-lab]):not([data-lesson="lab"]) main:has(.lesson-outline) {
+    width: min(var(--site-wrap), 100%);
+    max-width: var(--site-wrap);
+    padding-left: var(--site-gutter);
+    padding-right: var(--site-gutter);
+    box-sizing: border-box;
+    justify-content: start;
+  }
+}
 
 @media (max-width: 1090px) {
   html body.home header,

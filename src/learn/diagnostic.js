@@ -65,7 +65,7 @@ export function course01Items() {
   return [
     {
       id: "joint",
-      prompt: "The worked two-cable joint is checked with twoCableJoint. Its residual magnitude is nearest to which value?",
+      prompt: "The worked two-cable joint has a residual magnitude nearest to which value?",
       options: [
         { id: "near-zero", label: "0" },
         { id: "load", label: "10" },

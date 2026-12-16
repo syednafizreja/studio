@@ -41,7 +41,7 @@ function appliedTheme(doc) {
 
 function paintThemeButton(button, doc) {
   const night = appliedTheme(doc) === "night";
-  button.textContent = night ? "Light page" : "Dark page";
+  button.textContent = night ? "Switch to light theme" : "Switch to dark theme";
   button.setAttribute("aria-pressed", night ? "true" : "false");
 }
 
@@ -176,6 +176,7 @@ export function mountNameAndExport(doc = document) {
   const file = doc.createElement("input");
   file.type = "file";
   file.accept = "application/json";
+  file.className = "record-file";
   file.setAttribute("aria-label", "Open a saved record");
   file.addEventListener("change", async () => {
     const chosen = file.files && file.files[0];
@@ -186,8 +187,13 @@ export function mountNameAndExport(doc = document) {
     queueMirror(store);
     host.append(message("Record opened on this device. It is still not a certificate."));
   });
+  const opener = doc.createElement("button");
+  opener.type = "button";
+  opener.className = "record-open";
+  opener.textContent = "Open a saved record";
+  opener.addEventListener("click", () => file.click());
   label.append(input);
-  host.append(label, button, file);
+  host.append(label, button, opener, file);
 }
 
 function message(text) {

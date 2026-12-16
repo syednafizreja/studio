@@ -375,7 +375,7 @@ function showTour() {
 }
 
 function showDiagnostic() {
-  if (!diagnostic || localStorage.getItem(DIAGNOSTIC_KEY) === "seen") return;
+  if (!diagnostic) return;
   diagnostic.hidden = false;
 }
 
@@ -495,4 +495,4 @@ window.addEventListener("keydown", onKey);
 const requested = roomFromHash();
 if (requested && canOpen(requested)) openRoom(requested.id, false);
 else openRoom(rooms[0].id, false);
-showDiagnostic();
+document.getElementById("diagnostic-open")?.addEventListener("click", showDiagnostic);

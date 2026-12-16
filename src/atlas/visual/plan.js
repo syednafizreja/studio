@@ -94,7 +94,7 @@ const copy = {
     outputs: "Weight in newtons.",
     equation: "W = m g, with g = 9.80665 m/s^2 from the course module.",
     action: "Change the mass and read the weight.",
-    check: "The weight equals the course function weightN.",
+    check: "The weight equals mass times g.",
   }),
   vector: row({
     concept: "A force has components on the stated axes.",
@@ -148,7 +148,7 @@ const copy = {
     outputs: "A Riemann sum.",
     equation: "The sum is riemann on the course motion function.",
     action: "Add pieces and see the sum move.",
-    check: "The sum is the course function, not a picture estimate.",
+    check: "The sum is the calculated resultant, not a picture estimate.",
   }),
   oscillator: row({
     concept: "Mass and stiffness set the natural frequency.",

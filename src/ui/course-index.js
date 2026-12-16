@@ -24,14 +24,8 @@ function courseIdFromPath() {
 function mountDiagnostic(doc, store) {
   if (courseIdFromPath() !== "01") return;
   if (readRecord(store).skips.includes(COURSE01_SKIP_IDS[0])) return;
-  const host = doc.createElement("section");
-  host.className = "diagnostic";
-  host.setAttribute("aria-labelledby", "diagnostic-title");
-  const title = doc.createElement("h2");
-  title.id = "diagnostic-title";
-  title.textContent = "Already know the opening?";
   const lead = doc.createElement("p");
-  lead.textContent = "Three checks use the Course 01 helpers. A pass records those lessons as skipped, not mastered. You can skip this.";
+  lead.textContent = "Three checks use the same calculations as the opening lessons. A pass records those lessons as skipped, not mastered. You can skip this.";
   const form = doc.createElement("form");
   const items = course01Items();
   for (const item of items) {
@@ -53,12 +47,14 @@ function mountDiagnostic(doc, store) {
   const submit = doc.createElement("button");
   submit.type = "submit";
   submit.textContent = "Check";
+  const details = doc.createElement("details");
+  details.className = "diagnostic";
   const dismiss = doc.createElement("button");
   dismiss.type = "button";
   dismiss.textContent = "Not now";
   const result = doc.createElement("p");
   result.setAttribute("role", "status");
-  dismiss.addEventListener("click", () => host.remove());
+  dismiss.addEventListener("click", () => details.remove());
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const answers = {};
@@ -77,9 +73,15 @@ function mountDiagnostic(doc, store) {
     }
   });
   form.append(submit, dismiss, result);
-  host.append(title, lead, form);
+  const summary = doc.createElement("summary");
+  summary.textContent = "Already know the opening?";
+  details.append(summary, lead, form);
   const main = doc.getElementById("main");
-  if (main) main.prepend(host);
+  const panel = doc.getElementById("learn-course-panel");
+  const stand = doc.querySelector("main .stand");
+  if (panel) panel.insertAdjacentElement("afterend", details);
+  else if (stand) stand.insertAdjacentElement("afterend", details);
+  else if (main) main.append(details);
 }
 
 function boot(doc = document) {

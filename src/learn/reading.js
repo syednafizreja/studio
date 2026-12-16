@@ -207,6 +207,23 @@ function addOutline(doc, article) {
   const main = article.closest("main");
   if (main) main.append(nav);
   else article.after(nav);
+  const links = [...list.querySelectorAll("a")];
+  const heads = links.map((link) => doc.getElementById(link.getAttribute("href").slice(1))).filter(Boolean);
+  if (!heads.length || !doc.defaultView) return;
+  const mark = () => {
+    const line = doc.defaultView.innerHeight * 0.28;
+    let current = heads[0];
+    for (const head of heads) {
+      if (head.getBoundingClientRect().top <= line) current = head;
+    }
+    for (const link of links) {
+      const on = link.getAttribute("href") === `#${current.id}`;
+      if (on) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  doc.defaultView.addEventListener("scroll", mark, { passive: true });
+  mark();
 }
 
 function tuckLessonPath(doc) {
@@ -325,7 +342,7 @@ export function refreshProgress(doc, totals) {
     if (fill) fill.style.width = `${fraction}%`;
   }
   const node = doc.querySelector("#progress");
-  if (node) node.textContent = `${sentence.text} This is not a grade and not a certificate.`;
+  if (node) node.textContent = sentence.text;
 }
 
 export function applyReading(doc, options = {}) {
