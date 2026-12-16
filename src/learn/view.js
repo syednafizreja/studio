@@ -163,7 +163,7 @@ export function renderDashboard(model) {
   }
   const pathSection = h("section", { "aria-label": "Pathway progress" }, [
     h("h3", {}, ["Pathways"]),
-    h("p", { class: "learn-note" }, ["Pathways 01 and 02 are available to begin. All twelve pathways are available."]),
+    h("p", { class: "learn-note" }, ["All twelve pathways are available."]),
     paths,
   ]);
   const byCourse = h("details", { class: "learn-fold" });
@@ -289,7 +289,7 @@ function answerControl(side, id) {
 
 export function renderCoursePanel(model) {
   const root = h("section", { class: "learn-panel", "aria-label": "Course progress" });
-  root.append(h("p", {}, [model.sentence]));
+  if (model.sentence) root.append(h("p", {}, [model.sentence]));
   if (model.continueHref) {
     root.append(h("p", { class: "learn-actions" }, [
       primaryLink(model.continueHref, model.continueLabel, model.continueAria),
@@ -308,28 +308,11 @@ export function renderCoursePanel(model) {
   if (model.localHref && model.localHref !== model.continueHref) {
     root.append(h("p", {}, [link(model.localHref, model.localLabel, model.localAria)]));
   }
-  const row = h("ol", { class: "learn-rooms" });
-  for (const lesson of model.lessons) {
-    row.append(h("li", {}, [
-      h("a", {
-        class: "learn-room",
-        href: lesson.href,
-        "data-state": lesson.status,
-        "aria-label": `${lesson.title}. ${lessonStatusLabel(lesson.status)}`,
-        title: `${lesson.title}. ${lessonStatusLabel(lesson.status)}`,
-      }, [lesson.id]),
-    ]));
-  }
-  root.append(row);
   return root;
 }
 
 export function renderLessonChrome(model) {
   const root = h("section", { class: "learn-panel", id: "learn-chrome", "aria-label": "Lesson progress" });
-  root.append(h("p", {}, [
-    status(model.status, lessonStatusLabel(model.status)),
-    ". Marking the lesson records completion. The mastery check below is separate.",
-  ]));
   if (model.continueHref) {
     root.append(h("p", { class: "learn-actions" }, [
       primaryLink(model.continueHref, model.continueLabel, model.continueAria),

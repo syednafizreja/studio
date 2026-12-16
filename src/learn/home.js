@@ -301,6 +301,12 @@ function bootHome() {
       studio: { cleared: bundle.legacy.studio.length, total: ids.length, href: `studio.html#/${frontier || "push"}` },
       recent: recentLessons(COURSES, bundle.learn).slice(0, 4),
     }));
+    const sheet = dashboard.closest(".sheet");
+    sheet?.querySelector(":scope > .learn-feature")?.remove();
+    if (started && sheet) {
+      const feature = dashboard.querySelector(".learn-feature");
+      if (feature) sheet.prepend(feature);
+    }
     map.replaceChildren(renderAcademyMap({
       pathways: listedPathways(linkCourse05),
       courses: courses.map((course) => ({

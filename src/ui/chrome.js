@@ -29,11 +29,7 @@ function currentKey(pathname) {
   return "";
 }
 
-function ensureFooter(doc, root) {
-  let footer = doc.querySelector("footer");
-  if (footer) return footer;
-  footer = doc.createElement("footer");
-  footer.className = "site-footer";
+function footerPair(doc, root) {
   const note = doc.createElement("span");
   note.textContent = "Free pages for learning computational engineering. Not a degree and not a certificate.";
   const links = doc.createElement("span");
@@ -47,8 +43,21 @@ function ensureFooter(doc, root) {
   cc.href = "https://creativecommons.org/licenses/by/4.0/";
   cc.textContent = "CC BY 4.0";
   links.append(github, doc.createTextNode(" · "), mit, doc.createTextNode(" · "), cc);
-  footer.append(note, links);
-  doc.body.append(footer);
+  return [note, links];
+}
+
+function ensureFooter(doc, root) {
+  let footer = doc.querySelector("footer");
+  if (!footer) {
+    footer = doc.createElement("footer");
+    doc.body.append(footer);
+  }
+  footer.classList.add("site-footer");
+  const sentence = "Free pages for learning computational engineering. Not a degree and not a certificate.";
+  if ([...footer.querySelectorAll("span")].some((node) => node.textContent === sentence)) return footer;
+  const courses = footer.querySelector("#footer-courses");
+  footer.replaceChildren(...footerPair(doc, root));
+  if (courses) footer.append(courses);
   return footer;
 }
 

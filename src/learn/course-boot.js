@@ -326,21 +326,21 @@ function paintIndex(course, bundle) {
     (stand || document.querySelector("main h1") || document.body).insertAdjacentElement("afterend", host);
   }
   const summary = summariseCourse(course, bundle.learn, bundle.legacy.courses[course.id]);
-  const destination = resolveContinue(COURSES, bundle);
   const local = resolveContinue(COURSES, bundle, { courseId: course.id });
-  const localLesson = local.lessonTitle ? `${local.courseShort}. ${local.lessonTitle}` : local.label;
+  const first = course.lessons[0];
+  const starting = summary.state === "not-started" || !local.lessonId;
   host.replaceChildren(renderCoursePanel({
-    sentence: summary.sentence.text,
+    sentence: "",
     recommends: course.recommends.map((id) => {
       const earlier = courseById(id);
       return { href: here(courseHref(earlier)), title: earlier.short };
     }),
-    continueHref: here(destination.href),
-    continueLabel: destination.label,
-    continueAria: destination.ariaLabel,
-    localHref: local.lessonId && local.href !== destination.href ? here(local.href) : "",
-    localLabel: local.lessonTitle ? `This course: ${localLesson}` : local.label,
-    localAria: local.ariaLabel,
+    continueHref: starting ? `lessons/${first.file}` : here(local.href),
+    continueLabel: starting ? "Start learning" : "Continue",
+    continueAria: starting ? `Start ${course.short}. ${first.title}.` : local.ariaLabel,
+    localHref: "",
+    localLabel: "",
+    localAria: "",
     lessons: summary.lessons.map((lesson) => ({
       id: lesson.id,
       title: lesson.title,

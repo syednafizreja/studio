@@ -3,6 +3,7 @@
    Selectors start with html so they win over later sheets. */
 
 html {
+  color-scheme: light;
   --site-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --site-sans: "Geist", "Segoe UI", system-ui, sans-serif;
   --site-paper: #f6f1e7;
@@ -77,11 +78,13 @@ html body :focus-visible {
 
 /* Header. One row: serif name, plain links, current page underlined. */
 
+html body.home.atlas header,
 html body.home header,
 html body header.site-head {
   position: relative;
   top: auto;
   display: flex;
+  flex-wrap: nowrap;
   align-items: baseline;
   justify-content: space-between;
   gap: 1.5rem;
@@ -89,7 +92,7 @@ html body header.site-head {
   max-width: var(--site-wrap);
   margin: 0 auto;
   padding: 1.35rem var(--site-gutter) 1.1rem;
-  background: transparent;
+  background: var(--site-paper);
   border-bottom: 1px solid var(--site-rule);
   z-index: 5;
 }
@@ -425,6 +428,11 @@ html body .lesson-bar .progress {
   font-size: 0.86rem;
 }
 
+html body .lesson-bar .progress:empty {
+  display: none;
+  margin: 0;
+}
+
 html body .lesson-bar ol.path,
 html body .studio-nav {
   display: flex;
@@ -716,6 +724,7 @@ html body #footer-courses {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1rem;
+  flex-basis: 100%;
 }
 
 html body footer a { text-underline-offset: 3px; }
@@ -829,27 +838,34 @@ html body details.diagnostic summary {
   cursor: pointer;
 }
 
-html[data-theme="night"],
-html[data-theme="night"]:has(body.home),
-html[data-theme="night"]:has(body.course) {
-  --site-paper: #1c1917;
-  --site-surface: #1c1917;
-  --site-ink: #f6f1e7;
-  --site-ink-2: #f6f1e7;
-  --site-muted: #f6f1e7;
-  --site-rule: color-mix(in srgb, #f6f1e7 28%, #1c1917);
-  --site-rule-2: color-mix(in srgb, #f6f1e7 45%, #1c1917);
-  --site-accent: #0056d2;
-  --bg: #1c1917;
-  --stage: #1c1917;
-  --elevated: #1c1917;
-  --panel: #1c1917;
-  --ink: #f6f1e7;
-  --muted: #f6f1e7;
-  --rule: color-mix(in srgb, #f6f1e7 28%, #1c1917);
-  --rule-strong: color-mix(in srgb, #f6f1e7 45%, #1c1917);
-  --accent: #0056d2;
-  color-scheme: dark;
+@media (min-width: 1091px) {
+  html body.home.atlas header,
+  html body.home header,
+  html body header.site-head {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  html body.home header .menu,
+  html body header.site-head .menu { display: none; }
+  html body.home header nav,
+  html body header.site-head nav { display: flex; position: static; }
+}
+
+@media (max-width: 720px) {
+  html body.home .finder,
+  html body.catalogue .finder {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  html body.home .finder .finder-field,
+  html body.catalogue .finder .finder-field,
+  html body.home .finder button,
+  html body.catalogue .finder button {
+    flex: 1 1 auto;
+    width: 100%;
+  }
 }
 
 html body .visual-stage svg text {

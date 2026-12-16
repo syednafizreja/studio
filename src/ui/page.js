@@ -185,7 +185,7 @@ export function mountNameAndExport(doc = document) {
     const payload = JSON.parse(await chosen.text());
     importBundle(store, payload);
     queueMirror(store);
-    host.append(message("Record opened on this device. It is still not a certificate."));
+    host.append(message("Record opened on this device."));
   });
   const opener = doc.createElement("button");
   opener.type = "button";

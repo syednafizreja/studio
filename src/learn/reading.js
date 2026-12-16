@@ -160,7 +160,7 @@ function addFacts(doc, article, course, totals) {
   const fill = el(doc, "span", { class: "course-meter-fill" });
   fill.style.width = `${fraction}%`;
   meter.append(fill);
-  const note = text(doc, "p", "The bar counts lessons marked or mastered. A visit is not a mark. Opening a laboratory does not mark a lesson. A mark is not a certificate.", { class: "course-facts-note" });
+  const note = text(doc, "p", "The bar counts lessons marked or mastered. A visit is not a mark.", { class: "course-facts-note" });
   const section = el(doc, "section", { class: "course-facts", "aria-label": "Course facts" }, [dl, meter, note]);
   const stand = article.querySelector(".stand") || article.querySelector("h1");
   (stand || article).after(section);
@@ -236,9 +236,7 @@ export function relocateCourseBar(doc) {
   if (progress) bar.append(progress);
   if (path) bar.append(path);
   if (!bar.childElementCount) return;
-  const hero = main.querySelector(".overview-grid") || main.querySelector("h1");
-  if (hero) hero.after(bar);
-  else main.prepend(bar);
+  main.prepend(bar);
   header.dataset.moved = "1";
   header.classList.add("is-retired");
 }
@@ -265,7 +263,7 @@ function labelPager(doc, article, course, lessonId) {
       link.setAttribute("aria-label", `Previous lesson: ${neighbours.previous.title}`);
     } else if (neighbours.next && href.endsWith(neighbours.next.file)) {
       link.dataset.dir = "next";
-      link.textContent = "Next lesson";
+      link.textContent = `Next: ${neighbours.next.title}`;
       link.setAttribute("aria-label", `Next lesson: ${neighbours.next.title}`);
     } else if (href.endsWith("index.html")) {
       link.dataset.dir = "index";
@@ -276,7 +274,7 @@ function labelPager(doc, article, course, lessonId) {
     if ([...pager.querySelectorAll("a")].some((link) => (link.getAttribute("href") || "").endsWith(href.replace("../", "")))) continue;
     if (dir === "index" && [...pager.querySelectorAll("a")].some((link) => (link.getAttribute("href") || "").endsWith("index.html"))) continue;
     const link = el(doc, "a", { href, "data-dir": dir, "aria-label": label });
-    link.textContent = dir === "previous" ? "Previous lesson" : dir === "next" ? "Next lesson" : "Course index";
+    link.textContent = dir === "previous" ? "Previous lesson" : dir === "next" ? `Next: ${neighbours.next.title}` : "Course index";
     if (dir === "previous") pager.prepend(link);
     else pager.append(link);
   }
@@ -348,7 +346,15 @@ export function refreshProgress(doc, totals) {
     if (fill) fill.style.width = `${fraction}%`;
   }
   const node = doc.querySelector("#progress");
-  if (node) node.textContent = sentence.text;
+  if (node) {
+    const lessonId = doc.body?.dataset?.lesson || "";
+    const onLesson = lessonId && lessonId !== "index" && lessonId !== "lab";
+    if (onLesson && sentence.total) {
+      const current = doc.querySelector(`ol.path a[data-id="${lessonId}"]`);
+      const marked = current?.dataset?.state === "done" || current?.dataset?.state === "mastery";
+      node.textContent = `Lesson ${lessonId} of ${sentence.total}. ${marked ? "Marked." : "Not marked."}`;
+    } else node.textContent = "";
+  }
 }
 
 export function applyReading(doc, options = {}) {

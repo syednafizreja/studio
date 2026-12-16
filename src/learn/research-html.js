@@ -42,7 +42,7 @@ function chrome(depth, current) {
   return { home, courses, research, studio, here };
 }
 
-function header(depth, current) {
+function header(depth, current, crumbTitle = "") {
   const { home, courses, research, studio, here } = chrome(depth, current);
   const pathways = hrefFor("pathways.html", depth);
   const learning = hrefFor("learning.html", depth);
@@ -67,32 +67,14 @@ function header(depth, current) {
       <a class="nav-link" href="${about}">About</a>
     </nav>
   </header>
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="${home}">Home</a> / <a href="${research}">Research</a></nav>`;
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="${home}">Home</a> / ${current === "research" && depth < 2 ? `<span aria-current="page">Research</span>` : `<a href="${research}">Research</a>${crumbTitle ? ` / <span aria-current="page">${esc(crumbTitle)}</span>` : ""}`}</nav>`;
 }
 
 function footer(depth) {
-  const { home, courses, research, studio } = chrome(depth, "");
+  const { home } = chrome(depth, "");
   return `<footer class="site-footer">
-    <div class="sheet footer-grid">
-      <div>
-        <p class="footer-name">Computational Engineering Academy</p>
-        <p>Syed Nafiz Reja Hasib. Research summaries on this site are readings of public repositories. They are not a degree and not a certificate.</p>
-      </div>
-      <nav aria-label="Footer">
-        <a href="${home}">Home</a>
-        <a href="${research}#index">Project index</a>
-        <a href="${research}#themes">Research themes</a>
-        <a href="${research}">Research hub</a>
-        <a href="${courses}">Courses</a>
-        <a href="${studio}">Studio</a>
-      </nav>
-      <div class="footer-links">
-        <a href="https://github.com/syednafizreja/studio">GitHub</a>
-        <a href="${hrefFor("LICENSE", depth)}">MIT</a>
-        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
-        <a href="https://orcid.org/0009-0002-7162-7890">ORCID</a>
-      </div>
-    </div>
+    <span>Free pages for learning computational engineering. Not a degree and not a certificate.</span>
+    <span><a href="https://github.com/syednafizreja/studio">syednafizreja/studio</a> &#183; <a href="${hrefFor("LICENSE", depth)}">MIT</a> &#183; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
   </footer>
   <script>
     (function () {
@@ -121,7 +103,7 @@ function footer(depth) {
   </script>`;
 }
 
-function documentPage({ depth, title, description, url, main }) {
+function documentPage({ depth, title, description, url, main, crumbTitle = "" }) {
   const css = asset("src/style.css", depth);
   const homeCss = asset("src/home.css", depth);
   const researchCss = asset("src/research.css", depth);
@@ -161,7 +143,7 @@ function documentPage({ depth, title, description, url, main }) {
   <link rel="stylesheet" href="${atlas}">
 </head>
 <body class="home research atlas" id="top" data-surface="editorial">
-  ${header(depth, "research")}
+  ${header(depth, "research", crumbTitle)}
   <main id="main" tabindex="-1">
 ${main}
   </main>
@@ -215,7 +197,7 @@ function hubMain() {
       <div class="sheet">
         <p class="kicker">Computational Engineering Research</p>
         <h1>Evidence, method, and limit.</h1>
-        <p class="lead research-lead">Seven public computational studies, each tied to a source repository and an audited revision. A stored number is not a laboratory measurement. A repository is not a journal paper. This Academy is not a university and not a degree.</p>
+        <p class="lead research-lead">Seven public computational studies, each tied to a source repository and an audited revision. A stored number is not a laboratory measurement. A repository is not a journal paper.</p>
         <div class="actions">
           <a class="go" href="#index">Project index</a>
           <a class="go quiet" href="courses.html">Course catalogue</a>
@@ -382,6 +364,7 @@ export function documents() {
     pages[`research/${project.slug}/index.html`] = documentPage({
       depth: 2,
       title: `${project.title}. Research`,
+      crumbTitle: project.title,
       description: project.question,
       url: `https://syednafizreja.github.io/studio/research/${project.slug}/`,
       main: detailMain(project),
