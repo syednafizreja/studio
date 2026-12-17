@@ -20,9 +20,9 @@ body.calm {
   --accent-hover: #0047b3;
   --accent-soft: #e7eefc;
   --on-accent: #fff;
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: "Geist", "Segoe UI", system-ui, sans-serif;
-  --mono: Consolas, ui-monospace, monospace;
+  --serif: "Source Serif Pro", "Source Serif 4", Georgia, serif;
+  --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", Consolas, monospace;
   --text-body: 1rem;
   --text-lead: 1.06rem;
   --text-small: 0.9rem;
