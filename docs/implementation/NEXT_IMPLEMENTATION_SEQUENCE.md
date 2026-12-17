@@ -2,25 +2,25 @@
 
 ## Status
 
-Pull request 6, `feature/beginner-foundations-01-02`, contains the Slice 02 implementation. That pull request is open. Implementation in the branch is not the same thing as a merge onto `main`, and this note does not merge it.
+Recorded after the merge. Slice 01 is on `main` through pull request 5, merge commit `af45ad161a0d76d58b67721c83847f8a2f7d57a0`. Slice 02 is on `main` through pull request 6. The merge commit is `9530753b5c72eb63e7e5e95e06634d8e46afe5ff`. Its second parent is the Slice 02 feature commit `2ba18fbd5ef90690a9ff50217f1cdd87d3ef3e4a`. Pages run `50115337391` succeeded for the merge commit. Pull request 6 is merged. It is not open, and it does not need to be left unmerged.
 
-The original Slice 02 scope below, Course 01 lessons 00 to 04 only, is superseded by the broader work in that pull request. The decisions in the original sections are kept. They are not a new course list and not an instruction to start another slice.
+The original Slice 02 scope below, Course 01 lessons 00 to 04 only, was superseded by the broader work that pull request 6 put on `main`. The decisions in the original sections are kept. They are not a new course list and not an instruction to start another slice.
 
-Delivered on the branch, and still unmerged:
+On `main`, and deployed:
 
 - Course 01 lessons 00 to 08 each have one guided panel.
 - The Course 01 vector laboratory has one guided panel.
 - Course 02 lessons 00 to 13 each have one guided panel.
 - All eight Course 02 laboratories have one guided panel.
 
-The panels are JavaScript teaching twins of `foundations.js` and `barbench.js`. They do not execute Python, NumPy, SciPy, pandas, pytest, or git. A browser mark is not an oral defence. Reaching the last lesson does not establish mastery, and it does not establish professional engineering competence.
+The deployed panels are JavaScript teaching twins of `foundations.js` and `barbench.js`. They do not execute Python, NumPy, SciPy, pandas, pytest, or git. A browser mark is not an oral defence. Reaching the last lesson does not establish mastery, and it does not establish professional engineering competence.
 
-This closeout corrects the lesson 03 dot product so that 10 × 8.660 is not written as 86.603, and it runs the lesson 04 wrong-attempt, correct-attempt, retry, and explicit-reveal sequence in a browser.
+The closeout on that merge corrected the lesson 03 dot product so that 10 × 8.660 is not written as 86.603, and it ran the lesson 04 wrong-attempt, correct-attempt, retry, and explicit-reveal sequence in a browser.
 
-Still not done, and not started here:
+Still outstanding. None of these is resolved by the merge:
 
-- A screen-reader pass was not performed.
-- The browser sequence was not repeated for every slider at its minimum and maximum. The calculation tests cover those bounds.
+- A screen-reader pass has not been performed.
+- Browser testing of every slider at its minimum and its maximum is incomplete. The calculation tests cover those bounds.
 - Lessons 01 to 03 still print worked numbers in the reading. The original plan to hide every earlier check until an attempt, using the lesson 04 pattern, was not what pull request 6 did.
 - No new theme, no new font, and no change to the course counts.
 
@@ -49,7 +49,7 @@ UX. One action on the page: compute cable B. The Show and Try again controls kee
 
 ## Slice 03. Course 01, lessons 05 to 08, then Course 02 lesson 00
 
-Not started as a separate slice, and not authorised by this closeout. Pull request 6 already added guided panels to these lessons and to the rest of Course 02. Do not rebuild them from this heading.
+Absorbed into Slice 02. This heading is the original work package, not a separate upcoming task, and it is not renumbered. Pull request 6 already put guided panels on these lessons and on the rest of Course 02, and that work is on `main`. Do not rebuild it from this heading.
 
 Problem. Python is introduced twice, and a student who has never opened a terminal cannot tell the browser page from a program.
 
@@ -64,7 +64,7 @@ Architecture. Course 02's required prerequisite stays Course 01. Do not add a pa
 
 ## Slice 04. Feedback, practice, and transfer inside Courses 01 and 02
 
-Not started. Pull request 6 did not replace this list.
+Unstarted. This is the next candidate for planning. It is not an authorised implementation, and this note does not start it. Pull request 6 did not replace this list. The historical number stays Slice 04.
 
 Problem. A passed check is not yet a second problem, and an explain box is not a defence.
 
@@ -86,4 +86,4 @@ Architecture. The mastery bank in `src/learn/bank-01.js` and `bank-02.js` is the
 
 ## Entry
 
-Pull request 6 is the Slice 02 delivery. Leave it unmerged until it is reviewed. Do not open the next teaching slice from this file. Follow `docs/DEVELOPMENT_WORKFLOW.md`. Leave `C:\Users\ASUS\studio` and pull requests 2 and 4 alone.
+Slice 02 is the public baseline on `main`. The next planning candidate is the original Slice 04 package above, using `src/learn/bank-01.js` and `src/learn/bank-02.js` for a second item. Do not open that work from this file, and do not treat the absorbed Slice 03 package as the next build. Follow `docs/DEVELOPMENT_WORKFLOW.md`. Leave `C:\Users\ASUS\studio` and pull requests 2 and 4 alone.
