@@ -177,7 +177,7 @@ test("new joints balance and new bars match an independent calculation", () => {
 
   const bars = [
     [22, 28, 11, bank02.problems.find((item) => item.lessonId === "02").follow],
-    [18, 36, 16, bank02.transfer],
+    [18, 22, 6.5, bank02.transfer],
     [13, 17, 6, bank02.retrieval[4]],
   ];
   for (const [width, depth, force, item] of bars) {
@@ -215,6 +215,35 @@ test("new joints balance and new bars match an independent calculation", () => {
   assert.equal(lesson08.includes(hidden(bank01.transfer)), false);
   const lesson13 = readFileSync(new URL("../courses/02-python-engineering/lessons/13-project.html", import.meta.url), "utf8");
   assert.equal(lesson13.includes(hidden(bank02.transfer)), false);
+});
+
+test("a revealed answer is not mastery on any course bank", async () => {
+  for (let n = 1; n <= 16; n += 1) {
+    const id = String(n).padStart(2, "0");
+    const bank = await import(`../src/learn/bank-${id}.js`);
+    const side = bank.problems[0].primary;
+    assert.equal(typeof side.hint, "string", id);
+    assert.equal(typeof side.step, "string", id);
+    assert.equal(typeof side.near, "string", id);
+    let step = applyAttempt(emptyCheck(), "incorrect");
+    assert.equal(step.kind, "hint", id);
+    step = applyAttempt(step.check, "incorrect");
+    assert.equal(step.kind, "step", id);
+    step = applyAttempt(step.check, "incorrect");
+    assert.equal(step.kind, "near", id);
+    assert.equal(step.mastery, false, id);
+    assert.equal(step.check.stage, "primary", id);
+    assert.equal(step.check.misses, 3, id);
+    assert.equal(step.check.revealed, false, id);
+    const shown = revealCheck(step.check);
+    assert.equal(shown.kind, "shown", id);
+    assert.equal(shown.mastery, false, id);
+    assert.equal(shown.check.revealed, true, id);
+    const after = applyAttempt(shown.check, "correct");
+    assert.equal(after.kind, "revealed-advance", id);
+    assert.equal(after.mastery, false, id);
+    assert.equal(after.check.stage, "follow", id);
+  }
 });
 
 test("practice answers stay in memory and do not add a storage key", () => {

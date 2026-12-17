@@ -20,6 +20,8 @@ Each item has a heading, a prompt, and a check. The transfer item adds the rubri
 
 The status line for a match says the lesson mark is unchanged. A miss uses the same diagnostic note as a mastery item and does not add the target. The written text is put back into the box if the learner checks an answer, and it is dropped when the page is left. Nothing is written to `academy-learn-v1` for these items.
 
+Lesson 13 also links `project/transfer/`. That Python project runs on the learner's computer. The panel on the page is the JavaScript check and does not execute the file.
+
 ## Keyboard and the accessibility tree
 
 Buttons, the numeric field, radios, the textarea, and the reveal control are in tab order. Status text uses a live region. The reveal control and the practice status can take focus after the action that created them. Slider controls on the guided panels keep their minimum and maximum in the element, so the accessibility tree exposes the endpoints.

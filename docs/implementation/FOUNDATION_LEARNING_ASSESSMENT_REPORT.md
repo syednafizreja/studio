@@ -48,11 +48,19 @@ Course 01 retrieval on lesson 08: 850 mm in metres, magnitude of 9, 12, and 0 kN
 
 ## Transfer
 
-Course 01: 12 kN down, cable A 25 degrees above the negative horizontal, cable B 55 degrees above the positive horizontal. The checked value is cable B. Both tensions are positive and the residual is under 1e-9, by `jointFromWords` and by a separate expansion of the same equilibrium equations.
+Course 01: 12 kN down, cable A 25 degrees above the negative horizontal, cable B 55 degrees above the positive horizontal. The checked value is cable B. Both tensions are positive and the residual is under 1e-9, by `jointFromWords` and by a separate expansion of the same equilibrium equations. The written lines ask for the physical system, a free-body diagram with coordinates, the unknowns and units, both equilibrium equations, the solution, the residual, and the assumptions and limits. The page does not score that writing.
 
-Course 02: 1.5 m, 18 mm by 36 mm, 16 kN, 200 GPa. The checked value is axial stress in MPa. Force over area, written out beside `barReport`, matches. The page does not run Python.
+Course 02, first pass: one bar, 1.5 m, 18 mm by 36 mm, 16 kN, 200 GPa. The quality pass below replaces that single stress check with a local project.
 
-The seven-line rubrics are in `docs/education/FOUNDATION_ASSESSMENT_AND_TRANSFER_RUBRICS.md`. The textarea is not scored.
+The rubrics are in `docs/education/FOUNDATION_ASSESSMENT_AND_TRANSFER_RUBRICS.md`. The textarea is not scored.
+
+## Quality pass
+
+The Course 02 transfer is now a local Python project at `courses/02-python-engineering/project/transfer/`. The dataset `hanger_bars.csv` has eight hangers written for the lesson, not T1 and not measurements. H6 has no force, H7 has a width of zero, and H8 has no modulus. `study.py` loads the file with pandas, prints the shape and the cells, and classifies the rows with the course check. It does not calculate the accepted rows and it does not fill a blank with zero. The learner writes `member_report` and `save_stress_plot`. `test_hanger.py` checks the rejection, the axis labels, and locks H1 at 25.462963 MPa and 0.203704 mm with a tolerance. That hand test fails until the function exists. The run commands are in the project brief, in `exercises/RUN.md`, and on lesson 13.
+
+The browser item now asks for hanger H3. The lesson does not print that stress. The page remains a JavaScript model and does not run `study.py`.
+
+The third-miss rule was already shared. A new test walks hint, step, near, explicit reveal, and a correct entry after reveal on the first item of every bank from Course 01 through Course 16, and asserts that entry is not mastery. Course 03 lesson 00 and Course 10 lesson 00 were exercised in the browser the same way. Their lesson text and question banks were not edited.
 
 ## Diagnostic examples
 

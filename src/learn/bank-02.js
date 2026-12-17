@@ -548,12 +548,15 @@ export const retrieval = [
   ),
 ];
 
+const hangerH1 = { name: "H1", material: "steel", length_m: 1.6, width_mm: 12, depth_mm: 36, force_kN: 11, young_GPa: 200 };
+const hangerH3 = { name: "H3", material: "aluminium", length_m: 1.25, width_mm: 18, depth_mm: 22, force_kN: 6.5, young_GPa: 70 };
+
 export const transfer = numeric(
-  "A new steel bar is 1.5 m long, 18 mm by 36 mm, and it carries 16 kN. Young's modulus is 200 GPa. What is the axial stress in MPa? Build the workflow around this bar, not around T1. This page does not run Python, NumPy, pandas, pytest, or git.",
-  "Start from the inputs and the checks that reject a non-positive area. Then divide force by area.",
-  "Convert 16 kN to newtons and 18 mm by 36 mm to square metres. Divide, then convert pascals to MPa.",
-  "The stress is force over area for 1.5 m, 18 mm by 36 mm, 16 kN, and 200 GPa. The number is not a measured bar and not a safety proof.",
-  () => barReport({ name: "transfer", material: "steel", length_m: 1.5, width_mm: 18, depth_mm: 36, force_kN: 16, young_GPa: 200 }).stress_mpa,
+  "Hanger H3 in project/transfer/hanger_bars.csv is aluminium, 1.25 m long, 18 mm by 22 mm, and it carries 6.5 kN. Young's modulus is 70 GPa. What is the axial stress in MPa? study.py runs on your computer. This page does not run Python, pandas, Matplotlib, or pytest, and it does not score the written lines.",
+  "Stress is force divided by area. H3 is one accepted row. A blank cell in the same file is not a zero force.",
+  "Convert 6.5 kN to newtons and 18 mm by 22 mm to square metres. Divide, then convert pascals to MPa.",
+  "The stress is force over area for hanger H3. It is not a measured bar and not a safety proof.",
+  () => barReport(hangerH3).stress_mpa,
   0.01,
   2,
   "MPa",
@@ -563,24 +566,27 @@ export const transfer = numeric(
     title: "Transfer",
     level: "transfer",
     tags: ["workflow", "transfer", "stress"],
-    objective: "Carry the bar workflow onto a section and a force the lessons do not use.",
-    method: "Validate the inputs, then force over area, in MPa.",
+    objective: "Carry the bar workflow onto the hanger table, which is not T1.",
+    method: "Validate the row, then force over area, in MPa.",
     assumptions: ["prismatic bar", "axial force", "linear elastic modulus", "rectangle section"],
-    near: "Keep the stress unstated. T1's printed stress belongs to 20 mm by 40 mm at 25 kN.",
+    near: "Keep the stress unstated. H1 is a different hanger, and a blank force is not zero.",
     rubric: [
-      "Name the inputs: length, both section dimensions, force, and modulus, each with a unit.",
-      "State the checks that reject a non-positive area or a non-positive modulus, without replacing the result by zero.",
-      "Compute the axial stress in MPa from force over area.",
-      "Name an assertion that would lock that stress, including a tolerance.",
-      "Say what a stress plot must include if a limit is being compared, and that a zoom needs a caption.",
-      "State what the number does not establish: a measured bar, a code check, or a safe member.",
-      "Name the file and the command a classmate would rerun. This page does not run that command.",
+      "Load hanger_bars.csv and record the row count, the column names, and which cells are blank.",
+      "Validate length, both section dimensions, force, and modulus. Keep a blank cell blank.",
+      "Report H6, H7, and H8 by name. Do not replace a missing force, a zero width, or a missing modulus with zero.",
+      "Calculate area, axial stress, and elongation for each accepted row, with consistent units.",
+      "Point at the automated test that locks H1 with a tolerance. This page does not run pytest.",
+      "Save a plot of stress against force, with units on both axes, the axis starting at zero, and 250 MPa labelled as a classroom limit.",
+      "State what the stresses do not establish: a measured bar, a code check, or a safe member.",
+      "Name study.py and the pytest command a classmate runs from courses/02-python-engineering. This page does not run that command.",
     ],
     fault: (got) => {
-      const report = barReport({ name: "transfer", material: "steel", length_m: 1.5, width_mm: 18, depth_mm: 36, force_kN: 16, young_GPa: 200 });
+      const report = barReport(hangerH3);
+      const other = barReport(hangerH1);
       if (Math.abs(got - report.stress_pa) < 1) return "That magnitude is in pascals. Divide by 1 000 000 to report megapascals.";
       if (Math.abs(got - report.area_mm2) < 0.1) return "That is the section area in square millimetres, not the stress.";
-      if (Math.abs(got - 31.25) < 0.02) return "31.25 MPa is T1. This bar is 18 mm by 36 mm at 16 kN.";
+      if (Math.abs(got - other.stress_mpa) < 0.05) return "That matches a different hanger. The question asks for H3.";
+      if (Math.abs(got - 31.25) < 0.02) return "31.25 MPa is T1. H3 is a different section and a different force.";
       return null;
     },
   },

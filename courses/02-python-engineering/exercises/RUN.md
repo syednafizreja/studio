@@ -119,3 +119,14 @@ Start Jupyter with the working directory set to `courses/02-python-engineering` 
 ## The project
 
 Copy `project/axial_bar_study.py` to a file of your own and implement the brief in `project/README.md`. Do not edit the solution until your file runs. The browser mark is not a grade and not a certificate.
+
+## The hanger transfer
+
+A different table lives in `project/transfer/`. It is not T1. From this same course folder:
+
+```powershell
+python project\transfer\study.py
+python -m pytest project\transfer\test_hanger.py
+```
+
+`study.py` loads `hanger_bars.csv`, names the blank and non-positive rows, and does not calculate them. You write `member_report` and `save_stress_plot`. The brief is `project/transfer/README.md`. The Academy page does not run the file.

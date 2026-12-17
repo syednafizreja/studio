@@ -384,7 +384,7 @@ export const retrieval = [
 ];
 
 export const transfer = numeric(
-  "A joint carries 12 kN straight down. Cable A rises 25 degrees above the negative horizontal. Cable B rises 55 degrees above the positive horizontal. Both cables carry tension only. The joint is a particle. Angles in cosine and sine are measured from the positive x-axis, anticlockwise. What is the tension in cable B, in kN?",
+  "A joint carries 12 kN straight down. Cable A rises 25 degrees above the negative horizontal. Cable B rises 55 degrees above the positive horizontal. Both cables carry tension only. The joint is a particle. Angles in cosine and sine are measured from the positive x-axis, anticlockwise. What is the tension in cable B, in kN? Write the seven lines in the box. This page does not score that writing.",
   "Translate both rises, then write equilibrium on each axis before any arithmetic.",
   "Cable A is at 155 degrees and cable B is at 55 degrees. Solve the two equations for cable B, then substitute both tensions back.",
   "Cable B is the second unknown for 12 kN with those two rises. A residual near zero verifies the solve and does not show that the joint is safe.",
@@ -403,13 +403,13 @@ export const transfer = numeric(
     assumptions: ["tension only", "particle joint", "vertical load", "angles from positive x"],
     near: "Name both unknown tensions in the two equations. Do not enter the 12 kN load as a cable tension.",
     rubric: [
-      "State what meets at the joint and which way the load points.",
-      "Sketch the two cables and the downward load, with angles from the positive x-axis.",
-      "Name the two unknown tensions and the known load, with units.",
-      "Write the horizontal equilibrium equation and the vertical equilibrium equation before calculating.",
-      "Compute cable B and keep the unit.",
-      "Substitute both tensions back and say whether the residual is about zero.",
-      "Say what the result does not establish: strength, a site measurement, or a safe structure.",
+      "Describe the physical system: which members meet, and which way the 12 kN load acts.",
+      "Sketch a free-body diagram. Put +x to the right and +y up, and mark both cable angles from the positive x-axis.",
+      "Name the two unknown tensions and the known load, each with a unit.",
+      "Write the horizontal equilibrium equation and the vertical equilibrium equation before any arithmetic.",
+      "Solve for the tension in cable B and keep the unit.",
+      "Substitute both tensions back and state the equilibrium residual.",
+      "State the assumptions you used. Say that the residual does not establish strength, a site measurement, or a safe structure.",
     ],
     fault: (got) => {
       const joint = jointFromWords(transferJoint);

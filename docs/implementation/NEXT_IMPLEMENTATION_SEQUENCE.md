@@ -86,4 +86,4 @@ Architecture. The mastery bank in `src/learn/bank-01.js` and `bank-02.js` is the
 
 ## Entry
 
-Slice 02 remains the public baseline on `main`. Slice 04 now exists as the unmerged branch named above. It uses `src/learn/bank-01.js` and `src/learn/bank-02.js` for the second item, and it does not add a storage key. Do not treat the absorbed Slice 03 package as a separate build. Follow `docs/DEVELOPMENT_WORKFLOW.md`. Leave `C:\Users\ASUS\studio` and pull requests 2 and 4 alone. Do not start a later slice from this branch.
+Slice 02 remains the public baseline on `main`. Slice 04 now exists as the unmerged branch named above. It uses `src/learn/bank-01.js` and `src/learn/bank-02.js` for the second item, and it does not add a storage key. The Course 02 transfer on that branch is the local hanger project in `courses/02-python-engineering/project/transfer/`, linked from lesson 13. Do not treat the absorbed Slice 03 package as a separate build. Follow `docs/DEVELOPMENT_WORKFLOW.md`. Leave `C:\Users\ASUS\studio` and pull requests 2 and 4 alone. Do not start a later slice from this branch.

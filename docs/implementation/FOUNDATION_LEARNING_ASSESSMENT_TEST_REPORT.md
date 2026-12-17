@@ -77,3 +77,15 @@ These are the accepted results from the course functions. The lesson HTML does n
 | 1.5 m, 18 by 36 mm, 16 kN | 24.69 MPa |
 
 Agreement of a code test with these figures is not a measurement of a built member.
+
+## Quality pass
+
+The 251-pass run above is the baseline for this pull request. It was not discarded. The quality pass added two tests and ran the suite again.
+
+`node --test` with Python 3.12.15 and pymoo 0.6.2: **253 passed, 0 failed, 97.5 s**. The two new tests are the shared-engine reveal walk for Courses 01 to 16, and the local hanger project.
+
+The hanger check runs `project/transfer/study.py`, which exits 0, names H6, H7, and H8, and does not print a stress. `pytest project/transfer/test_hanger.py -k "not hand"` passes: the blank and zero-width rows stay out, and the plot axes read "Axial force (kN)" and "Axial stress (MPa)", start at 0, and label 250 MPa as a classroom limit. The hand test is present, locks 25.462963 MPa and 0.203704 mm with tolerances, and fails with `NotImplementedError` until the learner writes `member_report`. An independent force-over-area calculation matches those locked figures. The lesson HTML does not contain them, and it does not contain H3's displayed stress 16.41 MPa.
+
+Edge 159.0.4402.55 again. Lesson 13 at the eight widths did not overflow. Course 03 lesson 00 and Course 10 lesson 00, by keyboard: three misses did not show `10.0` or `0.2000`, the hint, step, and near-worked structure appeared in that order, the reveal showed the formatted value, and entering it did not award mastery. Lesson 13's practice miss for H3 did not show 16.41. A screen reader is still not installed, so that pass remains outstanding.
+
+Screenshots for this pass, outside the repository: `lesson13-transfer-360.png`, `lesson13-transfer-1280.png`, `lesson13-practice-390.png`, `course03-reveal-1280.png`, `course10-reveal-1280.png`, and `lesson08-transfer-1280.png`.

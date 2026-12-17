@@ -17,7 +17,7 @@ Use the parts the item actually needs.
 7. Retry. Another entry is always accepted. There is no lockout.
 8. Retrieve. Lesson 08 of Course 01 and lesson 13 of Course 02 repeat earlier relations with new numbers. The scheduled review in `academy-learn-v1` remains the persistent reminder.
 9. Transfer. One challenge per course asks for the relation on a new physical case, plus a written rubric.
-10. Explain. The written box is kept in the page until the learner leaves. It is not marked and it is not an oral defence.
+10. Explain. The written box is kept in the page until the learner leaves. It is not marked and it is not an oral defence. On Course 02 the same lines point at a Python file the learner runs locally. The page does not execute that file.
 
 ## Item fields
 

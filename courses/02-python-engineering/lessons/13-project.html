@@ -96,6 +96,13 @@ root = optimize.brentq(residual, 0.0, 80_000.0, xtol=1e-10)</code></pre>
         <li><code>residual</code> is elongation minus 0.0005 m. You write that function from the lesson 09 derivation. <code>brentq</code> searches from 0 to 80000 N. The closed form must agree within a tight tolerance, or you stop and do not plot a root you have not checked.</li>
       </ol>
       <p>Save the figure with the vertical axis starting at 0. Save the CSV of complete rows. Save JSON that includes <code>"pedagogical": true</code> and a note that the run is not a finite-element model and not a research-repository result. The solution writes those files under <code>samples</code> when you run it with no argument.</p>
+      <h2 id="transfer-project">Transfer project</h2>
+      <p>The study above is T1. This transfer is a different table of hangers. The files are <a href="../project/transfer/hanger_bars.csv">hanger_bars.csv</a>, <a href="../project/transfer/study.py">study.py</a>, <a href="../project/transfer/test_hanger.py">test_hanger.py</a>, and <a href="../project/transfer/README.md">the brief</a>. The run commands are also in <a href="../exercises/RUN.md">RUN.md</a>.</p>
+      <p><code>study.py</code> loads the eight rows with pandas, prints the shape and the columns, and uses the course row check. H6 has no force. H7 has a width of zero. H8 has no modulus. Those rows stay missing or rejected. The starter does not write zero into them, and it does not calculate the accepted rows. You write <code>member_report</code> and <code>save_stress_plot</code>. The plot starts at zero, names the unit on both axes, and labels 250 MPa as a classroom limit, not a code check and not an allowable stress for the aluminium rows.</p>
+      <p>From <code>courses/02-python-engineering</code>, after the install in <code>requirements.txt</code>:</p>
+      <pre><code>python project\transfer\study.py
+python -m pytest project\transfer\test_hanger.py</code></pre>
+      <p>The second command is the automated check, including one numerical lock with a tolerance. Derive that row before you treat a pass as understanding. A pass does not establish a measured hanger, a code check, or a safe member. This page is a JavaScript teaching model. It does not run <code>study.py</code>, pandas, Matplotlib, or pytest.</p>
       <h2 id="experiment">Interactive experiment</h2>
       <p class="beginner-static">Pack the study. Ticks are a list, not a defence and not a certificate of mastery.</p>
       <div class="beginner" data-beginner="study"></div>
