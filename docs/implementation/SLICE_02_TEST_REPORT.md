@@ -48,3 +48,29 @@ The browser pass did not click every slider at its minimum and maximum. Those bo
 The panels do not execute Python. Notebook execution in the suite is the local run, not a run inside the page.
 
 Reaching the last lesson is not recorded as mastery.
+
+## Closeout, 18 December 2026
+
+The section above is the result recorded when the panels were first committed. This closeout does not replace it.
+
+### Lesson 03 rounding
+
+`components2d(10, 30)` has horizontal part `10 cos 30°`, printed by `formatForce` as 8.660 kN. The unrounded dot product with `(10, 0)` is `10` times that part, `86.602540...` kN², which `formatForce` prints as 86.603. Multiplying the already rounded 8.660 gives 86.600. The lesson now says both, and it says that `10 × 8.660` is not 86.603. One regression test locks that relationship and rejects the old sentence. The full suite is therefore 246 passed and 0 failed, one more than the 245 above.
+
+`node --test` in the closeout worktree, with Python 3.12.15 and pymoo 0.6.2 on `PATH`: 246 passed, 0 failed, test-runner duration 52.1 seconds. `git diff --check` exited 0.
+
+### Lesson 04 in Edge
+
+Browser: Microsoft Edge 159.0.4402.55, headless, through the Playwright already installed for Slice 02. Fresh context, 1280 by 900, reduced motion. The page was `courses/01-engineering-foundations/lessons/04-equilibrium.html`. Visibility was taken from the `hidden` attribute, from `innerText` (which skips hidden text), and from leaf text nodes that are not inside a `[hidden]` ancestor. No screen reader was used.
+
+| Step | What was done | What was observed |
+| --- | --- | --- |
+| Initial | Load the page | `#worked-solution` had the hidden attribute. No visible leaf contained 7.321, 8.966, or 3.536. |
+| Wrong attempt | Focus the cable-B field, type `1.000`, press Enter | The solution stayed hidden. The status was "Not yet. Stay with TB × cos 45° × (sin 30° / cos 30° + 1) = 10. You already have cos 45°, sin 30°, and cos 30°." It did not contain either tension. No other visible leaf showed the hidden numbers. |
+| Correct attempt | Select the field, type `8.966`, press Enter | The hidden attribute was removed. Visible text included 7.321 and 8.966. The status said "That matches. The calculation gives 8.966." |
+| Retry | Tab from the field to Try again and press Enter | Focus outline on Try again was not `none`. The solution was hidden again. The cable-B field was empty. The check status was empty. The hidden numbers were not visible. |
+| Explicit reveal | Shift+Tab to Show the worked solution and press Enter | Focus landed on that button. The solution became visible again. |
+
+The same Edge session then loaded the 32 Course 01 and Course 02 lesson and laboratory pages at 360, 390, 414, 768, 1024, 1280, 1440, and 1920 px. No page was wider than its viewport, and each page mounted a panel. The browser console recorded no error.
+
+A screen-reader pass is still outstanding. Slider endpoints were not clicked again in the browser. Those bounds remain in the calculation tests. The panels still do not execute Python.

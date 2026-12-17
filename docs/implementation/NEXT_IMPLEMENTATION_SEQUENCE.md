@@ -1,10 +1,38 @@
 # Next implementation sequence
 
-Slice 02 is not started. This is the order of the next teaching work, after Slice 01's registry is accepted. The palette, type, and light-versus-dark split stay as they are. See `docs/design/EDUCATIONAL_UX_ACCEPTANCE_STANDARD.md` and `docs/implementation/ACADEMY_ARCHITECTURE_AND_UX_REVIEW.md`.
+## Status
+
+Pull request 6, `feature/beginner-foundations-01-02`, contains the Slice 02 implementation. That pull request is open. Implementation in the branch is not the same thing as a merge onto `main`, and this note does not merge it.
+
+The original Slice 02 scope below, Course 01 lessons 00 to 04 only, is superseded by the broader work in that pull request. The decisions in the original sections are kept. They are not a new course list and not an instruction to start another slice.
+
+Delivered on the branch, and still unmerged:
+
+- Course 01 lessons 00 to 08 each have one guided panel.
+- The Course 01 vector laboratory has one guided panel.
+- Course 02 lessons 00 to 13 each have one guided panel.
+- All eight Course 02 laboratories have one guided panel.
+
+The panels are JavaScript teaching twins of `foundations.js` and `barbench.js`. They do not execute Python, NumPy, SciPy, pandas, pytest, or git. A browser mark is not an oral defence. Reaching the last lesson does not establish mastery, and it does not establish professional engineering competence.
+
+This closeout corrects the lesson 03 dot product so that 10 × 8.660 is not written as 86.603, and it runs the lesson 04 wrong-attempt, correct-attempt, retry, and explicit-reveal sequence in a browser.
+
+Still not done, and not started here:
+
+- A screen-reader pass was not performed.
+- The browser sequence was not repeated for every slider at its minimum and maximum. The calculation tests cover those bounds.
+- Lessons 01 to 03 still print worked numbers in the reading. The original plan to hide every earlier check until an attempt, using the lesson 04 pattern, was not what pull request 6 did.
+- No new theme, no new font, and no change to the course counts.
+
+## Original plan, written before pull request 6
+
+The paragraphs below are the plan as it stood after Slice 01. The palette, type, and light-versus-dark split stay as they are. See `docs/design/EDUCATIONAL_UX_ACCEPTANCE_STANDARD.md` and `docs/implementation/ACADEMY_ARCHITECTURE_AND_UX_REVIEW.md`.
 
 The learner for this sequence has arithmetic and a right angle, no programming, and no statics course. The standard does not drop. A day of reading is still a first exposure.
 
 ## Slice 02. Course 01, lessons 00 to 04
+
+Superseded as a work package by the broader pull request 6, which also covered lessons 05 to 08, Course 02, and the laboratories. The dot-product sentence and the lesson 04 browser sequence named here are the two items this closeout finishes. The rest of this list is historical.
 
 Problem. The first equilibrium lesson is the first place a new student can fail, and several earlier checks can still be copied from the page.
 
@@ -21,6 +49,8 @@ UX. One action on the page: compute cable B. The Show and Try again controls kee
 
 ## Slice 03. Course 01, lessons 05 to 08, then Course 02 lesson 00
 
+Not started as a separate slice, and not authorised by this closeout. Pull request 6 already added guided panels to these lessons and to the rest of Course 02. Do not rebuild them from this heading.
+
 Problem. Python is introduced twice, and a student who has never opened a terminal cannot tell the browser page from a program.
 
 Work:
@@ -33,6 +63,8 @@ Work:
 Architecture. Course 02's required prerequisite stays Course 01. Do not add a package install to lesson 00 beyond the existing `requirements.txt` pointer.
 
 ## Slice 04. Feedback, practice, and transfer inside Courses 01 and 02
+
+Not started. Pull request 6 did not replace this list.
 
 Problem. A passed check is not yet a second problem, and an explain box is not a defence.
 
@@ -52,6 +84,6 @@ Architecture. The mastery bank in `src/learn/bank-01.js` and `bank-02.js` is the
 - No pathway rewrite beyond the labels Slice 01 already corrected.
 - No claim that finishing Course 02 makes the student ready for a solver.
 
-## Entry to the sequence
+## Entry
 
-Start Slice 02 only on a new worktree, after this verification is accepted. Follow `docs/DEVELOPMENT_WORKFLOW.md`. Leave `C:\Users\ASUS\studio` and the open pull requests alone.
+Pull request 6 is the Slice 02 delivery. Leave it unmerged until it is reviewed. Do not open the next teaching slice from this file. Follow `docs/DEVELOPMENT_WORKFLOW.md`. Leave `C:\Users\ASUS\studio` and pull requests 2 and 4 alone.
