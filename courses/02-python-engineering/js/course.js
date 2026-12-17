@@ -26,6 +26,7 @@ import {
 } from "./barbench.js";
 import { bootLearning } from "../../../src/learn/course-boot.js";
 import { blockMark, checksPassed, missWithoutAnswer } from "../../../src/learn/check-gate.js";
+import { mountTeaching } from "./teach.js";
 
 const STORAGE_KEY = "academy-course-02";
 
@@ -277,6 +278,7 @@ export function boot() {
   wireTools();
   lockNumbers();
   wireComplete(record);
+  mountTeaching();
   void bootLearning();
 }
 

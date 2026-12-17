@@ -106,9 +106,11 @@
       <p>Magnitude check: √(8.660² + 5²) ≈ √(75.00 + 25) = √100 = 10 kN. The three-decimal components come from <code>formatForce</code> of <code>components2d(10, 30)</code>. The test locks 8.660 and 5.000.</p>
       <p>Now 10 kN at 150 degrees, which is 30 degrees above the negative x-axis. cos 150° = −cos 30° and sin 150° = sin 30°.</p>
       <p>Fx = −8.660 kN, Fy = 5.000 kN. The force points left and up. Dropping the minus sign would make it point right and up, which is a different force of the same size.</p>
-      <p>Dot product of (10, 0) kN with the 30-degree force (8.660, 5.000) kN: 10 × 8.660 + 0 × 5 = 86.603 kN², to three decimals. The angle between them is 30 degrees, and |A| |B| cos 30° = 100 × √3 / 2 = 86.603 kN². The unit of a dot product of two forces is kilonewtons squared. It is not a force. Do not put it on a free-body diagram as if it were a third arrow.</p>
+      <p>The horizontal component before rounding is 10 cos 30°, which begins 8.660254 kN. The dot product of (10, 0) kN with that unrounded force is 10 × 8.660254... + 0 × 5 = 86.602540... kN². To three decimal places that is 86.603 kN². The same unrounded value is |A| |B| cos 30° = 100 × √3 / 2. If you multiply the rounded component printed above, 10 × 8.660 + 0 × 5 = 86.600 kN². The 0.003 kN² gap comes from rounding before the multiplication. 10 × 8.660 is not 86.603. The unit of a dot product of two forces is kilonewtons squared. It is not a force. Do not put it on a free-body diagram as if it were a third arrow.</p>
 
       <h2 id="experiment">Interactive experiment</h2>
+      <p class="beginner-static">Predict how the horizontal part changes from 0 degrees to 90 degrees. Then move the angle and watch Fx = F cos theta and Fy = F sin theta.</p>
+      <div class="beginner" data-beginner="resolve"></div>
       <p>The resolver calls <code>components2d</code> in the browser. Try 10 kN at 150 degrees and read the sign of Fx. Then use the <a href="../labs/vectors.html">laboratory</a>. Change the angle slider and watch the X and Y rows. They are the same function.</p>
       <form data-tool="resolve">
         <label>Force, kN <input name="force" value="10" inputmode="decimal" autocomplete="off"></label>

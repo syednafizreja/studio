@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
@@ -68,6 +69,20 @@ test("plane components use theta from the positive x-axis", () => {
   assert.ok(Math.abs(magnitude(components2d(10, 450)) - 10) < 1e-12);
   assert.ok(Math.abs(components2d(10, 450).y - 10) < 1e-12);
   assert.ok(Math.abs(direction2d(upLeft) - 150) < 1e-9);
+});
+
+test("lesson 03 does not treat 10 times 8.660 as 86.603", () => {
+  const fx = components2d(10, 30).x;
+  const unrounded = 10 * fx;
+  assert.equal(formatForce(fx), "8.660");
+  assert.equal(formatForce(unrounded), "86.603");
+  assert.equal((10 * 8.66).toFixed(3), "86.600");
+  assert.ok(Math.abs(unrounded - 100 * Math.cos(Math.PI / 6)) < 1e-9);
+  const html = readFileSync(new URL("../courses/01-engineering-foundations/lessons/03-components.html", import.meta.url), "utf8");
+  assert.equal(html.includes("10 × 8.660 + 0 × 5 = 86.603"), false);
+  assert.match(html, /10 × 8\.660 \+ 0 × 5 = 86\.600/);
+  assert.match(html, /10 × 8\.660 is not 86\.603/);
+  assert.match(html, /86\.602540/);
 });
 
 test("three-dimensional components round-trip", () => {

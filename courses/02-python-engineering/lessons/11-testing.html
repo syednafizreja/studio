@@ -107,6 +107,8 @@ def test_tie_stress_scales_across_load_cases(force_kN, stress_MPa):
       <p><code>with pytest.raises</code> passes only if that call raises <code>ValueError</code> and the message matches. Returning 0.0, or raising a different type, fails the test. Run the suite from the course folder with <code>python -m pytest</code>. Use the environment that installed the requirements. <code>python -I</code> ignores installed packages, so it is the wrong command for this suite.</p>
       <p>The file <a href="../exercises/lesson11_weak_assert.py">lesson11_weak_assert.py</a> is a debugging challenge. It is wrong on purpose. It asks whether <code>0.1 + 0.2 == 0.3</code> and treats exact equality as success. Run it, read the false result, and do not copy that comparison into a test.</p>
       <h2 id="experiment">Interactive experiment</h2>
+      <p class="beginner-static">Pass an assertion against the computed stress, then fail one on purpose.</p>
+      <div class="beginner" data-beginner="tests"></div>
       <p>This page does not run Python. The <a href="../labs/tolerance.html">tolerance laboratory</a> shows why a rounded display and an exact comparison are different questions.</p>
       <form class="check" data-check="choice" data-correct="model">
         <fieldset>
