@@ -62,14 +62,14 @@
 = f(t + h) [g(t + h) - g(t)] + g(t) [f(t + h) - f(t)].</pre>
       <p>Divide by <code>h</code> and take <code>h -&gt; 0</code>. Continuity of <code>f</code> makes <code>f(t + h) -&gt; f(t)</code>, so</p>
       <pre class='eq'>p' = f g' + g f'.</pre>
-      <p>Quotient rule. Write <code>q = f / g</code> with <code>g /= 0</code>. One rearrangement gives</p>
+      <p>Quotient rule. Write <code>q = f / g</code> with <code>g ≠ 0</code>. One rearrangement gives</p>
       <pre class='eq'>q' = (f' g - f g') / g^2.</pre>
       <p>It is the product rule applied to <code>f * (1/g)</code>, after the derivative of <code>1/g</code> is computed from the definition.</p>
       <p>Chain rule. If <code>y = f(u)</code> and <code>u = g(t)</code>, and the relevant derivatives exist,</p>
       <pre class='eq'>dy/dt = (dy/du) (du/dt).</pre>
       <p>The proof is the definition of <code>dy/du</code> multiplied by the difference quotient of <code>u</code>, with care when the inner increment is zero. The formula is that product of rates.</p>
       <p>Implicit differentiation. On the circle <code>x^2 + y^2 = L^2</code>, differentiate both sides with respect to <code>x</code>, treating <code>y</code> as a function of <code>x</code>:</p>
-      <pre class='eq'>2 x + 2 y y' = 0,    y' = -x / y,    y /= 0.</pre>
+      <pre class='eq'>2 x + 2 y y' = 0,    y' = -x / y,    y ≠ 0.</pre>
       <p>Higher derivatives are derivatives of derivatives. If <code>v = ds/dt</code>, then <code>a = dv/dt = d^2 s / dt^2</code>.</p>
       <h2 id="engineering">Engineering and computational application</h2>
       <p>Cantilever: <code>delta = P L^3 / (3 E I)</code> with <code>P</code>, <code>E</code> and <code>I</code> fixed. The chain, or the power rule in <code>L</code>, gives</p><pre class='eq'>d(delta)/dL = P L^2 / (E I) = 3 delta / L.</pre><p>With the classroom numbers, <code>delta = 1/750 m</code> and <code>L = 2 m</code>, so the sensitivity is <code>0.002</code> metres of tip movement per metre of length. A relative change satisfies <code>d(delta)/delta = 3 dL/L</code>. One percent in length is about three percent in tip displacement. That factor 3 is the exponent, not a code safety factor.</p><p>Moment example, product rule: <code>F(t) = 10 + 2 t</code> newtons and lever <code>r(t) = 0.4 - 0.1 t</code> metres. <code>M = F r</code>. At <code>t = 0</code>, <code>M = 4 N m</code> and <code>M' = 2*0.4 + 10*(-0.1) = -0.2 N m/s</code>.</p><p>Acceleration of the classroom motion is the constant 2 m/s^2. For a later oscillator, <code>a = - (c v + k x) / m</code> from Newton's law. The second derivative is not optional there. It is the left side of the law.</p>

@@ -149,11 +149,14 @@ const draw = {
     ]);
   },
   async deck() {
+    const allowed = ["bar_truss.inp", "bar_nlgeom.inp", "patch_cps3.inp", "shell_s4.inp", "column_buckle.inp", "kingpost.inp"];
+    const chosen = document.querySelector("#deck")?.value;
+    const file = allowed.includes(chosen) ? chosen : "bar_truss.inp";
     clearPlot();
-    plot.appendChild(node("text", { x: 40, y: 80, fill: "#ecebe8", "font-size": 16 }, "keywords from the file"));
+    plot.appendChild(node("text", { x: 40, y: 80, fill: "#ecebe8", "font-size": 16 }, file));
     let text = "";
     try {
-      const response = await fetch("../calculix/bar_truss.inp");
+      const response = await fetch(`../calculix/${file}`);
       if (!response.ok) throw new Error(String(response.status));
       text = await response.text();
     } catch (error) {
@@ -170,7 +173,7 @@ const draw = {
       plot.appendChild(node("text", { x: 40, y: 120 + index * 22, fill: "#22d3ee", "font-size": 14 }, keyword));
     });
     say([
-      "The deck was read. It was not solved.",
+      `${file} was read. It was not solved.`,
       `element ${type}`,
       `nodes ${Object.keys(parsed.nodes).length}`,
       `keywords ${parsed.keywords.length}`,

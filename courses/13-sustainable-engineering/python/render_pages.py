@@ -43,7 +43,7 @@ LESSONS = [
     ("17", "17-sensitivity.html", "Sensitivity and scenario analysis"),
     ("18", "18-optimisation.html", "Carbon and structural optimisation"),
     ("19", "19-studies.html", "Reading real structural-carbon studies"),
-    ("20", "20-project.html", "Integrated project: life-cycle carbon assessment of a structural system"),
+    ("20", "20-project.html", "Integrated project: a synthetic member carbon screen"),
 ]
 
 LABS = [

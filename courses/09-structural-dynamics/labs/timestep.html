@@ -24,6 +24,7 @@
       <p class="stand">The curve is the base-10 logarithm of the absolute displacement error at half a period.</p>
       <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/check_course.py</code>. The page does not run OpenSeesPy. The picture is SVG. A result here is not a certificate.</p>
       
+      <label>Steps over half a period <input id="steps" type="range" min="4" max="80" value="20" step="2"></label>
       <svg id="plot" class="svg-lab" viewBox="0 0 640 320" role="img" aria-label="Time-step convergence laboratory"></svg>
       <pre id="readout" class="step-readout"></pre>
       <p>The error falls for this smooth linear force. That is not a proof for a yield event inside a step.</p>

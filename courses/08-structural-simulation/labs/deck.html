@@ -24,7 +24,16 @@
       <p class="stand">The deck is read. It is not solved in the browser.</p>
       <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/check_course.py</code>. The page does not run CalculiX or OpenSeesPy. The picture is SVG.</p>
       <div class="controls">
-        <p>The file is calculix/bar_truss.inp.</p>
+        <label>Deck file
+          <select id="deck">
+            <option value="bar_truss.inp" selected>bar_truss.inp</option>
+            <option value="bar_nlgeom.inp">bar_nlgeom.inp</option>
+            <option value="patch_cps3.inp">patch_cps3.inp</option>
+            <option value="shell_s4.inp">shell_s4.inp</option>
+            <option value="column_buckle.inp">column_buckle.inp</option>
+            <option value="kingpost.inp">kingpost.inp</option>
+          </select>
+        </label>
       </div>
       <svg id="plot" class="svg-lab" viewBox="0 0 640 320" role="img" aria-label="CalculiX input-deck explorer"></svg>
       <pre id="readout" class="step-readout"></pre>

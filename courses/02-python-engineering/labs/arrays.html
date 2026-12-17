@@ -34,7 +34,8 @@
       <p class="stand">A cell is a row and a column, not a force.</p>
       <p class="callout">This page does not run Python. The picture is JavaScript in your browser. The same quantities are calculated by <code>python/barbench.py</code> when you run that file on your computer.</p>
       
-      <p>Three sections are stored as rows of width and depth, in millimetres. T1 is 20 by 40, T2 is 25 by 25, and T3 is 100 by 150.</p>
+      <p>Three sections are stored as rows of width and depth, in millimetres. The control sets column 0 of T1. At 20 mm that row is 20 by 40. T2 is 25 by 25, and T3 is 100 by 150.</p>
+      <label>T1 width, column 0, in mm <input id="width" type="range" min="10" max="80" value="20" step="1"></label>
       <table>
         <thead><tr><th>Bar</th><th>Column 0, width</th><th>Column 1, depth</th></tr></thead>
         <tbody id="grid"></tbody>

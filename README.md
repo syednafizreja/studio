@@ -10,7 +10,7 @@ The Course 14 teaching beam is drawn in the course, not on the Academy homepage.
 
 The count in the forty rooms reads the ShellBench base case, stored in [`src/rooms.js`](src/rooms.js). It does not calculate a building. The whole-building median is 5.66%. The floor median is 14.3%. In 32 of 33 buildings the shell floor is lighter. 5.7% is that median to one decimal place. The boundary is A1-A3 material per square metre of floor, at screening level, on one code-checked slab per building. It is not a life-cycle total, and it is not a seismic-safety claim.
 
-The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <https://syednafizreja.github.io/studio/studio.html#/push>. Pathways are at <https://syednafizreja.github.io/studio/pathways.html>. The record in this browser is at <https://syednafizreja.github.io/studio/learning.html>. The seven research dossiers are at <https://syednafizreja.github.io/studio/research.html>.
+The Academy is at [the public site](https://syednafizreja.github.io/studio/). Studio, the forty-room lesson, is at [studio.html#/push](https://syednafizreja.github.io/studio/studio.html#/push). Pathways are at [pathways.html](https://syednafizreja.github.io/studio/pathways.html). The record in this browser is at [learning.html](https://syednafizreja.github.io/studio/learning.html). The seven published research dossiers are at [research.html](https://syednafizreja.github.io/studio/research.html). An interactive campaign that would rerun a study is not one of those pages.
 
 ## The open work
 
@@ -28,15 +28,15 @@ The Academy is at <https://syednafizreja.github.io/studio/>. The lesson is at <h
 | Course 06 | Coordinates, parametric surfaces, a mesh, and one educational shell. Not ShellForm, and not a finite-element model. |
 | Course 07 | A bar, a truss, a beam, and a plane-stress triangle, from the strong form to a checked solver. Not a plate, a shell, or a design-code check. |
 | Course 08 | Elementary CalculiX and OpenSeesPy models, checked where the formulations match. Not a shell design, a nonlinear shell proof, or a ground-motion record. |
-| Course 09 | Structural dynamics and a small earthquake model, from one mass to a checked OpenSeesPy oscillator. Not a design-code check, a recorded suite, or a validated assessment. |
-| Course 10 | Curvature, an educational force-density network, and an educational shell model through buckling. Not ShellForm, not the ribs study, and not a design-code shell. |
+| Course 09 | One mass on a spring, modes, a response spectrum, a teaching hysteresis loop, and a small OpenSeesPy history. Not a design-code check, a multi-record campaign, or a fibre-section building. |
+| Course 10 | Curvature, membrane and bending, force density, an educational shell, linear buckling, and a geometric nonlinear path. A local CalculiX run is not a design-code check, and this course is not ShellForm. |
 | Course 11 | Stress, an educational return map, and a separate OpenSees flag reading. Not a validated alloy, and not the diagrid campaign. |
 | Course 12 | Design variables, a surrogate, and a candidate checked on the original beam model. Not a completed optimisation programme, and not the diagrid campaign. |
 | Course 13 | A functional unit, a boundary, and a synthetic member comparison. Not a building life-cycle assessment, and not a market ranking of steel and concrete. |
 | Course 14 | A configuration, a test, and a manifest for one classroom beam. Not a validated structure, and not a professional software qualification. |
 | Course 15 | A question, the evidence that can support it, and a manuscript another person can inspect. The page does not submit a paper. Publication is not offered. |
 | Course 16 | The boundary of Courses 09 to 13, and of pavement carbon as a research record. No study is rerun. |
-| Paths | Pathways 01 and 02 are available to begin. All twelve pathways are available. None is in development, and none is only named. A pathway status is not a course status. |
+| Paths | All twelve pathways are published, so each can be opened. Available does not mean the path contains every course it depends on. A pathway status is not a course status, and it is not a claim of complete coverage. |
 | Research | Seven dossiers. Each states a question, the methods, and the tools, and quotes stored results. An interactive module of a full research campaign is not a page on this site. |
 
 Drag the cyan tip. Drag empty space to look around. Try. A miss draws what is left, in sand, and keeps the lesson back. The next room stays shut until this one is done. Progress stays in this browser. It is not an account.
@@ -58,6 +58,8 @@ The research pages name the source studies. A tool named on a course is not a cl
 ![Six limits. A cleared room is not a grade. Thickness is not a finite-element analysis. The count does not calculate, and it is not a life-cycle total. Diagrid, ribs, and ShellForm are not lessons. All twelve pathways are available. Publication is not offered, and the studies are not rerun.](assets/limits.svg)
 
 Clearing a room is a record in this browser. It is not a grade, a certificate, or research-grade practice. The Academy does not offer admission to a degree, and it does not offer publication.
+
+A lesson mark records that the numeric and choice checks on that page were passed in this browser. A knowledge check is formative. An explain box stores a short written response. It is not an oral defence and it does not prove competence. An oral defence needs a separate rubric and another person. A project is assessed by the derivation, the independent check, and that defence, not by the browser button. Reading a research dossier is not a rerun of the study.
 
 The thickness check is a teaching model. It is not a finite-element analysis and not a code check. The count quotes marks copied from ShellBench. It does not calculate them.
 

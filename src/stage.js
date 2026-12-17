@@ -530,15 +530,10 @@ export function createStage(container) {
 
   function nudge(right, up, depth) {
     if (flying || !currentRoom) return;
-    const x = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
-    const y = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
-    const look = new THREE.Vector3();
-    camera.getWorldDirection(look);
-    const next = new THREE.Vector3(student[0], student[1], student[2]);
-    next.addScaledVector(x, right);
-    next.addScaledVector(y, up);
-    next.addScaledVector(look, depth);
-    const locked = constrain([next.x, next.y, next.z], currentRoom);
+    const locked = constrain(
+      [student[0] + right, student[1] + up, student[2] + depth],
+      currentRoom,
+    );
     if (!locked) return;
     student = locked;
     onStudent(student);

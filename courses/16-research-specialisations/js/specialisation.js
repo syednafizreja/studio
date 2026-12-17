@@ -2,6 +2,17 @@
    Stored ShellBench marks already printed on the Academy homepage.
    This file does not recompute the count. */
 
+export const LESSONS = [
+  ["00", "00-specialisation.html", "What a specialisation is"],
+  ["01", "01-seismic.html", "Seismic models, without a shake table"],
+  ["02", "02-shells.html", "Shells, form-finding, and what was not analysed"],
+  ["03", "03-materials.html", "The return map is not the fuse"],
+  ["04", "04-optimisation.html", "A non-dominated set is not the global front"],
+  ["05", "05-carbon.html", "The stored carbon count, with its boundary"],
+  ["06", "06-pavement.html", "A pavement model is not a pavement that was built"],
+  ["07", "07-next.html", "The next study, with the door still named"],
+];
+
 export const WHOLE_BUILDING_FRACTION = 0.0566346;
 export const FLOOR_FRACTION = 0.143377;
 export const LIGHTER_BUILDINGS = 32;

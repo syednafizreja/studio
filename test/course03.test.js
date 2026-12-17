@@ -57,6 +57,7 @@ test("sixteen lessons teach the same sections", () => {
     }
     assert.equal(html.includes("\u2014"), false, id);
     assert.equal(html.includes("\u2013"), false, id);
+    assert.equal(html.includes("/="), false, `${id} uses /= for not-equal`);
   }
 });
 
@@ -94,6 +95,8 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   assert.match(home, /courses\/01-engineering-foundations\/index\.html/);
   assert.match(home, /studio\.html#\/push/);
   assert.equal(home.includes('data-state="development"'), false);
+  assert.match(read(path.join(course, "labs", "timestep.html")), /id="steps"/);
+  assert.equal(read(path.join(course, "labs", "timestep.html")).includes("No slider"), false);
 });
 
 test("the classroom snapshot matches the JavaScript twin", () => {

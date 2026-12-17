@@ -191,15 +191,23 @@ function render() {
       "Pseudo-acceleration is omega squared times spectral displacement. It is not defined as the peak absolute acceleration.",
     ]);
   } else if (lab === "signal") {
+    const scale = numberValue("#scale", 1);
     const series = teachingMotion();
-    const duration = significantDuration(series);
-    drawSeries(series.acceleration_m_per_s2.filter((_, index) => index % 2 === 0));
+    const scaled = {
+      ...series,
+      acceleration_m_per_s2: series.acceleration_m_per_s2.map((value) => value * scale),
+      pga_m_per_s2: series.pga_m_per_s2 * scale,
+      mean_m_per_s2: series.mean_m_per_s2 * scale,
+    };
+    const duration = significantDuration(scaled);
+    const plain = significantDuration(series);
+    drawSeries(scaled.acceleration_m_per_s2.filter((_, index) => index % 2 === 0));
     say([
       "Synthetic modulated sine. Event: none. Station: none. Component: one teaching horizontal component.",
-      `Samples ${series.samples}. Time step ${series.dt_s} s. Duration ${formatNumber(series.duration_s, 2)} s.`,
-      `Peak absolute acceleration ${formatNumber(series.pga_m_per_s2, 4)} m/s^2. Mean ${formatNumber(series.mean_m_per_s2, 6)} m/s^2.`,
-      `Time from 5 percent to 95 percent of cumulative squared acceleration: ${formatNumber(duration.duration_s, 3)} s.`,
-      "Scaling the peak to 1 m/s^2 did not match a design spectrum. The checksum is in data/PROVENANCE.md.",
+      `Scale ${formatNumber(scale, 2)}. Samples ${series.samples}. Time step ${series.dt_s} s. Duration ${formatNumber(series.duration_s, 2)} s.`,
+      `Peak absolute acceleration ${formatNumber(scaled.pga_m_per_s2, 4)} m/s^2. Mean ${formatNumber(scaled.mean_m_per_s2, 6)} m/s^2.`,
+      `Time from 5 percent to 95 percent of cumulative squared acceleration: ${formatNumber(duration.duration_s, 3)} s. Unscaled, that interval is ${formatNumber(plain.duration_s, 3)} s.`,
+      "Multiplying every sample by the same scale changes the peak and leaves the significant duration unchanged. The checksum of the unscaled series is in data/PROVENANCE.md.",
     ]);
   } else if (lab === "twodof") {
     const force = numberValue("#force", 1000);
@@ -236,17 +244,19 @@ function render() {
       "This picture is not an OpenSees eigenvector.",
     ]);
   } else if (lab === "participation") {
-    const modal = participation();
+    const mass = numberValue("#mass", MASS_KG);
+    const modal = participation(mass);
     clearPlot();
     modal.effective_kg.forEach((mass, index) => {
-      const height = mass / 2000 * 200;
+      const height = (mass / modal.total_kg) * 180;
       plot.append(node("rect", { x: 120 + index * 180, y: 260 - height, width: 80, height, fill: "#22d3ee" }));
       plot.append(node("text", { x: 120 + index * 180, y: 280, fill: "#ecebe8", "font-size": "13" }, `mode ${index + 1}`));
     });
     say([
+      `Each floor mass ${formatNumber(mass, 1)} kg.`,
       `Effective modal mass, mode 1: ${formatNumber(modal.effective_kg[0], 4)} kg.`,
       `Effective modal mass, mode 2: ${formatNumber(modal.effective_kg[1], 4)} kg.`,
-      `Sum ${formatNumber(modal.total_kg, 4)} kg. The two masses together are 2000 kg.`,
+      `Sum ${formatNumber(modal.total_kg, 4)} kg. At 1000 kg on each floor the two masses together are 2000 kg, and the sum of the effective masses matches that total.`,
       `Participation factors ${formatNumber(modal.gamma[0], 4)} and ${formatNumber(modal.gamma[1], 4)}.`,
       "A complete basis of this shear building accounts for the whole mass. Truncation does not.",
     ]);
@@ -322,26 +332,37 @@ function render() {
       "This spring is not a NiTi return map and not an OpenSees SelfCentering material.",
     ]);
   } else if (lab === "timestep") {
-    const errors = [4, 10, 20, 40, 80].map((count) => {
+    const steps = Math.max(4, Math.round(numberValue("#steps", 20)));
+    const counts = [4, 10, 20, 40, 80];
+    const errors = counts.map((count) => {
       const result = newmarkStepHistory(count);
       return Math.abs(result.displacement_m - result.exact_m);
     });
+    const chosen = newmarkStepHistory(steps);
+    const chosenError = Math.abs(chosen.displacement_m - chosen.exact_m);
     drawSeries(errors.map((value) => Math.log10(value)));
     say([
       "Vertical values are log10 of the absolute displacement error at half a period, for 4, 10, 20, 40 and 80 steps.",
-      errors.map((value, index) => `${[4, 10, 20, 40, 80][index]} steps: ${formatNumber(value, 8)} m`).join("\n"),
+      errors.map((value, index) => `${counts[index]} steps: ${formatNumber(value, 8)} m`).join("\n"),
+      `At ${steps} steps the absolute error is ${formatNumber(chosenError, 8)} m. Numerical ${formatNumber(chosen.displacement_m, 8)} m. Exact ${formatNumber(chosen.exact_m, 8)} m.`,
       "The error falls as the step is refined for this smooth force. That is not a proof for a nonsmooth yield event.",
     ]);
   } else if (lab === "opensees") {
+    const mass = numberValue("#mass", MASS_KG);
+    const stiffness = numberValue("#stiffness", STIFFNESS_N_PER_M);
+    const period = naturalPeriod(stiffness, mass);
+    const width = Math.min(520, period * 900);
     clearPlot();
     plot.append(node("text", { x: 56, y: 80, fill: "#ecebe8", "font-size": "16" }, "This page does not run OpenSeesPy."));
     plot.append(node("text", { x: 56, y: 120, fill: "#9aa3ab", "font-size": "14" }, "The script is python/solvers/opensees_models.py."));
-    plot.append(node("text", { x: 56, y: 160, fill: "#22d3ee", "font-size": "14" }, `Analytical period ${formatNumber(naturalPeriod(), 6)} s.`));
+    plot.append(node("text", { x: 56, y: 160, fill: "#22d3ee", "font-size": "14" }, `Analytical period ${formatNumber(period, 6)} s.`));
+    plot.append(node("line", { x1: 56, y1: 220, x2: 56 + width, y2: 220, stroke: "#22d3ee", "stroke-width": "8" }));
     say([
-      "SDOF check: truss of area 1 m^2 and length 1 m, modulus equal to the spring stiffness, mass 1000 kg.",
-      "Newmark average acceleration, 20 steps, constant 1000 N. Exact half-period displacement 0.002 m.",
-      "The shear-building eigenproblem uses two of those trusses. The frame with free joint rotation is a different model.",
-      "Run the script where OpenSeesPy is installed. If the import fails, the exercise says so and does not invent a displacement.",
+      "This page does not run OpenSeesPy. The period is the analytical check the script is meant to match.",
+      `Mass ${formatNumber(mass, 1)} kg. Stiffness ${formatNumber(stiffness, 1)} N/m.`,
+      `Period ${formatNumber(period, 6)} s. At 1000 kg and 1000000 N/m the period is ${formatNumber(naturalPeriod(), 6)} s.`,
+      "The cyan bar is that period, not a displacement from OpenSees.",
+      "Run python/solvers/opensees_models.py where OpenSeesPy is installed. If the import fails, report the absence and do not invent a displacement.",
     ]);
   } else if (lab === "diaphragm") {
     const diaphragm = numberValue("#kd", 5e4);

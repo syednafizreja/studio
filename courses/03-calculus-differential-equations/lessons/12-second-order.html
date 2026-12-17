@@ -71,7 +71,7 @@ r = [-c ± sqrt(c^2 - 4 m k)] / (2 m).</pre>
       <pre class='eq'>x(t) = exp(-zeta omega_n t) [A cos(omega_d t) + B sin(omega_d t)].</pre>
       <p>Classroom damper <code>c = 4</code>: <code>zeta = 4/40 = 0.1</code>, <code>omega_d = sqrt(99) rad/s</code>. Initial conditions <code>x(0) = 0.02</code>, <code>v(0) = 0</code> give <code>A = 0.02</code> and <code>B = (zeta omega_n A) / omega_d</code>.</p>
       <p>Critical damping is the repeated root <code>r = -omega_n</code>, solution <code>(A + B t) exp(-omega_n t)</code>. Overdamping is two distinct negative real roots and two real exponentials, no oscillation.</p>
-      <p>Particular solution for <code>F = F0 cos(Omega t)</code>, undamped, <code>Omega /= omega_n</code>: try <code>x_p = D cos(Omega t)</code>.</p>
+      <p>Particular solution for <code>F = F0 cos(Omega t)</code>, undamped, <code>Omega ≠ omega_n</code>: try <code>x_p = D cos(Omega t)</code>.</p>
       <pre class='eq'>D = F0 / (k - m Omega^2).</pre>
       <p>With damping, the steady amplitude is</p>
       <pre class='eq'>X = F0 / sqrt( (k - m Omega^2)^2 + (c Omega)^2 ).</pre>

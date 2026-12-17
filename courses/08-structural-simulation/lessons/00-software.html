@@ -56,7 +56,7 @@
       <h2 id="objectives">Learning objectives</h2>
 <ul><li>Name the stages from a mesh to a checked displacement.</li><li>Separate an educational stiffness routine from CalculiX and from OpenSeesPy.</li><li>Say what a converged run still does not establish.</li></ul>
 <h2 id="previous">Required previous knowledge</h2>
-<p>Courses 01 to 07. You can form a bar stiffness, assemble it, impose a support, and recover a reaction. You have not been assumed to know CalculiX or OpenSeesPy.</p>
+<p>Required before this lesson: Course 07 (The bar element and the meaning of K u = F). Helpful review, which does not block the lesson: Course 05 (The closed-form beam and bar used as checks); Course 02 (A local Python run, because the browser does not start CalculiX or OpenSeesPy). Later connection: Course 09 (A later course writes an oscillator for a solver); Course 10 (A shell deck is a later idealisation, not this course's bar).</p>
 <h2 id="intuition">Intuition</h2>
 <p>Course 07 kept the element matrices in view. A production solver still builds those matrices, but the input is a deck or a script and the output is a file of fields.</p>
 <p>The need for that software is practical. A frame, a shell, a contact face, or a time history is too large to assemble by hand. The theory does not become optional because the assembly is hidden.</p>

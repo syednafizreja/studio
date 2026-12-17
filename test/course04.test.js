@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { snapshot } from "../courses/04-linear-algebra-numerical-methods/js/linalg.js";
+import { classroomChain, snapshot } from "../courses/04-linear-algebra-numerical-methods/js/linalg.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const course = fileURLToPath(new URL("../courses/04-linear-algebra-numerical-methods/", import.meta.url));
@@ -95,6 +95,14 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   assert.match(home, /courses\/01-engineering-foundations\/index\.html/);
   assert.match(home, /studio\.html#\/push/);
   assert.equal(home.includes('data-state="development"'), false);
+  for (const name of ["elimination.html", "assembly.html", "iterative.html"]) {
+    assert.match(read(path.join(course, "labs", name)), /id="stiffness"/, name);
+  }
+  assert.match(read(path.join(course, "labs", "pivoting.html")), /id="digits"/);
+  assert.match(read(path.join(course, "labs", "qr.html")), /id="column"/);
+  const two = classroomChain(2);
+  assert.ok(Math.abs(two.displacements[1] - 0.1) < 1e-12);
+  assert.ok(Math.abs(two.displacements[2] - 0.2) < 1e-12);
 });
 
 test("the classroom snapshot matches the JavaScript twin", () => {

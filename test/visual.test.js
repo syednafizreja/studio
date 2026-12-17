@@ -46,6 +46,11 @@ test("the lesson visuals use the course functions", () => {
   const one = assembleBar(1, 0, BAR_N_N);
   const four = assembleBar(4, 0, BAR_N_N);
   assert.ok(Math.abs(one.displacement[1] - four.displacement[4]) < 1e-9);
+  assert.equal(sceneFor("01", "00"), "sag");
+  const opening = readFileSync(new URL("../src/atlas/visual/scenes.js", import.meta.url), "utf8");
+  const sag = opening.slice(opening.indexOf("sag:"), opening.indexOf("units:"));
+  assert.equal(sag.includes("workedJoint"), false);
+  assert.equal(sag.includes("7.321"), false);
   assert.equal(sceneFor("11", "16"), "identify");
   assert.equal(sceneFor("11", "12"), "return-map");
   assert.equal(sceneFor("12", "12"), "opt-gp");

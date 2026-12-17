@@ -449,9 +449,12 @@ function bootIntegrators() {
 function bootTimestep() {
   const svg = document.querySelector("#plot");
   const draw = () => {
+    const chosen = Math.min(320, Math.max(20, Number(document.querySelector("#steps").value)));
     const counts = [20, 40, 80, 160, 320];
     const euler = counts.map((n) => [n, undampedPeriodError(eulerStep, n)]);
     const rk = counts.map((n) => [n, undampedPeriodError(rk4Step, n)]);
+    const eulerNow = undampedPeriodError(eulerStep, chosen);
+    const rkNow = undampedPeriodError(rk4Step, chosen);
     clear(svg);
     const x0 = Math.log10(16);
     const x1 = Math.log10(400);
@@ -460,13 +463,16 @@ function bootTimestep() {
     axes(svg, x0, x1, y0, y1, "log10 steps", "log10 |error|, m");
     curve(svg, euler.map((row) => [Math.log10(row[0]), Math.log10(row[1])]), x0, x1, y0, y1, SAND);
     curve(svg, rk.map((row) => [Math.log10(row[0]), Math.log10(Math.max(row[1], 1e-16))]), x0, x1, y0, y1, CYAN);
+    const markX = sx(Math.log10(chosen), x0, x1);
+    svg.append(el("line", { x1: markX, y1: PAD, x2: markX, y2: H - PAD, stroke: INK, "stroke-width": 1 }));
     const ratioE = euler[0][1] / euler[1][1];
     const ratioR = rk[0][1] / rk[1][1];
     const lines = counts.map((n, i) => `${n} steps  Euler ${formatNumber(euler[i][1], 4)} m   RK4 ${formatNumber(rk[i][1], 4)} m`);
     say(
-      `${lines.join("\n")}\nDoubling the steps from 20 to 40 multiplies the Euler error by about 1/${formatNumber(ratioE, 2)} and the RK4 error by about 1/${formatNumber(ratioR, 2)}. Order 1 predicts a factor near 2. Order 4 predicts a factor near 16. Sand is Euler. Cyan is RK4. The errors are against the analytical displacement, not against each other.`,
+      `${lines.join("\n")}\nAt ${chosen} steps the Euler error is ${formatNumber(eulerNow, 6)} m and the RK4 error is ${formatNumber(rkNow, 6)} m.\nDoubling the steps from 20 to 40 multiplies the Euler error by about 1/${formatNumber(ratioE, 2)} and the RK4 error by about 1/${formatNumber(ratioR, 2)}. Order 1 predicts a factor near 2. Order 4 predicts a factor near 16. Sand is Euler. Cyan is RK4. The ink line marks the step count you set. The errors are against the analytical displacement, not against each other.`,
     );
   };
+  document.querySelector("#steps").addEventListener("input", draw);
   draw();
 }
 

@@ -4,6 +4,7 @@
 import { PROJECTS } from "./research.js";
 
 const lesson = (id, file, title) => ({ id, file, title, publication: "available" });
+const know = (course, competency) => Object.freeze({ course, competency });
 
 export const COURSES = Object.freeze([
   {
@@ -14,6 +15,12 @@ export const COURSES = Object.freeze([
     short: "Course 01",
     publication: "available",
     recommends: [],
+    requiredPrerequisites: [know(null, "Ordinary arithmetic, and a right angle")],
+    recommendedReview: [],
+    advancedContext: [
+      know("02", "The first Python file becomes a program you can run again"),
+      know("05", "The cable joint becomes a beam, a truss, and a frame"),
+    ],
     lessons: [
       lesson("00", "00-entering.html", "Entering computational engineering"),
       lesson("01", "01-quantities.html", "Quantities, units and measurement"),
@@ -34,6 +41,9 @@ export const COURSES = Object.freeze([
     short: "Course 02",
     publication: "available",
     recommends: ["01"],
+    requiredPrerequisites: [know("01", "Units, a force that is not a measurement, and the first Python file")],
+    recommendedReview: [],
+    advancedContext: [know("03", "A function that returns a number, which calculus then differentiates")],
     lessons: [
       lesson("00", "00-environment.html", "The engineering computing environment"),
       lesson("01", "01-variables.html", "Variables, types and expressions"),
@@ -59,6 +69,15 @@ export const COURSES = Object.freeze([
     short: "Course 03",
     publication: "available",
     recommends: ["01", "02"],
+    requiredPrerequisites: [
+      know("01", "A force, a length, and algebra of a linear expression"),
+      know("02", "A function that returns a number rather than only printing it"),
+    ],
+    recommendedReview: [],
+    advancedContext: [
+      know("04", "One equation becomes a system of equations"),
+      know("09", "The oscillator returns as structural dynamics"),
+    ],
     lessons: [
       lesson("00", "00-modelling.html", "Mathematical modelling and functions"),
       lesson("01", "01-algebra.html", "Algebraic foundations"),
@@ -85,7 +104,16 @@ export const COURSES = Object.freeze([
     lead: "From vectors and matrices to engineering systems, eigenvalues and computational solutions.",
     short: "Course 04",
     publication: "available",
-    recommends: ["01", "02", "03"],
+    recommends: ["01", "03"],
+    requiredPrerequisites: [
+      know("01", "Equilibrium of a particle, and components of a force"),
+      know("03", "Rearranging one equation, and a derivative as a slope"),
+    ],
+    recommendedReview: [know("02", "Python before the stiffness project and the notebooks")],
+    advancedContext: [
+      know("05", "Two equations become the two reactions of a beam"),
+      know("07", "A residual and a linear solve become element assembly"),
+    ],
     lessons: [
       lesson("00", "00-systems.html", "From equations to systems"),
       lesson("01", "01-vectors.html", "Vectors and matrices"),
@@ -113,7 +141,16 @@ export const COURSES = Object.freeze([
     short: "Course 05",
     publication: "available",
     home: "linked",
-    recommends: ["01", "02", "03", "04"],
+    recommends: ["01", "04"],
+    requiredPrerequisites: [
+      know("01", "Forces, components, and the cable joint"),
+      know("04", "Two equations for two unknown reactions"),
+    ],
+    recommendedReview: [
+      know("02", "Running the Python twin of a laboratory"),
+      know("03", "Integration before the deflection lesson"),
+    ],
+    advancedContext: [know("07", "The beam and the bar are the closed-form checks for an element")],
     lessons: [
       lesson("00", "00-loads.html", "How Structures Carry Loads"),
       lesson("01", "01-supports.html", "Supports and Boundary Conditions"),
@@ -141,7 +178,20 @@ export const COURSES = Object.freeze([
     short: "Course 06",
     publication: "available",
     home: "linked",
-    recommends: ["01", "02", "03", "04", "05"],
+    recommends: ["01", "05"],
+    requiredPrerequisites: [
+      know("01", "Coordinates and a vector"),
+      know("05", "A free-body diagram, so a curve can be read as a structure"),
+    ],
+    recommendedReview: [
+      know("02", "Python before the computational-geometry lesson"),
+      know("03", "A derivative before curvature"),
+      know("04", "A linear transform written as a matrix"),
+    ],
+    advancedContext: [
+      know("07", "A mesh becomes an element model"),
+      know("10", "A surface becomes a shell"),
+    ],
     lessons: [
       lesson("00", "00-what-is-geometry.html", "What Is Computational Geometry?"),
       lesson("01", "01-coordinates.html", "Coordinates and Reference Frames"),
@@ -169,7 +219,17 @@ export const COURSES = Object.freeze([
     short: "Course 07",
     publication: "available",
     home: "linked",
-    recommends: ["01", "02", "03", "04", "05", "06"],
+    recommends: ["04", "05", "06"],
+    requiredPrerequisites: [
+      know("04", "A linear system and a residual"),
+      know("05", "The axial bar, the truss, and the beam as closed forms"),
+      know("06", "A coordinate and a mesh as geometry, not as a solved model"),
+    ],
+    recommendedReview: [
+      know("02", "Python before the course scripts"),
+      know("03", "An integral before quadrature"),
+    ],
+    advancedContext: [know("08", "The same bar is written as a CalculiX or OpenSeesPy deck")],
     lessons: [
       lesson("00", "00-what-is-fem.html", "What Is the Finite Element Method?"),
       lesson("01", "01-governing-equations.html", "Governing Equations and Boundary Conditions"),
@@ -198,7 +258,16 @@ export const COURSES = Object.freeze([
     short: "Course 08",
     publication: "available",
     home: "linked",
-    recommends: ["01", "02", "03", "04", "05", "06", "07"],
+    recommends: ["07"],
+    requiredPrerequisites: [know("07", "The bar element and the meaning of K u = F")],
+    recommendedReview: [
+      know("05", "The closed-form beam and bar used as checks"),
+      know("02", "A local Python run, because the browser does not start CalculiX or OpenSeesPy"),
+    ],
+    advancedContext: [
+      know("09", "A later course writes an oscillator for a solver"),
+      know("10", "A shell deck is a later idealisation, not this course's bar"),
+    ],
     lessons: [
       lesson("00", "00-software.html", "From FEM theory to engineering software"),
       lesson("01", "01-workflow.html", "The complete simulation workflow"),
@@ -225,11 +294,22 @@ export const COURSES = Object.freeze([
     id: "09",
     folder: "09-structural-dynamics",
     title: "Structural Dynamics and Earthquake Engineering",
-    lead: "From a vibrating mass to nonlinear seismic analysis of structural systems.",
+    lead: "One mass on a spring, then modes, a response spectrum, a teaching hysteresis loop, and a small OpenSeesPy history. Not a design-code check, a multi-record campaign, or a fibre-section building.",
     short: "Course 09",
     publication: "available",
     home: "linked",
-    recommends: ["01", "02", "03", "04", "05", "06", "07", "08"],
+    recommends: ["03", "05"],
+    requiredPrerequisites: [
+      know("03", "A second-order oscillator and a derivative with respect to time"),
+      know("05", "A free-body diagram and Newton's second law on a mass"),
+    ],
+    recommendedReview: [
+      know("01", "Units, so a period is in seconds"),
+      know("04", "Eigenvalues before the modal lessons"),
+      know("07", "A stiffness matrix before the multi-degree lessons"),
+      know("08", "What a solver input is, before the OpenSeesPy lessons"),
+    ],
+    advancedContext: [know("16", "The dossier boundary for a seismic study this course does not rerun")],
     lessons: [
       lesson("00", "00-why.html", "Why structures vibrate"),
       lesson("01", "01-equation.html", "Deriving the equation of motion"),
@@ -258,11 +338,21 @@ export const COURSES = Object.freeze([
     id: "10",
     folder: "10-shell-mechanics",
     title: "Shell Mechanics, Form-Finding and Structural Stability",
-    lead: "From curved geometry and force-density form-finding to finite element shell analysis and buckling.",
+    lead: "Curvature, membrane and bending, force density, an educational shell, linear buckling, and a geometric nonlinear path. A local CalculiX run is not a design-code check, and this course is not ShellForm.",
     short: "Course 10",
     publication: "available",
     home: "linked",
-    recommends: ["01", "02", "03", "04", "05", "06", "07", "08", "09"],
+    recommends: ["05", "06", "07"],
+    requiredPrerequisites: [
+      know("05", "Free-body diagrams and stress resultants"),
+      know("06", "A parametric surface"),
+      know("07", "A bar, a beam element, and a plane-stress triangle as idealisations"),
+    ],
+    recommendedReview: [
+      know("04", "A residual, before the equilibrium laboratory"),
+      know("08", "How a CalculiX deck is read, before the shell deck lesson"),
+    ],
+    advancedContext: [know("16", "ShellForm and the ribs study are dossiers, not this course")],
     lessons: [
       lesson("00", "00-what.html", "What is a structural shell?"),
       lesson("01", "01-surfaces.html", "Geometry of curved surfaces"),
@@ -294,7 +384,14 @@ export const COURSES = Object.freeze([
     short: "Course 11",
     publication: "available",
     home: "linked",
-    recommends: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"],
+    recommends: ["05"],
+    requiredPrerequisites: [know("05", "Stress, strain, and a tensile bar")],
+    recommendedReview: [
+      know("03", "A rate, before any rate-dependent remark"),
+      know("04", "A matrix, before the tangent comparison"),
+      know("07", "Plane stress, before the lesson that puts a material law in a structure"),
+    ],
+    advancedContext: [know("16", "The stored return-map fit is a dossier, not this educational map")],
     lessons: [
       lesson("00", "00-what.html", "What is a constitutive model?"),
       lesson("01", "01-stress.html", "Stress: from force to the stress tensor"),
@@ -327,7 +424,23 @@ export const COURSES = Object.freeze([
     short: "Course 12",
     publication: "available",
     home: "linked",
-    recommends: ["01", "02", "03", "04", "05", "07", "08"],
+    recommends: ["01", "03", "05"],
+    requiredPrerequisites: [
+      know("01", "Units on every term of an objective"),
+      know("03", "A derivative, before a gradient lesson"),
+      know("05", "Beam stress and deflection"),
+    ],
+    recommendedReview: [
+      know("02", "Python, and a local pymoo install, before the project script"),
+      know("04", "A linear solve and a residual"),
+      know("07", "What a finite-element result is, before comparing it with a surrogate"),
+      know("08", "What a solver deck is, before treating a surrogate as a substitute for one"),
+      know("11", "A material law is not a frame analysis, before the fuse comparison"),
+    ],
+    advancedContext: [
+      know("13", "A fuller carbon boundary than the single-beam factor used here"),
+      know("16", "The diagrid search is a dossier and is not rerun"),
+    ],
     lessons: [
       lesson("00", "00-what.html", "What is engineering optimisation?"),
       lesson("01", "01-variables.html", "Design variables, objectives, and constraints"),
@@ -356,11 +469,20 @@ export const COURSES = Object.freeze([
     id: "13",
     folder: "13-sustainable-engineering",
     title: "Sustainable Engineering and Carbon Assessment",
-    lead: "From material quantities and environmental product declarations to life-cycle assessment and low-carbon structural design.",
+    lead: "A functional unit, a system boundary, and a synthetic member screen. The factors are teaching numbers, not EPDs, and this is not a building life-cycle assessment.",
     short: "Course 13",
     publication: "available",
     home: "linked",
-    recommends: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"],
+    recommends: ["05", "12"],
+    requiredPrerequisites: [
+      know("05", "A structural member, a stress, and a deflection"),
+      know("12", "A lower objective outside the feasible set is not yet a design"),
+    ],
+    recommendedReview: [
+      know("01", "Units, so a factor is not confused with a measurement"),
+      know("02", "Python before the local inventory script"),
+    ],
+    advancedContext: [know("16", "Stored carbon studies are read there and are not recomputed here")],
     lessons: [
       lesson("00", "00-meaning.html", "What does sustainable engineering mean?"),
       lesson("01", "01-lifecycle.html", "Life-cycle thinking"),
@@ -382,7 +504,7 @@ export const COURSES = Object.freeze([
       lesson("17", "17-sensitivity.html", "Sensitivity and scenario analysis"),
       lesson("18", "18-optimisation.html", "Carbon and structural optimisation"),
       lesson("19", "19-studies.html", "Reading real structural-carbon studies"),
-      lesson("20", "20-project.html", "Integrated project: life-cycle carbon assessment of a structural system"),
+      lesson("20", "20-project.html", "Integrated project: a synthetic member carbon screen"),
     ],
   },
   {
@@ -393,7 +515,13 @@ export const COURSES = Object.freeze([
     short: "Course 14",
     publication: "available",
     home: "linked",
-    recommends: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"],
+    recommends: ["02", "05"],
+    requiredPrerequisites: [
+      know("02", "A program, a file, and a test that can fail"),
+      know("05", "Equilibrium of a beam, used here as the invariant"),
+    ],
+    recommendedReview: [know("01", "Units on the beam the manifest describes")],
+    advancedContext: [know("15", "A manuscript is a further claim, not a passing test")],
     lessons: [
       lesson("00", "00-reproducible.html", "What makes computational research reproducible?"),
       lesson("01", "01-script.html", "From a script to a research software project"),
@@ -426,7 +554,16 @@ export const COURSES = Object.freeze([
     short: "Course 15",
     publication: "available",
     home: "linked",
-    recommends: ["01", "02", "05", "14"],
+    recommends: ["05", "14"],
+    requiredPrerequisites: [
+      know("05", "Reactions and midspan moment of a simply supported beam"),
+      know("14", "A passing test is not a physical validation"),
+    ],
+    recommendedReview: [
+      know("01", "Units in the sentence that names the beam"),
+      know("02", "The script that reprints the beam"),
+    ],
+    advancedContext: [know("16", "A specialisation reads this habit and does not publish a paper")],
     lessons: [
       lesson("00", "00-question.html", "A question before a manuscript"),
       lesson("01", "01-evidence.html", "Evidence, units, and a checkable claim"),
@@ -446,7 +583,17 @@ export const COURSES = Object.freeze([
     short: "Course 16",
     publication: "available",
     home: "linked",
-    recommends: ["09", "10", "11", "12", "13", "15"],
+    recommends: ["15"],
+    requiredPrerequisites: [know("15", "Name the object of a claim, and do not call a manuscript a publication")],
+    recommendedReview: [
+      know("09", "The oscillator, before the seismic lesson"),
+      know("10", "The educational shell, before the shell lesson"),
+      know("11", "The educational return map, before the materials lesson"),
+      know("12", "A non-dominated set, before the optimisation lesson"),
+      know("13", "The synthetic member screen, before the carbon lesson"),
+      know("14", "A manifest is not a rerun"),
+    ],
+    advancedContext: [know(null, "The source repositories remain outside this course. None is rerun here.")],
     lessons: [
       lesson("00", "00-specialisation.html", "What a specialisation is"),
       lesson("01", "01-seismic.html", "Seismic models, without a shake table"),
@@ -468,6 +615,9 @@ export const PATHWAYS = Object.freeze([
     href: "courses/01-engineering-foundations/index.html",
     courses: ["01", "03", "04"],
     purpose: "Equilibrium, a member, and the habit of naming a system before a program. Studio is the foundation laboratory. Courses 03 and 04 are the mathematics opened from this path.",
+    entryLesson: "courses/01-engineering-foundations/lessons/00-entering.html",
+    outsideScope: "Course 02 is required before Courses 03 and 04 and is not one of the courses on this path. Available does not mean the path contains every course it depends on.",
+    nextStep: "After Course 04, Course 05 uses two equations as the two reactions of a beam.",
   },
   {
     id: "02",
@@ -476,6 +626,9 @@ export const PATHWAYS = Object.freeze([
     href: "courses/02-python-engineering/index.html",
     courses: ["02"],
     purpose: "Python as a working language, a test that can fail, and a table read without smoothing a missing value.",
+    entryLesson: "courses/02-python-engineering/lessons/00-environment.html",
+    outsideScope: "Course 01 is required and is not on this path. This path does not teach equilibrium. Available does not mean the path contains every course it depends on.",
+    nextStep: "Course 03 uses the habit of returning a number.",
   },
   {
     id: "03",
@@ -485,6 +638,9 @@ export const PATHWAYS = Object.freeze([
     home: "linked",
     courses: ["06"],
     purpose: "Coordinates, parametric curves and surfaces, a mesh, and an educational shell. The shell is a teaching surface. It is not ShellForm. Course 06 is published. The path is available.",
+    entryLesson: "courses/06-computational-geometry/lessons/00-what-is-geometry.html",
+    outsideScope: "Courses 01 and 05 are required and are not on this path. The educational shell is not ShellForm and not a finite-element analysis. Available does not mean the path contains every course it depends on.",
+    nextStep: "Course 07 uses a mesh as geometry for an element model.",
   },
   {
     id: "04",
@@ -494,6 +650,9 @@ export const PATHWAYS = Object.freeze([
     home: "linked",
     courses: ["05", "10"],
     purpose: "A determinate beam, a truss, stress, and deflection. Course 10 adds an educational shell model on this path. The models are teaching models. Courses 05 and 10 are published. The path is available.",
+    entryLesson: "courses/05-statics-structural-mechanics/lessons/00-loads.html",
+    outsideScope: "Courses 01, 04, 06, and 07 are required by courses on this path and are not listed as its main sequence. Course 10 is an educational shell, not a design-code shell and not ShellForm. Available does not mean the path contains every course it depends on.",
+    nextStep: "Course 07 checks an element against the beam and the bar from Course 05.",
   },
   {
     id: "05",
@@ -503,6 +662,9 @@ export const PATHWAYS = Object.freeze([
     home: "linked",
     courses: ["07", "08"],
     purpose: "An educational bar, truss, beam, and plane-stress triangle. Course 08 adds elementary CalculiX and OpenSeesPy models. A design-code shell is not this path. Courses 07 and 08 are published. The path is available.",
+    entryLesson: "courses/07-finite-element-methods/lessons/00-what-is-fem.html",
+    outsideScope: "Courses 04, 05, and 06 are required before Course 07 and are not on this path. The browser does not run CalculiX or OpenSeesPy. Available does not mean the path contains every course it depends on.",
+    nextStep: "Course 09 writes an oscillator after the element idea, and does not require this path's decks to begin.",
   },
   {
     id: "06",
@@ -512,6 +674,9 @@ export const PATHWAYS = Object.freeze([
     home: "linked",
     courses: ["11"],
     purpose: "Stress, an educational return map, and the difference between that map and an OpenSees fuse. A validated material law is not included. Course 11 is published. The path is available.",
+    entryLesson: "courses/11-computational-materials/lessons/00-what.html",
+    outsideScope: "Course 05 is required and is not on this path. The return map is not a validated alloy and not the diagrid fuse. Available does not mean the path contains every course it depends on.",
+    nextStep: "Course 16 reads the stored fit and does not rerun it.",
   },
   {
     id: "07",
@@ -521,6 +686,9 @@ export const PATHWAYS = Object.freeze([
     home: "linked",
     courses: ["09"],
     purpose: "The oscillator, modes, a response spectrum, and a small OpenSeesPy history. A design-code check, a multi-record campaign, and a fibre-section building are not included. Course 09 is published. The path is available.",
+    entryLesson: "courses/09-structural-dynamics/lessons/00-why.html",
+    outsideScope: "Courses 03 and 05 are required and are not on this path. Nonlinear hysteresis is a teaching model on one oscillator, not a building campaign. Available does not mean the path contains every course it depends on.",
+    nextStep: "Course 16 reads the seismic dossiers and does not rerun them.",
   },
   {
     id: "08",
@@ -530,6 +698,9 @@ export const PATHWAYS = Object.freeze([
     home: "linked",
     courses: ["12"],
     purpose: "A design variable, a surrogate, and a check on the original model. Course 12 is published. The path is available. It does not rerun a research campaign.",
+    entryLesson: "courses/12-engineering-optimisation/lessons/00-what.html",
+    outsideScope: "Courses 01, 03, and 05 are required and are not on this path. The page does not run pymoo. Available does not mean the path contains every course it depends on.",
+    nextStep: "Course 13 takes the feasible-set idea into a synthetic carbon screen.",
   },
   {
     id: "09",
@@ -539,6 +710,9 @@ export const PATHWAYS = Object.freeze([
     home: "linked",
     courses: ["13"],
     purpose: "A functional unit, a boundary, and a synthetic member comparison. Course 13 is published. The path is available. A whole-life carbon assessment of a building is not this course.",
+    entryLesson: "courses/13-sustainable-engineering/lessons/00-meaning.html",
+    outsideScope: "Courses 05 and 12 are required and are not on this path. The factors are not EPDs and not a third-party verified life-cycle assessment. Available does not mean the path contains every course it depends on.",
+    nextStep: "Course 16 reads stored carbon studies and does not recompute them.",
   },
   {
     id: "10",
@@ -548,6 +722,9 @@ export const PATHWAYS = Object.freeze([
     home: "linked",
     courses: ["14"],
     purpose: "A configuration, a test, and a manifest another person can re-run. Course 14 is published. The path is available. Completing it does not make every later project reproducible.",
+    entryLesson: "courses/14-research-software-reproducibility/lessons/00-reproducible.html",
+    outsideScope: "Courses 02 and 05 are required and are not on this path. Finishing the path does not make a later research campaign reproducible. Available does not mean the path contains every course it depends on.",
+    nextStep: "Course 15 writes the teaching beam as a manuscript and does not submit a paper.",
   },
   {
     id: "11",
@@ -557,6 +734,9 @@ export const PATHWAYS = Object.freeze([
     home: "linked",
     courses: ["15"],
     purpose: "A question, the evidence that can support it, and a manuscript another person can inspect. Course 15 is the published module. The path is available. Publication is not offered here.",
+    entryLesson: "courses/15-scientific-research-publication/lessons/00-question.html",
+    outsideScope: "Courses 05 and 14 are required and are not on this path. Publication is not offered. Available does not mean the path contains every course it depends on.",
+    nextStep: "Course 16 uses this habit to read specialisations without rerunning them.",
   },
   {
     id: "12",
@@ -566,6 +746,9 @@ export const PATHWAYS = Object.freeze([
     home: "linked",
     courses: ["16"],
     purpose: "Earthquake engineering, shells, materials, carbon, optimisation, and pavements, read in Course 16. The studies are not rerun.",
+    entryLesson: "courses/16-research-specialisations/lessons/00-specialisation.html",
+    outsideScope: "Course 15 is required and is not on this path. Courses 09 to 13 are review before the matching lesson, not a gate on lesson 00. The studies are not rerun. Available does not mean the path contains every course it depends on.",
+    nextStep: "The source repositories named on the research hub.",
   },
 ]);
 
@@ -748,8 +931,43 @@ export const LABS = Object.freeze([
 ]);
 
 export const RESEARCH = Object.freeze(
-  PROJECTS.map((project) => ({ title: project.title, publication: "planned" })),
+  PROJECTS.map((project) => ({
+    id: project.id,
+    title: project.title,
+    href: `research/${project.slug}/index.html`,
+    publication: "available",
+    kind: "dossier",
+  })),
 );
+
+export const CAMPAIGNS = Object.freeze(
+  PROJECTS.map((project) => ({
+    id: project.id,
+    title: project.title,
+    publication: "planned",
+    kind: "campaign",
+  })),
+);
+
+export function requiredCourseIds(course) {
+  return (course?.requiredPrerequisites || []).map((item) => item.course).filter(Boolean);
+}
+
+export function reviewCourseIds(course) {
+  return (course?.recommendedReview || []).map((item) => item.course).filter(Boolean);
+}
+
+export function externalRequiredIds(path) {
+  const inside = new Set(path?.courses || []);
+  const ids = [];
+  for (const id of path?.courses || []) {
+    const course = COURSES.find((item) => item.id === id);
+    for (const need of course?.requiredPrerequisites || []) {
+      if (need.course && !inside.has(need.course) && !ids.includes(need.course)) ids.push(need.course);
+    }
+  }
+  return ids;
+}
 
 export function courseById(id) {
   return COURSES.find((course) => course.id === id) || null;

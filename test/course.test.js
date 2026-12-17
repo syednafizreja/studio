@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { formatForce, twoCableJoint } from "../courses/01-engineering-foundations/js/foundations.js";
+import { formatForce, twoCableJoint, workedJoint } from "../courses/01-engineering-foundations/js/foundations.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const course = fileURLToPath(new URL("../courses/01-engineering-foundations/", import.meta.url));
@@ -63,9 +63,26 @@ test("lesson 08 withholds the mini-project digits", () => {
   assert.equal(html.includes("6.223"), false);
   assert.match(html, /data-source="miniA"/);
   assert.match(html, /data-source="miniB"/);
+  assert.equal(html.match(/data-hide-expected="1"/g).length, 2);
+  assert.equal(html.includes("The check does not give the tension."), true);
   assert.match(html, /140 degrees/);
   assert.match(html, /not a certificate/);
   assert.match(html, /zero equilibrium residual/);
+});
+
+test("lesson 04 asks for cable B before it names a determinant", () => {
+  const lesson04 = read(new URL("../courses/01-engineering-foundations/lessons/04-equilibrium.html", import.meta.url));
+  const courseJs = read(new URL("../courses/01-engineering-foundations/js/course.js", import.meta.url));
+  const formAt = lesson04.indexOf('data-source="workedB"');
+  assert.ok(formAt > 0);
+  assert.ok(formAt < lesson04.indexOf("determinant"));
+  assert.ok(formAt < lesson04.indexOf("7.321"));
+  assert.match(lesson04, /data-hide-expected="1"/);
+  assert.match(lesson04, /cos 45°, sin 30°, and cos 30°/);
+  assert.equal(lesson04.includes("5 / (2 sin 45°) = 3.536"), false);
+  assert.match(courseJs, /missWithoutAnswer\(form\)/);
+  assert.equal(courseJs.includes("Yours differs by"), false);
+  assert.equal(formatForce(workedJoint().tensionB, 3), "8.966");
 });
 
 test("lesson 04 and lesson 06 keep the worked joint and the viva", () => {

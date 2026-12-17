@@ -101,6 +101,9 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   assert.match(home, /courses\/07-finite-element-methods\/index\.html/);
   assert.equal(home.includes('data-state="partial"'), false);
   assert.equal(home.includes('data-state="development"'), false);
+  for (const name of ["stiffness.html", "discrete.html", "assembly.html", "boundary.html"]) {
+    assert.match(read(path.join(course, "labs", name)), /id="force"/, name);
+  }
 });
 
 test("the classroom snapshot matches the JavaScript twin", () => {

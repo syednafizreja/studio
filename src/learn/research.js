@@ -314,7 +314,7 @@ export const PROJECTS = Object.freeze([
     status: "Computational form-finding and sizing study. The paired result on this page is the repository's own readme statement.",
     courses: [
       { href: "courses/06-computational-geometry/index.html", label: "Course 06, an educational surface, not this shell" },
-      { href: "courses/10-shell-mechanics/index.html", label: "Course 10, shell mechanics" },
+      { href: "courses/10-shell-mechanics/index.html", label: "Course 10, shell mechanics. The course does not rerun ShellForm." },
     ],
   },
   {

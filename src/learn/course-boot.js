@@ -331,6 +331,14 @@ function paintIndex(course, bundle) {
   const starting = summary.state === "not-started" || !local.lessonId;
   host.replaceChildren(renderCoursePanel({
     sentence: "",
+    required: (course.requiredPrerequisites || []).filter((item) => item.course).map((item) => {
+      const earlier = courseById(item.course);
+      return { href: here(courseHref(earlier)), title: earlier.short };
+    }),
+    review: (course.recommendedReview || []).filter((item) => item.course).map((item) => {
+      const earlier = courseById(item.course);
+      return { href: here(courseHref(earlier)), title: earlier.short };
+    }),
     recommends: course.recommends.map((id) => {
       const earlier = courseById(id);
       return { href: here(courseHref(earlier)), title: earlier.short };

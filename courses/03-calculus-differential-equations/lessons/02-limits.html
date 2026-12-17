@@ -62,7 +62,7 @@
       <pre class='eq'>|(3x + 1) - 7| = 3 |x - 2|.</pre>
       <p>Choose <code>delta = epsilon / 3</code>. Whenever <code>0 &lt; |x - 2| &lt; delta</code>, the absolute difference is below <code>epsilon</code>. That is the proof. It does not use a picture of a line as a substitute.</p>
       <p>For the classroom motion the difference quotient is</p>
-      <pre class='eq'>[s(t + h) - s(t)] / h = 2 t + 3 + h,    h /= 0.</pre>
+      <pre class='eq'>[s(t + h) - s(t)] / h = 2 t + 3 + h,    h ≠ 0.</pre>
       <p>The limit as <code>h -&gt; 0</code> is <code>2 t + 3</code>. At <code>t = 2</code> the quotient at <code>h = 0.1</code> is 7.1, and the limit is 7.</p>
       <p>Removable discontinuity: <code>(x^2 - 1) / (x - 1)</code> is undefined at <code>x = 1</code>, but for every other <code>x</code> it equals <code>x + 1</code>, so the limit is 2. Defining the missing value as 2 removes the gap. A jump does not have a limit. The sign function, used as a crude friction idealisation, approaches <code>-1</code> from the left and <code>+1</code> from the right at zero.</p>
       <p>One-sided contact: let <code>F(x) = 0</code> for <code>x &lt; 0</code> and <code>F(x) = k x</code> for <code>x &gt;= 0</code>. Both one-sided limits of <code>F</code> at 0 are 0, so <code>F</code> is continuous there. The difference quotient from the left tends to 0 and from the right tends to <code>k</code>. Continuity does not give differentiability.</p>
@@ -76,7 +76,7 @@
       <h2 id="experiment">Interactive experiment</h2>
       <p><a href="../labs/tangent.html">Derivative and tangent explorer</a>. Shrink <code>h</code> and watch the secant. The tangent is drawn from the limit, which is the derivative.</p>
       <h2 id="practice">Practice</h2>
-      <ol><li>Finish the epsilon-delta proof for <code>5x</code> at <code>x = 1</code>, limit 5.</li><li>Simplify <code>(x^2 - 1)/(x - 1)</code> for <code>x /= 1</code> and state the limit at 1.</li><li>For the contact force above, compute the difference quotient at 0 from the left with <code>h = -0.01</code> and from the right with <code>h = 0.01</code>, using <code>k = 200</code>.</li></ol>
+      <ol><li>Finish the epsilon-delta proof for <code>5x</code> at <code>x = 1</code>, limit 5.</li><li>Simplify <code>(x^2 - 1)/(x - 1)</code> for <code>x ≠ 1</code> and state the limit at 1.</li><li>For the contact force above, compute the difference quotient at 0 from the left with <code>h = -0.01</code> and from the right with <code>h = 0.01</code>, using <code>k = 200</code>.</li></ol>
       <h2 id="verification">Verification check</h2>
       <form class="check" data-check="numeric" data-source="removable" data-tol="0.001" data-digits="0">
         <label>Limit of (x^2 - 1) / (x - 1) as x approaches 1.

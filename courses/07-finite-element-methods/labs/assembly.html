@@ -24,6 +24,9 @@
       <p class="stand">Each global entry names the elements that added into it.</p>
       <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/fem.py</code>. The picture is SVG. A bar, truss, beam, or triangle drawn here is a teaching model, not a building analysis.</p>
       <div class="controls">
+        <label>Tip force P, in newtons
+          <input id="force" type="range" min="0" max="80000" value="40000" step="2000">
+        </label>
         <label>Number of equal elements on the 2 m bar
           <input id="count" type="range" min="2" max="3" value="2" step="1">
         </label>

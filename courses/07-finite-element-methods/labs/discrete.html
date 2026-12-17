@@ -24,6 +24,9 @@
       <p class="stand">A continuous line and the nodal solution of the same end-loaded bar.</p>
       <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/fem.py</code>. The picture is SVG. A bar, truss, beam, or triangle drawn here is a teaching model, not a building analysis.</p>
       <div class="controls">
+        <label>Tip force P, in newtons
+          <input id="force" type="range" min="0" max="80000" value="40000" step="2000">
+        </label>
         <label>Number of equal elements
           <input id="elements" type="range" min="1" max="6" value="2" step="1">
         </label>

@@ -54,7 +54,7 @@
       <h2 id="objectives">Learning objectives</h2>
       <ul><li>Explain why one engineering unknown is often not enough.</li><li>Distinguish a scalar equation from a system, and a linear system from a nonlinear one.</li><li>Read two equations as two lines, and as two equilibrium statements.</li></ul>
       <h2 id="previous">Required previous knowledge</h2>
-      <p>Course 01 equilibrium, and the algebra in Course 03 that rearranges one equation. You do not need a matrix yet.</p>
+      <p>Required before this lesson: Course 01 (Equilibrium of a particle, and components of a force); Course 03 (Rearranging one equation, and a derivative as a slope). Helpful review, which does not block the lesson: Course 02 (Python before the stiffness project and the notebooks). Later connection: Course 05 (Two equations become the two reactions of a beam); Course 07 (A residual and a linear solve become element assembly).</p>
       <h2 id="intuition">Intuition</h2>
       
       <p>A single spring has one unknown extension if you already know the force. A beam on two supports does not. The load is known. Each support reaction is unknown. Vertical equilibrium gives one equation for two unknowns, so a second statement, moment equilibrium, has to join it. The pair is a system. One equation describes one restriction. The system describes every restriction that must hold at once.</p>
@@ -62,7 +62,7 @@
     
       <h2 id="technical">Mathematical derivation</h2>
       
-      <p>Let <code>R1</code> and <code>R2</code> be the upward reactions, in kilonewtons, at the left and right supports of a beam of span <code>L = 6 m</code>. A downward load <code>P = 12 kN</code> acts <code>a = 2 m</code> from the left. Upward is positive. Taking moments about the left support removes <code>R1</code>.</p>
+      <p>Let <code>R1</code> and <code>R2</code> be the upward reactions, in kilonewtons, at the left and right supports of a beam of span <code>L = 6 m</code>. A downward load <code>P = 12 kN</code> acts <code>a = 2 m</code> from the left. Upward is positive. Taking moments about the left support removes <code>R1</code>. Course 05 derives what a moment is. This page only needs the two reactions as a linear system.</p>
       <pre class='eq'>R1 + R2 = P
 L R2 = P a</pre>
       <p>Substitution gives <code>R2 = P a / L = 12 * 2 / 6 = 4 kN</code> and <code>R1 = 12 - 4 = 8 kN</code>. Both equations are linear: each unknown appears to the first power, and unknowns are not multiplied together. A nonlinear system would appear if a support reaction entered through a sine of an unknown angle, or if two unknown displacements were multiplied, as in a large-rotation spring.</p>

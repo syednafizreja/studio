@@ -24,6 +24,7 @@
       <p class="stand">The synthetic modulated sine is drawn at every second sample. Event: none. Station: none.</p>
       <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/check_course.py</code>. The page does not run OpenSeesPy. The picture is SVG. A result here is not a certificate.</p>
       
+      <label>Scale of the acceleration <input id="scale" type="range" min="0.25" max="2" value="1" step="0.05"></label>
       <svg id="plot" class="svg-lab" viewBox="0 0 640 320" role="img" aria-label="Ground-motion signal inspector"></svg>
       <pre id="readout" class="step-readout"></pre>
       <p>Read <a href="../data/PROVENANCE.md">data/PROVENANCE.md</a> before treating any sample as a ground motion.</p>

@@ -2131,7 +2131,7 @@ The learning objective is the lesson's own stand paragraph, or its description w
 
 ## Course 09. Structural Dynamics and Earthquake Engineering
 
-21 lessons. From a vibrating mass to nonlinear seismic analysis of structural systems.
+21 lessons. One mass on a spring, then modes, a response spectrum, a teaching hysteresis loop, and a small OpenSeesPy history. Not a design-code check, a multi-record campaign, or a fibre-section building.
 
 ### 09-00 00-why.html
 
@@ -2492,7 +2492,7 @@ The learning objective is the lesson's own stand paragraph, or its description w
 
 ## Course 10. Shell Mechanics, Form-Finding and Structural Stability
 
-20 lessons. From curved geometry and force-density form-finding to finite element shell analysis and buckling.
+20 lessons. Curvature, membrane and bending, force density, an educational shell, linear buckling, and a geometric nonlinear path. A local CalculiX run is not a design-code check, and this course is not ShellForm.
 
 ### 10-00 00-what.html
 
@@ -3558,7 +3558,7 @@ The learning objective is the lesson's own stand paragraph, or its description w
 
 ## Course 13. Sustainable Engineering and Carbon Assessment
 
-21 lessons. From material quantities and environmental product declarations to life-cycle assessment and low-carbon structural design.
+21 lessons. A functional unit, a system boundary, and a synthetic member screen. The factors are teaching numbers, not EPDs, and this is not a building life-cycle assessment.
 
 ### 13-00 00-meaning.html
 

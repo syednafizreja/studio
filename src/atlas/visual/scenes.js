@@ -36,6 +36,20 @@ export function mountScene(host, spec) {
 
 const scenes = {
   ...laterScenes,
+  sag: (state, set) => {
+    const load = state.load ?? 10;
+    const y = 64 + load * 4;
+    return model({
+      svg: svg(`<line x1="48" y1="64" x2="260" y2="${y}" stroke="#e7eef3" stroke-width="2"/><line x1="260" y1="${y}" x2="472" y2="64" stroke="#e7eef3" stroke-width="2"/><line x1="260" y1="${y}" x2="260" y2="${y + 36}" stroke="#fdba74" stroke-width="3"/>`, "A line sagging under a downward load"),
+      controls: slider(set, "load", "Load", "kN", load, 0, 20, 1),
+      rows: [["Load", `${num(load, 0)} kN`]],
+      equation: "The sag is the behaviour. A tension needs a model.",
+      explain: "The line sags when a load hangs on it. Seeing the sag does not give the force in the line.",
+      assumptions: "Two straight pieces and one downward load. Wind and stretch are left out.",
+      misconception: "A picture of the sag is not a measurement of the cable force.",
+      predict: choice("A heavier load makes the sag", "up", "The drawing deepens the sag as the load grows. The force in the line is still not calculated."),
+    }, state);
+  },
   units: (state, set) => {
     const mass = state.mass ?? 50;
     const weight = weightN(mass);

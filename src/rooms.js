@@ -8,7 +8,7 @@ export const chapters = [
   { id: "members", title: "Members", place: "Part 2. What a rope, a stick, the ground, a roller, and a pin will carry." },
   { id: "shape", title: "Shape", place: "Part 3. The shape that carries a load: a cable, an arch, then the start of a shell." },
   { id: "thickness", title: "Thickness", place: "Part 4. Where a span needs depth, and where the shape means it needs very little." },
-  { id: "count", title: "Count", place: "Part 5. How to read the ShellBench result. The diagrid study, the ribs study, and ShellForm are not lessons here yet." },
+  { id: "count", title: "Count", place: "Part 5. How to read the ShellBench result. The diagrid study, the ribs study, and ShellForm are not lessons here." },
 ];
 
 const roomList = [

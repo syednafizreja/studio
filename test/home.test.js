@@ -68,7 +68,8 @@ test("the method, curriculum, tools, and laboratories are marked honestly", () =
     assert.equal(home.includes(label), true, label);
   }
   const roomsText = readFileSync(new URL("../src/rooms.js", import.meta.url), "utf8");
-  assert.match(roomsText, /ShellForm are not lessons here yet/);
+  assert.match(roomsText, /ShellForm are not lessons here\./);
+  assert.equal(roomsText.includes("not lessons here yet"), false);
   assert.equal(home.includes('data-state="development"'), false);
   for (const label of [
     "Engineering and mathematical foundations",

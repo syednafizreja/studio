@@ -217,10 +217,15 @@ export function renderAcademyMap(model) {
         ]),
       );
     }
-    const recommends = course.recommends.length
-      ? h("p", {}, ["Recommended first: ", ...course.recommends.flatMap((item, index) => [index ? ", " : "", link(item.href, item.title)]), ". The lesson stays open if you skip ahead."])
+    const required = course.required || [];
+    const review = course.review || [];
+    const recommends = required.length
+      ? h("p", {}, ["Required to begin: ", ...required.flatMap((item, index) => [index ? ", " : "", link(item.href, item.title)]), ". The lesson stays open if you skip ahead."])
       : h("p", {}, ["No earlier course is required. The lesson stays open if you skip ahead."]);
-    root.append(h("h3", {}, [course.short]), recommends, row);
+    const reviewLine = review.length
+      ? h("p", {}, ["Helpful review, not a gate: ", ...review.flatMap((item, index) => [index ? ", " : "", link(item.href, item.title)]), "."])
+      : null;
+    root.append(h("h3", {}, [course.short]), recommends, ...(reviewLine ? [reviewLine] : []), row);
   }
   const labs = h("ul", { class: "learn-lines" });
   for (const lab of model.labs) {
@@ -230,9 +235,17 @@ export function renderAcademyMap(model) {
   root.append(h("h3", {}, ["Laboratories"]), labs);
   const studies = h("ul", { class: "learn-lines" });
   for (const study of model.research) {
-    studies.append(h("li", {}, [study.title, " ", status(study.publication)]));
+    const name = study.href && study.publication === "available" ? link(study.href, study.title) : study.title;
+    studies.append(h("li", {}, [name, " ", status(study.publication), study.kind === "dossier" ? ". Published dossier. The study is not rerun here." : ""]));
   }
-  root.append(h("h3", {}, ["Research case studies"]), studies);
+  root.append(h("h3", {}, ["Research dossiers"]), studies);
+  if (model.campaigns?.length) {
+    const campaigns = h("ul", { class: "learn-lines" });
+    for (const campaign of model.campaigns) {
+      campaigns.append(h("li", {}, [campaign.title, " ", status(campaign.publication), ". Interactive campaign. Not a published reproduction."]));
+    }
+    root.append(h("h3", {}, ["Interactive campaigns"]), campaigns);
+  }
   return root;
 }
 
@@ -296,13 +309,26 @@ export function renderCoursePanel(model) {
     ]));
   }
   root.append(h("p", { class: "learn-note" }, [
-    "Marking a lesson records completion. A mastery check is separate. A visit is not a mark.",
+    "Marking a lesson records completion in this browser. A numeric or choice check is formative. An explain box stores a short written response and is not an oral defence. A project and a defence use a separate rubric. A visit is not a mark.",
   ]));
-  if (model.recommends.length) {
+  if (model.required?.length) {
     root.append(h("p", {}, [
-      "Recommended first: ",
+      "Required to begin: ",
+      ...model.required.flatMap((item, index) => [index ? ", " : "", link(item.href, item.title)]),
+      ". The lesson stays open if you skip ahead.",
+    ]));
+  } else if (model.recommends?.length) {
+    root.append(h("p", {}, [
+      "Required to begin: ",
       ...model.recommends.flatMap((item, index) => [index ? ", " : "", link(item.href, item.title)]),
       ". The lesson stays open if you skip ahead.",
+    ]));
+  }
+  if (model.review?.length) {
+    root.append(h("p", {}, [
+      "Helpful review, not a gate: ",
+      ...model.review.flatMap((item, index) => [index ? ", " : "", link(item.href, item.title)]),
+      ".",
     ]));
   }
   if (model.localHref && model.localHref !== model.continueHref) {

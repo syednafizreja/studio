@@ -35,13 +35,21 @@ function say(id, message) {
   if (target) target.textContent = message;
 }
 
+function tieAtWidth(widthMm) {
+  return barReport({ ...STEEL_TIE, width_mm: widthMm });
+}
+
+function readWidth() {
+  return Math.min(80, Math.max(10, Number(node("width")?.value ?? 20)));
+}
+
 function bootLoops() {
-  const tie = workedTie();
-  const stresses = stressesForLoadCases(tie.area_m2, LOAD_CASES_KN);
   let step = 0;
   const paint = () => {
+    const tie = tieAtWidth(readWidth());
+    const stresses = stressesForLoadCases(tie.area_m2, LOAD_CASES_KN);
     if (step === 0) {
-      say("readout", "The loop has not started. count = 0. No stress has been calculated.");
+      say("readout", `The loop has not started. count = 0. T1 is ${formatNumber(readWidth(), 0)} mm wide. At 20 mm and 25 kN the stress is 31.25 MPa.`);
       return;
     }
     const last = step - 1;
@@ -50,7 +58,7 @@ function bootLoops() {
     });
     say(
       "readout",
-      `${lines.join("\n")}\ncount = ${step}\nThe latest stress uses force divided by the T1 area. This picture uses the JavaScript twin.`,
+      `${lines.join("\n")}\ncount = ${step}\nWidth ${formatNumber(readWidth(), 0)} mm. The latest stress uses force divided by the T1 area. At 20 mm and 25 kN the stress is 31.25 MPa.`,
     );
     say("latest", `Latest case: ${formatNumber(LOAD_CASES_KN[last], 0)} kN, ${formatNumber(stresses[last], 2)} MPa.`);
   };
@@ -63,6 +71,7 @@ function bootLoops() {
     say("latest", "No case yet.");
     paint();
   });
+  node("width")?.addEventListener("input", paint);
   paint();
 }
 
@@ -97,35 +106,45 @@ function bootFunctions() {
 }
 
 function bootArrays() {
-  const sections = [
-    [20, 40],
-    [25, 25],
-    [100, 150],
-  ];
   const names = ["T1", "T2", "T3"];
   const body = node("grid");
-  sections.forEach((row, i) => {
-    const tr = document.createElement("tr");
-    const label = document.createElement("th");
-    label.textContent = names[i];
-    tr.append(label);
-    row.forEach((value, j) => {
-      const cell = document.createElement("td");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = String(value);
-      button.addEventListener("click", () => {
-        say(
-          "readout",
-          `sections[${i}][${j}] = ${value}\nThat is the ${j === 0 ? "width" : "depth"} of ${names[i]}, in millimetres.\nsections[${i}] is the whole row [${row.join(", ")}].\nA slice of the first column is [${sections.map((item) => item[0]).join(", ")}].`,
-        );
+  const draw = () => {
+    const width = Math.min(80, Math.max(10, Number(node("width")?.value ?? 20)));
+    const sections = [
+      [width, 40],
+      [25, 25],
+      [100, 150],
+    ];
+    const tie = barReport({ ...STEEL_TIE, width_mm: sections[0][0], depth_mm: sections[0][1] });
+    body.replaceChildren();
+    sections.forEach((row, i) => {
+      const tr = document.createElement("tr");
+      const label = document.createElement("th");
+      label.textContent = names[i];
+      tr.append(label);
+      row.forEach((value, j) => {
+        const cell = document.createElement("td");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = String(value);
+        button.addEventListener("click", () => {
+          const stress = i === 0
+            ? `\nAt ${formatNumber(STEEL_TIE.force_kN, 0)} kN the stress in T1 is ${formatNumber(tie.stress_mpa, 2)} MPa. At 20 mm wide that stress is 31.25 MPa.`
+            : "";
+          say(
+            "readout",
+            `sections[${i}][${j}] = ${value}\nThat is the ${j === 0 ? "width" : "depth"} of ${names[i]}, in millimetres.\nsections[${i}] is the whole row [${row.join(", ")}].\nA slice of the first column is [${sections.map((item) => item[0]).join(", ")}].${stress}`,
+          );
+        });
+        cell.append(button);
+        tr.append(cell);
       });
-      cell.append(button);
-      tr.append(cell);
+      body.append(tr);
     });
-    body.append(tr);
-  });
-  say("readout", "Choose a cell. The index is a position, not a force.");
+    say("readout", `Choose a cell. T1 width is ${width} mm. The index is a position, not a force. At 20 mm by 40 mm and ${formatNumber(STEEL_TIE.force_kN, 0)} kN the stress is 31.25 MPa.`);
+  };
+  node("width")?.addEventListener("input", draw);
+  draw();
 }
 
 function bootMatrices() {
@@ -166,55 +185,66 @@ function bootMatrices() {
 
 function bootRoots() {
   const tie = workedTie();
-  const target = 0.0005;
-  const residual = (forceN) => elongationM(forceN, tie.length_m, tie.area_m2, tie.young_pa) - target;
-  const samples = [];
-  for (let i = 0; i <= 40; i += 1) {
-    const force = (i / 40) * 50000;
-    samples.push({ force, value: residual(force) });
-  }
-  const width = 640;
-  const height = 280;
-  const pad = 36;
-  const minY = Math.min(...samples.map((item) => item.value));
-  const maxY = Math.max(...samples.map((item) => item.value));
-  const xOf = (force) => pad + (force / 50000) * (width - pad * 2);
-  const yOf = (value) => {
-    const span = maxY - minY || 1;
-    return height - pad - ((value - minY) / span) * (height - pad * 2);
-  };
-  const poly = samples.map((item) => `${xOf(item.force).toFixed(1)},${yOf(item.value).toFixed(1)}`).join(" ");
-  const zeroY = yOf(0);
+  const state = { low: 0, high: 1, guard: 0, residual: () => 0, forceMax: 1 };
   const svg = node("curve");
-  svg.innerHTML = `
-    <line x1="${pad}" y1="${zeroY}" x2="${width - pad}" y2="${zeroY}" stroke="${muted}" />
-    <polyline fill="none" stroke="${accent}" stroke-width="2" points="${poly}" />
-    <line id="low-mark" x1="${xOf(0)}" y1="${pad}" x2="${xOf(0)}" y2="${height - pad}" stroke="${sand}" />
-    <line id="high-mark" x1="${xOf(50000)}" y1="${pad}" x2="${xOf(50000)}" y2="${height - pad}" stroke="${sand}" />
-    <text x="${pad}" y="20" fill="${ink}" font-size="13">elongation minus 0.50 mm</text>
-  `;
-  let low = 0;
-  let high = 50000;
-  let guard = 0;
+  const redraw = () => {
+    const targetMm = Math.min(1, Math.max(0.1, Number(node("target")?.value ?? 0.5)));
+    const target = targetMm / 1000;
+    const residual = (forceN) => elongationM(forceN, tie.length_m, tie.area_m2, tie.young_pa) - target;
+    const closed = (target * tie.area_m2 * tie.young_pa) / tie.length_m;
+    const forceMax = closed * 2;
+    const samples = [];
+    for (let i = 0; i <= 40; i += 1) {
+      const force = (i / 40) * forceMax;
+      samples.push({ force, value: residual(force) });
+    }
+    const width = 640;
+    const height = 280;
+    const pad = 36;
+    const minY = Math.min(...samples.map((item) => item.value));
+    const maxY = Math.max(...samples.map((item) => item.value));
+    const xOf = (force) => pad + (force / forceMax) * (width - pad * 2);
+    const yOf = (value) => {
+      const span = maxY - minY || 1;
+      return height - pad - ((value - minY) / span) * (height - pad * 2);
+    };
+    const poly = samples.map((item) => `${xOf(item.force).toFixed(1)},${yOf(item.value).toFixed(1)}`).join(" ");
+    const zeroY = yOf(0);
+    svg.innerHTML = `
+      <line x1="${pad}" y1="${zeroY}" x2="${width - pad}" y2="${zeroY}" stroke="${muted}" />
+      <polyline fill="none" stroke="${accent}" stroke-width="2" points="${poly}" />
+      <line id="low-mark" x1="${xOf(0)}" y1="${pad}" x2="${xOf(0)}" y2="${height - pad}" stroke="${sand}" />
+      <line id="high-mark" x1="${xOf(forceMax)}" y1="${pad}" x2="${xOf(forceMax)}" y2="${height - pad}" stroke="${sand}" />
+      <text x="${pad}" y="20" fill="${ink}" font-size="13">elongation minus ${formatNumber(targetMm, 2)} mm</text>
+    `;
+    state.low = 0;
+    state.high = forceMax;
+    state.guard = 0;
+    state.residual = residual;
+    state.forceMax = forceMax;
+    state.xOf = xOf;
+    say("readout", `Target ${formatNumber(targetMm, 2)} mm. The closed form is ${formatNumber(closed / 1000, 3)} kN. At 0.50 mm that force is 33.333 kN. Step the interval. Python's brentq is a different algorithm on your computer.`);
+  };
   node("step").addEventListener("click", () => {
-    if (guard > 40) return;
-    guard += 1;
-    const mid = 0.5 * (low + high);
-    const value = residual(mid);
-    if (residual(low) * value <= 0) high = mid;
-    else low = mid;
+    if (state.guard > 40) return;
+    state.guard += 1;
+    const mid = 0.5 * (state.low + state.high);
+    const value = state.residual(mid);
+    if (state.residual(state.low) * value <= 0) state.high = mid;
+    else state.low = mid;
     const lowLine = svg.querySelector("#low-mark");
     const highLine = svg.querySelector("#high-mark");
-    lowLine.setAttribute("x1", xOf(low));
-    lowLine.setAttribute("x2", xOf(low));
-    highLine.setAttribute("x1", xOf(high));
-    highLine.setAttribute("x2", xOf(high));
+    lowLine.setAttribute("x1", state.xOf(state.low));
+    lowLine.setAttribute("x2", state.xOf(state.low));
+    highLine.setAttribute("x1", state.xOf(state.high));
+    highLine.setAttribute("x2", state.xOf(state.high));
     say(
       "readout",
-      `Step ${guard}. The interval is ${formatNumber(low / 1000, 3)} kN to ${formatNumber(high / 1000, 3)} kN.\nMidpoint residual ${formatNumber(value * 1000, 6)} mm.\nThis is bisection written in JavaScript. It is not SciPy, and it is not brentq.`,
+      `Step ${state.guard}. The interval is ${formatNumber(state.low / 1000, 3)} kN to ${formatNumber(state.high / 1000, 3)} kN.\nMidpoint residual ${formatNumber(value * 1000, 6)} mm.\nThis is bisection written in JavaScript. It is not SciPy, and it is not brentq.`,
     );
   });
-  say("readout", "The curve crosses zero near 33.333 kN. Step the interval. Python's brentq is a different algorithm on your computer.");
+  node("target")?.addEventListener("input", redraw);
+  redraw();
 }
 
 function bootSweep() {
@@ -261,12 +291,13 @@ function bootTolerance() {
 }
 
 function bootPlots() {
-  const tie = workedTie();
-  const stresses = stressesForLoadCases(tie.area_m2, LOAD_CASES_KN);
   let zoomed = false;
   const paint = () => {
-    const yMin = zoomed ? 30 : 0;
-    const yMax = zoomed ? 40 : 40;
+    const tie = tieAtWidth(readWidth());
+    const stresses = stressesForLoadCases(tie.area_m2, LOAD_CASES_KN);
+    const maxStress = Math.max(...stresses);
+    const yMin = zoomed && maxStress > 30 ? 30 : 0;
+    const yMax = Math.max(40, maxStress * 1.05);
     const width = 640;
     const height = 280;
     const pad = 40;
@@ -283,13 +314,18 @@ function bootPlots() {
             `<circle cx="${xOf(index).toFixed(1)}" cy="${yOf(stress).toFixed(1)}" r="4" fill="${ink}" />`,
         )
         .join("")}
-      <text x="${pad}" y="24" fill="${ink}" font-size="14">${zoomed ? "Vertical axis starts at 30 MPa" : "Vertical axis starts at 0 MPa"}</text>
+      <text x="${pad}" y="24" fill="${ink}" font-size="14">${yMin === 30 ? "Vertical axis starts at 30 MPa" : "Vertical axis starts at 0 MPa"}</text>
     `;
+    const low = formatNumber(stresses[0], 2);
+    const high = formatNumber(maxStress, 2);
+    const hidden = zoomed && maxStress <= 30;
     say(
       "readout",
-      zoomed
-        ? "Same six stresses. The axis now starts at 30 MPa, so the rise looks steep. The stresses are still about 6.25 MPa to 37.5 MPa. A zoomed axis can be useful after you have shown the zero, and it is misleading as the only picture."
-        : "The axis starts at zero. The largest of these six stresses is 37.5 MPa, well below the 250 MPa classroom limit, which is why that limit is not on this scale.",
+      hidden
+        ? `Width ${formatNumber(readWidth(), 0)} mm. The six stresses run from ${low} MPa to ${high} MPa, all below 30 MPa, so the picture keeps an axis from zero.`
+        : yMin === 30
+          ? `Width ${formatNumber(readWidth(), 0)} mm. The axis starts at 30 MPa. The stresses run from ${low} MPa to ${high} MPa. At 20 mm they run from 6.25 MPa to 37.5 MPa. A zoomed axis can be useful after you have shown the zero, and it is misleading as the only picture.`
+          : `Width ${formatNumber(readWidth(), 0)} mm. The axis starts at zero. The stresses run from ${low} MPa to ${high} MPa. At 20 mm the largest is 37.5 MPa, below the 250 MPa classroom limit.`,
     );
   };
   node("toggle").addEventListener("click", () => {
@@ -297,6 +333,7 @@ function bootPlots() {
     node("toggle").textContent = zoomed ? "Show the axis from zero" : "Zoom the axis to 30 MPa";
     paint();
   });
+  node("width")?.addEventListener("input", paint);
   paint();
 }
 
