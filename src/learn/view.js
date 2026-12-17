@@ -281,9 +281,61 @@ export function renderReviews(cards, onAnswer) {
   return root;
 }
 
+export function renderPractice(model) {
+  const root = h("section", { class: "learn-panel", id: model.id, "aria-label": model.label });
+  root.append(h("h2", {}, [model.title]), h("p", {}, [model.note]));
+  model.items.forEach((item, index) => {
+    const block = h("div", { class: "learn-practice" });
+    block.append(h("h3", {}, [item.title || `Item ${index + 1}`]));
+    block.append(h("p", { id: `${model.id}-prompt-${index}` }, [item.prompt]));
+    const form = h("form", { class: "learn-check" });
+    if (item.rubric) {
+      const list = h("ul", {});
+      item.rubric.forEach((line) => list.append(h("li", {}, [line])));
+      form.append(list);
+      const reasonId = `${model.id}-reason-${index}`;
+      form.append(h("label", { for: reasonId }, ["Written reasoning. This box is not marked and it is not an oral defence."]));
+      const box = h("textarea", { id: reasonId, name: "reason", rows: "6" });
+      if (item.draft) box.value = item.draft;
+      form.append(box);
+    }
+    form.append(answerControl(item, `${model.id}-answer-${index}`));
+    form.append(h("button", { type: "submit" }, ["Check"]));
+    if (item.feedback) {
+      form.append(h("p", {
+        id: `${model.id}-status-${index}`,
+        role: "status",
+        tabindex: "-1",
+        "aria-live": "polite",
+        "data-feedback": item.feedback.tone,
+      }, [item.feedback.message]));
+    }
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      model.onSubmit(index, String(data.get("answer") || ""), String(data.get("reason") || ""));
+    });
+    block.append(form);
+    root.append(block);
+  });
+  return root;
+}
+
+function describedBy(id) {
+  if (id === "learn-answer") return "learn-prompt";
+  const prefix = "learn-practice-answer-";
+  if (id.startsWith(prefix)) return `learn-practice-prompt-${id.slice(prefix.length)}`;
+  return "";
+}
+
 function answerControl(side, id) {
   if (side.kind === "choice") {
-    const group = h("div", { class: "learn-options", role: "radiogroup", "aria-label": "Answer" });
+    const group = h("div", {
+      class: "learn-options",
+      role: "radiogroup",
+      "aria-label": "Answer",
+      ...(describedBy(id) ? { "aria-describedby": describedBy(id) } : {}),
+    });
     side.options.forEach((option, index) => {
       const inputId = `${id}-${index}`;
       const label = h("label", { class: "learn-option", for: inputId });
@@ -294,8 +346,15 @@ function answerControl(side, id) {
   }
   const wrap = h("p", { class: "learn-entry" });
   wrap.append(
-    h("label", { for: id }, ["Answer"]),
-    h("input", { id, name: "answer", inputmode: "decimal", autocomplete: "off", "aria-label": "Answer" }),
+    h("label", { for: id }, [side.unit ? `Answer, in ${side.unit}` : "Answer"]),
+    h("input", {
+      id,
+      name: "answer",
+      inputmode: "decimal",
+      autocomplete: "off",
+      "aria-label": side.unit ? `Answer, in ${side.unit}` : "Answer",
+      ...(describedBy(id) ? { "aria-describedby": describedBy(id) } : {}),
+    }),
   );
   return wrap;
 }
@@ -395,8 +454,11 @@ export function renderMastery(model) {
     if (model.feedback.step) {
       form.append(disclosure("Intermediate step", model.feedback.step, model.feedback.openStep));
     }
+    if (model.feedback.near) {
+      form.append(disclosure("Near-worked structure", model.feedback.near, model.feedback.openNear));
+    }
     if (model.feedback.worked) {
-      form.append(disclosure("Worked example available", model.feedback.worked, model.feedback.openWorked));
+      form.append(disclosure("Worked solution", model.feedback.worked, model.feedback.openWorked));
     }
   }
   form.addEventListener("submit", (event) => {
@@ -405,6 +467,11 @@ export function renderMastery(model) {
     model.onSubmit(String(data.get("answer") || ""));
   });
   root.append(form);
+  if (model.canReveal && !model.feedback?.worked) {
+    const reveal = h("button", { type: "button", id: "learn-reveal" }, ["Show the worked solution"]);
+    reveal.addEventListener("click", () => model.onReveal());
+    root.append(reveal);
+  }
   if (model.feedback?.invalid) {
     const field = form.querySelector("input");
     if (field) field.setAttribute("aria-invalid", "true");

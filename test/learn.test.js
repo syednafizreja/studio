@@ -28,6 +28,7 @@ import {
   STUDIO_KEY,
   applyAttempt,
   applyReview,
+  revealCheck,
   displayStatus,
   emptyCheck,
   emptyState,
@@ -169,17 +170,26 @@ test("a correct pair demonstrates mastery and a revealed answer does not", () =>
   assert.equal(revealed.mastery, false);
 });
 
-test("incorrect answers walk hint, step, then worked example", () => {
+test("incorrect answers walk hint, step, then a near structure without revealing", () => {
   let step = applyAttempt(emptyCheck(), "incorrect");
   assert.equal(step.kind, "hint");
   step = applyAttempt(step.check, "partial");
   assert.equal(step.kind, "partial-step");
   step = applyAttempt(step.check, "incorrect");
-  assert.equal(step.kind, "worked");
+  assert.equal(step.kind, "near");
   assert.equal(step.mastery, false);
-  assert.equal(step.check.stage, "follow");
-  assert.equal(step.check.misses, 0);
-  assert.equal(step.workedFor, "primary");
+  assert.equal(step.check.stage, "primary");
+  assert.equal(step.check.misses, 3);
+  assert.equal(step.workedFor, undefined);
+  const shown = revealCheck(step.check);
+  assert.equal(shown.kind, "shown");
+  assert.equal(shown.mastery, false);
+  assert.equal(shown.check.revealed, true);
+  assert.equal(shown.check.stage, "primary");
+  const after = applyAttempt(shown.check, "correct");
+  assert.equal(after.kind, "revealed-advance");
+  assert.equal(after.mastery, false);
+  assert.equal(after.check.stage, "follow");
 });
 
 test("review intervals lengthen after success and shorten after a miss", () => {

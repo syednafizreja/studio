@@ -63,7 +63,15 @@ export function judgeChoice(value, problem) {
 
 export function judgeSide(side, answer) {
   if (side.kind === "choice") return judgeChoice(answer, side);
-  return judgeNumeric(answer, side.expect(), side.tolerance, side.rel || 0);
+  const judged = judgeNumeric(answer, side.expect(), side.tolerance, side.rel || 0);
+  if (judged.verdict !== "incorrect" || typeof side.fault !== "function") return judged;
+  const parsed = parseAnswer(answer);
+  if (!parsed.ok) return judged;
+  const note = side.fault(parsed.value);
+  if (!note) return judged;
+  const hidden = formatShow(side.expect(), side.digits ?? 4);
+  if (String(note).includes(hidden)) return judged;
+  return { ...judged, message: note };
 }
 
 export function sideOf(item, stage) {

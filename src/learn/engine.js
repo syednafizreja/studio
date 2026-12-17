@@ -96,7 +96,7 @@ function readJson(storage, key, flag) {
 function normaliseCheck(raw) {
   if (!raw || typeof raw !== "object") return emptyCheck();
   const stage = raw.stage === "follow" || raw.stage === "done" ? raw.stage : "primary";
-  const misses = Number.isInteger(raw.misses) && raw.misses >= 0 && raw.misses <= 2 ? raw.misses : 0;
+  const misses = Number.isInteger(raw.misses) && raw.misses >= 0 && raw.misses <= 3 ? raw.misses : 0;
   return { stage, misses, revealed: raw.revealed === true };
 }
 
@@ -254,11 +254,18 @@ export function applyAttempt(check, verdict) {
   const partial = verdict === "partial";
   if (next.misses === 1) return { check: next, kind: partial ? "partial-hint" : "hint", mastery: false };
   if (next.misses === 2) return { check: next, kind: partial ? "partial-step" : "step", mastery: false };
-  const workedFor = next.stage;
-  next.stage = workedFor === "primary" ? "follow" : "primary";
-  next.misses = 0;
-  next.revealed = false;
-  return { check: next, kind: "worked", mastery: false, workedFor };
+  next.misses = 3;
+  return { check: next, kind: partial ? "partial-near" : "near", mastery: false };
+}
+
+export function revealCheck(check) {
+  const next = {
+    stage: check?.stage === "follow" || check?.stage === "done" ? check.stage : "primary",
+    misses: Number.isInteger(check?.misses) ? Math.min(check.misses, 3) : 0,
+    revealed: true,
+  };
+  if (next.stage === "done") return { check: next, kind: "mastery", mastery: false };
+  return { check: next, kind: "shown", mastery: false };
 }
 
 export function scheduleOnMastery(reviews, key, now) {
