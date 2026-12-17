@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 
 import { checksPassed, missWithoutAnswer } from "../src/learn/check-gate.js";
 import { rooms } from "../src/rooms.js";
@@ -400,13 +401,21 @@ test("the learning record lists every published course", () => {
   assert.equal(source.includes('["01", "02", "03", "04"]'), false);
 });
 
-test("learning pages do not use an em dash", () => {
-  const directory = new URL("../src/learn/", import.meta.url);
+function assertLearnFilesHaveNoDash(directory) {
   for (const name of readdirSync(directory)) {
-    const text = readFileSync(new URL(name, directory), "utf8");
-    assert.equal(text.includes("\u2014"), false, name);
-    assert.equal(text.includes("\u2013"), false, name);
+    const url = new URL(name, directory);
+    if (statSync(fileURLToPath(url)).isDirectory()) {
+      assertLearnFilesHaveNoDash(new URL(`${name}/`, directory));
+      continue;
+    }
+    const text = readFileSync(url, "utf8");
+    assert.equal(text.includes("\u2014"), false, fileURLToPath(url));
+    assert.equal(text.includes("\u2013"), false, fileURLToPath(url));
   }
+}
+
+test("learning pages do not use an em dash", () => {
+  assertLearnFilesHaveNoDash(new URL("../src/learn/", import.meta.url));
   for (const file of ["../index.html", "../studio.html"]) {
     const text = readFileSync(new URL(file, import.meta.url), "utf8");
     assert.equal(text.includes("\u2014"), false, file);

@@ -3,6 +3,7 @@
    They do not run Python. */
 
 import { mountLaboratory } from "../../../src/learn/laboratory.js";
+import { mountTeaching } from "./teach.js";
 
 import {
   LOAD_CASES_KN,
@@ -351,4 +352,7 @@ const boots = {
 const name = document.body.dataset.lab;
 if (boots[name]) boots[name]();
 
-if (typeof document !== "undefined") mountLaboratory(document);
+if (typeof document !== "undefined") {
+  mountLaboratory(document);
+  mountTeaching(document);
+}

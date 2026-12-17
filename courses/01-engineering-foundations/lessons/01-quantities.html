@@ -91,6 +91,8 @@
       <p>The same classmate then writes "total = 10 kN + 2400 mm" and gets 2410. That total has no unit that an engineer can use. The addition crossed families. <code>convertUnit(10, "kN", "mm")</code> is rejected for the same reason. There is no factor that turns a force into a length.</p>
 
       <h2 id="experiment">Interactive experiment</h2>
+      <p class="beginner-static">Change a length, a force, and a mass. The same quantity is written in two units. Then repair the sum that adds metres to millimetres.</p>
+      <div class="beginner" data-beginner="units"></div>
       <p>This converter runs in the browser. It calls <code>convertUnit</code>. It does not run Python. Try 10 kN to N, then 2400 mm to m, then 10 kN to mm. The third attempt should fail, and the failure is the lesson.</p>
       <form data-tool="convert">
         <label>Value <input name="value" value="10" inputmode="decimal" autocomplete="off"></label>
