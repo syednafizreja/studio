@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { judge, len, scale, sum } from "../src/balance.js";
 import { CHAPTER_CHECKS, explainTry, hintAt } from "../src/learn/explain.js";
@@ -32,6 +32,26 @@ test("a miss names the leftover component", () => {
   assert.match(told.text, /leftover x component is 1\.00/);
   assert.match(told.tolerance, /HOLD 0\.18/);
   assert.equal(told.lessonHref, "courses/01-engineering-foundations/lessons/04-equilibrium.html");
+});
+
+test("a missed ring names the distance, not the leftover force", () => {
+  const push = roomBy("push");
+  const start = [0.35, 0.25, 0];
+  const result = judge(push.goal, push.fixed, start);
+  const told = explainTry(push, result, start);
+  assert.equal(result.ok, false);
+  assert.ok(result.nearest > push.goal.radius);
+  assert.match(told.text, /nearest distance is \d+\.\d{2}/);
+  assert.equal(told.text.includes("leftover"), false);
+  assert.equal(told.text.includes("0.35"), false);
+});
+
+test("nudge steps along the room axes", () => {
+  const source = readFileSync(new URL("../src/stage.js", import.meta.url), "utf8");
+  const body = source.slice(source.indexOf("function nudge"), source.indexOf("function load"));
+  assert.equal(body.includes("setFromMatrixColumn"), false);
+  assert.match(body, /student\[0\] \+ right/);
+  assert.match(body, /student\[2\] \+ depth/);
 });
 
 test("a pass states why and links the lesson", () => {

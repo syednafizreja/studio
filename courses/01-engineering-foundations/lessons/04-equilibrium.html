@@ -94,7 +94,20 @@
       <p>cos 30° = √3 / 2, sin 30° = 1/2, and cos 45° = sin 45° = √2 / 2. Substitute TA into the vertical equation:</p>
       <p>TB × (cos 45° / cos 30°) × sin 30° + TB × cos 45° = 10</p>
       <p>TB × cos 45° × (sin 30° / cos 30° + 1) = 10</p>
-      <p>That is one equation in one unknown. The same solve, written as a matrix so a program can reuse it, is</p>
+      <p>That is one equation in one unknown. Finish TB from this line before the same solve is written for a program.</p>
+      <form class="check" data-check="numeric" data-source="workedB" data-tol="0.02" data-digits="3" data-hide-expected="1" data-miss="Not yet. Stay with TB × cos 45° × (sin 30° / cos 30° + 1) = 10. You already have cos 45°, sin 30°, and cos 30°.">
+        <label>Tension in cable B, in kN, to three decimal places.
+          <input name="answer" inputmode="decimal" autocomplete="off">
+        </label>
+        <button type="submit" class="primary">Check</button>
+        <p class="check-result" role="status"></p>
+      </form>
+      <p>
+        <button type="button" id="reveal-solution">Show the worked solution</button>
+        <button type="button" id="reset-solution">Try again</button>
+      </p>
+      <div id="worked-solution" hidden>
+      <p>The same solve, written as a matrix so a program can reuse it, is</p>
       <p>cos θA × TA + cos θB × TB = 0</p>
       <p>sin θA × TA + sin θB × TB = 10</p>
       <p>The determinant of that two-by-two system is cos θA sin θB − cos θB sin θA. If the determinant is zero, the cables are parallel and cannot balance a general load. For these angles it is not zero. The program solves</p>
@@ -112,7 +125,8 @@
       <p>Vertical part of B: 8.966 × sin 45° ≈ 6.340 kN.</p>
       <p>3.660 + 6.340 − 10 = 0, at this rounding.</p>
       <p>The full-precision residual from <code>workedJoint</code> is far smaller than 0.001 kN. A residual at that level means the two equations were solved. Lesson 07 says what it does not mean. If you only add the rounded components, a leftover of 0.001 kN can appear from rounding and still be the same solution. Do not hunt a new physical force to explain a rounding crumb.</p>
-      <p>A different joint, for practice: 5 kN downward, one cable 45 degrees above the negative horizontal and one 45 degrees above the positive horizontal. Then θA = 135° and θB = 45°. Symmetry and a vertical load make the tensions equal. Each is 5 / (2 sin 45°) = 3.536 kN to three decimal places. The check below computes that value. It is not printed in this paragraph as a substitute for doing it.</p>
+      <p>A different joint, for practice: 5 kN downward, one cable 45 degrees above the negative horizontal and one 45 degrees above the positive horizontal. Then θA = 135° and θB = 45°. Symmetry and a vertical load make the tensions equal. Each tension is 5 / (2 sin 45°). To three decimal places that tension is 3.536 kN. The check below asks for it only after this solution is open.</p>
+      </div>
 
       <h2 id="experiment">Interactive experiment</h2>
       <p>Open the <a href="../labs/vectors.html#joint">laboratory on the cable joint</a>. The three arrows are cable A, cable B, and the load, taken from <code>workedJoint</code>, not from numbers typed into the picture. Press Check equilibrium. The residual rows should read 0.000 kN at three decimals. Then drag a magnitude. The residual leaves zero because you broke the solution. The page is still JavaScript. Your Python file comes in lesson 06.</p>
@@ -161,7 +175,7 @@
       <h2 id="viva">Viva questions</h2>
       <details>
         <summary>Why can a joint be in equilibrium even when every cable is under tension?</summary>
-        <p>Equilibrium is a statement about the vector sum. Each cable pulls the joint. In the worked joint the horizontal part of A points left and the horizontal part of B points right, and they are equal in size, about 6.340 kN. Both vertical parts point up, about 3.660 kN and 6.340 kN, and those add to the 10 kN downward load. The tensions are not zero. Their components add to zero. If a cable were slack, its tension would be zero and this particular cancellation would not be available. Tension and equilibrium are compatible because the pulls point in different directions.</p>
+        <p>Equilibrium is a statement about the vector sum. Each cable pulls the joint. In the worked joint the horizontal part of A points left and the horizontal part of B points right, and they are equal in size. Both vertical parts point up, and those add to the downward load. The tensions are not zero. Their components add to zero. If a cable were slack, its tension would be zero and this particular cancellation would not be available. Tension and equilibrium are compatible because the pulls point in different directions. The worked solution, after the cable B check, shows the components.</p>
       </details>
       <details>
         <summary>Why must we resolve forces into components?</summary>
@@ -173,7 +187,7 @@
       </details>
       <details>
         <summary>What is the difference between an equilibrium equation and a numerical solution?</summary>
-        <p>ΣFx = 0, written with TA and TB still unknown, is the equilibrium equation. It is the model. The numerical solution is TA = 7.321 kN and TB = 8.966 kN for the 10 kN load at these angles. Another load, with the same directions, keeps the same equations and produces a different solution. Reporting only the equation does not answer "how hard does the cable pull?" Reporting only the number, without the equation and the axes, does not say which problem was solved.</p>
+        <p>ΣFx = 0, written with TA and TB still unknown, is the equilibrium equation. It is the model. The numerical solution is the pair of tensions for the 10 kN load at these angles, shown in the worked solution after the cable B check. Another load, with the same directions, keeps the same equations and produces a different solution. Reporting only the equation does not answer "how hard does the cable pull?" Reporting only the number, without the equation and the axes, does not say which problem was solved.</p>
       </details>
       <details>
         <summary>How would an incorrect angle convention affect the result?</summary>
@@ -181,15 +195,15 @@
       </details>
       <details>
         <summary>How can you verify that a calculation of these tensions is correct?</summary>
-        <p>Substitute them back into ΣFx and ΣFy and show the residuals are at rounding level. Compare with the hand substitution in this lesson, which a test also compares with <code>workedJoint</code>. Try the symmetric 5 kN case, where each tension is 3.536 kN. Double the load and see the tensions double, because the equations are linear in the load. A method that fails any of those is not verified. A method that passes them is verified for this particle model only.</p>
+        <p>Substitute them back into ΣFx and ΣFy and show the residuals are at rounding level. Compare with the hand substitution in the worked solution, which a test also compares with <code>workedJoint</code>. Try the symmetric 5 kN case. Double the load and see the tensions double, because the equations are linear in the load. A method that fails any of those is not verified. A method that passes them is verified for this particle model only.</p>
       </details>
       <details>
         <summary>Can a zero equilibrium residual prove that the actual physical structure is safe?</summary>
-        <p>No. A zero residual means the forces that were written down satisfy the equilibrium equations that were written down. It does not mean a cable can carry 7.321 kN, that the built angles are 30 and 45 degrees, that the joint is a particle, or that the load is the real load. Those questions belong to validation and to a strength check. This lesson did not do either. Safety is a further claim, and the residual does not make it.</p>
+        <p>No. A zero residual means the forces that were written down satisfy the equilibrium equations that were written down. It does not mean a cable can carry the tension you calculated, that the built angles are 30 and 45 degrees, that the joint is a particle, or that the load is the real load. Those questions belong to validation and to a strength check. This lesson did not do either. Safety is a further claim, and the residual does not make it.</p>
       </details>
 
       <h2 id="summary">Summary</h2>
-      <p>Add forces by components. For a particle at rest, ΣFx = 0 and ΣFy = 0. On the worked joint, cable A is at 150 degrees from +x and cable B at 45 degrees. The tensions are 7.321 kN and 8.966 kN, both tension, and the residuals of the two equations are about zero. That verifies the solve. It does not certify a structure.</p>
+      <p>Add forces by components. For a particle at rest, ΣFx = 0 and ΣFy = 0. On the worked joint, cable A is at 150 degrees from +x and cable B at 45 degrees. The tensions that satisfy those equations are in the worked solution, both in tension, and the residuals of the two equations are about zero. That verifies the solve. It does not certify a structure.</p>
 
       <h2 id="next">Next</h2>
       <p>Lesson 05 starts Python from nothing, using forces and lengths as the first values. The joint program is lesson 06, after those tools exist.</p>

@@ -24,6 +24,9 @@
       <p class="stand">B and ke are rebuilt from the length. The tip of one fixed-free element is P L / (E A).</p>
       <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/fem.py</code>. The picture is SVG. A bar, truss, beam, or triangle drawn here is a teaching model, not a building analysis.</p>
       <div class="controls">
+        <label>Tip force P, in newtons
+          <input id="force" type="range" min="0" max="80000" value="40000" step="2000">
+        </label>
         <label>Element length L, in metres
           <input id="length" type="range" min="0.5" max="4" value="1" step="0.1">
         </label>

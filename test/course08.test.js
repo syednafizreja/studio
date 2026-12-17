@@ -103,6 +103,10 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   assert.match(home, /courses\/08-structural-simulation\/index\.html/);
   assert.equal(home.includes('data-state="partial"'), false);
   assert.equal(home.includes('data-state="development"'), false);
+  const deck = read(path.join(course, "labs", "deck.html"));
+  assert.match(deck, /id="deck"/);
+  assert.match(deck, /bar_truss\.inp/);
+  assert.match(deck, /does not run CalculiX/);
   const questions = read(path.join(course, "questions.html"));
   const asked = questions.match(/class="question"/g) || [];
   assert.ok(asked.length >= 30);

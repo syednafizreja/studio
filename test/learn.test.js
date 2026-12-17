@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 
+import { checksPassed, missWithoutAnswer } from "../src/learn/check-gate.js";
 import { rooms } from "../src/rooms.js";
 import * as bank01 from "../src/learn/bank-01.js";
 import * as bank02 from "../src/learn/bank-02.js";
@@ -236,10 +237,11 @@ test("malformed storage is ignored and a blocked store is reported", () => {
   assert.equal(saveLearn(blocked, emptyState()), false);
 });
 
-test("prerequisites are recommendations and planned destinations are not links", () => {
+test("required courses are separate from review and planned destinations are not links", () => {
   assert.deepEqual(courseById("02").recommends, ["01"]);
   assert.deepEqual(courseById("03").recommends, ["01", "02"]);
-  assert.deepEqual(courseById("04").recommends, ["01", "02", "03"]);
+  assert.deepEqual(courseById("04").recommends, ["01", "03"]);
+  assert.deepEqual(courseById("04").recommendedReview.map((item) => item.course), ["02"]);
   assert.equal(previousLesson(courseById("01"), "00"), null);
   assert.equal(previousLesson(courseById("05"), "04").id, "03");
   assert.equal(destinationHref({ publication: "planned", href: "courses/missing/index.html" }), null);
@@ -364,6 +366,38 @@ test("every published lesson has a mastery pair from its own calculation", () =>
   const project = JSON.stringify(bank01.problems.find((item) => item.lessonId === "08"));
   assert.equal(project.includes("4.062"), false);
   assert.equal(project.includes("6.223"), false);
+});
+
+test("a wrong number does not reveal the answer, and a mark waits for the checks", () => {
+  assert.equal(missWithoutAnswer({ dataset: {} }).includes("8.966"), false);
+  assert.equal(missWithoutAnswer({ dataset: { miss: "Stay with the equation." } }), "Stay with the equation.");
+  const pending = { querySelector: () => ({ dataset: { state: "miss" } }) };
+  const root = { querySelectorAll: () => [pending] };
+  assert.equal(checksPassed(root), false);
+  pending.querySelector = () => ({ dataset: { state: "pass" } });
+  assert.equal(checksPassed(root), true);
+  assert.equal(checksPassed({ querySelectorAll: () => [] }), true);
+  const courseDir = new URL("../courses/", import.meta.url);
+  for (const name of readdirSync(courseDir)) {
+    const file = new URL(`${name}/js/course.js`, courseDir);
+    let source;
+    try {
+      source = readFileSync(file, "utf8");
+    } catch {
+      continue;
+    }
+    assert.equal(source.includes("Yours differs by"), false, name);
+    assert.match(source, /missWithoutAnswer\(form\)/, name);
+    assert.match(source, /checksPassed\(\)/, name);
+  }
+});
+
+test("the learning record lists every published course", () => {
+  const source = readFileSync(new URL("../src/learn/home.js", import.meta.url), "utf8");
+  assert.match(source, /listedCourses\(true\)/);
+  assert.match(source, /listedPathways\(true\)/);
+  assert.match(source, /listedLabs\(true\)/);
+  assert.equal(source.includes('["01", "02", "03", "04"]'), false);
 });
 
 test("learning pages do not use an em dash", () => {

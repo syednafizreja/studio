@@ -58,7 +58,7 @@ export const LESSONS = [
   ["17", "Sensitivity and scenario analysis"],
   ["18", "Carbon and structural optimisation"],
   ["19", "Reading real structural-carbon studies"],
-  ["20", "Integrated project: life-cycle carbon assessment of a structural system"],
+  ["20", "Integrated project: a synthetic member carbon screen"],
 ];
 
 export function deflectionLimit() {

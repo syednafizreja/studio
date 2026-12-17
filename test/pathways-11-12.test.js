@@ -4,8 +4,8 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { snapshot as manuscript } from "../courses/15-scientific-research-publication/js/manuscript.js";
-import { snapshot as specialisation } from "../courses/16-research-specialisations/js/specialisation.js";
+import { LESSONS as manuscriptLessons, snapshot as manuscript } from "../courses/15-scientific-research-publication/js/manuscript.js";
+import { LESSONS as specialisationLessons, snapshot as specialisation } from "../courses/16-research-specialisations/js/specialisation.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -23,6 +23,19 @@ function walk(dir) {
 function read(file) {
   return readFileSync(file, "utf8");
 }
+
+test("Courses 15 and 16 load a lesson list before any check", () => {
+  assert.equal(manuscriptLessons.length, 8);
+  assert.equal(specialisationLessons.length, 8);
+  assert.equal(manuscriptLessons[0][0], "00");
+  assert.equal(specialisationLessons[0][0], "00");
+  const course15 = read(path.join(root, "courses/15-scientific-research-publication/js/course.js"));
+  const course16 = read(path.join(root, "courses/16-research-specialisations/js/course.js"));
+  assert.match(course15, /import \{ LESSONS,/);
+  assert.match(course16, /import \{ LESSONS,/);
+  assert.equal(course15.includes("lesson.id === id"), false);
+  assert.equal(course16.includes("lesson.id === id"), false);
+});
 
 test("the manuscript beam matches the Python twin", () => {
   const js = manuscript();

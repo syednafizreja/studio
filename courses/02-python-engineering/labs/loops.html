@@ -34,7 +34,8 @@
       <p class="stand">Step through six load cases.</p>
       <p class="callout">This page does not run Python. The picture is JavaScript in your browser. The same quantities are calculated by <code>python/barbench.py</code> when you run that file on your computer.</p>
       
-      <p>Each press takes the next force on tie T1 and computes the stress. The count is how many cases have been visited. Nothing here executes a Python <code>for</code> statement.</p>
+      <p>Each press takes the next force on tie T1 and computes the stress. The count is how many cases have been visited. Nothing here executes a Python <code>for</code> statement. At 20 mm wide and 25 kN the stress is 31.25 MPa.</p>
+      <label>T1 width, in mm <input id="width" type="range" min="10" max="80" value="20" step="1"></label>
       <p><button type="button" id="step">Next case</button> <button type="button" id="reset">Reset</button></p>
       <p id="latest">No case yet.</p>
       <pre id="readout" class="step-readout"></pre>

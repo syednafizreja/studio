@@ -83,6 +83,10 @@ function read(id, fallback) {
   return Number.isFinite(value) ? value : fallback;
 }
 
+function tipForce() {
+  return Math.min(80000, Math.max(0, read("force", BAR_N_N)));
+}
+
 function root() {
   const svg = document.querySelector("#plot");
   if (!svg) throw new Error("This laboratory has no picture.");
@@ -92,7 +96,8 @@ function root() {
 
 function paintDiscrete(svg) {
   const count = read("elements", 2);
-  const solved = assembleBar(count, 0, BAR_N_N);
+  const force = tipForce();
+  const solved = assembleBar(count, 0, force);
   const scale = 180000;
   const left = 48;
   const width = 560;
@@ -100,7 +105,7 @@ function paintDiscrete(svg) {
   const analytical = [];
   for (let step = 0; step <= 40; step += 1) {
     const x = BAR_L_M * step / 40;
-    analytical.push([left + width * x / BAR_L_M, base - (BAR_N_N * x / (E_PA * BAR_A_M2)) * scale]);
+    analytical.push([left + width * x / BAR_L_M, base - (force * x / (E_PA * BAR_A_M2)) * scale]);
   }
   poly(svg, analytical, GREY, 2);
   const nodes = [];
@@ -118,9 +123,10 @@ function paintDiscrete(svg) {
   say([
     `elements ${count}`,
     `length of one element ${formatNumber(BAR_L_M / count, 4)} m`,
-    `analytical tip ${formatNumber(BAR_N_N * BAR_L_M / (E_PA * BAR_A_M2), 6)} m`,
+    `force ${formatNumber(force, 0)} N`,
+    `analytical tip ${formatNumber(force * BAR_L_M / (E_PA * BAR_A_M2), 6)} m`,
     `discrete tip ${formatNumber(solved.displacement[count], 6)} m`,
-    "On this end load the straight elements reproduce the line.",
+    "At 40000 N the tip is 0.0008 m and the stress is 80 MPa. On this end load the straight elements reproduce the line.",
   ].join("\n"));
 }
 
@@ -161,10 +167,12 @@ function paintStiffness(svg) {
   text(svg, 40, 80, `EA/L = ${formatNumber(stiffness[0][0], 4)} N/m`, INK, 16);
   text(svg, 40, 120, `ke = [[${formatNumber(stiffness[0][0], 4)}, ${formatNumber(stiffness[0][1], 4)}],`, INK, 16);
   text(svg, 40, 148, `      [${formatNumber(stiffness[1][0], 4)}, ${formatNumber(stiffness[1][1], 4)}]] N/m`, INK, 16);
-  const tip = BAR_N_N * length / (E_PA * BAR_A_M2);
-  text(svg, 40, 200, `one element, fixed at 0, ${formatNumber(BAR_N_N, 4)} N at L: u(L) = ${formatNumber(tip, 6)} m`, INK, 15);
+  const force = tipForce();
+  const tip = force * length / (E_PA * BAR_A_M2);
+  text(svg, 40, 200, `one element, fixed at 0, ${formatNumber(force, 0)} N at L: u(L) = ${formatNumber(tip, 6)} m`, INK, 15);
   text(svg, 40, 236, "Course 05 writes the same end movement as P L / (E A).", INK, 14);
   say([
+    `force ${formatNumber(force, 0)} N`,
     `L ${formatNumber(length, 4)} m`,
     `E ${formatNumber(E_PA, 4)} Pa`,
     `A ${formatNumber(BAR_A_M2, 6)} m^2`,
@@ -175,6 +183,7 @@ function paintStiffness(svg) {
 
 function paintAssembly(svg) {
   const count = read("count", 2);
+  const force = tipForce();
   const length = BAR_L_M / count;
   const local = barStiffness(length);
   const size = count + 1;
@@ -188,7 +197,7 @@ function paintAssembly(svg) {
       }
     }
   }
-  const solved = assembleBar(count, 0, BAR_N_N);
+  const solved = assembleBar(count, 0, force);
   text(svg, 24, 28, `Each entry is the sum of the element stiffnesses that touch it. k = ${formatNumber(local[0][0], 4)} N/m`, INK, 14);
   for (let row = 0; row < size; row += 1) {
     for (let column = 0; column < size; column += 1) {
@@ -200,19 +209,22 @@ function paintAssembly(svg) {
   }
   say([
     solved.displacement.map((value, index) => `u${index} ${formatNumber(value, 6)} m`).join("\n"),
+    `tip force ${formatNumber(force, 0)} N`,
     `support force on the bar at node 0: ${formatNumber(solved.reaction[0], 4)} N`,
+    "At 40000 N and 2 m the tip displacement is 0.0008 m.",
     "A sand tag names the element that wrote that term.",
   ].join("\n"));
 }
 
 function paintBoundary(svg) {
   const fixed = read("fixed", true);
+  const force = tipForce();
   const stiffness = barStiffness(BAR_L_M);
   text(svg, 36, 40, "Full element, both axial degrees of freedom.", INK, 15);
   text(svg, 36, 72, `K = [[${formatNumber(stiffness[0][0], 4)}, ${formatNumber(stiffness[0][1], 4)}], [${formatNumber(stiffness[1][0], 4)}, ${formatNumber(stiffness[1][1], 4)}]] N/m`, INK, 14);
   if (!fixed) {
     try {
-      solveLinear(stiffness, [0, BAR_N_N]);
+      solveLinear(stiffness, [0, force]);
       text(svg, 36, 120, "The solver returned a displacement.", SAND, 16);
       say("The free bar should have been rejected.");
     } catch (error) {
@@ -222,14 +234,15 @@ function paintBoundary(svg) {
     }
     return;
   }
-  const free = solveLinear([[stiffness[1][1]]], [BAR_N_N - stiffness[1][0] * 0]);
+  const free = solveLinear([[stiffness[1][1]]], [force - stiffness[1][0] * 0]);
   const reaction = stiffness[0][0] * 0 + stiffness[0][1] * free[0] - 0;
   text(svg, 36, 120, "Kff uf = Ff - Kfc uc, with uc = 0.", INK, 16);
   text(svg, 36, 160, `uf = ${formatNumber(free[0], 6)} m`, CYAN, 16);
   text(svg, 36, 196, `reaction on the bar = ${formatNumber(reaction, 4)} N`, INK, 16);
   say([
     `Kff ${formatNumber(stiffness[1][1], 4)} N/m`,
-    `Ff ${formatNumber(BAR_N_N, 4)} N`,
+    `Ff ${formatNumber(force, 0)} N`,
+    "At 40000 N the free displacement is 0.0008 m and the reaction on the bar is -40000 N.",
     `Kfc uc = 0 because the prescribed displacement is zero`,
     "The reaction is a row of K u minus the applied force. It is not a second load.",
   ].join("\n"));

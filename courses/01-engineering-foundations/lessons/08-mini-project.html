@@ -117,14 +117,14 @@
 
       <h2 id="verification">Verification check</h2>
       <p>Enter the tensions from your hand calculation. The check uses the same function as the tests. A match here does not run your Python file. Your terminal does that.</p>
-      <form class="check" data-check="numeric" data-source="miniA" data-tol="0.01" data-digits="3">
+      <form class="check" data-check="numeric" data-source="miniA" data-tol="0.01" data-digits="3" data-hide-expected="1" data-miss="Not yet. Stay with the 8 kN load, cable A at 140 degrees and cable B at 60 degrees. Resolve both, then solve. The check does not give the tension.">
         <label>Cable A tension, in kN
           <input name="answer" inputmode="decimal" autocomplete="off">
         </label>
         <button type="submit" class="primary">Check cable A</button>
         <p class="check-result" role="status"></p>
       </form>
-      <form class="check" data-check="numeric" data-source="miniB" data-tol="0.01" data-digits="3">
+      <form class="check" data-check="numeric" data-source="miniB" data-tol="0.01" data-digits="3" data-hide-expected="1" data-miss="Not yet. Stay with the 8 kN load, cable A at 140 degrees and cable B at 60 degrees. Resolve both, then solve. The check does not give the tension.">
         <label>Cable B tension, in kN
           <input name="answer" inputmode="decimal" autocomplete="off">
         </label>

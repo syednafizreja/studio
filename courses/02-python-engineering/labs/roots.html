@@ -34,7 +34,8 @@
       <p class="stand">Watch an interval shrink around the force for 0.50 mm.</p>
       <p class="callout">This page does not run Python. The picture is JavaScript in your browser. The same quantities are calculated by <code>python/barbench.py</code> when you run that file on your computer.</p>
       
-      <p>The curve is elongation of tie T1 minus 0.50 mm. A root is a force where that difference is zero. The closed form is F = 0.0005 times A times E divided by L, which is 33.333 kN. This page halves an interval. Lesson 09 runs SciPy's brentq on your computer.</p>
+      <p>The curve is elongation of tie T1 minus the target. A root is a force where that difference is zero. The closed form is F = target times A times E divided by L. At 0.50 mm that force is 33.333 kN. This page halves an interval. Lesson 09 runs SciPy's brentq on your computer.</p>
+      <label>Target elongation, in mm <input id="target" type="range" min="0.1" max="1" value="0.5" step="0.05"></label>
       <svg id="curve" class="svg-lab" viewBox="0 0 640 280" role="img" aria-label="Residual of elongation against force"></svg>
       <p><button type="button" id="step">Halve the interval</button></p>
       <pre id="readout" class="step-readout"></pre>

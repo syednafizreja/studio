@@ -24,6 +24,8 @@
       <p class="stand">The page names the script a student runs. It does not execute that script.</p>
       <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/check_course.py</code>. The page does not run OpenSeesPy. The picture is SVG. A result here is not a certificate.</p>
       
+      <label>Mass, in kg <input id="mass" type="range" min="250" max="4000" value="1000" step="50"></label>
+      <label>Stiffness, in N/m <input id="stiffness" type="range" min="250000" max="4000000" value="1000000" step="50000"></label>
       <svg id="plot" class="svg-lab" viewBox="0 0 640 320" role="img" aria-label="OpenSeesPy SDOF model explorer"></svg>
       <pre id="readout" class="step-readout"></pre>
       <p>The analytical period is about 0.1987 s. Run <a href="../python/solvers/opensees_models.py">opensees_models.py</a> where OpenSeesPy is installed. If the import fails, report the absence and do not invent a displacement.</p>

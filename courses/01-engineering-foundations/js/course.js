@@ -15,6 +15,7 @@ import {
   workedJoint,
 } from "./foundations.js";
 import { bootLearning } from "../../../src/learn/course-boot.js";
+import { blockMark, checksPassed, missWithoutAnswer } from "../../../src/learn/check-gate.js";
 
 const STORAGE_KEY = "academy-course-01";
 
@@ -73,7 +74,7 @@ function setStatus(node, state, text) {
 
 function rememberVisit(record) {
   const id = lessonId();
-  if (!LESSONS.some((lesson) => lesson.id === id)) return record;
+  if (!LESSONS.some((lesson) => (lesson.id || lesson[0]) === id)) return record;
   if (!record.visited.includes(id)) {
     record.visited.push(id);
     saveRecord(record);
@@ -94,9 +95,9 @@ function markPath(record) {
 function writeProgress(record) {
   const node = document.querySelector("#progress");
   if (!node) return;
-  const done = LESSONS.filter((lesson) => record.complete.includes(lesson.id)).length;
+  const done = LESSONS.filter((lesson) => record.complete.includes(lesson.id || lesson[0])).length;
   const id = document.body?.dataset?.lesson || "";
-  const onLesson = LESSONS.some((lesson) => lesson.id === id);
+  const onLesson = LESSONS.some((lesson) => (lesson.id || lesson[0]) === id);
   if (onLesson) {
     const marked = record.complete.includes(id);
     node.textContent = `Lesson ${id} of ${LESSONS.length}. ${marked ? "Marked." : "Not marked."}`;
@@ -132,12 +133,9 @@ function gradeForm(form, result) {
     const shown = formatForce(graded.expected, Number(form.dataset.digits ?? "3"));
     if (graded.ok) {
       setStatus(result, "pass", `That matches. The calculation gives ${shown}.`);
+      if (form.dataset.source === "workedB") revealWorkedSolution();
     } else {
-      setStatus(
-        result,
-        "miss",
-        `Not yet. The calculation gives ${shown}. Yours differs by ${formatForce(graded.diff, 3)}.`,
-      );
+      setStatus(result, "miss", missWithoutAnswer(form));
     }
   } catch (error) {
     setStatus(result, "miss", error.message);
@@ -239,6 +237,32 @@ function runPredict(form, result) {
   else setStatus(result, "miss", `Not for this model. ${numbers} The equations are linear in the load.`);
 }
 
+export function revealWorkedSolution() {
+  const block = document.getElementById("worked-solution");
+  if (block) block.hidden = false;
+}
+
+export function resetWorkedSolution() {
+  const block = document.getElementById("worked-solution");
+  if (block) block.hidden = true;
+  document.querySelectorAll("form[data-check]").forEach((form) => {
+    const result = form.querySelector(".check-result");
+    if (result) {
+      result.textContent = "";
+      delete result.dataset.state;
+    }
+    form.querySelectorAll("input").forEach((input) => {
+      if (input.type === "radio" || input.type === "checkbox") input.checked = false;
+      else input.value = "";
+    });
+  });
+}
+
+function wireSolutionReveal() {
+  document.getElementById("reveal-solution")?.addEventListener("click", revealWorkedSolution);
+  document.getElementById("reset-solution")?.addEventListener("click", resetWorkedSolution);
+}
+
 function lockNumbers() {
   document.querySelectorAll("[data-lock]").forEach((node) => {
     const shown = formatForce(expectedValue(node.dataset.lock), Number(node.dataset.digits ?? "3"));
@@ -255,6 +279,10 @@ function wireComplete(record) {
   };
   paint();
   button.addEventListener("click", () => {
+    if (!checksPassed()) {
+      blockMark(document.getElementById("progress") || document.querySelector("#progress"));
+      return;
+    }
     if (!record.complete.includes(id)) record.complete.push(id);
     saveRecord(record);
     markPath(record);
@@ -269,6 +297,7 @@ export function boot() {
   writeProgress(record);
   wireChecks();
   wireTools();
+  wireSolutionReveal();
   lockNumbers();
   wireComplete(record);
   void bootLearning();

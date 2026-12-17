@@ -34,7 +34,8 @@
       <p class="stand">The same six stresses, two vertical axes.</p>
       <p class="callout">This page does not run Python. The picture is JavaScript in your browser. The same quantities are calculated by <code>python/barbench.py</code> when you run that file on your computer.</p>
       
-      <p>The points are the six T1 load cases. Toggle the vertical axis. The numbers do not change. The impression does. A figure used for a conclusion should show the baseline you are comparing against, and the axis labels need units.</p>
+      <p>The points are the six T1 load cases. The width changes the stresses. The button changes only the vertical axis. At 20 mm wide the six stresses run from 6.25 MPa to 37.5 MPa.</p>
+      <label>T1 width, in mm <input id="width" type="range" min="10" max="80" value="20" step="1"></label>
       <svg id="chart" class="svg-lab" viewBox="0 0 640 280" role="img" aria-label="Stress against load case"></svg>
       <p><button type="button" id="toggle">Zoom the axis to 30 MPa</button></p>
       <pre id="readout" class="step-readout"></pre>

@@ -17,6 +17,7 @@ import { judgeSide, workedSentence } from "./judge.js";
 import {
   COURSES,
   PATHWAYS,
+  CAMPAIGNS,
   RESEARCH,
   courseById,
   courseHref,
@@ -182,7 +183,7 @@ function paintRecord(store, ids, host) {
   }
   if (bundle.legacy.studio.length === ids.length) offer("Card: all forty rooms", "All forty Studio rooms");
   for (const summary of summaries) {
-    if (["01", "02", "03", "04"].includes(summary.course.id) && summary.state === "completed") {
+    if (summary.state === "completed") {
       offer(`Card: ${summary.course.short}`, summary.course.title);
     }
   }
@@ -229,8 +230,7 @@ function bootHome() {
     });
     return;
   }
-  const linkCourse05 = Boolean(document.querySelector('a[href*="05-statics-structural-mechanics"]'));
-  const courses = listedCourses(linkCourse05);
+  const courses = listedCourses(true);
   let courseFilter = "all";
   let problems = new Map();
   let reviewFeedback = new Map();
@@ -308,9 +308,11 @@ function bootHome() {
       if (feature) sheet.prepend(feature);
     }
     map.replaceChildren(renderAcademyMap({
-      pathways: listedPathways(linkCourse05),
+      pathways: listedPathways(true),
       courses: courses.map((course) => ({
         short: course.short,
+        required: course.requiredPrerequisites.filter((item) => item.course).map((item) => ({ href: courseHref(courseById(item.course)), title: courseById(item.course).short })),
+        review: course.recommendedReview.filter((item) => item.course).map((item) => ({ href: courseHref(courseById(item.course)), title: courseById(item.course).short })),
         recommends: course.recommends.map((id) => ({ href: courseHref(courseById(id)), title: courseById(id).short })),
         lessons: course.lessons.map((lesson) => ({
           id: lesson.id,
@@ -319,8 +321,9 @@ function bootHome() {
           status: statusOf(course.id, lesson.id),
         })),
       })),
-      labs: listedLabs(linkCourse05),
+      labs: listedLabs(true),
       research: RESEARCH,
+      campaigns: CAMPAIGNS,
     }));
     const queue = reviewQueue(bundle.learn.reviews, Date.now()).filter((item) => item.queue !== "scheduled" || reviewFeedback.has(item.id));
     const cards = queue.map((item) => {

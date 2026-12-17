@@ -13,7 +13,7 @@ function row(partial) {
 export function sceneFor(courseId, lessonId) {
   const id = lessonId;
   if (courseId === "01") {
-    if (id === "00") return "joint-code";
+    if (id === "00") return "sag";
     if (id === "01") return "units";
     if (id <= "03") return "vector";
     if (id === "04") return "joint";
@@ -87,6 +87,15 @@ export function sceneFor(courseId, lessonId) {
 }
 
 const copy = {
+  sag: row({
+    concept: "A sag is behaviour. A tension is a model.",
+    form: "A line and one downward load.",
+    inputs: "The load, in kilonewtons.",
+    outputs: "The drawn sag.",
+    equation: "None yet. The picture does not compute a tension.",
+    action: "Increase the load and watch the line sag.",
+    check: "The drawing is not a measurement of the cable force.",
+  }),
   units: row({
     concept: "A quantity keeps its unit when it changes scale.",
     form: "A mass and its weight, with the unit named on both.",

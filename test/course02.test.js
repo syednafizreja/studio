@@ -95,6 +95,10 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   assert.match(home, /courses\/01-engineering-foundations\/index\.html/);
   assert.match(home, /studio\.html#\/push/);
   assert.equal(home.includes('data-state="development"'), false);
+  assert.match(read(path.join(course, "labs", "arrays.html")), /id="width"/);
+  assert.match(read(path.join(course, "labs", "roots.html")), /id="target"/);
+  assert.match(read(path.join(course, "labs", "loops.html")), /id="width"/);
+  assert.match(read(path.join(course, "labs", "plots.html")), /id="width"/);
 });
 
 test("the locked tie matches the JavaScript twin", () => {

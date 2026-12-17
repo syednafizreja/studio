@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { RESEARCH } from "../src/learn/map.js";
+import { CAMPAIGNS, RESEARCH } from "../src/learn/map.js";
 import { documents } from "../src/learn/research-html.js";
 import { PROJECTS } from "../src/learn/research.js";
 
@@ -16,7 +16,8 @@ const pages = documents();
 test("the public research pages match the registry", () => {
   assert.equal(PROJECTS.length, 7);
   assert.deepEqual(RESEARCH.map((item) => item.title), PROJECTS.map((item) => item.title));
-  assert.deepEqual(RESEARCH.map((item) => item.publication), PROJECTS.map(() => "planned"));
+  assert.deepEqual(RESEARCH.map((item) => item.publication), PROJECTS.map(() => "available"));
+  assert.deepEqual(RESEARCH.map((item) => item.kind), PROJECTS.map(() => "dossier"));
   for (const [relative, html] of Object.entries(pages)) {
     assert.equal(read(relative), html, relative);
     assert.equal(html.includes("\u2014"), false, relative);

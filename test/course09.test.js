@@ -103,6 +103,12 @@ test("labs disclaim Python and the studio page does not load this course", () =>
   assert.match(home, /courses\/09-structural-dynamics\/index\.html/);
   assert.equal(home.includes('data-state="partial"'), false);
   assert.equal(home.includes('data-state="development"'), false);
+  assert.match(read(path.join(course, "labs", "participation.html")), /id="mass"/);
+  assert.match(read(path.join(course, "labs", "signal.html")), /id="scale"/);
+  assert.match(read(path.join(course, "labs", "timestep.html")), /id="steps"/);
+  assert.match(read(path.join(course, "labs", "opensees.html")), /id="mass"/);
+  assert.match(read(path.join(course, "labs", "opensees.html")), /id="stiffness"/);
+  assert.match(read(path.join(course, "labs", "opensees.html")), /does not run OpenSeesPy/);
   const questions = read(path.join(course, "questions.html"));
   const asked = questions.match(/class="question"/g) || [];
   assert.ok(asked.length >= 40);

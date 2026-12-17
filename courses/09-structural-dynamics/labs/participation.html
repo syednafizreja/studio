@@ -24,6 +24,7 @@
       <p class="stand">The bars are effective modal masses for the two-storey shear building.</p>
       <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/check_course.py</code>. The page does not run OpenSeesPy. The picture is SVG. A result here is not a certificate.</p>
       
+      <label>Mass of each floor, in kg <input id="mass" type="range" min="250" max="2000" value="1000" step="50"></label>
       <svg id="plot" class="svg-lab" viewBox="0 0 640 320" role="img" aria-label="Modal participation laboratory"></svg>
       <pre id="readout" class="step-readout"></pre>
       <p>The two effective masses sum to 2000 kg. Truncation would not.</p>

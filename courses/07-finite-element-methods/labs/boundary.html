@@ -24,6 +24,9 @@
       <p class="stand">Fix the left end, or leave the bar free and read the solver.</p>
       <p class="callout">This page does not run Python. The numbers are computed in JavaScript from the same relations as <code>python/fem.py</code>. The picture is SVG. A bar, truss, beam, or triangle drawn here is a teaching model, not a building analysis.</p>
       <div class="controls">
+        <label>Tip force P, in newtons
+          <input id="force" type="range" min="0" max="80000" value="40000" step="2000">
+        </label>
         <label>Fix the left end
           <input id="fixed" type="checkbox" checked>
         </label>

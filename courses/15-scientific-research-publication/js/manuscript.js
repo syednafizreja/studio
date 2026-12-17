@@ -2,6 +2,17 @@
    Classroom manuscript beam. Same teaching case as Course 14.
    It is not a measured structure. */
 
+export const LESSONS = [
+  ["00", "00-question.html", "A question before a manuscript"],
+  ["01", "01-evidence.html", "Evidence, units, and a checkable claim"],
+  ["02", "02-beam.html", "The teaching beam, written as a manuscript"],
+  ["03", "03-limits.html", "The stress the manuscript must not overclaim"],
+  ["04", "04-figure.html", "A figure with units and a sign"],
+  ["05", "05-citation.html", "A repository is not a paper"],
+  ["06", "06-limitations.html", "Limitations that stay in the paragraph"],
+  ["07", "07-defence.html", "Defend one claim without offering publication"],
+];
+
 export const LOAD_N_PER_M = 12000;
 export const SPAN_M = 8;
 export const MODULUS_PA = 210e9;

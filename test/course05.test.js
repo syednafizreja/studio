@@ -84,7 +84,16 @@ test("labs disclaim Python and the studio page does not load this course", () =>
     const html = read(path.join(course, "labs", name));
     assert.match(html, /does not run Python/);
     assert.match(html, /src="\.\.\/js\/labs\.js"/);
+    if (["supports.html", "fbd.html", "equilibrium.html", "joints.html", "sections.html", "frame.html", "bending.html", "axial.html", "section.html", "deflection.html"].includes(name)) {
+      assert.match(html, /<input /, name);
+    }
   }
+  const diagrams = read(path.join(course, "labs", "shear-moment.html"));
+  assert.match(diagrams, /id="load"/);
+  assert.match(diagrams, /id="station"/);
+  const drawing = read(path.join(course, "js", "labs.js"));
+  assert.match(drawing, /shearPointN\(place, "left", loadN\)/);
+  assert.equal(drawing.includes("shearBase - 8 * 4"), false);
   const studio = read(path.join(root, "studio.html"));
   assert.equal(studio.includes("05-statics-structural-mechanics"), false);
   assert.equal(studio.includes("statics.js"), false);
@@ -157,6 +166,15 @@ test("course Python files run", { timeout: 180000 }, () => {
   assert.equal(numpy.status, 0, `${numpy.stdout}\n${numpy.stderr}`);
   const pytest = spawnSync("python", ["-m", "pytest"], { encoding: "utf8", cwd: course });
   assert.equal(pytest.status, 0, `${pytest.stdout}\n${pytest.stderr}`);
+});
+
+test("bending requires the moment diagram and does not require the next lesson", () => {
+  const bending = read(path.join(course, "lessons", "09-bending.html"));
+  const deflection = read(path.join(course, "lessons", "10-deflection.html"));
+  assert.match(bending, /Lesson 06, for the moment diagram/);
+  assert.match(bending, /Deflection is lesson 10, and it uses this result/);
+  assert.equal(bending.includes("Lessons 06 and 10."), false);
+  assert.match(deflection, /lesson 09 for I/);
 });
 
 test("notebooks execute away from the Academy page", () => {

@@ -15,6 +15,7 @@ import {
   springWork,
 } from "./maths.js";
 import { bootLearning } from "../../../src/learn/course-boot.js";
+import { blockMark, checksPassed, missWithoutAnswer } from "../../../src/learn/check-gate.js";
 
 const STORAGE_KEY = "academy-course-03";
 
@@ -84,7 +85,7 @@ function writeProgress(record) {
   if (!node) return;
   const done = LESSONS.filter((lesson) => record.complete.includes(lesson[0])).length;
   const id = document.body?.dataset?.lesson || "";
-  const onLesson = LESSONS.some((lesson) => lesson.id === id);
+  const onLesson = LESSONS.some((lesson) => (lesson.id || lesson[0]) === id);
   if (onLesson) {
     const marked = record.complete.includes(id);
     node.textContent = `Lesson ${id} of ${LESSONS.length}. ${marked ? "Marked." : "Not marked."}`;
@@ -108,7 +109,7 @@ function gradeForm(form, result) {
     const diff = Math.abs(got - expected);
     const shown = formatNumber(expected, Number(form.dataset.digits ?? "4"));
     if (diff <= tolerance) setStatus(result, "pass", `That matches the calculation. It gives ${shown}.`);
-    else setStatus(result, "miss", `Not yet. The calculation gives ${shown}. Yours differs by ${formatNumber(diff, 4)}.`);
+    else setStatus(result, "miss", missWithoutAnswer(form));
   } catch (error) {
     setStatus(result, "miss", error.message);
   }
@@ -224,6 +225,10 @@ function wireComplete(record) {
   };
   paint();
   button.addEventListener("click", () => {
+    if (!checksPassed()) {
+      blockMark(document.getElementById("progress") || document.querySelector("#progress"));
+      return;
+    }
     if (!record.complete.includes(id)) record.complete.push(id);
     saveRecord(record);
     markPath(record);

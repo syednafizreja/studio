@@ -5,6 +5,7 @@
 import { mountLaboratory } from "../../../src/learn/laboratory.js";
 
 import {
+  END_LOAD_N,
   STIFFNESS_N_PER_M,
   assembleChain,
   classroomChain,
@@ -25,6 +26,7 @@ import {
   matmul,
   matvec,
   norm2,
+  reduceFixedLeft,
   residual,
   simpson,
   springLocal,
@@ -115,9 +117,27 @@ function multiply() {
   say(`Entry (1, 1) of A B is the first row of A dotted with the first column of B.\n${term}\n\nA B\n${formatRows(ab)}\n\nB A\n${formatRows(ba)}\n\nMatrix multiplication is a sum of products. It is not entrywise multiplication.`);
 }
 
+function springChain(members, stiffness) {
+  const full = assembleChain(Array(members).fill(stiffness));
+  const loads = Array(members + 1).fill(0);
+  loads[loads.length - 1] = END_LOAD_N;
+  const [reduced, reducedLoad] = reduceFixedLeft(full, loads);
+  const free = gaussianSolve(reduced, reducedLoad);
+  return { full, reduced, reducedLoad, displacements: [0].concat(free) };
+}
+
+function readStiffness() {
+  const node = document.querySelector("#stiffness");
+  if (!node) return STIFFNESS_N_PER_M;
+  const value = Number(node.value);
+  if (!Number.isFinite(value) || value <= 0) return STIFFNESS_N_PER_M;
+  return value;
+}
+
 function elimination() {
   const members = Number(document.querySelector("#members").value);
-  const chain = classroomChain(members);
+  const stiffness = readStiffness();
+  const chain = springChain(members, stiffness);
   const frames = eliminationFrames(chain.reduced, chain.reducedLoad, true);
   const solved = gaussianSolve(chain.reduced, chain.reducedLoad);
   const svg = svgRoot();
@@ -130,20 +150,21 @@ function elimination() {
   }
   text(svg, 24, 40, "Fixed node in grey. Free nodes in cyan. Numbers are metres.", GREY, 14);
   const lines = frames.map((frame) => `${frame.title}\n${formatRows(frame.rows, 4)}`).join("\n\n");
-  say(`${lines}\n\nBack substitution gives [${solved.map((value) => formatNumber(value, 6)).join(", ")}] m.\nResidual norm ${formatNumber(norm2(residual(chain.reduced, solved, chain.reducedLoad)), 6)} N.`);
+  say(`${lines}\n\nStiffness ${formatNumber(stiffness, 0)} N/m. End load ${formatNumber(END_LOAD_N, 0)} N.\nBack substitution gives [${solved.map((value) => formatNumber(value, 6)).join(", ")}] m.\nResidual norm ${formatNumber(norm2(residual(chain.reduced, solved, chain.reducedLoad)), 6)} N.\nAt 100 N/m and two springs the free displacements are 0.1 m and 0.2 m. A stiffer spring moves less.`);
 }
 
 function pivoting() {
-  const [naive, pivoted] = choppedElimination();
+  const digits = Math.min(6, Math.max(2, Number(document.querySelector("#digits")?.value ?? 3)));
+  const [naive, pivoted] = choppedElimination(digits);
   const [failed, solved] = zeroPivotCase();
   const svg = svgRoot();
-  text(svg, 24, 40, "Three-digit chopping", CYAN, 16);
+  text(svg, 24, 40, `${digits}-digit chopping`, CYAN, 16);
   text(svg, 24, 80, `No exchange: x = ${formatNumber(naive[0], 2)}, y = ${formatNumber(naive[1], 2)}`, INK, 16);
   text(svg, 24, 112, `Partial pivot: x = ${formatNumber(pivoted[0], 2)}, y = ${formatNumber(pivoted[1], 2)}`, INK, 16);
   text(svg, 24, 168, "Literal zero pivot", CYAN, 16);
   text(svg, 24, 208, failed ? "Naive elimination stopped." : "Naive elimination did not stop.", INK, 16);
   text(svg, 24, 240, `After a swap: x = ${formatNumber(solved[0], 2)}, y = ${formatNumber(solved[1], 2)}`, INK, 16);
-  say(`The chopped system is\n1.00e-4 x + 1.00 y = 1.00\n1.00 x + 1.00 y = 2.00\nThe solution is near (1, 1).\nWithout an exchange the first unknown is lost: (${naive[0]}, ${naive[1]}).\nWith partial pivoting: (${pivoted[0]}, ${pivoted[1]}).\n\nA separate matrix [[0, 1], [1, 1]] has a zero on the diagonal. Naive elimination ${failed ? "stops" : "continues"}. After swapping the rows the solution is (${solved[0]}, ${solved[1]}).`);
+  say(`Chopping keeps ${digits} digits. The system is\n1e-4 x + 1 y = 1\n1 x + 1 y = 2\nThe solution is near (1, 1).\nWithout an exchange: (${formatNumber(naive[0], 4)}, ${formatNumber(naive[1], 4)}).\nWith partial pivoting: (${formatNumber(pivoted[0], 4)}, ${formatNumber(pivoted[1], 4)}).\nThree digits is the lesson case: the first unknown is lost unless the rows are exchanged.\n\nA separate matrix [[0, 1], [1, 1]] has a zero on the diagonal. Naive elimination ${failed ? "stops" : "continues"}. After swapping the rows the solution is (${solved[0]}, ${solved[1]}).`);
 }
 
 function conditioning() {
@@ -203,10 +224,11 @@ function leastSquares() {
 }
 
 function qrLab() {
+  const scale = Math.min(3, Math.max(0.2, Number(document.querySelector("#column")?.value ?? 1)));
   const design = [
     [1, 0],
-    [1, 1],
-    [1, 2],
+    [1, scale],
+    [1, 2 * scale],
   ];
   const { q, r } = gramSchmidt(design);
   const product = matmul(transposeSafe(q), q);
@@ -215,7 +237,7 @@ function qrLab() {
   drawMatrix(svg, q, 24, 52);
   drawMatrix(svg, r, 360, 52);
   text(svg, 24, 230, "Classical Gram-Schmidt on the three-point design matrix.", GREY, 14);
-  say(`A = Q R for the least-squares design.\n\nQ\n${formatRows(q, 6)}\n\nR\n${formatRows(r, 6)}\n\nQ^T Q\n${formatRows(product, 6)}\n\nThe off-diagonal entries are roundoff, not a second basis vector. R[1,1] is the length of the first column, sqrt(3).`);
+  say(`Second column scale ${formatNumber(scale, 2)}. At scale 1 the columns are [1, 1, 1] and [0, 1, 2].\nA = Q R for that design.\n\nQ\n${formatRows(q, 6)}\n\nR\n${formatRows(r, 6)}\n\nQ^T Q\n${formatRows(product, 6)}\n\nThe off-diagonal entries are roundoff, not a second basis vector. R[1,1] is the length of the first column, sqrt(3), and it does not change with this scale.`);
 }
 
 function transposeSafe(matrix) {
@@ -300,16 +322,17 @@ function modalLab() {
 
 function assemblyLab() {
   const members = Number(document.querySelector("#members").value);
-  const full = assembleChain(Array(members).fill(STIFFNESS_N_PER_M));
-  const chain = classroomChain(members);
+  const stiffness = readStiffness();
+  const full = assembleChain(Array(members).fill(stiffness));
+  const chain = springChain(members, stiffness);
   const triples = cooEntries(chain.reduced);
   const svg = svgRoot();
   text(svg, 24, 28, "Reduced stiffness, N/m", CYAN, 14);
   drawMatrix(svg, chain.reduced, 24, 44, [0, 0]);
-  const local = springLocal(STIFFNESS_N_PER_M);
+  const local = springLocal(stiffness);
   text(svg, 360, 28, "One local spring", GREY, 14);
   drawMatrix(svg, local, 360, 44);
-  say(`Full matrix, including the fixed node\n${formatRows(full, 2)}\n\nAfter deleting degree of freedom 0\n${formatRows(chain.reduced, 2)}\n\nNonzeros in the reduced matrix: ${triples.length}. Dense entries: ${chain.reduced.length ** 2}.\nEach local [[k, -k], [-k, k]] is added into the two node numbers it joins.\nDisplacements [m]: ${chain.displacements.map((value) => formatNumber(value, 4)).join(", ")}.`);
+  say(`Stiffness ${formatNumber(stiffness, 0)} N/m.\nFull matrix, including the fixed node\n${formatRows(full, 2)}\n\nAfter deleting degree of freedom 0\n${formatRows(chain.reduced, 2)}\n\nNonzeros in the reduced matrix: ${triples.length}. Dense entries: ${chain.reduced.length ** 2}.\nEach local [[k, -k], [-k, k]] is added into the two node numbers it joins.\nDisplacements [m]: ${chain.displacements.map((value) => formatNumber(value, 4)).join(", ")}.\nAt 100 N/m and two springs those free displacements are 0.1 m and 0.2 m.`);
 }
 
 function history(kind, matrix, rhs) {
@@ -338,7 +361,8 @@ function history(kind, matrix, rhs) {
 }
 
 function iterativeLab() {
-  const chain = classroomChain(2);
+  const stiffness = readStiffness();
+  const chain = springChain(2, stiffness);
   const jac = history("jacobi", chain.reduced, chain.reducedLoad);
   const gs = history("seidel", chain.reduced, chain.reducedLoad);
   const stoppedJ = jacobi(chain.reduced, chain.reducedLoad);
@@ -365,7 +389,7 @@ function iterativeLab() {
     refusal = error.message;
   }
   const singular = assembleChain([STIFFNESS_N_PER_M, STIFFNESS_N_PER_M]);
-  say(`Stopped Jacobi steps ${stoppedJ.steps}, residual ${formatNumber(stoppedJ.error, 6)}.\nStopped Gauss-Seidel steps ${stoppedG.steps}, residual ${formatNumber(stoppedG.error, 6)}.\nConjugate gradient steps ${stoppedC.steps}, residual ${formatNumber(stoppedC.error, 6)}.\nThe stop is residual norm <= 1e-8. That is a programming tolerance for this toy, not a structural tolerance.\n\nConjugate gradient on a nonsymmetric matrix: ${refusal}\nThe unrestrained chain is singular. classify says '${classifySystem(singular, [0, 0, 10])}' for a load that is not in equilibrium, and '${classifySystem(singular, [-10, 0, 10])}' when the forces balance.\nConjugate gradient is for symmetric positive-definite matrices. It is not a solver for every engineering matrix.`);
+  say(`Stiffness ${formatNumber(stiffness, 0)} N/m. At 100 N/m the free displacements are 0.1 m and 0.2 m.\nStopped Jacobi steps ${stoppedJ.steps}, residual ${formatNumber(stoppedJ.error, 6)}.\nStopped Gauss-Seidel steps ${stoppedG.steps}, residual ${formatNumber(stoppedG.error, 6)}.\nConjugate gradient steps ${stoppedC.steps}, residual ${formatNumber(stoppedC.error, 6)}.\nThe stop is residual norm <= 1e-8. That is a programming tolerance for this toy, not a structural tolerance.\n\nConjugate gradient on a nonsymmetric matrix: ${refusal}\nThe unrestrained chain is singular. classify says '${classifySystem(singular, [0, 0, 10])}' for a load that is not in equilibrium, and '${classifySystem(singular, [-10, 0, 10])}' when the forces balance.\nConjugate gradient is for symmetric positive-definite matrices. It is not a solver for every engineering matrix.`);
 }
 
 function quadratureLab() {

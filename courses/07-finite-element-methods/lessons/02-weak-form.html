@@ -112,7 +112,7 @@
       <form class="check" data-check="choice" data-correct="test">
         <fieldset>
           <legend>In the weak form, what is the test function?</legend>
-          <label><input type="radio" name="answer" value="test" data-why="v is an arbitrary admissible weight. It is not one of the unknowns."> An arbitrary virtual displacement that vanishes at the fixed end.</label><label><input type="radio" name="answer" value="trial" data-why="v is the unknown displacement."> The unknown field is the trial function u.</label><label><input type="radio" name="answer" value="stress" data-why="v is the stress."> Stress is N/A. It is recovered after u is known.</label>
+          <label><input type="radio" name="answer" value="test" data-why="v is an arbitrary admissible weight. It is not one of the unknowns."> An arbitrary virtual displacement that vanishes at the fixed end.</label><label><input type="radio" name="answer" value="trial" data-why="The unknown field is the trial function u. v is a weight, not that unknown."> v is the unknown displacement.</label><label><input type="radio" name="answer" value="stress" data-why="Stress is N/A. It is recovered after u is known."> v is the stress.</label>
         </fieldset>
         <button type="submit">Check</button>
         <p class="check-result" role="status"></p>

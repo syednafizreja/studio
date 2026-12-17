@@ -26,7 +26,8 @@
       <p class="stand">The points are errors against the analytical oscillator.</p>
       <p class="callout">This page does not run Python. The picture is JavaScript in your browser. The same quantities are calculated by <code>python/maths.py</code> when you run that file on your computer. Exact analytical curves and numerical approximations are drawn in different colours.</p>
       <ul class="legend"><li><span></span> Analytical</li><li><span class="approx"></span> Numerical approximation</li><li><span class="miss"></span> Secant, rectangle, or Euler</li></ul>
-      <p>No slider. The picture is the calculated error at 20, 40, 80, 160 and 320 steps.</p>
+      <label>Steps over one period <input id="steps" type="range" min="20" max="320" value="40" step="20"></label>
+      <p>The curves are the error at 20, 40, 80, 160 and 320 steps. The readout also gives the error at the step count you set.</p>
       <svg id="plot" class="svg-lab" viewBox="0 0 640 280" role="img" aria-label="Time-step convergence explorer"></svg>
       <pre id="readout" class="step-readout"></pre>
       <p>Lesson 14. Order 1 and order 4 predict different slopes on this logarithmic plot.</p>

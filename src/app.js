@@ -408,8 +408,12 @@ exampleButton.addEventListener("click", () => {
 chapterButton.addEventListener("click", () => {
   const check = CHAPTER_CHECKS[room.chapter];
   if (!check) return;
-  const result = judge(check.goal, check.fixed, check.student);
-  const told = explainTry({ ...room, check: { ...room.check, condition: check.prompt } }, result, check.student);
+  const result = judge(check.goal, check.fixed, student);
+  const told = explainTry(
+    { ...room, goal: check.goal, fixed: check.fixed, check: { ...room.check, condition: check.prompt } },
+    result,
+    student,
+  );
   fillFeedback(feedback, { ...told, text: `${check.title} ${told.ok ? "Passed." : "Did not pass."} ${told.text}` });
   feedback.hidden = false;
   fillVerification(verification, told);

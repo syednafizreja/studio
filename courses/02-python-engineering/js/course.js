@@ -25,6 +25,7 @@ import {
   workedTie,
 } from "./barbench.js";
 import { bootLearning } from "../../../src/learn/course-boot.js";
+import { blockMark, checksPassed, missWithoutAnswer } from "../../../src/learn/check-gate.js";
 
 const STORAGE_KEY = "academy-course-02";
 
@@ -94,7 +95,7 @@ function setStatus(node, state, text) {
 
 function rememberVisit(record) {
   const id = lessonId();
-  if (!LESSONS.some((lesson) => lesson.id === id)) return record;
+  if (!LESSONS.some((lesson) => (lesson.id || lesson[0]) === id)) return record;
   if (!record.visited.includes(id)) {
     record.visited.push(id);
     saveRecord(record);
@@ -115,9 +116,9 @@ function markPath(record) {
 function writeProgress(record) {
   const node = document.querySelector("#progress");
   if (!node) return;
-  const done = LESSONS.filter((lesson) => record.complete.includes(lesson.id)).length;
+  const done = LESSONS.filter((lesson) => record.complete.includes(lesson.id || lesson[0])).length;
   const id = document.body?.dataset?.lesson || "";
-  const onLesson = LESSONS.some((lesson) => lesson.id === id);
+  const onLesson = LESSONS.some((lesson) => (lesson.id || lesson[0]) === id);
   if (onLesson) {
     const marked = record.complete.includes(id);
     node.textContent = `Lesson ${id} of ${LESSONS.length}. ${marked ? "Marked." : "Not marked."}`;
@@ -154,7 +155,7 @@ function gradeForm(form, result) {
     if (graded.ok) {
       setStatus(result, "pass", `That matches. The calculation gives ${shown}.`);
     } else {
-      setStatus(result, "miss", `Not yet. The calculation gives ${shown}. Yours differs by ${formatNumber(graded.diff, 3)}.`);
+      setStatus(result, "miss", missWithoutAnswer(form));
     }
   } catch (error) {
     setStatus(result, "miss", error.message);
@@ -256,6 +257,10 @@ function wireComplete(record) {
   };
   paint();
   button.addEventListener("click", () => {
+    if (!checksPassed()) {
+      blockMark(document.getElementById("progress") || document.querySelector("#progress"));
+      return;
+    }
     if (!record.complete.includes(id)) record.complete.push(id);
     saveRecord(record);
     markPath(record);

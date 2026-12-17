@@ -190,9 +190,9 @@ export const ROOM_GUIDE = {
     hints: [
       "A rope that is pushed goes slack and carries nothing.",
       "Pulling would be the wrong way for this grey force.",
-      "A near-zero arrow along the rope is the slack rope.",
+      "Push along the rope, past the band. A zero arrow is idle, and a pull is tension.",
     ],
-    condition: "The rope carries nothing, so the scalar along the rope stays inside the slack band.",
+    condition: "Push along the rope, past HOLD. A zero arrow is idle. A pull is tension.",
     tolerance: HOLD,
     lesson: supports,
     statement: "A slack rope carries no force. Pushing a rope does not make compression.",

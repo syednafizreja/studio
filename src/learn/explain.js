@@ -60,6 +60,10 @@ export function explainTry(room, result, student) {
   if (result?.ok) {
     return { ok: true, ...base, text: room?.statement || room?.done || "The check passed." };
   }
+  if (room?.goal?.type === "reach" && Number.isFinite(result?.nearest)) {
+    const text = `The point misses the ring. The nearest distance is ${result.nearest.toFixed(2)}.`;
+    return { ok: false, ...base, text };
+  }
   const prior = room?.miss?.[result?.reason];
   const text = prior ? `${prior} ${named}` : `The point still has a push. ${named}`;
   return { ok: false, ...base, text };
