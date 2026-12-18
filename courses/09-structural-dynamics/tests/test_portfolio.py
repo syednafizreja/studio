@@ -96,7 +96,6 @@ def test_storey_dashpots_are_not_five_percent_in_every_mode():
 def test_coincident_dashpots_do_not_warn():
     script = r"""
 import math, sys
-from pathlib import Path
 sys.path.insert(0, sys.argv[1])
 from academy_dyn.constants import ZETA, STOREY_MASS_KG, STOREY_STIFFNESS_N_PER_M
 from solvers.opensees_models import sdof_base_excitation, three_storey_base_excitation
@@ -113,6 +112,55 @@ sdof_base_excitation([0.0, 0.1, 0.0], 0.01, dashpot=c)
     blob = completed.stdout + completed.stderr
     assert completed.returncode == 0, blob[-500:]
     assert "ZeroLength" not in blob
+    assert "set handler" not in blob
+
+
+def test_repeated_analyses_do_not_reuse_a_handler():
+    """Two solves in one process. wipe() starts each model. The handler is set once."""
+    script = r"""
+import math, sys
+sys.path.insert(0, sys.argv[1])
+from academy_dyn.constants import ZETA, STOREY_MASS_KG, STOREY_STIFFNESS_N_PER_M
+from solvers.opensees_models import (
+    sdof_base_excitation,
+    sdof_history,
+    three_storey_base_excitation,
+    three_storey_frequencies,
+)
+c = 2.0 * ZETA * math.sqrt(STOREY_STIFFNESS_N_PER_M * STOREY_MASS_KG)
+accel = [0.0, 0.1, 0.05, 0.0]
+
+def near(left, right):
+    if isinstance(left, (list, tuple)):
+        assert len(left) == len(right)
+        for item, other in zip(left, right):
+            near(item, other)
+        return
+    assert abs(left - right) < 1e-12
+
+building = three_storey_base_excitation(accel, 0.01, dashpot=c)
+again = three_storey_base_excitation(accel, 0.01, dashpot=c)
+near(building["relative_displacement_m"], again["relative_displacement_m"])
+first = sdof_base_excitation(accel, 0.01, dashpot=c)
+second = sdof_base_excitation(accel, 0.01, dashpot=c)
+near(first["relative_displacement_m"], second["relative_displacement_m"])
+forced = sdof_history([-1000.0, -500.0, 0.0], 0.01, dashpot=c)
+forced_again = sdof_history([-1000.0, -500.0, 0.0], 0.01, dashpot=c)
+near(forced["displacement_m"], forced_again["displacement_m"])
+near(three_storey_frequencies()["omega_rad_s"], three_storey_frequencies()["omega_rad_s"])
+print("repeated_ok")
+"""
+    completed = subprocess.run(
+        [sys.executable, "-c", script, str(Path(__file__).resolve().parents[1] / "python")],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    blob = completed.stdout + completed.stderr
+    assert completed.returncode == 0, blob[-800:]
+    assert "repeated_ok" in completed.stdout
+    assert "ZeroLength" not in blob
+    assert "set handler" not in blob
 
 
 def test_shear_matrices_match_the_three_storey_building():

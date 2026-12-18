@@ -38,6 +38,8 @@ On `dt = 0.002` s for 0.4 s, the largest absolute gap between OpenSees and the m
 
 Each dashpot joins two nodes that share a coordinate, so the `zeroLength` element has no length. OpenSees does not print `ZeroLength::setDomain` for a 1 m span. The storey stiffness stays in the truss. Moving those truss nodes together would change the spring, which is a different change.
 
+The dashpot helper adds the coincident node, the constraint, and the element. It does not create an analysis. After the masses and the load pattern exist, one call sets the constraint handler, numberer, system, test, algorithm, and Newmark integrator, then creates the transient analysis. An earlier version created that analysis inside the dashpot helper and then set the handler again, which printed `can't set handler after analysis is created`. Each solve starts with `wipe()`, so a second solve in the same process does not keep the previous handler.
+
 ## Outputs
 
 `three_storey.csv` columns are time in seconds, ground acceleration in m/s^2, and for each floor the relative displacement in metres, relative velocity in m/s, relative acceleration in m/s^2, and absolute acceleration in m/s^2. The plots are the ground acceleration, the relative floor displacements, the absolute floor accelerations, and the OpenSees mode shapes. The mode-shape figure is the solver eigenvector, scaled to a unit peak. It is not a static deflection.

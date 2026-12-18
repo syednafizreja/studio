@@ -1,4 +1,9 @@
-"""Write the Course 10 pages. Running this file does not start CalculiX."""
+"""Write the Course 10 pages. Running this file does not start CalculiX.
+
+project/run_project.py is maintained as the project runner. This generator
+checks that the file is present and does not write it. A missing or obsolete
+runner stops the generator. It is not replaced by an older snapshot.
+"""
 
 from __future__ import annotations
 
@@ -7,6 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+_OUT = ROOT
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from lesson_bodies import bodies  # noqa: E402
@@ -107,9 +113,26 @@ def reject(name: str, text: str) -> None:
 
 def write(relative: str, text: str) -> None:
     reject(relative, text)
-    path = ROOT / relative
+    path = _OUT / relative
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def require_project_runner(root: Path) -> Path:
+    """The project runner is a source file. The generator does not emit one."""
+    path = root / "project" / "run_project.py"
+    if not path.is_file():
+        raise SystemExit(
+            "project/run_project.py is missing. The page generator does not recreate it. "
+            "Restore the maintained project runner, then run the generator again."
+        )
+    text = path.read_text(encoding="utf-8")
+    if "def check_shells(" not in text or "teaching_cable_net" not in text:
+        raise SystemExit(
+            "project/run_project.py is not the maintained Course 10 runner. "
+            "The page generator will not replace it with an older snapshot."
+        )
+    return path
 
 
 def head(title: str, depth: int, scheme: str = "light") -> str:
@@ -765,57 +788,43 @@ print(f"target {values['scordelis_target']:.4f}")
 if abs(values["hoop_n_per_m"] - 200000.0) > 1e-6:
     raise SystemExit("hand check failed")
 ''',
-    "project/run_project.py": '''"""Educational shell project. Prints the teaching set and does not rerun research."""
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
-from academy_shell.snapshot import snapshot
-values = snapshot()
-print("question: how does curvature, membrane force, and a stated imperfection change a teaching shell number?")
-print("geometry: parametric cylinder R = 4 m, plus a two-bar arch that is not that cylinder")
-print("form_found: no for the cylinder; the tripod and the two-cable joint are separate from the cable net")
-print(f"mean_1_per_m {values['cyl_mean_1_per_m']:.6f}")
-print(f"tripod_z_m {values['tripod_z_m']:.6f}")
-print(f"tripod_residual_n {values['tripod_residual_n']:.3e}")
-print(f"hoop_n_per_m {values['hoop_n_per_m']:.1f}")
-print(f"cantilever_tip_m {values['cantilever_tip_m']:.6f}")
-print(f"plate_ncr {values['plate_ncr_n_per_m']:.6f}")
-print(f"zoelly_pa {values['zoelly_pa']:.6f}")
-print(f"arch_peak_n {values['arch_peak_n']:.6f}")
-print(f"arch_imperfect_peak_n {values['arch_imperfect_peak_n']:.6f}")
-print(f"scordelis_target {values['scordelis_target']:.4f}")
-print("solver: not launched by this script")
-print("limitation: no experiment, no ShellForm reproduction, no ribs factors")
-if values["arch_peak_n"] <= values["arch_imperfect_peak_n"]:
-    raise SystemExit("project check failed")
-''',
 }
 
 
-def main() -> None:
-    lesson_body = bodies()
-    if len(lesson_body) != 20:
-        raise SystemExit(f"expected 20 lessons, got {len(lesson_body)}")
-    if len(QUESTIONS) < 42:
-        raise SystemExit(f"expected at least 42 questions, got {len(QUESTIONS)}")
-    for index, body in enumerate(lesson_body):
-        write(f"lessons/{LESSONS[index][1]}", lesson_page(index, body))
-    for spec in LABS:
-        write(f"labs/{spec[0]}", lab_page(*spec))
-    write("index.html", index_page())
-    write("questions.html", questions_page())
-    write("applications.html", applications_page())
-    write("prerequisites.html", prerequisites_page())
-    write("oral.html", oral_page())
-    write("assessment.html", assessment_page())
-    write_support()
-    for relative, text in EXERCISES.items():
-        write(relative, text)
-    from academy_shell.decks import write_decks
-    from academy_shell.snapshot import snapshot
-    write_decks()
-    write("data/snapshot.json", json.dumps(snapshot(), indent=2) + "\n")
-    print("wrote course 10 pages")
+def main(root: Path | None = None) -> None:
+    """Write pages under root. The project runner in that tree is left as it is."""
+    global _OUT
+    previous = _OUT
+    _OUT = Path(root) if root is not None else ROOT
+    try:
+        require_project_runner(_OUT)
+        if "project/run_project.py" in EXERCISES:
+            raise SystemExit("project/run_project.py must not be in the generator write map")
+        lesson_body = bodies()
+        if len(lesson_body) != 20:
+            raise SystemExit(f"expected 20 lessons, got {len(lesson_body)}")
+        if len(QUESTIONS) < 42:
+            raise SystemExit(f"expected at least 42 questions, got {len(QUESTIONS)}")
+        for index, body in enumerate(lesson_body):
+            write(f"lessons/{LESSONS[index][1]}", lesson_page(index, body))
+        for spec in LABS:
+            write(f"labs/{spec[0]}", lab_page(*spec))
+        write("index.html", index_page())
+        write("questions.html", questions_page())
+        write("applications.html", applications_page())
+        write("prerequisites.html", prerequisites_page())
+        write("oral.html", oral_page())
+        write("assessment.html", assessment_page())
+        write_support()
+        for relative, text in EXERCISES.items():
+            write(relative, text)
+        from academy_shell.decks import write_decks
+        from academy_shell.snapshot import snapshot
+        write_decks(_OUT / "calculix")
+        write("data/snapshot.json", json.dumps(snapshot(), indent=2) + "\n")
+        print("wrote course 10 pages")
+    finally:
+        _OUT = previous
 
 
 if __name__ == "__main__":

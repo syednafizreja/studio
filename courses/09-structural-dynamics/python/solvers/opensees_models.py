@@ -76,6 +76,12 @@ def sdof_step():
 
 
 def _transient_ready(ops):
+    """One transient analysis, after nodes, elements, masses, and loads exist.
+
+    Calling constraints() again after analysis() makes OpenSees print
+    "can't set handler after analysis is created". This helper is the only
+    place these transient models create that analysis object.
+    """
     ops.constraints("Plain")
     ops.numberer("Plain")
     ops.system("BandGeneral")
@@ -85,6 +91,17 @@ def _transient_ready(ops):
     ops.analysis("Transient")
 
 
+def _static_ready(ops):
+    """One static analysis, after the loads exist."""
+    ops.constraints("Plain")
+    ops.numberer("Plain")
+    ops.system("BandGeneral")
+    ops.test("NormDispIncr", 1.0e-12, 10, 0)
+    ops.algorithm("Linear")
+    ops.integrator("LoadControl", 1.0)
+    ops.analysis("Static")
+
+
 def _coincident_dashpot(ops, dashpot, mass_node, coordinate, anchor_node=None, element_tag=None, copy_tag=None):
     """Viscous zeroLength between two nodes at the same coordinate.
 
@@ -92,6 +109,9 @@ def _coincident_dashpot(ops, dashpot, mass_node, coordinate, anchor_node=None, e
     copy is placed on the mass node. If anchor_node is omitted the copy is fixed,
     which is a dashpot to the ground. Otherwise equalDOF makes the copy follow
     the anchor, so the element sees the storey drift.
+
+    This helper does not create an analysis. The caller configures the handler
+    once, after the rest of the model.
     """
     if not dashpot:
         return
@@ -103,13 +123,6 @@ def _coincident_dashpot(ops, dashpot, mass_node, coordinate, anchor_node=None, e
     else:
         ops.equalDOF(anchor_node, copy, 1)
     ops.element("zeroLength", element, copy, mass_node, "-mat", 2, "-dir", 1)
-    ops.constraints("Plain")
-    ops.numberer("Plain")
-    ops.system("BandGeneral")
-    ops.test("NormDispIncr", 1.0e-12, 25, 0)
-    ops.algorithm("Linear")
-    ops.integrator("Newmark", 0.5, 0.25)
-    ops.analysis("Transient")
 
 
 def sdof_history(force_values, dt, displacement=0.0, velocity=0.0, dashpot=0.0):
@@ -308,13 +321,7 @@ def diaphragm_static():
     ops.pattern("Plain", 1, 1)
     ops.load(2, DIAPHRAGM_FORCE_N)
     ops.load(3, DIAPHRAGM_FORCE_N)
-    ops.constraints("Plain")
-    ops.numberer("Plain")
-    ops.system("BandGeneral")
-    ops.test("NormDispIncr", 1.0e-12, 10, 0)
-    ops.algorithm("Linear")
-    ops.integrator("LoadControl", 1.0)
-    ops.analysis("Static")
+    _static_ready(ops)
     status = ops.analyze(1)
     if status != 0:
         raise RuntimeError("OpenSees static diaphragm analysis did not complete.")

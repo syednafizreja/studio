@@ -1,6 +1,6 @@
 # Course 10 project
 
-The page does not run CalculiX or Gmsh. Paths are resolved from the script file.
+The page does not run CalculiX or Gmsh. Paths are resolved from the script file. `python/render_pages.py` writes the lessons and laboratories. It does not write this runner. If `project/run_project.py` is missing, or if it is not the maintained script, the generator stops.
 
 ```
 python -I path/to/project/run_project.py

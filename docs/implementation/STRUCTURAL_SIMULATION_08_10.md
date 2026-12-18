@@ -34,7 +34,7 @@ Windows 10.0.26300.
 | meshio | 5.3.5 | installed in the local test environment and on the CI pip line. It reads the strip VTU. |
 | ParaView and pvpython | not on PATH | the GUI was not opened |
 | ccx2paraview | not installed | not vendored. The writers emit VTK XML from the CalculiX tables. |
-| CI | Ubuntu `calculix-ccx`, Python 3.12, pip `openseespy`, `gmsh`, and `meshio` | The job fails if `ccx` is missing. `node --test` remains. A second step runs `python -m pytest` on the Course 08, 09, and 10 solver tests with `REQUIRE_SOLVERS=1`, so a missing solver is a failure rather than a skip. |
+| CI | Ubuntu `calculix-ccx`, Python 3.12, pip `openseespy`, `gmsh`, and `meshio` | The job fails if `ccx` is missing. `node --test` remains. A second step runs `python -m pytest` on the Course 08, 09, and 10 test directories with `REQUIRE_SOLVERS=1`, in three processes. A missing solver is a failure rather than a skip. |
 
 `ccx_i8.exe` from the same zip did not start (missing DLL). The static i4 executable did.
 
@@ -114,6 +114,18 @@ python -I project/run_project.py --all
 ```
 
 Course 08 separates `--check`, `--mesh`, `--solve`, and `--convert`. Course 09 uses `--check` for the closed form and `--solve` for OpenSees. Course 10 uses `--check` for the analytical set, `--solve` for the S4 plate and Scordelis, and `--all` for those runs plus the S8R plate buckling. Paths are resolved from the script file. The Node suite and the Python solver step are different CI commands. A green Node count does not replace the pytest step.
+
+## Closeout on the same branch
+
+This section is later than the solver notes above. Those notes stand as they were written.
+
+The dashpot nodes were already coincident, and the length warning was already gone. The helper still built a transient analysis, and the caller then called `constraints()` again. OpenSees printed `can't set handler after analysis is created`. The helper now stops at the node, the constraint, and the element. `_transient_ready` creates the analysis once, after the masses and the load pattern. A static model uses `_static_ready` the same way. Each public function still calls `wipe()` first. Modal ratios remain about 0.022252, 0.062349, and 0.090097.
+
+`render_pages.py` in Course 10 no longer contains a copy of `project/run_project.py`. The generator refuses to run if that file is missing or if it is not the maintained runner. A regression test runs the generator in a temporary directory and checks that the real runner's bytes do not change.
+
+The earlier GitHub pytest line named three files: Course 08's three test modules (19), `test_portfolio.py` (9), and `test_solver_projects.py` (7). The local directories also contained `test_dynamics.py` and `test_shell.py`. The workflow now collects and runs each of the three test directories. There is no exclusion list. `REQUIRE_SOLVERS=1` fails the job when CalculiX or OpenSeesPy is missing instead of skipping those tests. On this machine, after the handler test and the generator tests were added, collection was 19, 24, and 18, and each of those runs passed with no skips.
+
+ParaView was still not opened. A screen reader was still not used.
 
 ## Rubric
 

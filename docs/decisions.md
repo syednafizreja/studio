@@ -324,3 +324,11 @@ Course 09 storey dashpots now join nodes that share a coordinate. The 0.05 used 
 
 The S8R plate holds w = 0 on every edge, u = 0 on x = 0, and v = 0 at one node. On CalculiX 2.24 the lowest factors on 8, 12, 16, and 24 divisions were 71.54751, 71.67249, 71.67924, and 71.67884. The 24 by 24 mesh is not closer to `plate_ncr` than the 16 by 16 mesh. Asking for one factor did not always return that lowest mode, so the deck asks for four. The eigenvalue is not a collapse load. ParaView was not opened.
 
+## 2026-12-18 - Analysis setup, the page generator, and the full Python directories
+
+The coincident dashpot nodes were already in place. The helper still created a transient analysis, and the caller then set the constraint handler again. OpenSees printed `can't set handler after analysis is created`. The helper now only adds the node, the constraint, and the element. The analysis object is created once, after the model and the loads. Each public solve still starts with `wipe()`.
+
+`courses/10-shell-mechanics/python/render_pages.py` kept an old short copy of `project/run_project.py` in its write map. Running the generator would have replaced the maintained runner. That entry was removed. The generator checks that the runner is present and contains the cable-net solve, and it does not write the file.
+
+The GitHub pytest step had named three files. Course 08 matched the local 19 tests. Course 09 ran `test_portfolio.py` (9) and omitted `test_dynamics.py`. Course 10 ran `test_solver_projects.py` (7) and omitted `test_shell.py`. The step now collects and runs each course test directory. `REQUIRE_SOLVERS=1` still turns a missing CalculiX or OpenSeesPy import into a failure. No test is excluded to keep the job green.
+

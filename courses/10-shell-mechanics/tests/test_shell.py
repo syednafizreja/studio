@@ -1,6 +1,10 @@
-"""Analytical checks. CalculiX checks skip when ccx is absent."""
+"""Analytical checks. CalculiX checks skip when ccx is absent.
+
+REQUIRE_SOLVERS=1 turns that absence into a failure. A silent skip is not a pass.
+"""
 
 import math
+import os
 from pathlib import Path
 
 import pytest
@@ -61,13 +65,21 @@ def test_arch_limit_falls_when_the_crown_is_low():
     assert peak == pytest.approx(values["arch_peak_n"])
 
 
+def _require_ccx():
+    if find_ccx():
+        return
+    if os.environ.get("REQUIRE_SOLVERS") == "1":
+        pytest.fail("CalculiX ccx was required and was not found")
+    pytest.skip("CalculiX ccx is not installed")
+
+
 def test_beam_formula_is_one_millimetre():
     assert beam_tip() == pytest.approx(-0.001)
     assert math.isfinite(plate_ncr())
 
 
-@pytest.mark.skipif(find_ccx() is None, reason="CalculiX ccx is not installed")
 def test_cantilever_matches_the_beam_and_balances():
+    _require_ccx()
     watches = write_decks()
     ran = run_deck(CALCULIX / "cantilever_s8r.inp")
     assert ran.returncode == 0, ran.stdout[-1000:]
@@ -78,8 +90,8 @@ def test_cantilever_matches_the_beam_and_balances():
     assert sum(force[2] for force in reactions.values()) == pytest.approx(10.0, rel=1e-6, abs=1e-4)
 
 
-@pytest.mark.skipif(find_ccx() is None, reason="CalculiX ccx is not installed")
 def test_scordelis_meshes_approach_the_published_target():
+    _require_ccx()
     watches = write_decks()
     found = {}
     for n in (2, 4):
@@ -95,8 +107,8 @@ def test_scordelis_meshes_approach_the_published_target():
     assert abs(found[4] - SCORDELIS_TARGET) < abs(found[2] - SCORDELIS_TARGET)
 
 
-@pytest.mark.skipif(find_ccx() is None, reason="CalculiX ccx is not installed")
 def test_small_nlgeom_stays_at_the_linear_tip():
+    _require_ccx()
     watches = write_decks()
     ran = run_deck(CALCULIX / "cantilever_nlgeom.inp")
     assert ran.returncode == 0, ran.stdout[-1000:]
