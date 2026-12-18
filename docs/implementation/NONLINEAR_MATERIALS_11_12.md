@@ -30,9 +30,17 @@ There is no experimental NiTi coupon in this release.
 
 A forward-only path has a much smaller singular value for sigma_Af than a closed cycle. The two thresholds are not separated by loading alone.
 
-`cycle_bootstrap` adds one noise shift to a whole history and refits. It does not resample points inside the path. The resulting range is a synthetic envelope, not a 95 percent confidence interval.
+`whole_history_offset_ensemble` adds one stress offset to every point of a synthetic history and refits. The old name `cycle_bootstrap` still calls that function and is not a bootstrap of repeated cycles. The offset is a common-mode bias. It shows how a level shift moves the two thresholds. It does not estimate a population and it is not a confidence interval.
 
-`stress_envelope` draws three threshold shifts. It is a sample band, not a probability interval.
+`stress_envelope` draws three deterministic threshold shifts. It is a sensitivity band, not a probability interval.
+
+The algorithmic tangent is the slope of the discrete branch at fixed prior z. A central difference uses that same z on both sides. On the elastic line, on a partial forward branch, on a forward step from an existing positive fraction, on partial reverse of a positive fraction, on partial reverse of a negative fraction, after reverse has returned to austenite, and on the saturated forward line, the absolute gap at a step of 1e-6 stays under 1e-4 MPa when the probes do not cross a corner. After a completed reverse, and on the saturated line, that slope is E. The reverse plateau uses `E H_r / (E eps_L + H_r)`. The forward plateau uses the same expression with H_f.
+
+`calibrate_then_search` fits the two thresholds and passes that parameter object into `run_wire_nsga`. The search does not rebuild the classroom defaults afterwards. Using a fitted object does not make the front a robust design.
+
+Wire energy in joules is the closed-loop work in MPa, times 1e6, times volume in m^3. Area in mm^2 is multiplied by 1e-6 to become m^2. Force in newtons is peak stress in MPa times area in mm^2. That energy is not a damper rating and not a fatigue life.
+
+A closed cycle separates sigma_Ms from sigma_Af. Changing the Jacobian step from 0.1 MPa to 10 MPa does not rearrange that two-column rank. Two visible columns do not identify E, eps_L, or the hardening slopes.
 
 ## Wire search
 

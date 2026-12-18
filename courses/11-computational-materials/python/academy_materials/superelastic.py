@@ -11,16 +11,53 @@ The update stores only z. The previous strain is not an internal variable.
 
 from __future__ import annotations
 
+import math
+
 from .parameters import NiTiParams
 
 
-def niti_update(eps_new: float, z_n: float, params: NiTiParams) -> tuple[float, float, float]:
-    """Return stress in MPa, the new fraction, and the algorithmic tangent in MPa."""
+def validate_niti_update(eps_new: float, z_n: float, params: NiTiParams) -> None:
+    """Refuse a non-finite input or a threshold order this update cannot use.
 
+    Nothing is clipped. H_f and H_r must be positive, and the forward start
+    must sit above the reverse start so the loop has a gap.
+    """
+
+    values = {
+        "strain": eps_new,
+        "z_n": z_n,
+        "E": params.E,
+        "eps_L": params.eps_L,
+        "sigma_Ms": params.sigma_Ms,
+        "sigma_Mf": params.sigma_Mf,
+        "sigma_As": params.sigma_As,
+        "sigma_Af": params.sigma_Af,
+    }
+    for name, value in values.items():
+        if not math.isfinite(value):
+            raise ValueError(f"{name} must be finite")
+    if params.E <= 0.0:
+        raise ValueError("E must be positive")
+    if params.eps_L <= 0.0:
+        raise ValueError("eps_L must be positive")
+    if params.H_f <= 0.0:
+        raise ValueError("forward hardening H_f must be positive")
+    if params.H_r <= 0.0:
+        raise ValueError("reverse hardening H_r must be positive")
+    if not params.sigma_Ms > params.sigma_As:
+        raise ValueError("sigma_Ms must be greater than sigma_As")
     if not -1.0 <= z_n <= 1.0:
         raise ValueError("z_n must lie in [-1, 1]")
-    if params.E <= 0.0 or params.eps_L <= 0.0:
-        raise ValueError("E and eps_L must be positive")
+
+
+def niti_update(eps_new: float, z_n: float, params: NiTiParams) -> tuple[float, float, float]:
+    """Return stress in MPa, the new fraction, and the algorithmic tangent in MPa.
+
+    The tangent is the derivative of this discrete branch, not a continuum
+    modulus and not a secant from the origin.
+    """
+
+    validate_niti_update(eps_new, z_n, params)
 
     sigma_tr = params.E * (eps_new - params.eps_L * z_n)
     s_tr = 1.0 if sigma_tr >= 0.0 else -1.0
@@ -65,7 +102,15 @@ def completion_strain(params: NiTiParams) -> float:
 
 
 def forward_tangent_MPa(params: NiTiParams) -> float:
+    """Algorithmic tangent on a partial forward branch, in MPa."""
+
     return (params.E * params.H_f) / (params.E * params.eps_L + params.H_f)
+
+
+def reverse_tangent_MPa(params: NiTiParams) -> float:
+    """Algorithmic tangent on a partial reverse branch, in MPa."""
+
+    return (params.E * params.H_r) / (params.E * params.eps_L + params.H_r)
 
 
 def stress_history(strain: list[float], params: NiTiParams, z0: float = 0.0) -> tuple[list[float], list[float], list[float]]:

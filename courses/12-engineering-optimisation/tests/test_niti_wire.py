@@ -8,13 +8,18 @@ import pytest
 
 from academy_opt.niti_wire import (
     SYNTHETIC,
+    calibrate_then_search,
     closed_cycle,
     cycle_bootstrap,
     holdout_amplitudes,
+    jacobian_step_study,
+    net_work_MPa,
     run_wire_nsga,
     singular_values,
+    whole_history_offset_ensemble,
     wire_metrics,
 )
+from academy_materials.superelastic import stress_history
 from academy_materials.parameters import NiTiParams
 
 
@@ -36,12 +41,56 @@ def test_a_closed_cycle_separates_the_two_thresholds():
     assert forward["smallest"] < closed["smallest"]
 
 
-def test_bootstrap_is_a_synthetic_envelope():
+def test_offset_ensemble_is_not_a_cycle_bootstrap():
     params = NiTiParams()
-    report = cycle_bootstrap(closed_cycle(0.03, 21), params, members=4, noise_MPa=1.0, seed=11)
+    strain = closed_cycle(0.03, 21)
+    report = whole_history_offset_ensemble(strain, params, members=4, noise_MPa=1.0, seed=11)
+    alias = cycle_bootstrap(strain, params, members=4, noise_MPa=1.0, seed=11)
+    assert report == alias
     assert report["synthetic_envelope"] == 1.0
     assert report["sigma_Ms_low"] <= report["sigma_Ms_high"]
     assert report["members"] == 4.0
+
+
+def test_jacobian_singular_values_stay_put_as_the_step_changes():
+    params = NiTiParams()
+    strain = closed_cycle(0.03)
+    rows = jacobian_step_study(strain, params, (0.1, 1.0, 10.0))
+    conditions = [row["condition"] for row in rows]
+    assert max(conditions) / min(conditions) < 1.05
+    forward = singular_values(strain[:21], params)
+    assert forward["smallest"] < rows[1]["smallest"]
+
+
+def test_calibrated_parameters_are_the_ones_the_wire_uses():
+    classroom = wire_metrics(0.5, 2.0, 0.03, NiTiParams())
+    stiffer = NiTiParams(40_000.0, 0.06, 500.0, 570.0, 180.0, 110.0)
+    moved = wire_metrics(0.5, 2.0, 0.03, stiffer)
+    assert moved["force_N"] != pytest.approx(classroom["force_N"])
+    pipeline = calibrate_then_search(seed=11)
+    assert pipeline["sigma_Ms"] == pytest.approx(380.0, abs=1e-3)
+    search = pipeline["search"]
+    assert search["sigma_Ms"] == pytest.approx(pipeline["sigma_Ms"])
+    point = search["X"][0]
+    direct = wire_metrics(float(point[0]), float(point[1]), float(point[2]), pipeline["identified"])
+    assert pipeline["metrics"]["force_N"] == pytest.approx(direct["force_N"])
+    assert pipeline["metrics"]["energy_J"] == pytest.approx(direct["energy_J"])
+
+
+def test_wire_energy_matches_an_independent_volume_sum():
+    params = NiTiParams()
+    length = 0.5
+    area = 2.0
+    metrics = wire_metrics(length, area, 0.03, params)
+    strain = closed_cycle(0.03, 21)
+    stress, _, _ = stress_history(strain, params)
+    volume = 2.0e-6 * 0.5
+    joules = net_work_MPa(strain, stress) * 1.0e6 * volume
+    assert metrics["volume_m3"] == pytest.approx(volume)
+    assert metrics["mass_kg"] == pytest.approx(6450.0 * volume)
+    assert metrics["energy_J"] == pytest.approx(joules)
+    assert metrics["force_N"] == pytest.approx(max(stress) * area)
+    assert metrics["energy_J"] > 0.0
 
 
 def test_wire_search_is_reproducible_and_uses_the_constraint_sign():

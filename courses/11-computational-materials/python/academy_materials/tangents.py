@@ -1,4 +1,12 @@
-"""Compare an algorithmic tangent with a central difference."""
+"""Compare an algorithmic tangent with a finite difference.
+
+The algorithmic tangent is the slope of the discrete update at fixed z_n.
+A continuum tangent would differentiate a smooth constitutive function.
+A secant modulus is stress divided by strain from a chosen origin.
+A central difference is a numerical probe of the same discrete update.
+It agrees with the algorithmic tangent only while both sample points stay
+on the same smooth branch.
+"""
 
 from __future__ import annotations
 
@@ -12,6 +20,25 @@ def central_difference(strain: float, z_n: float, params: NiTiParams, step: floa
     ahead = niti_update(strain + step, z_n, params)[0]
     behind = niti_update(strain - step, z_n, params)[0]
     return (ahead - behind) / (2.0 * step)
+
+
+def tangent_errors(strain: float, z_n: float, params: NiTiParams, step: float = 1e-6) -> dict[str, float]:
+    """Absolute and relative gap between the update and a central difference.
+
+    The plus and minus probes reuse the same committed z_n.
+    """
+
+    algorithmic = niti_update(strain, z_n, params)[2]
+    numerical = central_difference(strain, z_n, params, step)
+    absolute = abs(algorithmic - numerical)
+    if numerical == 0.0:
+        raise ValueError("numerical tangent is zero")
+    return {
+        "algorithmic_MPa": algorithmic,
+        "difference_MPa": numerical,
+        "absolute_MPa": absolute,
+        "relative": absolute / abs(numerical),
+    }
 
 
 def relative_tangent_error(strain: float, z_n: float, params: NiTiParams, step: float = 1e-7) -> float:
