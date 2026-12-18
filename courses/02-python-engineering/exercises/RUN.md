@@ -119,3 +119,14 @@ Start Jupyter with the working directory set to `courses/02-python-engineering` 
 ## The project
 
 Copy `project/axial_bar_study.py` to a file of your own and implement the brief in `project/README.md`. Do not edit the solution until your file runs. The browser mark is not a grade and not a certificate.
+
+## The hanger transfer
+
+A different table lives in `project/transfer/`. It is not T1. From this same course folder:
+
+```powershell
+python project\transfer\study.py
+python -m pytest project\transfer\test_hanger.py
+```
+
+Before `member_report` and `save_stress_plot` exist, `study.py` prints the table and the row classes, then stops without a figure. After you write both, the same command prints the stresses and saves `project/transfer/samples/hanger_stress.png`. Starter tests pass with `-k "not once_you_write"`. The two `once_you_write` tests fail until those functions exist. The brief is `project/transfer/README.md`. The Academy page does not run the file.

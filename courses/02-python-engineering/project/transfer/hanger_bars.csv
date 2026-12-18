@@ -1,0 +1,9 @@
+name,material,length_m,width_mm,depth_mm,force_kN,young_GPa
+H1,steel,1.6,12,36,11,200
+H2,steel,2.2,14,28,18,200
+H3,aluminium,1.25,18,22,6.5,70
+H4,steel,0.85,11,19,4.5,200
+H5,aluminium,1.05,15,24,8,69
+H6,steel,1.5,14,22,,200
+H7,steel,1.2,0,20,8,200
+H8,aluminium,1.7,16,16,9,

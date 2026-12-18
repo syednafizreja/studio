@@ -64,7 +64,7 @@ Architecture. Course 02's required prerequisite stays Course 01. Do not add a pa
 
 ## Slice 04. Feedback, practice, and transfer inside Courses 01 and 02
 
-Unstarted. This is the next candidate for planning. It is not an authorised implementation, and this note does not start it. Pull request 6 did not replace this list. The historical number stays Slice 04.
+Implemented on `feature/foundation-learning-assessment`, which starts from `ff37c02231dbf54b558ea48a4f9014316d3f2a3c`. This branch is not merged. `main` and the live site stay where pull request 7 left them until this pull request is merged. The historical number stays Slice 04. The paragraph below is the original problem statement.
 
 Problem. A passed check is not yet a second problem, and an explain box is not a defence.
 
@@ -86,4 +86,4 @@ Architecture. The mastery bank in `src/learn/bank-01.js` and `bank-02.js` is the
 
 ## Entry
 
-Slice 02 is the public baseline on `main`. The next planning candidate is the original Slice 04 package above, using `src/learn/bank-01.js` and `src/learn/bank-02.js` for a second item. Do not open that work from this file, and do not treat the absorbed Slice 03 package as the next build. Follow `docs/DEVELOPMENT_WORKFLOW.md`. Leave `C:\Users\ASUS\studio` and pull requests 2 and 4 alone.
+Slice 02 remains the public baseline on `main`. Slice 04 now exists as the unmerged branch named above. It uses `src/learn/bank-01.js` and `src/learn/bank-02.js` for the second item, and it does not add a storage key. The Course 02 transfer on that branch is the local hanger project in `courses/02-python-engineering/project/transfer/`, linked from lesson 13. Do not treat the absorbed Slice 03 package as a separate build. Follow `docs/DEVELOPMENT_WORKFLOW.md`. Leave `C:\Users\ASUS\studio` and pull requests 2 and 4 alone. Do not start a later slice from this branch.

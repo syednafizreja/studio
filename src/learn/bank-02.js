@@ -10,9 +10,8 @@ import {
   TIE_TABLE_ELONGATION_MM,
   TIE_TABLE_FORCE_KN,
   barReport,
-  forceForElongationN,
+  conditionNumberSymmetric2x2,
   linearInterpolate,
-  springConditionNumber,
   stressesForLoadCases,
   twoSpringChain,
   vectorMagnitude,
@@ -66,14 +65,24 @@ export const problems = [
       "MPa",
     ),
     numeric(
-      "For the same T1 section, what is the cross-sectional area in mm²?",
-      "Area in mm² is width times depth when both are in mm.",
-      "20 mm times 40 mm.",
-      "The area is width times depth for T1.",
-      () => tie().area_mm2,
+      "A different rectangular bar is 16 mm by 32 mm. What is its cross-sectional area in mm²?",
+      "Area in mm² is the product of the two millimetre dimensions. It is not T1's area.",
+      "Multiply the two dimensions given in the question. Do not divide by 1 000 000 when the answer is in mm².",
+      "The area is 16 mm times 32 mm, reported in mm².",
+      () => 16 * 32,
       0.1,
       0,
       "mm2",
+      0,
+      {
+        near: "Keep the product unstated. Dividing by 1 000 000 would report square metres.",
+        fault: (got) => {
+          if (Math.abs(got - (16 * 32) / 1e6) < 1e-8) return "That is the area in square metres. The question asks for square millimetres.";
+          if (Math.abs(got - (16 + 32)) < 1e-6) return "A rectangular area is the product of the two sides, not their sum.";
+          if (Math.abs(got - 800) < 0.1) return "800 mm2 is T1. This section is 16 mm by 32 mm.";
+          return null;
+        },
+      },
     ),
   ),
   pair(
@@ -89,14 +98,25 @@ export const problems = [
       "MPa",
     ),
     numeric(
-      "Using the same area, what is the axial stress in MPa under the 5 kN load case?",
-      "5 kN is the first load case. The area is unchanged.",
-      "Divide that force by the same area, and convert to MPa.",
-      "The 5 kN case is the first entry in the course load-case list.",
-      () => stressesForLoadCases(tie().area_m2, LOAD_CASES_KN)[0],
+      "A bar is 22 mm by 28 mm and it carries 11 kN. What is the axial stress in MPa? This page does not run Python.",
+      "Stress is force divided by area. This section is not T1, and 11 kN is not one of the six printed load cases.",
+      "Convert 11 kN to newtons and the millimetre section to square metres, divide, then convert pascals to MPa.",
+      "The stress is force over area for 22 mm by 28 mm at 11 kN.",
+      () => barReport({ name: "B22", material: "steel", length_m: 1, width_mm: 22, depth_mm: 28, force_kN: 11, young_GPa: 200 }).stress_mpa,
       0.01,
       2,
       "MPa",
+      0,
+      {
+        near: "Keep the quotient unstated. A pascal result is a million times a megapascal result.",
+        fault: (got) => {
+          const report = barReport({ name: "B22", material: "steel", length_m: 1, width_mm: 22, depth_mm: 28, force_kN: 11, young_GPa: 200 });
+          if (Math.abs(got - report.stress_pa) < 1) return "That magnitude is in pascals. Divide by 1 000 000 to report megapascals.";
+          if (Math.abs(got - 31.25) < 0.02) return "31.25 MPa is T1 at 25 kN. This item uses a different section and a different force.";
+          if (Math.abs(got - 6.25) < 0.02) return "6.25 MPa is the printed 5 kN case on T1. This item is not that case.";
+          return null;
+        },
+      },
     ),
   ),
   pair(
@@ -112,14 +132,19 @@ export const problems = [
       "",
     ),
     numeric(
-      "T1 carries its course force. What is its elongation in mm?",
-      "Elongation is FL / (EA). The course report already uses consistent units.",
-      "Use T1's force, length, area, and modulus, then convert metres to millimetres.",
-      "The elongation is the course bar report for T1.",
-      () => tie().elongation_mm,
+      "A steel bar is 1.8 m long, 15 mm by 30 mm, and it carries 18 kN. Young's modulus is 200 GPa. What is the elongation in mm? This page does not run the function for you.",
+      "Elongation is FL / (EA). These inputs are not T1.",
+      "Convert force, area, and modulus into consistent units, multiply strain by length, then convert metres to millimetres.",
+      "The elongation is FL / (EA) for 1.8 m, 15 mm by 30 mm, 18 kN, and 200 GPa.",
+      () => barReport({ name: "B18", material: "steel", length_m: 1.8, width_mm: 15, depth_mm: 30, force_kN: 18, young_GPa: 200 }).elongation_mm,
       0.001,
       3,
       "mm",
+      0,
+      {
+        near: "Keep the elongation unstated. Reporting metres instead of millimetres moves the digits by a thousand.",
+        fault: (got) => (Math.abs(got - 0.375) < 0.001 ? "0.375 mm is T1. This bar has a different length, section, and force." : null),
+      },
     ),
   ),
   pair(
@@ -187,26 +212,19 @@ export const problems = [
       "mm",
     ),
     numeric(
-      "T1, a heavier bar, and a small bar are three steel cases in the course checks. T4 is T1's section with 80 kN. T5 is 1.2 m, 10 mm by 10 mm, 12 kN, 200 GPa. What is the mean of the three axial stresses, in MPa?",
-      "Leave a missing row out. These three rows are complete.",
-      "Compute each stress from its own force and area, then take the arithmetic mean.",
-      "The mean is the arithmetic mean of the three course steel stresses.",
-      () => {
-        const heavier = barReport({ ...STEEL_TIE, name: "T4", force_kN: 80 });
-        const small = barReport({
-          name: "T5",
-          material: "steel",
-          length_m: 1.2,
-          width_mm: 10,
-          depth_mm: 10,
-          force_kN: 12,
-          young_GPa: 200,
-        });
-        return (tie().stress_mpa + heavier.stress_mpa + small.stress_mpa) / 3;
+      "The course tie table lists forces 0, 10, 20, and 30 kN with elongations 0, 0.15, 0.30, and 0.45 mm. What elongation does linear interpolation give at 15 kN, in mm?",
+      "15 kN sits between 10 and 20. This course does not extrapolate, and it does not reuse the 25 kN row.",
+      "Interpolate between the 10 kN and 20 kN rows.",
+      "The value is linear interpolation on the course tie table at 15 kN.",
+      () => linearInterpolate([...TIE_TABLE_FORCE_KN], [...TIE_TABLE_ELONGATION_MM], 15),
+      0.001,
+      3,
+      "mm",
+      0,
+      {
+        near: "Stay inside the 10 kN and 20 kN rows. Do not enter the elongation printed for 25 kN.",
+        fault: (got) => (Math.abs(got - 0.375) < 0.001 ? "0.375 mm is the table at 25 kN. 15 kN lies between the 10 kN and 20 kN rows." : null),
       },
-      0.01,
-      2,
-      "MPa",
     ),
   ),
   pair(
@@ -222,14 +240,22 @@ export const problems = [
       "MPa",
     ),
     numeric(
-      `Two springs have stiffness ${SPRING_K1_N_PER_M} N/m and ${SPRING_K2_N_PER_M} N/m. What is the condition number of the course 2 by 2 stiffness?`,
-      "The condition number here is the ratio of the larger absolute eigenvalue to the smaller one.",
-      "Build k11, k12, and k22 from the two stiffnesses, then take that ratio.",
-      "The condition number is the course symmetric 2 by 2 ratio for this spring pair.",
-      () => springConditionNumber(),
+      "Two springs have stiffness 150000 N/m and 250000 N/m. What is the condition number of the symmetric 2 by 2 stiffness they form? This page does not run NumPy.",
+      "The condition number here is the ratio of the larger absolute eigenvalue to the smaller one. These are not the course spring pair.",
+      "k11 is the sum of the stiffnesses, k22 is the second stiffness, and k12 is the negative of the second stiffness.",
+      "The condition number is the eigenvalue ratio for 150000 N/m and 250000 N/m.",
+      () => {
+        const chain = twoSpringChain(150000, 250000, 1, 1);
+        return conditionNumberSymmetric2x2(chain.k11, chain.k12, chain.k22);
+      },
       0.02,
       2,
       "",
+      0,
+      {
+        near: "Keep the ratio unstated. Dividing the two given stiffnesses by each other is not the condition number of the assembled matrix.",
+        fault: (got) => (Math.abs(got - 150000 / 250000) < 0.02 ? "That is a ratio of the two spring stiffnesses. Assemble the 2 by 2 matrix before the eigenvalue ratio." : null),
+      },
     ),
   ),
   pair(
@@ -272,14 +298,24 @@ export const problems = [
       "mm",
     ),
     numeric(
-      "For that same chain, what is u2 in mm?",
-      "u2 = u1 + F2 / k2.",
-      "Take u1, add the second force divided by the second stiffness, and convert to millimetres.",
-      "u2 is the second displacement of the course two-spring chain.",
-      () => twoSpringChain(SPRING_K1_N_PER_M, SPRING_K2_N_PER_M, SPRING_F1_N, SPRING_F2_N).u2_mm,
+      "A different chain uses 120000 N/m, 180000 N/m, 360 N, and 240 N. What is u2 in mm? This page does not call SciPy.",
+      "u1 = (F1 + F2) / k1, and u2 = u1 + F2 / k2. These are not the course forces.",
+      "Add the two forces, divide by the first stiffness, then add the second force divided by the second stiffness. Convert metres to millimetres.",
+      "u2 is the second displacement of the chain with those four inputs.",
+      () => twoSpringChain(120000, 180000, 360, 240).u2_mm,
       0.001,
       3,
       "mm",
+      0,
+      {
+        near: "Keep u2 unstated. The course chain's 9.5 mm belongs to different stiffnesses and forces.",
+        fault: (got) => {
+          const chain = twoSpringChain(120000, 180000, 360, 240);
+          if (Math.abs(got - chain.u1_mm) <= 0.001) return "That is u1 for this chain. u2 adds the extension of the second spring.";
+          if (Math.abs(got - 9.5) <= 0.001) return "9.5 mm is the course chain. This item uses different stiffnesses and forces.";
+          return null;
+        },
+      },
     ),
   ),
   pair(
@@ -298,26 +334,19 @@ export const problems = [
       ],
     ),
     numeric(
-      "Using the three complete steel bars from the course mean (T1, T4 at 80 kN, and T5 at 1.2 m, 10 mm by 10 mm, 12 kN), what is the mean stress in MPa?",
-      "Three complete rows. No blank is in this set.",
-      "Average the three stresses. Do not add a fourth invented row.",
-      "The mean is the arithmetic mean of those three stresses.",
-      () => {
-        const heavier = barReport({ ...STEEL_TIE, name: "T4", force_kN: 80 });
-        const small = barReport({
-          name: "T5",
-          material: "steel",
-          length_m: 1.2,
-          width_mm: 10,
-          depth_mm: 10,
-          force_kN: 12,
-          young_GPa: 200,
-        });
-        return (tie().stress_mpa + heavier.stress_mpa + small.stress_mpa) / 3;
-      },
+      "One complete steel row is 26 mm by 26 mm and carries 13 kN. What is that row's axial stress in MPa? Leave any blank row out of a mean, but this question asks for this one row.",
+      "A blank force is not zero. This row is complete, and it is not one of the three printed steel stresses.",
+      "Divide this row's force by this row's area and convert to MPa. Do not average it with 31.25, 100, and 120.",
+      "The stress is force over area for 26 mm by 26 mm at 13 kN.",
+      () => barReport({ name: "B26", material: "steel", length_m: 1, width_mm: 26, depth_mm: 26, force_kN: 13, young_GPa: 200 }).stress_mpa,
       0.01,
       2,
       "MPa",
+      0,
+      {
+        near: "Report this row alone. The printed mean of three stresses is a different question.",
+        fault: (got) => (Math.abs(got - 83.75) < 0.02 ? "83.75 MPa is the mean of the three printed steel stresses. This item is one different bar." : null),
+      },
     ),
   ),
   pair(
@@ -336,14 +365,19 @@ export const problems = [
       ],
     ),
     numeric(
-      "The locked T1 stress is the course bar report. What is that stress in MPa?",
-      "Use force over area for T1's own numbers.",
-      "Convert kilonewtons and square millimetres into a stress in MPa, or call the same report the lesson uses.",
-      "The stress is T1's course bar report.",
-      () => tie().stress_mpa,
+      "A test is about to lock a different bar: 19 mm by 27 mm, carrying 8 kN. What stress, in MPa, should that assertion expect? This page does not run pytest.",
+      "The assertion locks force over area for these inputs. It does not lock T1, and it does not prove the bar is safe.",
+      "Convert 8 kN and the 19 mm by 27 mm section into a stress in MPa.",
+      "The locked stress is force over area for 19 mm by 27 mm at 8 kN.",
+      () => barReport({ name: "B19", material: "steel", length_m: 1, width_mm: 19, depth_mm: 27, force_kN: 8, young_GPa: 200 }).stress_mpa,
       0.01,
       2,
       "MPa",
+      0,
+      {
+        near: "Keep the stress unstated. Copying the printed T1 stress would lock the wrong bar.",
+        fault: (got) => (Math.abs(got - 31.25) < 0.02 ? "31.25 MPa is the locked T1 stress. This item is a different section and force." : null),
+      },
     ),
   ),
   pair(
@@ -388,14 +422,172 @@ export const problems = [
       "MPa",
     ),
     numeric(
-      "What force, in kN, produces an elongation of 0.5 mm in T1? Length, area, and modulus stay at T1.",
-      "FL / (EA) = 0.0005 m. Solve for F.",
-      "F = elongation times area times modulus, divided by length. Then convert newtons to kilonewtons.",
-      "The force is the course elongation inversion for 0.5 mm on T1.",
-      () => forceForElongationN(0.0005, tie().length_m, tie().area_m2, tie().young_pa) / 1000,
+      "A steel bar is 1.7 m long, 25 mm by 20 mm, and it carries 9 kN. Young's modulus is 200 GPa. What is the elongation in mm?",
+      "Use FL / (EA) on these inputs. Do not reuse T1's elongation or the force that produces 0.50 mm in T1.",
+      "Convert force, area, and modulus, multiply strain by 1.7 m, then convert the change of length to millimetres.",
+      "The elongation is FL / (EA) for 1.7 m, 25 mm by 20 mm, 9 kN, and 200 GPa.",
+      () => barReport({ name: "B17", material: "steel", length_m: 1.7, width_mm: 25, depth_mm: 20, force_kN: 9, young_GPa: 200 }).elongation_mm,
       0.001,
       3,
-      "kN",
+      "mm",
+      0,
+      {
+        near: "Keep the elongation unstated. 0.375 mm and 33.333 kN are T1 results.",
+        fault: (got) => {
+          if (Math.abs(got - 0.375) < 0.001) return "0.375 mm is T1. This bar has different inputs.";
+          if (Math.abs(got - 33.333) < 0.02) return "33.333 kN is the force for 0.50 mm on T1. This item asks for an elongation.";
+          return null;
+        },
+      },
     ),
   ),
 ];
+
+export const retrieval = [
+  choice(
+    "A loop should print one stress for each of 6 loads. The output has 5 numbers. What failed?",
+    "Count the loads and count the printed lines.",
+    "The loop body should run once per load. An early stop or a skipped row drops one result.",
+    "Five lines from six loads means the loop did not visit every load.",
+    "The loop did not visit every load. This page does not run Python, and a short printout is not a material failure.",
+    "bound",
+    [
+      opt("page", "This web page failed to run NumPy.", "This page does not run Python or NumPy."),
+      opt("bound", "The loop stopped early or skipped a load.", "The count of results should match the count of loads."),
+      opt("yield", "The steel yielded, so one stress was omitted.", "Yielding is a material limit. It does not delete a line from a loop."),
+    ],
+    {
+      id: "retrieve:loop",
+      title: "Control flow",
+      level: "retrieve",
+      tags: ["python", "loop"],
+      objective: "Diagnose a loop that does not visit every load.",
+    },
+  ),
+  numeric(
+    "A rectangular section is 19 mm by 21 mm. What is its area in mm²?",
+    "Area in mm² is the product of the two millimetre sides.",
+    "Multiply the two dimensions. Do not divide by 1 000 000 for an answer in mm².",
+    "The area is 19 mm times 21 mm, in mm².",
+    () => 19 * 21,
+    0.1,
+    0,
+    "mm2",
+    0,
+    {
+      id: "retrieve:area",
+      title: "Expressions",
+      level: "retrieve",
+      tags: ["variables", "area"],
+      objective: "Evaluate a section area that is not T1.",
+      fault: (got) => (Math.abs(got - 800) < 0.1 ? "800 mm2 is T1. This section is 19 mm by 21 mm." : null),
+    },
+  ),
+  numeric(
+    "Using the course tie table, 0, 10, 20, and 30 kN against 0, 0.15, 0.30, and 0.45 mm, what does linear interpolation give at 12 kN, in mm?",
+    "12 kN sits between 10 and 20. Do not extrapolate and do not jump to 25 kN.",
+    "Interpolate between the 10 kN and 20 kN rows.",
+    "The value is linear interpolation on the course tie table at 12 kN.",
+    () => linearInterpolate([...TIE_TABLE_FORCE_KN], [...TIE_TABLE_ELONGATION_MM], 12),
+    0.001,
+    3,
+    "mm",
+    0,
+    {
+      id: "retrieve:interpolate",
+      title: "Numerical method",
+      level: "retrieve",
+      tags: ["interpolation"],
+      objective: "Interpolate at a force the lesson does not print.",
+      fault: (got) => (Math.abs(got - 0.375) < 0.001 ? "0.375 mm is the table at 25 kN. 12 kN lies between 10 and 20." : null),
+    },
+  ),
+  choice(
+    "A force cell is blank. Three other steel rows are complete. Which rows enter the mean stress?",
+    "A blank is not a measurement of zero.",
+    "Keep the complete rows and leave the blank row out.",
+    "The mean uses complete rows only.",
+    "Leave the blank row out. Filling it with zero invents a load.",
+    "leave",
+    [
+      opt("zero", "All four rows, with the blank stored as 0 kN.", "Zero is a real load. A blank cell is not that load."),
+      opt("leave", "Only the three complete rows.", "The mean is then a mean of rows that have a force."),
+      opt("one", "Only the first complete row.", "Dropping the other complete rows throws away data the file contains."),
+    ],
+    {
+      id: "retrieve:blank",
+      title: "Data",
+      level: "retrieve",
+      tags: ["data", "missing"],
+      objective: "Keep a blank cell out of a mean.",
+    },
+  ),
+  numeric(
+    "A complete steel row is 13 mm by 17 mm and carries 6 kN. What is the axial stress in MPa?",
+    "Stress is force over area for this row alone.",
+    "Convert 6 kN and the section to a stress in MPa. Do not average it with the printed steel rows.",
+    "The stress is force over area for 13 mm by 17 mm at 6 kN.",
+    () => barReport({ name: "B13", material: "steel", length_m: 1, width_mm: 13, depth_mm: 17, force_kN: 6, young_GPa: 200 }).stress_mpa,
+    0.01,
+    2,
+    "MPa",
+    0,
+    {
+      id: "retrieve:stress",
+      title: "Calculation",
+      level: "retrieve",
+      tags: ["stress", "units"],
+      objective: "Compute a stress the lessons do not print.",
+      fault: (got) => {
+        const report = barReport({ name: "B13", material: "steel", length_m: 1, width_mm: 13, depth_mm: 17, force_kN: 6, young_GPa: 200 });
+        if (Math.abs(got - report.stress_pa) < 1) return "That magnitude is in pascals. The question asks for megapascals.";
+        if (Math.abs(got - 31.25) < 0.02) return "31.25 MPa is T1. This row is 13 mm by 17 mm at 6 kN.";
+        return null;
+      },
+    },
+  ),
+];
+
+const hangerH1 = { name: "H1", material: "steel", length_m: 1.6, width_mm: 12, depth_mm: 36, force_kN: 11, young_GPa: 200 };
+const hangerH3 = { name: "H3", material: "aluminium", length_m: 1.25, width_mm: 18, depth_mm: 22, force_kN: 6.5, young_GPa: 70 };
+
+export const transfer = numeric(
+  "Hanger H3 in project/transfer/hanger_bars.csv is aluminium, 1.25 m long, 18 mm by 22 mm, and it carries 6.5 kN. Young's modulus is 70 GPa. What is the axial stress in MPa? study.py runs on your computer. This page does not run Python, pandas, Matplotlib, or pytest, and it does not score the written lines.",
+  "Stress is force divided by area. H3 is one accepted row. A blank cell in the same file is not a zero force.",
+  "Convert 6.5 kN to newtons and 18 mm by 22 mm to square metres. Divide, then convert pascals to MPa.",
+  "The stress is force over area for hanger H3. It is not a measured bar and not a safety proof.",
+  () => barReport(hangerH3).stress_mpa,
+  0.01,
+  2,
+  "MPa",
+  0,
+  {
+    id: "transfer:bar",
+    title: "Transfer",
+    level: "transfer",
+    tags: ["workflow", "transfer", "stress"],
+    objective: "Carry the bar workflow onto the hanger table, which is not T1.",
+    method: "Validate the row, then force over area, in MPa.",
+    assumptions: ["prismatic bar", "axial force", "linear elastic modulus", "rectangle section"],
+    near: "Keep the stress unstated. H1 is a different hanger, and a blank force is not zero.",
+    rubric: [
+      "Load hanger_bars.csv and record the row count, the column names, and which cells are blank.",
+      "Validate length, both section dimensions, force, and modulus. Keep a blank cell blank.",
+      "Report H6, H7, and H8 by name. Do not replace a missing force, a zero width, or a missing modulus with zero.",
+      "Calculate area, axial stress, and elongation for each accepted row, with consistent units.",
+      "Point at the automated test that locks H1 with a tolerance. This page does not run pytest.",
+      "Save a plot of stress against force, with units on both axes, the axis starting at zero, and 250 MPa labelled as a classroom limit.",
+      "State what the stresses do not establish: a measured bar, a code check, or a safe member.",
+      "Name study.py and the pytest command a classmate runs from courses/02-python-engineering. This page does not run that command.",
+    ],
+    fault: (got) => {
+      const report = barReport(hangerH3);
+      const other = barReport(hangerH1);
+      if (Math.abs(got - report.stress_pa) < 1) return "That magnitude is in pascals. Divide by 1 000 000 to report megapascals.";
+      if (Math.abs(got - report.area_mm2) < 0.1) return "That is the section area in square millimetres, not the stress.";
+      if (Math.abs(got - other.stress_mpa) < 0.05) return "That matches a different hanger. The question asks for H3.";
+      if (Math.abs(got - 31.25) < 0.02) return "31.25 MPa is T1. H3 is a different section and a different force.";
+      return null;
+    },
+  },
+);

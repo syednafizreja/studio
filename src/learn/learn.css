@@ -105,7 +105,8 @@ ol.learn-rooms:has(.studio-room) {
   color: var(--accent);
 }
 
-.learn-check input:not([type="radio"]) {
+.learn-check input:not([type="radio"]),
+.learn-check textarea {
   display: block;
   width: min(100%, 16rem);
   max-width: 100%;
@@ -115,6 +116,11 @@ ol.learn-rooms:has(.studio-room) {
   background: var(--elevated);
   border: 1px solid var(--rule-strong);
   padding: 0.4rem 0.5rem;
+}
+
+.learn-check textarea {
+  width: min(100%, 36rem);
+  min-height: 8rem;
 }
 
 .learn-options {

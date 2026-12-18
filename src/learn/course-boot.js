@@ -4,6 +4,7 @@
 import {
   applyAttempt,
   applyReview,
+  revealCheck,
   emptyCheck,
   itemStatus,
   LEARN_KEY,
@@ -30,7 +31,7 @@ import {
 } from "./map.js";
 import { resolveContinue, summariseCourse } from "./progress.js";
 import { applyReading, readingKind, refreshProgress, relocateCourseBar } from "./reading.js";
-import { renderCoursePanel, renderLessonChrome, renderMastery, renderReviews } from "./view.js";
+import { renderCoursePanel, renderLessonChrome, renderMastery, renderPractice, renderReviews } from "./view.js";
 import { mountSiteChrome } from "../ui/chrome.js";
 
 const BANKS = {
@@ -149,13 +150,34 @@ function feedbackFor(attempt, judged, side, problem) {
       invalid: true,
     };
   }
-  const failed = sideOf(problem, attempt.workedFor);
+  if (attempt.kind === "near" || attempt.kind === "partial-near") {
+    const partial = attempt.kind === "partial-near";
+    return {
+      tone: "step",
+      title: partial ? "Partly correct" : "Incorrect",
+      message: judged.message,
+      hint: side.hint,
+      step: side.step,
+      near: side.near || "Keep the unknown in the equation. The final number stays hidden until you ask for the worked solution.",
+      openHint: true,
+      openStep: true,
+      openNear: true,
+      invalid: true,
+    };
+  }
+  if (attempt.kind === "shown") {
+    return {
+      tone: "worked",
+      title: "Worked solution",
+      message: "The worked value is open because you asked for it. Entering it now does not count as an independent solution.",
+      worked: workedSentence(side),
+      openWorked: true,
+    };
+  }
   return {
-    tone: "worked",
-    title: "Worked example available",
-    message: "A new problem checks the same idea.",
-    worked: workedSentence(failed),
-    openWorked: true,
+    tone: "incorrect",
+    title: "Incorrect",
+    message: judged.message || "The check did not accept that entry.",
   };
 }
 
@@ -222,7 +244,10 @@ export async function bootLearning() {
     const visual = article.querySelector(".visual-studio");
     const anchor = visual || stand || article.querySelector("h1") || article;
     anchor.insertAdjacentElement("afterend", chromeHost);
-    article.append(masteryHost, reviewHost);
+    const practiceHost = document.createElement("div");
+    article.append(masteryHost, reviewHost, practiceHost);
+    const practiceFeedback = [];
+    let practiceFocus = null;
     const mark = document.getElementById("mark-complete");
 
     const paint = (feedback) => {
@@ -249,10 +274,70 @@ export async function bootLearning() {
         takeaway: problem ? workedSentence(problem.follow) : "",
         next: next ? { href: next.file, title: `Next: ${next.title}` } : { href: here(courseHref(course)), title: "Back to the course" },
         feedback,
+        canReveal: !done && (item?.check?.misses >= 1 || item?.check?.revealed === true) && !feedback?.worked,
         onSubmit: (answer) => submit(answer),
+        onReveal: () => reveal(),
       }));
       paintReview(null);
+      paintPractice();
       if (feedback) document.getElementById("learn-feedback")?.focus();
+    };
+
+    const paintPractice = () => {
+      const show = (course.id === "01" && lessonId === "08") || (course.id === "02" && lessonId === "13");
+      if (!show || !bank.retrieval) {
+        practiceHost.replaceChildren();
+        return;
+      }
+      const items = bank.retrieval.map((item, index) => ({
+        ...item,
+        feedback: practiceFeedback[index] || null,
+        draft: practiceFeedback[index]?.draft || "",
+      }));
+      if (bank.transfer) {
+        const index = items.length;
+        items.push({
+          ...bank.transfer,
+          title: bank.transfer.title || "Transfer",
+          feedback: practiceFeedback[index] || null,
+          draft: practiceFeedback[index]?.draft || "",
+        });
+      }
+      practiceHost.replaceChildren(renderPractice({
+        id: "learn-practice",
+        label: "Retrieval and transfer",
+        title: "Retrieval and transfer",
+        note: "These problems use new numbers. A pass here is one response in this browser. It is not an oral defence and it does not establish engineering mastery. The written box is kept only until you leave the page. This page does not run Python.",
+        items,
+        onSubmit: (index, answer, reason) => {
+          const source = index < bank.retrieval.length ? bank.retrieval[index] : bank.transfer;
+          const judged = judgeSide(source, answer);
+          practiceFeedback[index] = {
+            tone: judged.verdict === "correct" ? "correct" : "incorrect",
+            message: judged.verdict === "correct"
+              ? "That matches this item. The lesson mark is unchanged."
+              : judged.message,
+            draft: reason || "",
+          };
+          practiceFocus = index;
+          paintPractice();
+        },
+      }));
+      if (practiceFocus != null) {
+        document.getElementById(`learn-practice-status-${practiceFocus}`)?.focus();
+        practiceFocus = null;
+      }
+    };
+
+    const reveal = () => {
+      if (!problem) return;
+      const current = loadBundle(store, [course], []);
+      const check = current.learn.items[key]?.check || emptyCheck();
+      const stage = check.stage === "follow" ? "follow" : "primary";
+      const side = sideOf(problem, stage);
+      const shown = revealCheck(check);
+      saveLearn(store, storeCheck(current.learn, key, shown.check));
+      paint(feedbackFor(shown, { message: "" }, side, problem));
     };
 
     const submit = (answer) => {

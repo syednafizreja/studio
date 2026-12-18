@@ -156,6 +156,58 @@ test("course Python files run", { timeout: 180000 }, () => {
   assert.match(read(path.join(course, "tests/test_barbench.py")), /def test_tie_stress_is_31_25_megapascal/);
 });
 
+test("the hanger transfer loads locally and leaves the calculation to the learner", () => {
+  const dir = path.join(course, "project", "transfer");
+  const study = read(path.join(dir, "study.py"));
+  const spec = read(path.join(dir, "test_hanger.py"));
+  const readme = read(path.join(dir, "README.md"));
+  const csv = read(path.join(dir, "hanger_bars.csv"));
+  const lesson = read(path.join(course, "lessons", "13-project.html"));
+  assert.match(study, /NotImplementedError/);
+  assert.equal(study.includes("25.462963"), false);
+  assert.equal(readme.includes("25.462963"), false);
+  assert.match(spec, /pytest\.approx/);
+  assert.match(spec, /abs=0\.01/);
+  assert.match(readme, /python -m pytest project\\transfer\\test_hanger\.py/);
+  assert.match(csv, /H6,steel,1\.5,14,22,,200/);
+  assert.match(csv, /H7,steel,1\.2,0,20,8,200/);
+  assert.match(csv, /H8,aluminium,1\.7,16,16,9,/);
+  assert.match(lesson, /href="\.\.\/project\/transfer\/study\.py"/);
+  assert.match(lesson, /does not run <code>study\.py<\/code>/);
+  assert.equal(lesson.includes("25.462963"), false);
+  assert.equal(lesson.includes("16.41"), false);
+  const ran = spawnSync("python", [path.join(dir, "study.py")], { encoding: "utf8", cwd: course });
+  assert.equal(ran.status, 0, `${ran.stdout}\n${ran.stderr}`);
+  assert.match(ran.stdout, /H6 partial/);
+  assert.match(ran.stdout, /force_kN/);
+  assert.match(ran.stdout, /H7 rejected/);
+  assert.match(ran.stdout, /positive/);
+  assert.match(ran.stdout, /H8 partial/);
+  assert.match(ran.stdout, /young_GPa/);
+  assert.match(ran.stdout, /Not replaced with zero/);
+  assert.match(ran.stdout, /member_report is still an exercise/);
+  assert.match(ran.stdout, /hanger_stress\.png/);
+  assert.equal(ran.stdout.includes("stress_mpa"), false);
+  assert.equal(existsSync(path.join(dir, "samples", "hanger_stress.png")), false);
+  const stress = (11 * 1000) / ((12 * 36) / 1e6) / 1e6;
+  const elongation = ((stress * 1e6) / (200 * 1e9)) * 1.6 * 1000;
+  assert.ok(Math.abs(stress - 25.462963) < 1e-6);
+  assert.ok(Math.abs(elongation - 0.203704) < 1e-6);
+  const passing = spawnSync(
+    "python",
+    ["-m", "pytest", "project/transfer/test_hanger.py", "-k", "not once_you_write", "-q"],
+    { encoding: "utf8", cwd: course },
+  );
+  assert.equal(passing.status, 0, `${passing.stdout}\n${passing.stderr}`);
+  const pending = spawnSync(
+    "python",
+    ["-m", "pytest", "project/transfer/test_hanger.py", "-k", "once_you_write", "-q"],
+    { encoding: "utf8", cwd: course },
+  );
+  assert.notEqual(pending.status, 0);
+  assert.match(`${pending.stdout}\n${pending.stderr}`, /NotImplementedError/);
+});
+
 test("notebooks execute away from the Academy page", { timeout: 120000 }, () => {
   for (const name of ["axial_bar.ipynb", "scientific_tie.ipynb"]) {
     const notebook = JSON.parse(read(path.join(course, "notebooks", name)));

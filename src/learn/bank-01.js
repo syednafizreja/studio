@@ -8,6 +8,7 @@ import {
   convertUnit,
   magnitude,
   miniProject,
+  jointFromWords,
   twoCableJoint,
   vec,
   weightN,
@@ -60,14 +61,16 @@ export const problems = [
       "N",
     ),
     numeric(
-      "Convert 2400 mm to metres.",
-      "A metre contains one thousand millimetres.",
-      "Multiply by 0.001 m/mm.",
-      "2400 mm is 2400 times 0.001 m.",
-      () => convertUnit(2400, "mm", "m"),
+      "Convert 3750 mm to metres.",
+      "A metre contains one thousand millimetres. The metre number is smaller than the millimetre count.",
+      "Divide the millimetre count by 1000.",
+      "3750 mm is 3750 times 0.001 m.",
+      () => convertUnit(3750, "mm", "m"),
       1e-9,
       4,
       "m",
+      0,
+      { fault: (got) => (Math.abs(got - 3750) < 1e-6 ? "That count is still in millimetres. Divide by 1000 before calling it metres." : null) },
     ),
   ),
   pair(
@@ -83,13 +86,13 @@ export const problems = [
       "kN",
     ),
     numeric(
-      "A force has components 1 kN, 2 kN, and 2 kN. What is its magnitude in kN?",
-      "Add the squares of all three components before the square root.",
-      "sqrt(1² + 2² + 2²).",
-      "The magnitude is the Euclidean length of (1, 2, 2) kN.",
-      () => magnitude(vec(1, 2, 2)),
+      "A force has components 4 kN, 4 kN, and 7 kN. What is its magnitude in kN?",
+      "Add the squares of all three components before the square root. Do not add the components themselves.",
+      "sqrt(4² + 4² + 7²).",
+      "The magnitude is the Euclidean length of (4, 4, 7) kN.",
+      () => magnitude(vec(4, 4, 7)),
       1e-9,
-      4,
+      3,
       "kN",
     ),
   ),
@@ -106,14 +109,23 @@ export const problems = [
       "kN",
     ),
     numeric(
-      "The same 10 kN force is at 30 degrees from the positive x-axis. What is Fy in kN?",
-      "Fy = F sin θ. The angle is measured from the positive x-axis.",
-      "Fy = 10 sin 30°.",
-      "Fy uses the sine of 30 degrees on a 10 kN force.",
-      () => components2d(10, 30).y,
+      "A 12 kN force is at 25 degrees from the positive x-axis, anticlockwise. What is Fy in kN?",
+      "Fy uses the sine of the angle from the positive x-axis. Cosine is the horizontal component.",
+      "Fy = 12 sin 25°. Use degree mode.",
+      "Fy is the vertical component of a 12 kN force at 25 degrees.",
+      () => components2d(12, 25).y,
       0.01,
       3,
       "kN",
+      0,
+      {
+        near: "Write 12 times the sine of 25 degrees. Do not swap in the cosine, and do not enter the product.",
+        fault: (got) => {
+          if (Math.abs(got - components2d(12, 25).x) <= 0.02) return "That matches the horizontal component. Fy uses sine.";
+          if (Math.abs(got - 12 * Math.sin(25)) <= 0.05) return "The angle was treated as radians. This course states angles in degrees.";
+          return null;
+        },
+      },
     ),
   ),
   pair(
@@ -129,14 +141,24 @@ export const problems = [
       "kN",
     ),
     numeric(
-      "The load is now 20 kN downward. Cable A is at 150 degrees and cable B is at 45 degrees. What is the tension in cable A, in kN?",
-      "Doubling the load is not enough here, because the angles also changed. Solve the equations again.",
-      "Use ΣFx = 0 and ΣFy = 0 with the new load and the new angles.",
-      "Cable A comes from the two equilibrium equations at 20 kN, 150 degrees, and 45 degrees.",
-      () => twoCableJoint({ loadKN: 20, thetaADeg: 150, thetaBDeg: 45 }).tensionA,
+      "A 7 kN load points downward. Cable A is at 160 degrees from the positive x-axis and cable B is at 40 degrees. What is the tension in cable A, in kN?",
+      "Write the sum of the horizontal components as zero and the sum of the vertical components as zero.",
+      "TA cos 160° + TB cos 40° = 0, and TA sin 160° + TB sin 40° = 7. Solve for TA.",
+      "Cable A comes from equilibrium at 7 kN, 160 degrees, and 40 degrees.",
+      () => twoCableJoint({ loadKN: 7, thetaADeg: 160, thetaBDeg: 40 }).tensionA,
       0.02,
       3,
       "kN",
+      0,
+      {
+        near: "Keep TA as the unknown while you eliminate TB. The 7 kN load is not itself a cable tension.",
+        fault: (got) => {
+          const joint = twoCableJoint({ loadKN: 7, thetaADeg: 160, thetaBDeg: 40 });
+          if (Math.abs(got - joint.tensionB) <= 0.02) return "That matches cable B. The question asks for cable A.";
+          if (Math.abs(got - 7) <= 0.02) return "7 kN is the downward load. The cable tension comes from the two equilibrium equations.";
+          return null;
+        },
+      },
     ),
   ),
   pair(
@@ -175,14 +197,24 @@ export const problems = [
       "kN",
     ),
     numeric(
-      "For that same worked joint, what is the tension in cable B, in kN?",
-      "Cable B is the other unknown in the same two equations.",
-      "Keep the load and both angles fixed, and read the second tension.",
-      "Cable B is the second unknown from the same worked joint.",
-      () => workedJoint().tensionB,
+      "A 6 kN load points downward. Cable A rises 25 degrees above the negative x-axis. Cable B rises 50 degrees above the positive x-axis. What is the tension in cable B, in kN?",
+      "Translate each rise into an angle from the positive x-axis before using cosine and sine.",
+      "Cable A is at 155 degrees. Cable B is at 50 degrees. Solve both equilibrium equations for cable B.",
+      "Cable B is the second unknown for 6 kN, with those two rises.",
+      () => jointFromWords({ loadKN: 6, aboveNegativeXDeg: 25, abovePositiveXDeg: 50 }).tensionB,
       0.02,
       3,
       "kN",
+      0,
+      {
+        near: "This is not the worked joint. Leave cable B unknown until you ask for the worked solution.",
+        fault: (got) => {
+          const joint = jointFromWords({ loadKN: 6, aboveNegativeXDeg: 25, abovePositiveXDeg: 50 });
+          if (Math.abs(got - joint.tensionA) <= 0.02) return "That matches cable A. The question asks for cable B.";
+          if (Math.abs(got - workedJoint().tensionB) <= 0.02) return "That is cable B of the worked joint. This item uses a different load and different angles.";
+          return null;
+        },
+      },
     ),
   ),
   pair(
@@ -198,14 +230,27 @@ export const problems = [
       "kN",
     ),
     numeric(
-      "Same doubled load and the same angles. What is the tension in cable B, in kN?",
-      "Linearity applies to both cables.",
-      "Double the worked tension in cable B, or solve the pair again.",
-      "Cable B at 20 kN is the second tension of the doubled worked joint.",
-      () => twoCableJoint({ loadKN: 20, thetaADeg: 150, thetaBDeg: 45 }).tensionB,
+      "A 15 kN load points downward. Cable A rises 40 degrees above the negative x-axis. Cable B rises 50 degrees above the positive x-axis. What is the tension in cable A, in kN?",
+      "These angles are not the worked pair, so the tensions do not simply double.",
+      "Cable A is at 140 degrees and cable B is at 50 degrees. Solve the two equilibrium equations for cable A.",
+      "Cable A comes from equilibrium at 15 kN with those two rises.",
+      () => jointFromWords({ loadKN: 15, aboveNegativeXDeg: 40, abovePositiveXDeg: 50 }).tensionA,
       0.02,
       3,
       "kN",
+      0,
+      {
+        near: "Doubling applies only when the angles stay fixed. Write the two equations again and keep cable A unknown.",
+        fault: (got) => {
+          const joint = jointFromWords({ loadKN: 15, aboveNegativeXDeg: 40, abovePositiveXDeg: 50 });
+          if (Math.abs(got - joint.tensionB) <= 0.02) return "That matches cable B. The question asks for cable A.";
+          const doubled = twoCableJoint({ loadKN: 20, thetaADeg: 150, thetaBDeg: 45 });
+          if (Math.abs(got - doubled.tensionA) <= 0.02 || Math.abs(got - doubled.tensionB) <= 0.02) {
+            return "That belongs to the doubled worked joint, whose angles are 150 and 45 degrees. These angles are different.";
+          }
+          return null;
+        },
+      },
     ),
   ),
   pair(
@@ -221,14 +266,156 @@ export const problems = [
       "kN",
     ),
     numeric(
-      "For that same mini-project joint, what is the tension in cable B, in kN?",
-      "Cable B is the second unknown. It is not equal to cable A at these angles.",
-      "Use the same two equations and read the second tension.",
-      "Cable B is the second unknown from the mini-project joint.",
-      () => miniProject().tensionB,
-      0.01,
+      "A new joint carries 11 kN downward. Cable A rises 35 degrees above the negative x-axis. Cable B rises 55 degrees above the positive x-axis. What is the tension in cable B, in kN?",
+      "This is not the mini-project joint. The load and both angles are different.",
+      "Translate the rises to angles from the positive x-axis, write both equilibrium equations, and solve for cable B.",
+      "Cable B is the second unknown for 11 kN with those two rises.",
+      () => jointFromWords({ loadKN: 11, aboveNegativeXDeg: 35, abovePositiveXDeg: 55 }).tensionB,
+      0.02,
       3,
       "kN",
+      0,
+      {
+        near: "Do not reuse the mini-project tensions. Keep cable B unknown in the two equations.",
+        fault: (got) => {
+          const joint = jointFromWords({ loadKN: 11, aboveNegativeXDeg: 35, abovePositiveXDeg: 55 });
+          if (Math.abs(got - joint.tensionA) <= 0.02) return "That matches cable A. The question asks for cable B.";
+          const mini = miniProject();
+          if (Math.abs(got - mini.tensionA) <= 0.02 || Math.abs(got - mini.tensionB) <= 0.02) {
+            return "That is a mini-project tension. This item uses a different load and different angles.";
+          }
+          return null;
+        },
+      },
     ),
   ),
 ];
+
+const transferJoint = { loadKN: 12, aboveNegativeXDeg: 25, abovePositiveXDeg: 55 };
+
+export const retrieval = [
+  numeric(
+    "Convert 850 mm to metres.",
+    "A metre contains one thousand millimetres.",
+    "Divide the millimetre count by 1000.",
+    "850 mm is 850 times 0.001 m.",
+    () => convertUnit(850, "mm", "m"),
+    1e-9,
+    4,
+    "m",
+    0,
+    {
+      id: "retrieve:length",
+      title: "Units",
+      level: "retrieve",
+      tags: ["units", "length"],
+      objective: "Convert a length that is not the worked example.",
+      fault: (got) => (Math.abs(got - 850) < 1e-6 ? "That count is still in millimetres. Divide by 1000 before calling it metres." : null),
+    },
+  ),
+  numeric(
+    "A force has components 9 kN, 12 kN, and 0 kN. What is its magnitude in kN?",
+    "Magnitude is the length of the arrow, not the sum of the components.",
+    "Take the square root of 9² + 12² + 0².",
+    "The magnitude is the Euclidean length of (9, 12, 0) kN.",
+    () => magnitude(vec(9, 12, 0)),
+    1e-9,
+    3,
+    "kN",
+    0,
+    {
+      id: "retrieve:magnitude",
+      title: "Vectors",
+      level: "retrieve",
+      tags: ["vectors", "magnitude"],
+      objective: "Retrieve magnitude for a triple that is not the 5-12-13 example.",
+      fault: (got) => {
+        if (Math.abs(got - 21) < 1e-6) return "That is the sum of the components. Magnitude uses the square root of the sum of squares.";
+        if (Math.abs(got - 13) < 1e-6) return "13 belongs to the 5-12-13 triple. These components are 9, 12, and 0.";
+        return null;
+      },
+    },
+  ),
+  numeric(
+    "One force of 8 kN is at 200 degrees from the positive x-axis, anticlockwise. This is one force, not a two-cable joint. What is Fx in kN?",
+    "Fx uses cosine. An angle in the third quadrant has a negative cosine.",
+    "Fx = 8 cos 200°. Keep the sign cosine returns.",
+    "Fx is the horizontal component of an 8 kN force at 200 degrees.",
+    () => components2d(8, 200).x,
+    0.01,
+    3,
+    "kN",
+    0,
+    {
+      id: "retrieve:component",
+      title: "Components",
+      level: "retrieve",
+      tags: ["trigonometry", "sign"],
+      objective: "Resolve a force whose horizontal component is negative.",
+      near: "Leave the product unstated. A positive result would point into the first quadrant, not along 200 degrees.",
+      fault: (got) => (Math.abs(got - components2d(8, 200).y) <= 0.02 ? "That matches the sine component. Fx uses cosine." : null),
+    },
+  ),
+  numeric(
+    "A 4 kN load points downward. Cable A rises 20 degrees above the negative x-axis. Cable B rises 70 degrees above the positive x-axis. What is the tension in cable A, in kN? A residual near zero checks the solve. It does not check strength.",
+    "Translate the rises, then write both equilibrium equations.",
+    "Cable A is at 160 degrees and cable B is at 70 degrees. Solve for cable A.",
+    "Cable A is the first unknown for 4 kN with those two rises.",
+    () => jointFromWords({ loadKN: 4, aboveNegativeXDeg: 20, abovePositiveXDeg: 70 }).tensionA,
+    0.02,
+    3,
+    "kN",
+    0,
+    {
+      id: "retrieve:equilibrium",
+      title: "Equilibrium",
+      level: "retrieve",
+      tags: ["equilibrium", "residual"],
+      objective: "Solve a joint that is neither the worked example nor the mini-project.",
+      near: "Keep cable A unknown. The residual is a check you do after both tensions exist, and it is not the answer.",
+      fault: (got) => {
+        const joint = jointFromWords({ loadKN: 4, aboveNegativeXDeg: 20, abovePositiveXDeg: 70 });
+        if (Math.abs(got - joint.tensionB) <= 0.02) return "That matches cable B. The question asks for cable A.";
+        if (Math.abs(got - 4) <= 0.02) return "4 kN is the downward load. The cable tension comes from the two equilibrium equations.";
+        return null;
+      },
+    },
+  ),
+];
+
+export const transfer = numeric(
+  "A joint carries 12 kN straight down. Cable A rises 25 degrees above the negative horizontal. Cable B rises 55 degrees above the positive horizontal. Both cables carry tension only. The joint is a particle. Angles in cosine and sine are measured from the positive x-axis, anticlockwise. What is the tension in cable B, in kN? Write the seven lines in the box. This page does not score that writing.",
+  "Translate both rises, then write equilibrium on each axis before any arithmetic.",
+  "Cable A is at 155 degrees and cable B is at 55 degrees. Solve the two equations for cable B, then substitute both tensions back.",
+  "Cable B is the second unknown for 12 kN with those two rises. A residual near zero verifies the solve and does not show that the joint is safe.",
+  () => jointFromWords(transferJoint).tensionB,
+  0.02,
+  3,
+  "kN",
+  0,
+  {
+    id: "transfer:joint",
+    title: "Transfer",
+    level: "transfer",
+    tags: ["equilibrium", "transfer"],
+    objective: "Carry the joint relation into a loading arrangement that is not a worked example.",
+    method: "Verbal angles to absolute angles, then two equilibrium equations.",
+    assumptions: ["tension only", "particle joint", "vertical load", "angles from positive x"],
+    near: "Name both unknown tensions in the two equations. Do not enter the 12 kN load as a cable tension.",
+    rubric: [
+      "Describe the physical system: which members meet, and which way the 12 kN load acts.",
+      "Sketch a free-body diagram. Put +x to the right and +y up, and mark both cable angles from the positive x-axis.",
+      "Name the two unknown tensions and the known load, each with a unit.",
+      "Write the horizontal equilibrium equation and the vertical equilibrium equation before any arithmetic.",
+      "Solve for the tension in cable B and keep the unit.",
+      "Substitute both tensions back and state the equilibrium residual.",
+      "State the assumptions you used. Say that the residual does not establish strength, a site measurement, or a safe structure.",
+    ],
+    fault: (got) => {
+      const joint = jointFromWords(transferJoint);
+      if (Math.abs(got - joint.tensionA) <= 0.02) return "That matches cable A. The question asks for cable B.";
+      if (Math.abs(got - 12) <= 0.02) return "12 kN is the downward load. A cable tension comes from the two equilibrium equations.";
+      return null;
+    },
+  },
+);
