@@ -1,6 +1,7 @@
 """CalculiX discovery. A path with spaces must stay one argument."""
 
 import os
+import shlex
 import sys
 from pathlib import Path
 
@@ -25,7 +26,7 @@ def test_find_ccx_recognises_the_static_windows_name(tmp_path, monkeypatch):
     folder = tmp_path / "bin"
     folder.mkdir()
     (folder / "ccx_i4_static.exe").write_bytes(b"")
-    monkeypatch.setenv("PATH", str(folder) + os.pathsep + os.environ.get("PATH", ""))
+    monkeypatch.setenv("PATH", str(folder))
     found = find_ccx()
     assert found is not None
     assert Path(found).name.lower() == "ccx_i4_static.exe"
@@ -35,16 +36,24 @@ def test_run_deck_keeps_a_spaced_path_as_one_argument(tmp_path, monkeypatch):
     folder = tmp_path / "ccx tools"
     folder.mkdir()
     capture = folder / "args.txt"
-    program = folder / "ccx_i4_static.cmd"
-    program.write_text(
-        "\r\n".join([
-            "@echo off",
-            f'echo %~1> "{capture}"',
-            "exit /b 0",
-            "",
-        ]),
-        encoding="utf-8",
-    )
+    if os.name == "nt":
+        program = folder / "ccx_i4_static.cmd"
+        program.write_text(
+            "\r\n".join([
+                "@echo off",
+                f'echo %~1> "{capture}"',
+                "exit /b 0",
+                "",
+            ]),
+            encoding="utf-8",
+        )
+    else:
+        program = folder / "ccx_i4_static.exe"
+        program.write_text(
+            "#!/bin/sh\n" + f"printf '%s\\n' \"$1\" > {shlex.quote(str(capture))}\n",
+            encoding="utf-8",
+        )
+        program.chmod(0o755)
     inp = folder / "job name.inp"
     inp.write_text("*NODE\n1, 0, 0, 0\n", encoding="utf-8")
     monkeypatch.setenv("CCX", str(program))
