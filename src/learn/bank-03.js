@@ -33,6 +33,7 @@ import {
   triangularCentroidM,
   uniformResultantKN,
 } from "../../courses/03-calculus-differential-equations/js/maths.js";
+import { benchTotalLoadN } from "../../src/mechanics/bench-beam.js";
 import { choice, numeric, option, pair } from "./bank.js";
 
 const opt = option;
@@ -407,3 +408,57 @@ export const problems = [
     ),
   ),
 ];
+
+const transferLoad = 2500;
+
+export const retrieval = [
+  numeric(
+    "The shared beam is 4 kN/m over 6 m. What is the total vertical load, in kN? That total is the integral of a constant intensity.",
+    "Multiply the intensity by the length. Keep the unit in kilonewtons.",
+    "4 kN/m times 6 m.",
+    "The total load is the integral of the shared-beam intensity.",
+    () => benchTotalLoadN() / 1000,
+    1e-9,
+    1,
+    "kN",
+    0,
+    {
+      id: "03:retrieve:load",
+      title: "Integration",
+      level: "retrieve",
+      tags: ["integral", "units"],
+      fault: (got) => {
+        if (Math.abs(got - 4) < 1e-6) return "4 is the intensity in kN/m, not the total load.";
+        if (Math.abs(got - 6) < 1e-6) return "6 m is the span, not the total load.";
+        return null;
+      },
+    },
+  ),
+];
+
+export const transfer = numeric(
+  "A different uniform load, 2.5 kN/m, acts on the same 6 m simply supported span. What is the total vertical load, in kN?",
+  "The shared beam's 4 kN/m is a different case. Integrate this new intensity.",
+  "2.5 kN/m times 6 m. Do not reuse the 4 kN/m total.",
+  "The total load is the integral of 2.5 kN/m over 6 m.",
+  () => benchTotalLoadN(transferLoad) / 1000,
+  1e-9,
+  1,
+  "kN",
+  0,
+  {
+    id: "03:transfer:load",
+    title: "Transfer",
+    level: "transfer",
+    tags: ["integral", "transfer"],
+    objective: "Integrate a uniform load that is not the shared beam.",
+    rubric: [
+      "State what the intensity means and which way the load acts.",
+      "Name the span and the intensity with units.",
+      "Write the integral of a constant over the span.",
+      "Compute the total load and keep the unit.",
+      "Say that this total is not a support reaction by itself, and not a safe-load check.",
+    ],
+    fault: (got) => (Math.abs(got - benchTotalLoadN() / 1000) < 0.05 ? "That is the 4 kN/m shared beam. This intensity is 2.5 kN/m." : null),
+  },
+);

@@ -86,4 +86,6 @@ Architecture. The mastery bank in `src/learn/bank-01.js` and `bank-02.js` is the
 
 ## Entry
 
-Slice 02 remains the public baseline on `main`. Slice 04 now exists as the unmerged branch named above. It uses `src/learn/bank-01.js` and `src/learn/bank-02.js` for the second item, and it does not add a storage key. The Course 02 transfer on that branch is the local hanger project in `courses/02-python-engineering/project/transfer/`, linked from lesson 13. Do not treat the absorbed Slice 03 package as a separate build. Follow `docs/DEVELOPMENT_WORKFLOW.md`. Leave `C:\Users\ASUS\studio` and pull requests 2 and 4 alone. Do not start a later slice from this branch.
+Pull request 8 is merged. The merge commit on `main` is `eda0004c9e78b0aef675f3893aae45323c0e1026`. Slice 04, including the hanger transfer, is the public baseline. Courses 08 to 16 were not part of that release.
+
+The next release is Courses 03 to 07 on `feature/mathematics-to-computational-mechanics`. It is not merged. It keeps the lesson lists and adds one shared simply supported beam, a panel on five existing lessons, and retrieval plus transfer on each course's last lesson. It does not add a course, a laboratory, or a storage key. Leave `C:\Users\ASUS\studio` and pull requests 2 and 4 alone.

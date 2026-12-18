@@ -43,6 +43,7 @@ import {
   twistRad,
   zeroForcePairN,
 } from "../../courses/05-statics-structural-mechanics/js/statics.js";
+import { benchMomentNm } from "../../src/mechanics/bench-beam.js";
 import { choice, numeric, option, pair } from "./bank.js";
 
 const opt = option;
@@ -431,3 +432,51 @@ export const problems = [
     ),
   ),
 ];
+
+export const retrieval = [
+  numeric(
+    "The shared beam is 4 kN/m on 6 m, simply supported. What is the bending moment at midspan, in kN m?",
+    "Moment is zero at each simple end. The midspan moment is w L squared over 8.",
+    "Use the left reaction times 3 m, then subtract the load on the left half times its centroid.",
+    "The midspan moment comes from equilibrium of the left half.",
+    () => benchMomentNm(3) / 1000,
+    1e-6,
+    1,
+    "kN m",
+    0,
+    {
+      id: "05:retrieve:moment",
+      title: "Equilibrium",
+      level: "retrieve",
+      tags: ["moment", "sign"],
+      fault: (got) => (Math.abs(got - 12) < 0.05 ? "12 kN is one reaction, not the midspan moment." : null),
+    },
+  ),
+];
+
+export const transfer = numeric(
+  "The span stays 6 m and the supports stay simple, but the uniform load is 2.5 kN/m. What is the bending moment at midspan, in kN m? A correct moment is not a statement that the beam is safe.",
+  "Rebuild the left reaction before the moment. The 4 kN/m case does not carry over.",
+  "Half of the new total load, times 3 m, minus the load on the left 3 m times 1.5 m.",
+  "The midspan moment is w L squared over 8 for this new intensity.",
+  () => benchMomentNm(3, 2500) / 1000,
+  1e-6,
+  3,
+  "kN m",
+  0,
+  {
+    id: "05:transfer:moment",
+    title: "Transfer",
+    level: "transfer",
+    tags: ["moment", "transfer"],
+    objective: "Find the midspan moment for a load that is not the shared beam.",
+    rubric: [
+      "Sketch the beam, the uniform load, and the two simple supports.",
+      "Name the reactions and the midspan moment, with units.",
+      "Write vertical equilibrium and moment equilibrium.",
+      "Compute the midspan moment.",
+      "Say that equilibrium does not establish strength or a safe section.",
+    ],
+    fault: (got) => (Math.abs(got - benchMomentNm(3) / 1000) < 0.05 ? "That is the 4 kN/m shared beam. This intensity is 2.5 kN/m." : null),
+  },
+);

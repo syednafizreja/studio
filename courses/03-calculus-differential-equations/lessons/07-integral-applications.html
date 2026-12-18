@@ -77,6 +77,8 @@ x_bar = (1/R) integral_0^4 x * 3 x dx = (integral_0^4 3 x^2 dx) / 24
       <h2 id="python">Python</h2>
       <p>The resultants are in <code>python/maths.py</code> as <code>uniform_resultant_kN</code> and <code>triangular_centroid_m</code>. <a href="../exercises/numerical_integral.py">numerical_integral.py</a> is the numerical side of lesson 06. For this lesson, compute the integrals by hand and then call those two functions in a copy of the exercise. A match confirms the coding of the antiderivative. It does not confirm a load survey.</p>
       <h2 id="experiment">Interactive experiment</h2>
+      <p>The 12 kN/m load on a 4 m length, used earlier on this page, is a different example. The shared beam below is 4 kN/m on 6 m. The total load is the integral of that constant intensity. This panel is JavaScript. It does not run Python.</p>
+      <div id="bench-beam" data-stage="integral"></div>
       <p><a href="../labs/riemann.html">Riemann explorer</a>. Switch the integrand to <code>t^2</code>, which is the shape inside the triangular first moment, and compare the sum with the exact integral.</p>
       <h2 id="practice">Practice</h2>
       <ol><li>Repeat the triangular centroid with the peak at the other end, and state the new coordinate from <code>x = 0</code>.</li><li>Find the average of <code>w(x) = 3 x</code> on <code>[0, 4]</code> two ways: <code>R/L</code> and the integral definition.</li><li>If <code>V(0) = 24 kN</code> and the triangle above acts on the member, find <code>V(4)</code> from the integral relation.</li></ol>

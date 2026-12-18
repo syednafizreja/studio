@@ -26,6 +26,7 @@ import {
   zeroPivotCase,
   modalPair,
 } from "../../courses/04-linear-algebra-numerical-methods/js/linalg.js";
+import { benchReactionSolve } from "../../courses/04-linear-algebra-numerical-methods/js/linalg.js";
 import { choice, numeric, option, pair } from "./bank.js";
 
 const opt = option;
@@ -407,3 +408,49 @@ export const problems = [
     ),
   ),
 ];
+
+export const retrieval = [
+  numeric(
+    "The shared beam is 4 kN/m on a 6 m simple span. The two equilibrium equations are solved by elimination. What is one support reaction, in kN?",
+    "The two supports share a symmetric load. The whole load is not one reaction.",
+    "Sum of the vertical forces equals the total load. Moment about the left end fixes the right reaction.",
+    "Each reaction is half of the total uniform load.",
+    () => benchReactionSolve().solved_N[0] / 1000,
+    1e-6,
+    1,
+    "kN",
+    0,
+    {
+      id: "04:retrieve:reaction",
+      title: "Linear system",
+      level: "retrieve",
+      tags: ["equilibrium", "conditioning"],
+      fault: (got) => (Math.abs(got - 24) < 0.05 ? "24 kN is the whole load. Two supports share it." : null),
+    },
+  ),
+];
+
+export const transfer = numeric(
+  "The same 6 m span now carries 2.5 kN/m instead of 4 kN/m. Solve the two equilibrium equations again. What is one support reaction, in kN?",
+  "The matrix keeps the same shape. Only the load vector changes.",
+  "The total load is 2.5 kN/m times 6 m. Each simple support takes half.",
+  "Each reaction is half of the new total load.",
+  () => benchReactionSolve(2500).solved_N[0] / 1000,
+  1e-6,
+  3,
+  "kN",
+  0,
+  {
+    id: "04:transfer:reaction",
+    title: "Transfer",
+    level: "transfer",
+    tags: ["equilibrium", "transfer"],
+    objective: "Resolve the support system for a load that is not the shared beam.",
+    near: "Keep the unknown reactions in the two equations. Do not enter the total load as one support.",
+    fault: (got) => {
+      if (Math.abs(got - 15) < 0.05) return "15 kN is the whole new load. Each support takes half.";
+      if (Math.abs(got - benchReactionSolve().solved_N[0] / 1000) < 0.05) return "That is the 4 kN/m shared beam. This intensity is 2.5 kN/m.";
+      return null;
+    },
+  },
+);

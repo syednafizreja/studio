@@ -1,6 +1,8 @@
 /* MIT. Copyright 2026 Syed Nafiz Reja Hasib. */
 
+import { udlAt } from "../../courses/07-finite-element-methods/js/fem.js";
 import { snapshot } from "../../courses/07-finite-element-methods/js/fem.js";
+import { BENCH, benchMidspanDownM } from "../../src/mechanics/bench-beam.js";
 import { choice, numeric, option, pair } from "./bank.js";
 
 const opt = option;
@@ -127,3 +129,75 @@ export const problems = [
       opt("shell", "A shell analysis.", "No shell element was derived."),
     ])),
 ];
+
+export const retrieval = [
+  numeric(
+    "The shared uniform beam is solved by the analytical formula, not by counting elements. What is the downward midspan deflection, in mm?",
+    "Use 5 w L^4 / (384 EI) for this simple span and this section. The page does not run Python.",
+    "Evaluate the closed form at midspan, then convert metres to millimetres.",
+    "The midspan value is the analytical beam, not an element count.",
+    () => benchMidspanDownM() * 1000,
+    0.01,
+    3,
+    "mm",
+    0,
+    {
+      id: "07:retrieve:midspan",
+      title: "Analytical beam",
+      level: "retrieve",
+      tags: ["deflection", "verification"],
+    },
+  ),
+  choice(
+    "Eight elements agree more closely with that analytical midspan than one element does. What has been checked?",
+    "The comparison is inside one mathematical model.",
+    "The element implementation moved toward the formula you can derive. Nobody measured a beam.",
+    "Closer agreement checks this beam element against the formula. It is not a laboratory test.",
+    "The mesh check compares the element to the analytical beam. It is not a measurement.",
+    "code",
+    [
+      opt("code", "This implementation, against the analytical beam.", "Both live in the teaching model."),
+      opt("lab", "A laboratory measurement of a built beam.", "No specimen was loaded."),
+      opt("shell", "A shell element.", "This course did not derive a shell."),
+    ],
+    {
+      id: "07:retrieve:convergence",
+      title: "Verification",
+      level: "retrieve",
+      tags: ["convergence", "limits"],
+    },
+  ),
+];
+
+export const transfer = numeric(
+  "Keep the 6 m span, the simple supports, and the same section and modulus. Change only the uniform load to 2.5 kN/m. What is the analytical downward midspan deflection, in mm? Deflection here is linear in the load.",
+  "The 4 kN/m result scales with the intensity. Do not reuse it unchanged.",
+  "Multiply the shared-beam midspan deflection by 2.5 / 4, or evaluate 5 w L^4 / (384 EI) with the new w.",
+  "The midspan deflection scales with the intensity because EI and the span stayed fixed.",
+  () => benchMidspanDownM(2500) * 1000,
+  0.02,
+  3,
+  "mm",
+  0,
+  {
+    id: "07:transfer:deflection",
+    title: "Transfer",
+    level: "transfer",
+    tags: ["deflection", "transfer", "verification"],
+    objective: "Carry the analytical beam onto a load the shared example does not use.",
+    rubric: [
+      "State the span, supports, section, modulus, and the new intensity, with units.",
+      "Write the governing beam statement you are using, and that it is Euler-Bernoulli.",
+      "Compute the analytical midspan deflection.",
+      "Say how you would compare a beam-element model with that number, including the element count.",
+      "Say that agreement of those two calculations is not a test of a built beam, and not a shell analysis.",
+    ],
+    fault: (got) => {
+      const classroom = benchMidspanDownM() * 1000;
+      if (Math.abs(got - classroom) < 0.05) return "That is the 4 kN/m shared beam. This intensity is 2.5 kN/m.";
+      const coarse = udlAt(1, BENCH.length_m / 2) * 1000 * (2500 / BENCH.intensity_N_per_m);
+      if (Math.abs(got - coarse) < 0.05) return "That is one element of the shared load, scaled or not. The question asks for the analytical midspan value.";
+      return null;
+    },
+  },
+);

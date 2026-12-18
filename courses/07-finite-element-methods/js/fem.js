@@ -2,18 +2,20 @@
    Browser twin of python/academy_fem. These functions do not run Python.
    The models are linear elastic teaching models, not a building and not a shell. */
 
-export const E_PA = 200e9;
+import { BENCH, benchDeflectionDownM } from "../../../src/mechanics/bench-beam.js";
+
+export const E_PA = BENCH.modulus_Pa;
 export const NU = 0.3;
 export const BAR_L_M = 2;
 export const BAR_A_M2 = 500e-6;
 export const BAR_N_N = 40000;
 export const BAR_Q_N_PER_M = 20000;
-export const BEAM_L_M = 6;
+export const BEAM_L_M = BENCH.length_m;
 export const BEAM_P_N = 12000;
 export const BEAM_A_M = 2;
-export const UDL_N_PER_M = 4000;
-export const WIDTH_M = 0.05;
-export const DEPTH_M = 0.2;
+export const UDL_N_PER_M = BENCH.intensity_N_per_m;
+export const WIDTH_M = BENCH.width_m;
+export const DEPTH_M = BENCH.depth_m;
 export const TRUSS_SPAN_M = 6;
 export const TRUSS_HEIGHT_M = 4;
 export const TRUSS_P_N = 12000;
@@ -325,7 +327,7 @@ export function udlAt(elements, placeM) {
 }
 
 export function exactUdlDown(placeM) {
-  return UDL_N_PER_M * placeM * (BEAM_L_M ** 3 - 2 * BEAM_L_M * placeM ** 2 + placeM ** 3) / (24 * flexuralRigidity());
+  return benchDeflectionDownM(placeM, UDL_N_PER_M, BEAM_L_M);
 }
 
 export function beamPoints(which, elements = 4) {

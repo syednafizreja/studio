@@ -123,6 +123,27 @@ ol.learn-rooms:has(.studio-room) {
   min-height: 8rem;
 }
 
+#bench-beam {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0 1.25rem;
+  max-width: 40rem;
+}
+
+#bench-beam input[type="range"] {
+  width: min(100%, 24rem);
+  max-width: 100%;
+}
+
+#bench-beam button {
+  justify-self: start;
+  font: inherit;
+  color: var(--ink);
+  background: var(--elevated);
+  border: 1px solid var(--rule-strong);
+  padding: 0.35rem 0.7rem;
+}
+
 .learn-options {
   display: grid;
   gap: 0.45rem;

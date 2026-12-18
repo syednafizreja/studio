@@ -18,6 +18,7 @@ import {
   surfaceMesh,
   triangleMetrics,
 } from "../../courses/06-computational-geometry/js/geometry.js";
+import { benchStations } from "../../src/mechanics/bench-beam.js";
 import { choice, numeric, option, pair } from "./bank.js";
 
 const opt = option;
@@ -443,3 +444,43 @@ export const problems = [
     ),
   ),
 ];
+
+export const retrieval = [
+  numeric(
+    "The shared 6 m beam is sampled by 4 equal segments along its elastic curve. What is the length of one segment, in metres? This is a teaching polyline, not a Gmsh mesh.",
+    "Equal segments divide the span. They do not solve a stress.",
+    "6 m divided by 4.",
+    "One segment is the span divided by the segment count.",
+    () => benchStations(4).segment_m,
+    1e-9,
+    1,
+    "m",
+    0,
+    {
+      id: "06:retrieve:segment",
+      title: "Discretisation",
+      level: "retrieve",
+      tags: ["mesh", "geometry"],
+    },
+  ),
+];
+
+export const transfer = numeric(
+  "Sample the same 6 m curve with 5 equal segments. What is the length of one segment, in metres?",
+  "The span did not change. Only the count of segments changed.",
+  "6 m divided by 5. A finer count is still not a structural analysis.",
+  "One segment is the span divided by five.",
+  () => benchStations(5).segment_m,
+  1e-9,
+  3,
+  "m",
+  0,
+  {
+    id: "06:transfer:segment",
+    title: "Transfer",
+    level: "transfer",
+    tags: ["mesh", "transfer"],
+    objective: "Change the sampling of the same curve.",
+    fault: (got) => (Math.abs(got - benchStations(4).segment_m) < 0.02 ? "That is 4 segments. This count is 5." : null),
+  },
+);

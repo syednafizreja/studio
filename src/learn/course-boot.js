@@ -284,7 +284,8 @@ export async function bootLearning() {
     };
 
     const paintPractice = () => {
-      const show = (course.id === "01" && lessonId === "08") || (course.id === "02" && lessonId === "13");
+      const lastId = course.lessons[course.lessons.length - 1]?.id;
+      const show = Boolean(bank.retrieval) && lessonId === lastId;
       if (!show || !bank.retrieval) {
         practiceHost.replaceChildren();
         return;

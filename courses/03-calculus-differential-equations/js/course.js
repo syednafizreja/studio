@@ -15,6 +15,7 @@ import {
   springWork,
 } from "./maths.js";
 import { bootLearning } from "../../../src/learn/course-boot.js";
+import { mountBenchBeam } from "../../../src/mechanics/bench-panel.js";
 import { blockMark, checksPassed, missWithoutAnswer } from "../../../src/learn/check-gate.js";
 
 const STORAGE_KEY = "academy-course-03";
@@ -245,6 +246,7 @@ export function boot() {
   wireTools();
   lockNumbers();
   wireComplete(record);
+  mountBenchBeam(document);
   void bootLearning();
 }
 
