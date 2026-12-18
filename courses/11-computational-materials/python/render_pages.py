@@ -67,7 +67,7 @@ LABS = [
     ("hysteresis.html", "hysteresis", "Cyclic hysteresis",
      "A generated sine cycle through the educational return map.",
      '<label>Strain amplitude <input id="amplitude" type="range" min="0.005" max="0.05" value="0.03" step="0.001"></label>',
-     "The area is net work in MJ/m^3. It is dissipation only if the free energy returns. The path is not a coupon."),
+     "The area is net work in MJ/m^3. It is dissipation only if the free energy returns. The path is not a coupon. Repeating the cycle does not degrade this model. A positive area is not a fatigue life. The slope drawn here is a teaching secant. The Python algorithmic tangent is checked by a finite difference that stays on one branch."),
     ("transformation.html", "transformation", "Austenite to martensite",
      "Signed fraction z against strain, starting from z = 0.",
      '<label>Final strain <input id="strain" type="range" min="0.005" max="0.08" value="0.02" step="0.001"></label>',

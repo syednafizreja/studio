@@ -38,3 +38,9 @@ jobs:
           python -m pytest -q -ra courses/08-structural-simulation/tests
           python -m pytest -q -ra courses/09-structural-dynamics
           python -m pytest -q -ra courses/10-shell-mechanics
+          echo "Collected Course 11"
+          python -m pytest --collect-only -q courses/11-computational-materials
+          echo "Collected Course 12"
+          python -m pytest --collect-only -q courses/12-engineering-optimisation
+          python -m pytest -q -ra courses/11-computational-materials
+          python -m pytest -q -ra courses/12-engineering-optimisation

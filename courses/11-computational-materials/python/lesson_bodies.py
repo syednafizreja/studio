@@ -535,7 +535,7 @@ def bodies() -> list[dict]:
             ],
             "technical": _p(
                 "The objective is the sum of squared differences between predicted and observed stress. Bounds and the initial guess are part of the problem. A local minimum is a property of that function, not a proof of uniqueness.",
-                "recover_sigma_ms uses scipy.optimize.least_squares on the exact return map. One unknown, H_f fixed by moving sigma_Mf with the candidate, start 360 MPa, bounds 250 to 500. On noiseless monotonic_forward it returns 380 within 1e-6 MPa.",
+                "recover_sigma_ms uses scipy.optimize.least_squares on the exact return map. One unknown, H_f fixed by moving sigma_Mf with the candidate, start 360 MPa, bounds 250 to 500. On noiseless monotonic_forward it returns 380 within 1e-6 MPa. A later calibration fits two thresholds on one amplitude and scores a second amplitude that was not in the fit. That second score is the holdout. The training residual is not that score. The rows are synthetic teaching data, not a coupon.",
                 "The sensitivity of stress to sigma_As and to sigma_Af on that forward path is 0. A nested cycle has a nonzero sigma_As sensitivity.",
                 "The research script builds observations from niti_update plus 3 percent noise and fits smooth_stress_history. That is a different function. PyTorch is not added to this course.",
             ),
