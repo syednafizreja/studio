@@ -418,7 +418,7 @@ against 0.0048 m</pre>
         <h3>A common weak answer</h3>
         <p>"The mesh is not fine enough" as a complete explanation. Fineness is one part. The theories differ even at the limit of a very fine mesh of this element type, and this course has not taken that limit.</p>
         <h3>A difficult follow-up</h3>
-        <p>The uniform-load beam at x = 1.5 m reaches 0.0072140625 m with four Hermite elements. Why is that match not a reason to expect the same from the triangle? A strong reply says the beam load is represented exactly by the Hermite element once the station is a node, because the exact deflection is a cubic. The triangle's exact solution of its own plane-stress problem is not that cubic.</p>
+        <p>The uniform-load beam at x = 1.5 m reaches 0.0072140625 m with four Hermite elements. Why is that match not a reason to expect the same from the triangle? A strong reply says the match is the nodal value of a quartic. The Hermite element reproduces that value at a node and still uses a cubic between the nodes. The triangle's exact solution of its own plane-stress problem is not a quartic that this beam element can hit at the nodes.</p>
         <h3>Expected defence standard</h3>
         <p>The student quotes both sequences and names one assumption that refinement cannot remove.</p>
       </section>
@@ -466,7 +466,7 @@ against 0.0048 m</pre>
         <h3>Prerequisites</h3>
         <p>The patch, the uniform-load sequence, and the absence of an experiment.</p>
         <h3>Full technical answer</h3>
-        <p>Code verification asks whether the program implements the mathematics that was written down. The patch test, the rigid-body stress, the bar identity ke, and the cantilever formulas belong here. Solution verification asks whether the discrete answer is close to the exact answer of that same mathematical model. The uniform-load beam, which moves from 0.006075 m to 0.0070875 m to 0.0072140625 m at x = 1.5 m, belongs here. Physical validation asks whether that mathematical model is the object in the world. This course does not validate against a measurement. A passing pytest file verifies the tested behaviour of this implementation. It does not establish that every later use of a bar, a truss, a beam, or a triangle is physically valid. A contour does not carry that missing experiment.</p>
+        <p>Code verification asks whether the program implements the mathematics that was written down. The patch test, the rigid-body stress, the bar identity ke, and the cantilever formulas belong here. Solution verification asks whether the discrete answer is close to the exact answer of that same mathematical model. The uniform-load beam, which moves from 0.006075 m to 0.0070875 m to 0.0072140625 m at x = 1.5 m, belongs here. Those three numbers are one station. They are not the relative L2 error of the whole curve. Physical validation asks whether that mathematical model is the object in the world. This course does not validate against a measurement. A passing pytest file verifies the tested behaviour of this implementation. It does not establish that every later use of a bar, a truss, a beam, or a triangle is physically valid. A contour does not carry that missing experiment.</p>
         <h3>Relevant equations</h3>
         <pre class="eq">w x (L^3 - 2 L x^2 + x^3) / (24 E I) = 0.0072140625 m at x = 1.5 m</pre>
         <h3>A common weak answer</h3>

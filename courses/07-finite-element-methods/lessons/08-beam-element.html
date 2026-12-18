@@ -77,6 +77,7 @@ N4 = L (-1 - xi + xi^2 + xi^3) / 8</pre>
                   [-12, -6L,  12, -6L],
                   [6L, 2L^2, -6L, 4L^2]]</pre>
       <p>Rows are ordered [v1, theta1, v2, theta2]. A uniform load q, positive upward, has the consistent nodal vector q L [1/2, L/12, 1/2, -L/12]. A downward distributed load of intensity w uses q = -w.</p>
+      <p>A uniform load makes the exact deflection a quartic in x. The element above is a cubic. It can match the displacement and the slope at the two nodes and still miss the curve between them. Shear deformation is still neglected. A midspan value that matches because the midpoint is a node is not a match of that curve.</p>
       <h2 id="engineering">Engineering and computational application</h2>
       <p>Two elements, of lengths 2 m and 4 m, put a node under the 12 kN load. The solved reactions are 8000 N and 4000 N upward, the sagging moment at the load is 16000 N m, and the downward displacement is 0.0064 m. Those are the Course 05 values. One cubic on the whole 6 m span, with the point load converted by the Hermite weights at x = 2 m, keeps reactions near 8000 N and 4000 N but gives a downward displacement of about 0.004978 m and a section moment of 80000/9 N m. The cubic cannot represent the kink in the moment diagram. Reactions alone do not prove the moment.</p>
       <p>A cantilever of length 2 m, fixed against v and theta at the first node, with tip force -12000 N, deflects downward by 0.0048 m and rotates clockwise by 0.0036 rad. The upward reaction is 12000 N. One cubic element matches P L cubed / (3 EI) and P L squared / (2 EI) exactly, because the exact bending field of an end-loaded cantilever is a cubic.</p>
@@ -85,7 +86,7 @@ N4 = L (-1 - xi + xi^2 + xi^3) / 8</pre>
       <h2 id="python">Python</h2>
       <p><a href="../exercises/beam.py">beam.py</a> prints the cantilever and the two-element classroom beam. The matrix in <code>elements/beam2d.py</code> is the matrix written above.</p>
       <h2 id="experiment">Interactive experiment</h2>
-      <p>The uniform shared beam is solved here by the course beam element and compared with the analytical midspan deflection. Agreement that improves as the element count rises checks this implementation. It is not a measurement of a built beam. This panel is JavaScript. It does not run Python or CalculiX.</p>
+      <p>The uniform shared beam is solved here by the course beam element. The solid curve is the analytical quartic. The dashed curve is the cubic interpolation from the solved nodes, not a straight line through the nodes. For two or more equal elements the midspan node matches the formula, and the field between the nodes still has error. The panel reports that error as a relative L2 integral of the whole curve, using five-point Gauss quadrature, which is exact for this polynomial gap. A smaller field error checks this implementation. It is not a measurement of a built beam, and eight elements do not certify every later mesh. This panel is JavaScript. It does not run Python or CalculiX.</p>
       <div id="bench-beam" data-stage="fem"></div>
       <p><a href="../labs/beam.html">The beam laboratory</a> draws the solved curve for the cantilever, the classroom beam, a uniform load, and the wrong support. The readout is the solver.</p>
       <h2 id="practice">Practice</h2>

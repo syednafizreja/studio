@@ -33,6 +33,14 @@ A transfer item changes only the intensity, to 2.5 kN/m. Deflection scales with 
 
 ## Finite elements
 
-Course 07's Euler-Bernoulli element, with the consistent uniform load, is compared at midspan for 1, 2, 4, and 8 equal elements. The analytical value is the reference. A smaller difference is a check of that element. It is not a measurement.
+Course 07's Euler-Bernoulli element uses Hermite cubics, the consistent uniform load, and simple supports that fix end displacement only. The exact deflection of this load is a quartic. For two or more equal elements the midspan node matches 10.125 mm. The cubic between the nodes does not. The panel integrates that gap over the whole span. One element, which has no midspan node, reads 8.100 mm at 3 m. Eight elements do not certify another mesh. The comparison is not a measurement.
 
-`courses/07-finite-element-methods/python/bench_beam.py` prints the same analytical reaction, moment, and midspan deflection. It does not assemble an element. The page does not run the file.
+The curvature error falls more slowly than the displacement error. The moment recovered from element curvature at 3 m is 12, 21, 18.75, and 18.1875 kN m on 1, 2, 4, and 8 elements. The analytical moment is 18 kN m. A matching node is not a matching moment.
+
+`courses/07-finite-element-methods/python/bench_beam.py` prints the analytical section, reaction, shear, moment, midspan deflection, and the 2.5 kN/m midspan. It checks the end deflections and the symmetry of the slope, and it rejects a station outside the span. It does not assemble an element. The page does not run the file.
+
+The closed-form field errors, the quadrature, and the practice targets are in `COURSES_03_07_QUALITY_PASS.md`.
+
+## Different problems that share a number
+
+Course 03's worked integral is 12 kN/m on 4 m, resultant 48 kN. Course 05's point load is 12 kN at 2 m, with reactions 8 kN and 4 kN. Each support of the uniform beam is also 12 kN. That match is a coincidence of the two examples, not one load written twice.

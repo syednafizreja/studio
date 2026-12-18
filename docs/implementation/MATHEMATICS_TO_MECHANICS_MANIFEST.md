@@ -14,9 +14,10 @@ Branch `feature/mathematics-to-computational-mechanics`, parent `eda0004c9e78b0a
 | `statics.js`, `fem.js` | Read the shared span, intensity, modulus, and section |
 | `linalg.js` | Eliminate the two reaction equations |
 | `python/bench_beam.py` | Analytical print, standard library only |
-| `test/bench-beam.test.js` | Closed form, elimination, element comparison, Python print |
+| `test/bench-beam.test.js` | Closed form, element matrices, reactions, field error, transfers, Python print |
 | `docs/education/SIMPLY_SUPPORTED_BEAM_BENCHMARK.md` | The beam |
 | `docs/education/COURSES_03_07_AUDIT.md` | What was kept and what was added |
+| `docs/education/COURSES_03_07_QUALITY_PASS.md` | Register, field error, practice matrix, pictures, accessibility, decisions |
 | `docs/implementation/MATHEMATICS_TO_MECHANICS_REPORT.md` | This release |
 | `docs/implementation/MATHEMATICS_TO_MECHANICS_TEST_REPORT.md` | 255 passed |
 | `docs/implementation/NEXT_IMPLEMENTATION_SEQUENCE.md` | Pull request 8 is merged. This release is not |

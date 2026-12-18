@@ -41,6 +41,14 @@ export function benchTotalLoadN(intensity = BENCH.intensity_N_per_m, spanM = BEN
   return benchReactionN(intensity, spanM) * 2;
 }
 
+export function benchAccumulatedN(xM, intensity = BENCH.intensity_N_per_m, spanM = BENCH.length_m) {
+  benchReactionN(intensity, spanM);
+  if (typeof xM !== "number" || !Number.isFinite(xM) || xM < 0 || xM > spanM) {
+    throw new RangeError("x is outside the span");
+  }
+  return intensity * xM;
+}
+
 export function benchShearN(xM, intensity = BENCH.intensity_N_per_m, spanM = BENCH.length_m) {
   if (xM < 0 || xM > spanM) throw new RangeError("x is outside the span");
   return benchReactionN(intensity, spanM) - intensity * xM;

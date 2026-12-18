@@ -431,25 +431,33 @@ export const retrieval = [
 ];
 
 export const transfer = numeric(
-  "The same 6 m span now carries 2.5 kN/m instead of 4 kN/m. Solve the two equilibrium equations again. What is one support reaction, in kN?",
-  "The matrix keeps the same shape. Only the load vector changes.",
-  "The total load is 2.5 kN/m times 6 m. Each simple support takes half.",
-  "Each reaction is half of the new total load.",
-  () => benchReactionSolve(2500).solved_N[0] / 1000,
+  "The same 6 m span now carries 2.5 kN/m. The second equilibrium equation is the moment about the left support. What is the right-hand side of that equation, in kN m? It is not a support reaction, and solving it is not a stiffness analysis.",
+  "The total new load acts at the centroid of a uniform load. Multiply that force by its distance from the left end.",
+  "The whole load is 2.5 kN/m times 6 m. Its centroid is 3 m from the left end.",
+  "The moment equation's right-hand side is the moment of the whole load about the left end.",
+  () => benchReactionSolve(2500).rhs[1] / 1000,
   1e-6,
-  3,
-  "kN",
+  1,
+  "kN m",
   0,
   {
-    id: "04:transfer:reaction",
+    id: "04:transfer:moment-rhs",
     title: "Transfer",
     level: "transfer",
     tags: ["equilibrium", "transfer"],
-    objective: "Resolve the support system for a load that is not the shared beam.",
-    near: "Keep the unknown reactions in the two equations. Do not enter the total load as one support.",
+    objective: "Build the moment equation for a load that is not the shared beam.",
+    rubric: [
+      "Sketch the span, the uniform load, and the two unknown reactions.",
+      "State the moment centre and the units.",
+      "Write the moment of the total load about the left end.",
+      "Compute that right-hand side.",
+      "Say that this number is not a reaction, not a stiffness entry, and not a safety check.",
+    ],
+    near: "The right-hand side is a moment. Do not enter one reaction or the total force.",
     fault: (got) => {
-      if (Math.abs(got - 15) < 0.05) return "15 kN is the whole new load. Each support takes half.";
-      if (Math.abs(got - benchReactionSolve().solved_N[0] / 1000) < 0.05) return "That is the 4 kN/m shared beam. This intensity is 2.5 kN/m.";
+      if (Math.abs(got - benchReactionSolve(2500).solved_N[0] / 1000) < 0.05) return "That is one support reaction. The question asks for the moment on the right-hand side.";
+      if (Math.abs(got - 15) < 0.05) return "15 kN is the whole new load. The moment equation needs that force times its distance.";
+      if (Math.abs(got - benchReactionSolve().rhs[1] / 1000) < 0.05) return "That is the 4 kN/m shared beam. This intensity is 2.5 kN/m.";
       return null;
     },
   },

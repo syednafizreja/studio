@@ -149,16 +149,16 @@ export const retrieval = [
     },
   ),
   choice(
-    "Eight elements agree more closely with that analytical midspan than one element does. What has been checked?",
+    "On this uniform beam, two or more equal elements make the midspan node match the analytical deflection, while the curve between the nodes still differs. What has been checked?",
     "The comparison is inside one mathematical model.",
-    "The element implementation moved toward the formula you can derive. Nobody measured a beam.",
-    "Closer agreement checks this beam element against the formula. It is not a laboratory test.",
-    "The mesh check compares the element to the analytical beam. It is not a measurement.",
+    "A matching node is the Hermite value at that node. The cubic between the nodes is a different check.",
+    "The check compares this beam element with the analytical quartic. It is not a laboratory test.",
+    "A node can match while the field still has error. Neither result is a measurement.",
     "code",
     [
-      opt("code", "This implementation, against the analytical beam.", "Both live in the teaching model."),
+      opt("code", "This element against the analytical beam. A matching node is not a matching curve.", "Both live in the teaching model."),
       opt("lab", "A laboratory measurement of a built beam.", "No specimen was loaded."),
-      opt("shell", "A shell element.", "This course did not derive a shell."),
+      opt("exact", "The whole displacement field is exact once the midspan node matches.", "The field between the nodes is still a cubic."),
     ],
     {
       id: "07:retrieve:convergence",
@@ -170,33 +170,31 @@ export const retrieval = [
 ];
 
 export const transfer = numeric(
-  "Keep the 6 m span, the simple supports, and the same section and modulus. Change only the uniform load to 2.5 kN/m. What is the analytical downward midspan deflection, in mm? Deflection here is linear in the load.",
-  "The 4 kN/m result scales with the intensity. Do not reuse it unchanged.",
-  "Multiply the shared-beam midspan deflection by 2.5 / 4, or evaluate 5 w L^4 / (384 EI) with the new w.",
-  "The midspan deflection scales with the intensity because EI and the span stayed fixed.",
-  () => benchMidspanDownM(2500) * 1000,
-  0.02,
+  "Keep the shared 4 kN/m beam, the 6 m span, and the same section. One Euler-Bernoulli element does not reproduce the analytical midspan deflection. What downward displacement does that single element give at midspan, in mm? The midpoint of one element is not a node.",
+  "The analytical value is the quartic. One cubic element matches the ends and misses the middle.",
+  "Read the one-element midspan sample, not 5 w L^4 / (384 EI).",
+  "One element interpolates a cubic through the two supports. Midspan is inside that cubic.",
+  () => udlAt(1, BENCH.length_m / 2) * 1000,
+  0.01,
   3,
   "mm",
   0,
   {
-    id: "07:transfer:deflection",
+    id: "07:transfer:one-element",
     title: "Transfer",
     level: "transfer",
     tags: ["deflection", "transfer", "verification"],
-    objective: "Carry the analytical beam onto a load the shared example does not use.",
+    objective: "Separate the one-element midspan sample from the analytical quartic.",
     rubric: [
-      "State the span, supports, section, modulus, and the new intensity, with units.",
-      "Write the governing beam statement you are using, and that it is Euler-Bernoulli.",
-      "Compute the analytical midspan deflection.",
-      "Say how you would compare a beam-element model with that number, including the element count.",
-      "Say that agreement of those two calculations is not a test of a built beam, and not a shell analysis.",
+      "State the span, supports, section, modulus, and the 4 kN/m intensity, with units.",
+      "Say that the exact deflection is a quartic and that one element is a cubic.",
+      "Give the one-element downward displacement at midspan.",
+      "Say why that number can differ from the analytical midspan even when the end nodes match.",
+      "Say that neither number is a measurement of a built beam, and that more elements are not a general certificate of accuracy.",
     ],
     fault: (got) => {
-      const classroom = benchMidspanDownM() * 1000;
-      if (Math.abs(got - classroom) < 0.05) return "That is the 4 kN/m shared beam. This intensity is 2.5 kN/m.";
-      const coarse = udlAt(1, BENCH.length_m / 2) * 1000 * (2500 / BENCH.intensity_N_per_m);
-      if (Math.abs(got - coarse) < 0.05) return "That is one element of the shared load, scaled or not. The question asks for the analytical midspan value.";
+      if (Math.abs(got - benchMidspanDownM() * 1000) < 0.05) return "That is the analytical midspan. One element does not reproduce it.";
+      if (Math.abs(got - benchMidspanDownM(2500) * 1000) < 0.05) return "That is the analytical value at 2.5 kN/m. This question keeps 4 kN/m and asks for one element.";
       return null;
     },
   },

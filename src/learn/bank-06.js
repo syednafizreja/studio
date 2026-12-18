@@ -466,21 +466,33 @@ export const retrieval = [
 ];
 
 export const transfer = numeric(
-  "Sample the same 6 m curve with 5 equal segments. What is the length of one segment, in metres?",
-  "The span did not change. Only the count of segments changed.",
-  "6 m divided by 5. A finer count is still not a structural analysis.",
-  "One segment is the span divided by five.",
-  () => benchStations(5).segment_m,
+  "Sample the same 6 m curve with 5 equal segments. What is the x coordinate, in metres, of the station two segments from the left end? The length of one segment is not the answer, and the stations are still not a Gmsh mesh.",
+  "Find one segment length, then step twice from the left end.",
+  "Two times 6 m divided by 5.",
+  "The station coordinate is the segment length times the number of segments you have crossed.",
+  () => benchStations(5).points[2].x_m,
   1e-9,
   3,
   "m",
   0,
   {
-    id: "06:transfer:segment",
+    id: "06:transfer:station",
     title: "Transfer",
     level: "transfer",
     tags: ["mesh", "transfer"],
-    objective: "Change the sampling of the same curve.",
-    fault: (got) => (Math.abs(got - benchStations(4).segment_m) < 0.02 ? "That is 4 segments. This count is 5." : null),
+    objective: "Locate a station after the segment count changes.",
+    rubric: [
+      "State the span and the new segment count.",
+      "Divide the span by the count to get one segment.",
+      "Step two segments from the left end.",
+      "Report that x coordinate with its unit.",
+      "Say that the stations are a teaching sample, not a Gmsh mesh and not a stress result.",
+    ],
+    fault: (got) => {
+      if (Math.abs(got - benchStations(5).segment_m) < 0.02) return "That is one segment. The station is two segments from the left end.";
+      if (Math.abs(got - benchStations(4).segment_m) < 0.02) return "That is the segment length for 4 segments. This count is 5.";
+      if (Math.abs(got - 3) < 0.02) return "3 m is midspan. Count two of the new segments.";
+      return null;
+    },
   },
 );

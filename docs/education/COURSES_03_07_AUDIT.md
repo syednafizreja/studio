@@ -25,3 +25,18 @@ Lessons that already have a laboratory were not given a second widget. The oscil
 | 07 | 00 to 16 | Panel on lesson 08, with 1, 2, 4, and 8 elements against the analytical midspan. Retrieval and transfer on lesson 16. Standard-library analytical script |
 
 A zero residual, a fine polyline, and a smaller element error each check a calculation. None of them shows that a built member is safe.
+
+## Quality pass
+
+The pass read the five host lessons, the beam and element modules, the five practice transfers, lesson 14, and the Course 07 question that described the uniform-load deflection as a cubic. That description was wrong. The exact field is a quartic. The correction is in lesson 08, lesson 14, the question bank, and the beam panel. The panel now draws the Hermite field and reports the relative L2 error from that field.
+
+The other lessons in Courses 03 to 07 were not given new pictures. A search of those lessons found no second copy of the false cubic claim. Their existing examples, including the oscillator, the spring chain, the point-load beam, the shell mesh, the bar, the truss, and the triangle, stay their own examples. Lesson counts and prerequisites were not changed.
+
+What the pass changed inside the existing release:
+
+- accumulated force, equilibrium table, shear and moment diagrams, station chords, and the analytical-versus-element drawing, so the five stages are not one widget repeated;
+- transfer questions that are not the previous number multiplied by 2.5/4;
+- the analytical Python program now checks units, end conditions, slope symmetry, and a station outside the span;
+- tests compare the solved field with the closed form 1/(n^4 sqrt(31)) and with a Simpson rule that does not use the element's Gauss points.
+
+The register, the error table, the practice matrix, the picture map, and the architecture choices are in `COURSES_03_07_QUALITY_PASS.md`.

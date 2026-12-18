@@ -455,28 +455,34 @@ export const retrieval = [
 ];
 
 export const transfer = numeric(
-  "The span stays 6 m and the supports stay simple, but the uniform load is 2.5 kN/m. What is the bending moment at midspan, in kN m? A correct moment is not a statement that the beam is safe.",
-  "Rebuild the left reaction before the moment. The 4 kN/m case does not carry over.",
-  "Half of the new total load, times 3 m, minus the load on the left 3 m times 1.5 m.",
-  "The midspan moment is w L squared over 8 for this new intensity.",
-  () => benchMomentNm(3, 2500) / 1000,
+  "The span stays 6 m and the supports stay simple, but the uniform load is 2.5 kN/m. What is the sagging bending moment at x = 2 m, in kN m? Midspan is not the station. A correct moment is not a statement that the beam is safe.",
+  "Rebuild the left reaction, then take moments of the left portion about x = 2 m.",
+  "The left reaction times 2 m, minus the load on those 2 m times 1 m.",
+  "The moment at 2 m uses the new reaction and the load accumulated up to 2 m.",
+  () => benchMomentNm(2, 2500) / 1000,
   1e-6,
-  3,
+  1,
   "kN m",
   0,
   {
-    id: "05:transfer:moment",
+    id: "05:transfer:station",
     title: "Transfer",
     level: "transfer",
     tags: ["moment", "transfer"],
-    objective: "Find the midspan moment for a load that is not the shared beam.",
+    objective: "Find the moment at a station that is not midspan, for a load that is not the shared beam.",
     rubric: [
       "Sketch the beam, the uniform load, and the two simple supports.",
-      "Name the reactions and the midspan moment, with units.",
-      "Write vertical equilibrium and moment equilibrium.",
-      "Compute the midspan moment.",
-      "Say that equilibrium does not establish strength or a safe section.",
+      "Name the station, the left reaction, and the moment, with units.",
+      "Write the moment of the left reaction and of the load between the left end and the station.",
+      "Compute the sagging moment at 2 m.",
+      "Say that equilibrium does not establish strength or a safe section, and that the 12 kN point load is a different problem.",
     ],
-    fault: (got) => (Math.abs(got - benchMomentNm(3) / 1000) < 0.05 ? "That is the 4 kN/m shared beam. This intensity is 2.5 kN/m." : null),
+    fault: (got) => {
+      if (Math.abs(got - benchMomentNm(3, 2500) / 1000) < 0.05) return "That is the midspan moment for 2.5 kN/m. The station is 2 m.";
+      if (Math.abs(got - benchMomentNm(3) / 1000) < 0.05) return "That is the midspan moment of the 4 kN/m shared beam.";
+      if (Math.abs(got - benchMomentNm(2) / 1000) < 0.05) return "That is the moment at 2 m for 4 kN/m. This intensity is 2.5 kN/m.";
+      if (Math.abs(got - 7.5) < 0.05) return "7.5 kN is one reaction for this load, not the moment at 2 m.";
+      return null;
+    },
   },
 );

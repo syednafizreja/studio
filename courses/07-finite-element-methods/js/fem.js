@@ -2,7 +2,7 @@
    Browser twin of python/academy_fem. These functions do not run Python.
    The models are linear elastic teaching models, not a building and not a shell. */
 
-import { BENCH, benchDeflectionDownM } from "../../../src/mechanics/bench-beam.js";
+import { BENCH, benchDeflectionDownM, benchMomentNm } from "../../../src/mechanics/bench-beam.js";
 
 export const E_PA = BENCH.modulus_Pa;
 export const NU = 0.3;
@@ -196,6 +196,34 @@ function beamUniform(forcePerM, lengthM) {
   return [forcePerM * lengthM / 2, forcePerM * lengthM ** 2 / 12, forcePerM * lengthM / 2, -forcePerM * lengthM ** 2 / 12];
 }
 
+export function hermiteShape(xi, lengthM) {
+  return hermite(xi, lengthM);
+}
+
+export function eulerBernoulliStiffness(lengthM) {
+  return beamStiffness(lengthM);
+}
+
+export function consistentUniformLoad(forcePerM, lengthM) {
+  return beamUniform(forcePerM, lengthM).slice();
+}
+
+// (w_h - w_exact)^2 is degree 8 on each element. Five-point Gauss-Legendre integrates polynomials through degree 9 exactly.
+const GAUSS5 = (() => {
+  const root70 = Math.sqrt(70);
+  const low = Math.sqrt(5 - 2 * Math.sqrt(10 / 7)) / 3;
+  const high = Math.sqrt(5 + 2 * Math.sqrt(10 / 7)) / 3;
+  const weightLow = (322 + 13 * root70) / 900;
+  const weightHigh = (322 - 13 * root70) / 900;
+  return [
+    [-high, weightHigh],
+    [-low, weightLow],
+    [0, 128 / 225],
+    [low, weightLow],
+    [high, weightHigh],
+  ];
+})();
+
 export function assembleBar(elements, forcePerM, tipForce) {
   const elementLength = BAR_L_M / elements;
   const stiffness = zeros(elements + 1);
@@ -320,10 +348,68 @@ export function cantilever() {
   return { downM: -solved.displacement[2], rotationRad: -solved.displacement[3], reactionN: solved.reaction[0] };
 }
 
-export function udlAt(elements, placeM) {
+function udlSolved(elements) {
+  if (!Number.isInteger(elements) || elements < 1 || elements > 64) {
+    throw new RangeError("elements must be an integer from 1 to 64");
+  }
   const span = BEAM_L_M / elements;
-  const solved = solveBeam(Array(elements).fill(span), { 0: 0, [2 * elements]: 0 }, {}, -UDL_N_PER_M);
-  return -sampleBeam(solved, placeM);
+  return solveBeam(Array(elements).fill(span), { 0: 0, [2 * elements]: 0 }, {}, -UDL_N_PER_M);
+}
+
+export function udlDownM(elements, placeM) {
+  return -sampleBeam(udlSolved(elements), placeM);
+}
+
+export function udlMomentNm(elements, placeM) {
+  return momentAt(udlSolved(elements), placeM);
+}
+
+export function udlAt(elements, placeM) {
+  return udlDownM(elements, placeM);
+}
+
+export function udlFieldReport(elements) {
+  const solved = udlSolved(elements);
+  const rigidity = flexuralRigidity();
+  let square = 0;
+  let exactSquare = 0;
+  let curveSquare = 0;
+  let exactCurveSquare = 0;
+  solved.spans.forEach((span, index) => {
+    const origin = solved.positions[index];
+    const jacobian = span / 2;
+    GAUSS5.forEach(([xi, weight]) => {
+      const place = origin + (xi + 1) * jacobian;
+      const got = -sampleBeam(solved, place);
+      const exact = exactUdlDown(place);
+      const measure = weight * jacobian;
+      const gap = got - exact;
+      square += gap * gap * measure;
+      exactSquare += exact * exact * measure;
+      const curve = momentAt(solved, place) / rigidity;
+      const exactCurve = benchMomentNm(place, UDL_N_PER_M, BEAM_L_M) / rigidity;
+      const curveGap = curve - exactCurve;
+      curveSquare += curveGap * curveGap * measure;
+      exactCurveSquare += exactCurve * exactCurve * measure;
+    });
+  });
+  const fixed = new Set([0, 2 * elements]);
+  let freeResidualN = 0;
+  solved.reaction.forEach((value, dof) => {
+    if (!fixed.has(dof)) freeResidualN = Math.max(freeResidualN, Math.abs(value));
+  });
+  return {
+    elements,
+    relativeL2: Math.sqrt(square / exactSquare),
+    relativeEnergy: Math.sqrt(curveSquare / exactCurveSquare),
+    midDownM: -sampleBeam(solved, BEAM_L_M / 2),
+    exactMidM: exactUdlDown(BEAM_L_M / 2),
+    leftReactionN: solved.reaction[0],
+    rightReactionN: solved.reaction[2 * elements],
+    freeResidualN,
+    leftDownM: -solved.displacement[0],
+    rightDownM: -solved.displacement[2 * elements],
+  };
 }
 
 export function exactUdlDown(placeM) {
