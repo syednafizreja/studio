@@ -25,7 +25,9 @@ def test_find_ccx_recognises_the_static_windows_name(tmp_path, monkeypatch):
     monkeypatch.delenv("CCX", raising=False)
     folder = tmp_path / "bin"
     folder.mkdir()
-    (folder / "ccx_i4_static.exe").write_bytes(b"")
+    program = folder / "ccx_i4_static.exe"
+    program.write_text("#!/bin/sh\nexit 0\n", encoding="utf-8")
+    program.chmod(0o755)
     monkeypatch.setenv("PATH", str(folder))
     found = find_ccx()
     assert found is not None
