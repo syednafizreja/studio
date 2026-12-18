@@ -236,7 +236,7 @@ QUESTIONS = [
         "Whether the load factor is defined with a sign and a reference load.",
         "A stiffness matrix and a generalised eigenvalue.",
         "This course writes (K + lambda Kg) phi = 0. K is the material stiffness on the reference geometry. Kg is the geometric stiffness built from the stresses of a reference load. lambda multiplies that reference load. A positive lambda is the factor on the reference load in this writing. It is not the collapse load of an imperfect shell, and it is not a code capacity.",
-        "The plate example is not an eigenvalue extracted from CalculiX. It is N_cr = 4 pi squared D / a squared for a simply supported square plate in the Navier mode. For the teaching D and a = 1 m the value is about 7.230e5 N/m.",
+        "The page check is N_cr = 4 pi squared D / a squared for a simply supported square plate in the Navier mode. For the teaching D and a = 1 m the value is about 7.230e5 N/m. That check is not a CalculiX factor. The project comparison is a separate eigenvalue on a generated S8R plate, and it is not this number.",
         "Quoting a solver factor with no reference load and no mode shape.",
         "Kg was built from a tensile reference stress. What do you expect of lambda?",
         "The physical buckling load, if it exists, corresponds to compression. A tensile reference makes the interesting factor negative or absent. State the reference before you rank modes.",

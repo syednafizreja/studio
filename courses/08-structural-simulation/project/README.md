@@ -56,7 +56,9 @@ Reference, derived before the solver: axial strain 0.0005, extension 0.0005 m, h
 
 Solver: CalculiX `*STATIC`. The checked `.dat` on CalculiX 2.24 matched those values on a 4 by 2 mesh and an 8 by 4 mesh.
 
-`strip_8.vtu` is ASCII VTK XML. Point data: `displacement_m` (three components, metres) and `displacement_magnitude_m`. Cell data: `stress_xx_pa`, `stress_yy_pa`, `stress_xy_pa`, and `von_mises_pa`. A cell value is the mean of that element's integration-point stresses. Von Mises uses the plane-stress formula on those mean components. No integration point is copied onto a neighbour, and the point coordinates are not magnified. meshio 5.3.5 read the file in the local test environment and on the CI install line. The ParaView window was not opened.
+`strip_8.vtu` is ASCII VTK XML. Point data: `displacement_m` (three components, metres) and `displacement_magnitude_m`. Cell data: `stress_xx_pa`, `stress_yy_pa`, `stress_xy_pa`, and `von_mises_from_averaged_components_pa`. Each stress component is the mean of that element's integration-point stresses. The von Mises array applies the plane-stress formula to those mean components. It is not the mean of the von Mises values at the integration points. No value is copied onto a neighbour, and the point coordinates are not magnified.
+
+To open the file in ParaView: File, Open, choose `project/out/strip_8.vtu`, Apply, and colour by `displacement_magnitude_m` or by `von_mises_from_averaged_components_pa`. `paraview` and `pvpython` were not on PATH here. The ParaView window was not opened. meshio 5.3.5 read the arrays.
 
 Troubleshooting: if `--solve` says the input is missing, run `--mesh`. If `--convert` says the table is missing, run `--solve`. If CalculiX is missing, the message names `ccx` and no displacement is invented.
 

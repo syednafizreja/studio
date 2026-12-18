@@ -87,6 +87,41 @@ def uniform_shear_matrices(storeys, mass=STOREY_MASS_KG, stiffness=STOREY_STIFFN
     return mass_matrix, damping, stiff
 
 
+def modal_damping_ratios(mass, damping, stiffness):
+    """Modal damping ratios of a symmetric damping matrix.
+
+    zeta_i = phi_i^T C phi_i / (2 omega_i phi_i^T M phi_i). A storey dashpot
+    sized from one 5 percent oscillator does not put 5 percent in every mode
+    when C is proportional to K. Higher modes then carry more damping.
+    """
+    import numpy as np
+
+    mass = np.asarray(mass, dtype=float)
+    damping = np.asarray(damping, dtype=float)
+    stiffness = np.asarray(stiffness, dtype=float)
+    if damping.shape != mass.shape or not np.allclose(damping, damping.T):
+        raise ValueError("the damping matrix is not symmetric")
+    stiffness_values = np.linalg.eigvalsh(damping)
+    modes, vectors = np.linalg.eig(np.linalg.solve(mass, stiffness))
+    order = np.argsort(modes.real)
+    ratios = []
+    omegas = []
+    for index in order:
+        omega = math.sqrt(max(float(modes[index].real), 0.0))
+        shape = np.real(vectors[:, index])
+        modal_mass = float(shape @ mass @ shape)
+        modal_damping = float(shape @ damping @ shape)
+        ratio = modal_damping / (2.0 * omega * modal_mass) if omega > 0.0 and modal_mass != 0.0 else 0.0
+        ratios.append(ratio)
+        omegas.append(omega)
+    return {
+        "zeta": tuple(ratios),
+        "omega_rad_s": tuple(omegas),
+        "damping_eigenvalues": tuple(float(value) for value in stiffness_values),
+        "symmetric": True,
+    }
+
+
 def orthogonality(mass=STOREY_MASS_KG):
     shapes = shear_shapes()
     return _dot_mass(shapes[0], shapes[1], mass)

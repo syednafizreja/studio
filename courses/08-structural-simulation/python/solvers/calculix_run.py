@@ -137,12 +137,16 @@ def buckle_factors(text):
         if not collecting:
             continue
         parts = line.split()
-        if len(parts) < 2:
+        if len(parts) != 2:
+            if factors:
+                break
             continue
         try:
             int(float(parts[0]))
             factors.append(float(parts[1]))
         except ValueError:
+            if factors:
+                break
             continue
     return factors
 

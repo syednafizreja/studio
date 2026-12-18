@@ -553,7 +553,8 @@ Analytical rows come from `academy_shell.snapshot`. Solver rows are the local Ca
 | Reaction balance | sum of root RF z | +10 N | solver | 1e-4 N | Balance is not a stiffness proof. |
 | Scordelis n = 2 and n = 4 | whole-roof S8R | 0.3024 | both within 5 percent, n = 4 closer | 5 percent | Numerical target. Not an experiment. |
 | NLGEOM strip | same 10 N | linear tip | within 1e-4 relative | stated in the test | Does not demonstrate geometric nonlinearity. |
-| Plate and strip *BUCKLE | not shipped | classical loads | not recovered | none | Identification failed. Not a capacity. |
+| Unidentified plate and strip *BUCKLE | not shipped | classical loads | not recovered | none | Identification failed. Not a capacity. |
+| S8R square plate *BUCKLE | generated deck, 8 to 24 divisions, w = 0 on edges, u = 0 on x = 0, v = 0 at one node | plate_ncr about 7.230e5 N/m | CalculiX 2.24 lowest factors about 71.55 to 71.68 | relative error under 0.02 | Perfect-geometry eigenvalue. 24 by 24 is not closer than 16 by 16. Not a collapse load. |
 | Normals and aspect | cylinder_patch | crown normal z = 1 | exact | exact | Parameter grid, not S8R. |
 | Gmsh | not executed | no invented count | reported absent if missing | n/a | Optional. |
 
@@ -582,9 +583,13 @@ Scordelis-Lo whole roof, translational supports only, target 0.3024:
 
 These are one Windows 2.23 record. The test recomputes them when ccx is present and accepts 5 percent. They are verification against a published numerical target. The journal PDF was not opened. 0.3086 is not the target.
 
+## S8R plate on CalculiX 2.24
+
+The project writes a simply supported square plate. w = 0 on every edge, u = 0 on x = 0, and v = 0 at one node. The reference line load inside `*BUCKLE` is 10000 N/m. The deck asks for four factors and the comparison uses the lowest. On `ccx_i4_static` built 15 Nov 2026 the lowest factors were 71.54751, 71.67249, 71.67924, and 71.67884 for 8, 12, 16, and 24 divisions. Relative to `plate_ncr` of 723048 N/m the errors are about -0.01047, -0.00874, -0.00865, and -0.00866. The 24 by 24 mesh is not closer than the 16 by 16 mesh. The centre mode is the first displacement block after the factor heading. This is a perfect-geometry eigenvalue. It is not a collapse load and not an experiment.
+
 ## Not evidence
 
-Flat-plate and flat-strip `*BUCKLE` decks, and a Scordelis buckling add-on, did not recover classical loads. The add-on ended with status 3221226356 and printed factors of order 1e9. Those decks are not in `calculix/`. The factors are not capacities.
+Older flat-plate and flat-strip `*BUCKLE` probes, and a Scordelis buckling add-on, did not recover classical loads. The add-on ended with status 3221226356 and printed factors of order 1e9. Those decks are not in `calculix/`. The factors are not capacities. The S8R plate above is a different deck and does not retire those failures.
 
 Ubuntu calculix-ccx in CI may be 2.21. A difference inside the stated band is not a new physical result. A missing executable is a skip.
 
@@ -601,8 +606,10 @@ Scordelis vertical displacement versus 0.3024: relative 0.05, and the n = 4 erro
 NLGEOM tip versus the linear tip: relative 1e-4 and absolute 1e-8, and within 1 percent of -0.001 m.
 Newton converged load versus 1000 N: absolute 1e-6 N.
 Plate and Zoelly closed forms: absolute 1e-2 in their units, against the same function.
+Teaching cable net: four free nodes, 33 cables, positive lengths and tensions, residual under 1e-8 N. Boundary z stays 0.
+S8R plate buckling: relative error of the critical line load versus plate_ncr under 0.02 on 8, 12, 16, and 24 divisions. The centre mode is transverse. A finer mesh is not required to be closer.
 
-A skipped solver is not a pass of a solver row. pytest skips those tests when ccx is absent.
+A skipped solver is not a pass of a solver row. pytest skips those tests when ccx is absent. With REQUIRE_SOLVERS=1 a missing solver is a failure.
 """)
     geo = ROOT / "exercises" / "cylinder.geo"
     if not geo.exists():
@@ -766,7 +773,7 @@ from academy_shell.snapshot import snapshot
 values = snapshot()
 print("question: how does curvature, membrane force, and a stated imperfection change a teaching shell number?")
 print("geometry: parametric cylinder R = 4 m, plus a two-bar arch that is not that cylinder")
-print("form_found: no for the cylinder; yes for the tripod and the cable, with residuals printed")
+print("form_found: no for the cylinder; the tripod and the two-cable joint are separate from the cable net")
 print(f"mean_1_per_m {values['cyl_mean_1_per_m']:.6f}")
 print(f"tripod_z_m {values['tripod_z_m']:.6f}")
 print(f"tripod_residual_n {values['tripod_residual_n']:.3e}")

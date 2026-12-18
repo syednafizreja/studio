@@ -145,10 +145,10 @@ def element_stresses(dat_text):
 
     A .dat stress line is the element, then the integration point, then
     sxx, syy, szz, sxy. `_blocks` drops the element id, so column 0 of a
-    stored row is the integration point. The mean uses that element's rows
-    only. Von Mises is the plane-stress value of those mean components.
-    Nothing is copied onto a neighbouring element, and nothing is extrapolated
-    to the nodes.
+    stored row is the integration point.     The mean uses that element's rows
+    only. von_mises_from_averaged_components_pa applies the plane-stress formula
+    to those mean components. It is not the average of the von Mises number at
+    each integration point. Nothing is copied onto a neighbour or a node.
     """
     fields = {}
     for element, rows in _blocks(dat_text, "stresses").items():
@@ -162,7 +162,7 @@ def element_stresses(dat_text):
             "stress_xx_pa": sxx,
             "stress_yy_pa": syy,
             "stress_xy_pa": txy,
-            "von_mises_pa": mises,
+            "von_mises_from_averaged_components_pa": mises,
             "integration_points": len(rows),
         }
     return fields
@@ -223,8 +223,8 @@ def write_vtu(path, model, displacements, stresses):
             '<DataArray type="Float64" Name="stress_xy_pa" NumberOfComponents="1" format="ascii">',
             cells("stress_xy_pa"),
             "</DataArray>",
-            '<DataArray type="Float64" Name="von_mises_pa" NumberOfComponents="1" format="ascii">',
-            cells("von_mises_pa"),
+            '<DataArray type="Float64" Name="von_mises_from_averaged_components_pa" NumberOfComponents="1" format="ascii">',
+            cells("von_mises_from_averaged_components_pa"),
             "</DataArray>",
             "</CellData>",
             "<Points>",

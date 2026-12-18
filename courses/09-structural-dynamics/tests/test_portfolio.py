@@ -3,6 +3,7 @@
 import csv
 import math
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -18,7 +19,7 @@ else:
 from academy_dyn.constants import MASS_KG, STIFFNESS_N_PER_M, STOREY_MASS_KG, STOREY_STIFFNESS_N_PER_M, ZETA
 from academy_dyn.history import HEADER, write_history_csv, write_history_plots
 from academy_dyn.integrate import newmark, newmark_system
-from academy_dyn.mdof import uniform_shear_frequencies, uniform_shear_matrices, uniform_shear_shape
+from academy_dyn.mdof import modal_damping_ratios, uniform_shear_frequencies, uniform_shear_matrices, uniform_shear_shape
 from solvers.opensees_models import (
     sdof_base_excitation,
     sdof_history,
@@ -71,6 +72,47 @@ def _dashpot():
 def _force_at(time, mass):
     scale = -_ground(time)
     return [scale * mass[row][row] for row in range(3)]
+
+
+def test_storey_dashpots_are_not_five_percent_in_every_mode():
+    """c = 2 zeta sqrt(k m) sizes each dashpot from one oscillator.
+
+    C is then proportional to K, so zeta_mode = zeta_ref * omega_mode / sqrt(k/m).
+    The three ratios are not all 0.05.
+    """
+    reference = 0.05
+    scale = math.sqrt(STOREY_STIFFNESS_N_PER_M / STOREY_MASS_KG)
+    mass, damping, stiff = uniform_shear_matrices(3, dashpot=_dashpot())
+    report = modal_damping_ratios(mass, damping, stiff)
+    assert report["symmetric"] is True
+    assert min(report["damping_eigenvalues"]) >= -1e-8
+    expected = tuple(reference * omega / scale for omega in uniform_shear_frequencies(3))
+    for got, target in zip(report["zeta"], expected):
+        assert got == pytest.approx(target, rel=1e-8, abs=1e-10)
+    assert report["zeta"][0] < reference < report["zeta"][2]
+    assert abs(report["zeta"][1] - reference) > 0.005
+
+
+def test_coincident_dashpots_do_not_warn():
+    script = r"""
+import math, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from academy_dyn.constants import ZETA, STOREY_MASS_KG, STOREY_STIFFNESS_N_PER_M
+from solvers.opensees_models import sdof_base_excitation, three_storey_base_excitation
+c = 2.0 * ZETA * math.sqrt(STOREY_STIFFNESS_N_PER_M * STOREY_MASS_KG)
+three_storey_base_excitation([0.0, 0.1, 0.0], 0.01, dashpot=c)
+sdof_base_excitation([0.0, 0.1, 0.0], 0.01, dashpot=c)
+"""
+    completed = subprocess.run(
+        [sys.executable, "-c", script, str(Path(__file__).resolve().parents[1] / "python")],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    blob = completed.stdout + completed.stderr
+    assert completed.returncode == 0, blob[-500:]
+    assert "ZeroLength" not in blob
 
 
 def test_shear_matrices_match_the_three_storey_building():

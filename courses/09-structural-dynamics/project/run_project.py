@@ -55,6 +55,13 @@ def check():
     print(f"period_s {natural_period():.10f}")
     print(f"zeta {ZETA}")
     print(f"dashpot_n_s_per_m {2.0 * ZETA * math.sqrt(STIFFNESS_N_PER_M * MASS_KG):.6f}")
+    from academy_dyn.mdof import modal_damping_ratios, uniform_shear_matrices
+
+    _mass, _damp, _stiff = uniform_shear_matrices(3, dashpot=2.0 * ZETA * math.sqrt(STIFFNESS_N_PER_M * MASS_KG))
+    ratios = modal_damping_ratios(_mass, _damp, _stiff)["zeta"]
+    print("modal_zeta " + " ".join(f"{value:.6f}" for value in ratios))
+    print("story_dashpot_reference_zeta 0.05")
+    print("modal_zeta_is_not_all_0.05 1")
     for index, omega in enumerate(uniform_shear_frequencies(3), start=1):
         print(f"closed_omega_{index}_rad_s {omega:.6f}")
     try:

@@ -6,7 +6,7 @@ from academy_shell.snapshot import snapshot
 values = snapshot()
 print("question: how does curvature, membrane force, and a stated imperfection change a teaching shell number?")
 print("geometry: parametric cylinder R = 4 m, plus a two-bar arch that is not that cylinder")
-print("form_found: no for the cylinder; yes for the tripod and the cable, with residuals printed")
+print("form_found: no for the cylinder; the tripod and the two-cable joint are separate from the cable net")
 print(f"mean_1_per_m {values['cyl_mean_1_per_m']:.6f}")
 print(f"tripod_z_m {values['tripod_z_m']:.6f}")
 print(f"tripod_residual_n {values['tripod_residual_n']:.3e}")
@@ -30,17 +30,34 @@ def _tools():
     return root, root / "project" / "out"
 
 
-def check_shells():
-    from academy_shell.formfind import free_joint
-    from academy_shell.mechanics import plate_ncr
-    from academy_shell.plate import beam_tip_m
+def _report_net(out):
+    from academy_shell.formfind import free_joint, teaching_cable_net, write_cable_net
 
-    _tools()
     joint = free_joint(2.0, 500.0, -200.0)
     print(f"cable_x_m {joint['x_m']:.6f}")
     print(f"cable_z_m {joint['z_m']:.6f}")
     print(f"cable_residual_n {joint['residual_n']:.3e}")
     print("cable_joint_not_a_shell 1")
+    net = teaching_cable_net()
+    print(f"cable_net_free_nodes {len(net['free'])}")
+    print(f"cable_net_cables {len(net['cables'])}")
+    print(f"cable_net_residual_n {net['residual_peak_n']:.3e}")
+    for node in net["free"]:
+        _x, _y, z_coord = net["coordinates_m"][node]
+        print(f"cable_net_z_{node}_m {z_coord:.6f}")
+    print("cable_net_not_a_shell 1")
+    written = write_cable_net(out, net)
+    print(f"cable_net_csv {written['nodes_csv'].name}")
+    return net
+
+
+def check_shells():
+    from academy_shell.mechanics import plate_ncr
+    from academy_shell.plate import beam_tip_m
+
+    _root, out = _tools()
+    out.mkdir(parents=True, exist_ok=True)
+    _report_net(out)
     print(f"plate_ncr_n_per_m {plate_ncr():.6f}")
     print(f"beam_tip_m {-beam_tip_m():.6e}")
     from solvers.calculix_run import find_ccx
@@ -57,8 +74,7 @@ def check_shells():
 def solve_shells(buckle=False):
     import shutil
 
-    from academy_shell.buckle import solve_buckle_plate, write_mode_vtu
-    from academy_shell.formfind import free_joint
+    from academy_shell.buckle import mesh_study
     from academy_shell.plate import beam_tip_m, tip_displacement, write_plate, write_plate_vtu
     from academy_shell.shell_vtu import normals_agree, parse_calculix_mesh, write_vtu
     from academy_sim.strip import _blocks
@@ -66,11 +82,7 @@ def solve_shells(buckle=False):
 
     root, out = _tools()
     out.mkdir(parents=True, exist_ok=True)
-    joint = free_joint(2.0, 500.0, -200.0)
-    print(f"cable_x_m {joint['x_m']:.6f}")
-    print(f"cable_z_m {joint['z_m']:.6f}")
-    print(f"cable_residual_n {joint['residual_n']:.3e}")
-    print("cable_joint_not_a_shell 1")
+    _report_net(out)
     if find_ccx() is None:
         print("CalculiX ccx was not found. The shell was not run.")
         return 2
@@ -118,22 +130,19 @@ def solve_shells(buckle=False):
     print("source CalculiX S4 and S8R. Not a browser shell and not ShellForm.")
     if not buckle:
         return 0
-    factors = []
-    for count in (8, 12):
-        result = solve_buckle_plate(out / f"plate_buckle_{count}.inp", count)
-        write_mode_vtu(out / f"plate_buckle_{count}.vtu", result, result["displacements"])
-        print(f"buckle_nx {count}")
-        print(f"buckle_factor {result['factor']:.6f}")
-        print(f"buckle_critical_n_per_m {result['critical_line_load_n_per_m']:.6f}")
-        print(f"buckle_analytical_n_per_m {result['analytical_line_load_n_per_m']:.6f}")
-        print(f"buckle_warnings {len(result['warnings'])}")
-        factors.append(result["factor"])
-        if result["warnings"]:
-            print("buckle_warning", result["warnings"][0])
+    print("buckle_support u fixed on x=0; v fixed at one node; w fixed on every edge")
+    for row in mesh_study(out / "buckle_study"):
+        print(f"buckle_nx {row['nx']}")
+        print(f"buckle_elements {row['elements']}")
+        print(f"buckle_nodes {row['nodes']}")
+        print(f"buckle_factor {row['factor']:.6f}")
+        print(f"buckle_critical_n_per_m {row['critical_n_per_m']:.6f}")
+        print(f"buckle_relative_error {row['relative_error']:.6e}")
+        if row["warnings"]:
+            print("buckle_warning", row["warnings"][0])
             return 1
     print("buckle_is_not_a_collapse_load 1")
-    if abs(factors[0] - factors[1]) / factors[1] > 0.02:
-        return 1
+    print("buckle_finer_mesh_is_not_assumed_closer 1")
     return 0
 
 

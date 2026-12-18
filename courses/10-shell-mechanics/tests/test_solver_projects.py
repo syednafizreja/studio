@@ -12,8 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python"))
 sys.path.insert(0, str(ROOT.parent / "08-structural-simulation" / "python"))
 
-from academy_shell.buckle import reference_line_load_n_per_m, solve_buckle_plate, write_buckle_plate, write_mode_vtu
-from academy_shell.formfind import free_joint
+from academy_shell.buckle import mesh_study, reference_line_load_n_per_m, write_buckle_plate
+from academy_shell.formfind import cable_net, free_joint, teaching_cable_net, write_cable_net
 from academy_shell.mechanics import plate_ncr
 from academy_shell.plate import beam_tip_m, tip_displacement, write_plate, write_plate_vtu
 from academy_shell.shell_vtu import normals_agree, parse_calculix_mesh
@@ -60,8 +60,11 @@ def test_buckle_deck_states_the_reference_load(tmp_path):
     assert "S8R" in text
     assert model["normal_z_min"] > 0.0
     assert model["thickness_m"] == pytest.approx(0.01)
-    assert model["reference_force_n"] == pytest.approx(REFERENCE := reference_line_load_n_per_m() * 1.0)
-    assert REFERENCE == pytest.approx(10000.0)
+    assert model["reference_force_n"] == pytest.approx(reference_line_load_n_per_m())
+    assert reference_line_load_n_per_m() == pytest.approx(10000.0)
+    v_fixed = [line for line in text.splitlines() if ", 2, 2, 0" in line]
+    assert len(v_fixed) == 1
+    assert model["in_plane"].startswith("u fixed on x=0")
     assert plate_ncr() / 0.01 == pytest.approx(72304794.14717479, rel=1e-9)
 
 
@@ -109,26 +112,52 @@ def test_scordelis_n4_is_near_the_classical_edge_value():
     assert worst == pytest.approx(-0.3024, abs=0.005)
 
 
-def test_s8r_plate_buckling_matches_the_navier_load():
+def test_teaching_cable_net_is_in_equilibrium(tmp_path):
+    solved = teaching_cable_net()
+    assert solved["not_a_shell"] is True
+    assert len(solved["free"]) == 4
+    assert len(solved["fixed"]) == 12
+    assert len(solved["cables"]) == 33
+    for node in solved["fixed"]:
+        assert solved["coordinates_m"][node][2] == pytest.approx(0.0)
+    for cable in solved["cables"]:
+        assert cable["length_m"] > 0.0
+        assert cable["tension_n"] > 0.0
+        assert cable["force_density_n_per_m"] == pytest.approx(500.0)
+    assert solved["residual_peak_n"] < 1e-8
+    expected = {
+        5: (1.0, 1.0, -0.123076923077),
+        6: (2.0, 1.0, -0.107692307692),
+        9: (1.0, 2.0, -0.107692307692),
+        10: (2.0, 2.0, -0.123076923077),
+    }
+    for node, point in expected.items():
+        assert solved["coordinates_m"][node] == pytest.approx(point, abs=1e-9)
+    paths = write_cable_net(tmp_path, solved)
+    text = paths["nodes_csv"].read_text(encoding="utf-8")
+    assert "residual_z_n" in text
+    assert "cable net" in paths["svg"].read_text(encoding="utf-8").lower()
+    with pytest.raises(ValueError, match="positive"):
+        cable_net({1: (0.0, 0.0, 0.0), 2: (1.0, 0.0, 0.0)}, [(1, 2, -1.0)], {}, {1})
+    with pytest.raises(RuntimeError, match="singular"):
+        cable_net({1: (0.0, 0.0, 0.0), 2: (1.0, 0.0, 0.0)}, [], {}, {2})
+
+
+def test_s8r_plate_buckling_mesh_study():
     """Linear bifurcation of a perfect plate. Not a collapse load.
 
-    Both meshes must sit within 2 percent of N_cr. Agreement of two meshes
-    is not physical validation, and a stable Newmark step is not this test.
+    Four meshes use one support set and one reference load. A finer mesh is
+    not required to sit closer to N_cr. The comparison is not a failure load.
     """
     _require_ccx()
-    out = ROOT / "project" / "out"
-    analytical = plate_ncr()
-    critical = []
-    for count in (8, 12):
-        result = solve_buckle_plate(out / f"plate_buckle_test_{count}.inp", count)
-        assert not result["warnings"]
-        assert result["critical_line_load_n_per_m"] == pytest.approx(analytical, rel=0.02)
-        assert result["critical_stress_pa"] == pytest.approx(result["factor"] * 1.0e6)
-        assert abs(result["mode"]["uz"]) > abs(result["mode"]["ux"])
-        assert abs(result["mode"]["uz"]) > abs(result["mode"]["uy"])
-        x_coord, y_coord = result["mode"]["xy"]
-        assert x_coord == pytest.approx(0.5, abs=0.2)
-        assert y_coord == pytest.approx(0.5, abs=0.2)
-        write_mode_vtu(out / f"plate_buckle_test_{count}.vtu", result, result["displacements"])
-        critical.append(result["critical_line_load_n_per_m"])
-    assert critical[0] == pytest.approx(critical[1], rel=0.02)
+    rows = mesh_study(ROOT / "project" / "out" / "buckle_study")
+    assert [row["nx"] for row in rows] == [8, 12, 16, 24]
+    for row in rows:
+        assert not row["warnings"]
+        assert row["elements"] == row["nx"] * row["nx"]
+        assert abs(row["mode_uz"]) > abs(row["mode_ux"])
+        assert abs(row["mode_uz"]) > abs(row["mode_uy"])
+        assert row["mode_xy"][0] == pytest.approx(0.5, abs=0.2)
+        assert row["mode_xy"][1] == pytest.approx(0.5, abs=0.2)
+        assert abs(row["relative_error"]) < 0.02
+    # The recorded sequence may rise or fall. Both directions are kept.

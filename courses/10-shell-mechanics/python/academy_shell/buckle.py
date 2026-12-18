@@ -118,12 +118,15 @@ def write_buckle_plate(path, nx):
     edge = sorted(set(groups["left"] + groups["right"] + groups["bottom"] + groups["top"]))
     for tag in edge:
         lines.append(f"{tag}, 3, 3, 0")
+    # The edge x = 0 stays straight and carries the reaction. One node fixes v,
+    # which removes the remaining in-plane rigid motion without restraining Poisson
+    # expansion along the whole unloaded edge.
     for tag in groups["left"]:
         lines.append(f"{tag}, 1, 1, 0")
-    for tag in groups["bottom"]:
-        lines.append(f"{tag}, 2, 2, 0")
+    origin = min(points, key=lambda tag: (points[tag][0], points[tag][1]))
+    lines.append(f"{origin}, 2, 2, 0")
     loads = _edge_loads(quads, points, groups["right"], REFERENCE_STRESS_PA, THICKNESS_M)
-    lines.extend(["*STEP", "*BUCKLE", "1", "*CLOAD"])
+    lines.extend(["*STEP", "*BUCKLE", "4", "*CLOAD"])
     for tag, force in sorted(loads.items()):
         lines.append(f"{tag}, 1, {-force:.10g}")
     lines.extend([
@@ -147,7 +150,10 @@ def write_buckle_plate(path, nx):
         "modulus_pa": MODULUS_PA,
         "poisson": POISSON,
         "element": "S8R",
+        "nodes": len(points),
+        "elements": len(quads),
         "normal_z_min": min(normal[2] for normal in normals),
+        "in_plane": "u fixed on x=0; v fixed at one node",
     }
 
 
@@ -159,20 +165,21 @@ def solve_buckle_plate(path, nx):
     frd_path = Path(path).with_suffix(".frd")
     if completed.returncode != 0 or not dat_path.is_file():
         raise RuntimeError(log[-2000:])
-    factors = [factor for factor in buckle_factors(dat_path.read_text(encoding="latin1", errors="replace")) if math.isfinite(factor)]
+    dat_text = dat_path.read_text(encoding="latin1", errors="replace")
+    factors = [factor for factor in buckle_factors(dat_text) if math.isfinite(factor)]
     if not factors:
         raise RuntimeError("CalculiX did not print a finite buckling factor")
     factor = factors[0]
     reference = reference_line_load_n_per_m()
-    dat_text = dat_path.read_text(encoding="latin1", errors="replace")
-    displacements = {
-        node: row[-1][:3]
-        for node, row in _blocks(dat_text, "displacements").items()
-    }
+    blocks = _displacement_blocks_after_factors(dat_text)
+    if not blocks:
+        raise RuntimeError("the buckling table has no eigenmode displacement")
+    displacements = blocks[0]
     mode = _mode(displacements, model["points"])
     return {
         **model,
         "factor": factor,
+        "factors": factors,
         "reference_line_load_n_per_m": reference,
         "critical_line_load_n_per_m": factor * reference,
         "critical_stress_pa": factor * REFERENCE_STRESS_PA,
@@ -185,6 +192,46 @@ def solve_buckle_plate(path, nx):
     }
 
 
+def _displacement_blocks_after_factors(dat_text):
+    """Displacement tables printed after the buckling-factor heading, in order."""
+    lines = dat_text.splitlines()
+    start = 0
+    for index, line in enumerate(lines):
+        if "FACTOR" in line.upper() and "BUCKLING" not in line.upper():
+            start = index + 1
+            break
+    blocks = []
+    current = None
+    seen = False
+    for line in lines[start:]:
+        lower = line.lower()
+        if "displacements" in lower and "for set" in lower:
+            if current:
+                blocks.append(current)
+            current = {}
+            seen = False
+            continue
+        if current is None:
+            continue
+        if not line.strip():
+            if seen:
+                blocks.append(current)
+                current = None
+            continue
+        parts = line.split()
+        try:
+            key = int(float(parts[0]))
+            current[key] = tuple(float(part) for part in parts[1:4])
+            seen = True
+        except (ValueError, IndexError):
+            if seen:
+                blocks.append(current)
+                current = None
+    if current:
+        blocks.append(current)
+    return blocks
+
+
 def _mode(rows, points):
     best = None
     for tag, (ux, uy, uz) in rows.items():
@@ -195,6 +242,35 @@ def _mode(rows, points):
     if best is None:
         raise RuntimeError("the buckling table has no nodal displacement on the shell nodes")
     return best
+
+
+def mesh_study(directory, counts=(8, 12, 16, 24)):
+    """Same plate, element, supports, and reference load on several meshes.
+
+    A smaller error on a finer mesh is not assumed. The sequence is reported
+    as calculated. Closeness to N_cr is not a collapse load.
+    """
+    directory = Path(directory)
+    rows = []
+    analytical = plate_ncr()
+    for count in counts:
+        result = solve_buckle_plate(directory / f"plate_buckle_{count}.inp", count)
+        critical = result["critical_line_load_n_per_m"]
+        rows.append({
+            "nx": count,
+            "elements": result["elements"],
+            "nodes": result["nodes"],
+            "factor": result["factor"],
+            "critical_n_per_m": critical,
+            "analytical_n_per_m": analytical,
+            "relative_error": (critical - analytical) / analytical,
+            "mode_xy": result["mode"]["xy"],
+            "mode_uz": result["mode"]["uz"],
+            "mode_ux": result["mode"]["ux"],
+            "mode_uy": result["mode"]["uy"],
+            "warnings": result["warnings"],
+        })
+    return rows
 
 
 def write_mode_vtu(path, model, displacements):

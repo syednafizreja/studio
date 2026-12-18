@@ -17,7 +17,7 @@ Python 3.12. The course requirements are numpy, scipy, matplotlib, and pytest. O
 
 ## Model
 
-One mass of 1000 kg and one stiffness of 1e6 N/m, then the same pair in each storey of a three-storey shear building. Damping ratio 0.05. The storey dashpot is `2 zeta sqrt(k m)`, about 3162.3 N s/m, in the same pattern as the stiffness. The ground acceleration is `0.5 sin(2 pi t / 0.2)` m/s^2 for `t <= 0.2` s and zero after that. It is synthetic. It is not a recorded earthquake.
+One mass of 1000 kg and one stiffness of 1e6 N/m, then the same pair in each storey of a three-storey shear building. Each storey dashpot is `c = 2 * 0.05 * sqrt(k m)`, about 3162.3 N s/m. The 0.05 is the ratio of one oscillator with this k and m. It is not the modal ratio of the building. Because C follows K, the modal ratios are about 0.0223, 0.0623, and 0.0901. Each dashpot joins two nodes at the same coordinate. The ground acceleration is `0.5 sin(2 pi t / 0.2)` m/s^2 for `t <= 0.2` s and zero after that. It is synthetic. It is not a recorded earthquake.
 
 OpenSees uses `UniformExcitation` in direction 1, Newmark gamma = 1/2 and beta = 1/4. Nodal displacement, velocity, and acceleration are relative to the ground. Absolute acceleration is relative acceleration plus the ground acceleration.
 
@@ -36,7 +36,7 @@ Closed-form frequencies are about 14.0735, 39.4330, and 56.9823 rad/s. OpenSees 
 
 On `dt = 0.002` s for 0.4 s, the largest absolute gap between OpenSees and the matrix Newmark was about 3e-17 m. The peak relative displacement was 0.003092 m. At 0.4 s the roof was 0.001510 m. The same roof at `dt = 0.01` s was 0.001499 m. The difference is about 1.2e-5 m. Average acceleration did not blow up. The two histories are still not the same number, so stability is not a claim of arbitrary time-step accuracy.
 
-OpenSees prints `ZeroLength::setDomain` because each dashpot spans the storey length of 1 m. The force law matched the independent dashpot. The warning was not removed by shortening the element, which would change the spring.
+Each dashpot joins two nodes that share a coordinate, so the `zeroLength` element has no length. OpenSees does not print `ZeroLength::setDomain` for a 1 m span. The storey stiffness stays in the truss. Moving those truss nodes together would change the spring, which is a different change.
 
 ## Outputs
 

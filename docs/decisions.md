@@ -316,3 +316,11 @@ On a wide screen the force picture stays on the left and the live check, the tas
 
 `column_buckle.inp` places 1000 N in the static step. The `*BUCKLE` step has no `*CLOAD`. CalculiX scales the load written in the buckling step, so the printed factor is not an Euler multiplier of that 1000 N. Windows 2.22 printed 732.8435, Ubuntu 2.21 parsed a non-finite first factor, and Windows 2.24 `ccx_i4_static` printed 18.43138. The band from 50 to 5000 described the 2.22 print. It was withdrawn. The page check remains the analytical Euler load. The buckling comparison that does put a reference load inside `*BUCKLE` is the Course 10 simply supported S8R plate against `plate_ncr`.
 
+## 2026-12-18 - Cable net, coincident dashpots, and the plate mesh study
+
+The two-cable joint stays one free node. The teaching cable net is a separate 4 by 4 triangulated network with a fixed boundary and four free nodes. Its coordinates come from the force-density matrix. The net is not a shell.
+
+Course 09 storey dashpots now join nodes that share a coordinate. The 0.05 used to size each dashpot is the ratio of one oscillator. The building modal ratios are about 0.0223, 0.0623, and 0.0901. They are not relabelled as 5 percent.
+
+The S8R plate holds w = 0 on every edge, u = 0 on x = 0, and v = 0 at one node. On CalculiX 2.24 the lowest factors on 8, 12, 16, and 24 divisions were 71.54751, 71.67249, 71.67924, and 71.67884. The 24 by 24 mesh is not closer to `plate_ncr` than the 16 by 16 mesh. Asking for one factor did not always return that lowest mode, so the deck asks for four. The eigenvalue is not a collapse load. ParaView was not opened.
+

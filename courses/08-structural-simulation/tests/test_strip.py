@@ -118,7 +118,7 @@ def _assert_vtu(path, model, got, stresses, values):
     names = [array.attrib["Name"] for array in piece.find("PointData")]
     assert names == ["displacement_m", "displacement_magnitude_m"]
     cell_names = [array.attrib["Name"] for array in piece.find("CellData")]
-    assert cell_names == ["stress_xx_pa", "stress_yy_pa", "stress_xy_pa", "von_mises_pa"]
+    assert cell_names == ["stress_xx_pa", "stress_yy_pa", "stress_xy_pa", "von_mises_from_averaged_components_pa"]
     coords = [float(value) for value in piece.find("Points/DataArray").text.split()]
     assert len(coords) == 3 * len(model["points"])
     connectivity = [int(value) for value in piece.find("Cells/DataArray[@Name='connectivity']").text.split()]
@@ -134,15 +134,15 @@ def _assert_vtu(path, model, got, stresses, values):
         assert magnitude[position] == pytest.approx(math.hypot(ux, uy, uz), rel=1e-6, abs=1e-12)
         assert coords[3 * position] == pytest.approx(model["points"][tag][0], abs=1e-8)
     stress = [float(value) for value in piece.find("CellData/DataArray[@Name='stress_xx_pa']").text.split()]
-    mises = [float(value) for value in piece.find("CellData/DataArray[@Name='von_mises_pa']").text.split()]
+    mises = [float(value) for value in piece.find("CellData/DataArray[@Name='von_mises_from_averaged_components_pa']").text.split()]
     for element, value in enumerate(stress, start=1):
         assert value == pytest.approx(stresses[element]["stress_xx_pa"], rel=1e-6, abs=1.0)
         assert value == pytest.approx(values["stress_xx_pa"], rel=1e-6)
-        assert mises[element - 1] == pytest.approx(stresses[element]["von_mises_pa"], rel=1e-6, abs=1.0)
+        assert mises[element - 1] == pytest.approx(stresses[element]["von_mises_from_averaged_components_pa"], rel=1e-6, abs=1.0)
     if os.environ.get("REQUIRE_SOLVERS") == "1":
         import meshio
     else:
         meshio = pytest.importorskip("meshio")
     field = meshio.read(path)
     assert field.point_data["displacement_m"].shape == (len(model["points"]), 3)
-    assert field.cell_data["von_mises_pa"][0].shape[0] == len(model["quads"])
+    assert field.cell_data["von_mises_from_averaged_components_pa"][0].shape[0] == len(model["quads"])

@@ -85,6 +85,33 @@ def _transient_ready(ops):
     ops.analysis("Transient")
 
 
+def _coincident_dashpot(ops, dashpot, mass_node, coordinate, anchor_node=None, element_tag=None, copy_tag=None):
+    """Viscous zeroLength between two nodes at the same coordinate.
+
+    OpenSees warns when a zeroLength element joins nodes that are apart. The
+    copy is placed on the mass node. If anchor_node is omitted the copy is fixed,
+    which is a dashpot to the ground. Otherwise equalDOF makes the copy follow
+    the anchor, so the element sees the storey drift.
+    """
+    if not dashpot:
+        return
+    copy = copy_tag if copy_tag is not None else mass_node + 100
+    element = element_tag if element_tag is not None else mass_node + 200
+    ops.node(copy, coordinate)
+    if anchor_node is None:
+        ops.fix(copy, 1)
+    else:
+        ops.equalDOF(anchor_node, copy, 1)
+    ops.element("zeroLength", element, copy, mass_node, "-mat", 2, "-dir", 1)
+    ops.constraints("Plain")
+    ops.numberer("Plain")
+    ops.system("BandGeneral")
+    ops.test("NormDispIncr", 1.0e-12, 25, 0)
+    ops.algorithm("Linear")
+    ops.integrator("Newmark", 0.5, 0.25)
+    ops.analysis("Transient")
+
+
 def sdof_history(force_values, dt, displacement=0.0, velocity=0.0, dashpot=0.0):
     """Relative motion of the classroom oscillator. force_values[i] acts at step i.
 
@@ -101,7 +128,7 @@ def sdof_history(force_values, dt, displacement=0.0, velocity=0.0, dashpot=0.0):
     ops.element("truss", 1, 1, 2, 1.0, 1)
     if dashpot:
         ops.uniaxialMaterial("Viscous", 2, dashpot, 1.0)
-        ops.element("zeroLength", 2, 1, 2, "-mat", 2, "-dir", 1)
+        _coincident_dashpot(ops, dashpot, mass_node=2, coordinate=1.0)
     ops.mass(2, MASS_KG)
     ops.timeSeries("Path", 1, "-dt", dt, "-values", *force_values)
     ops.pattern("Plain", 1, 1)
@@ -135,7 +162,7 @@ def sdof_base_excitation(accel_values, dt, dashpot=0.0):
     ops.element("truss", 1, 1, 2, 1.0, 1)
     if dashpot:
         ops.uniaxialMaterial("Viscous", 2, dashpot, 1.0)
-        ops.element("zeroLength", 2, 1, 2, "-mat", 2, "-dir", 1)
+        _coincident_dashpot(ops, dashpot, mass_node=2, coordinate=1.0)
     ops.mass(2, MASS_KG)
     ops.timeSeries("Path", 1, "-dt", dt, "-values", *accel_values, "-factor", 1.0)
     ops.pattern("UniformExcitation", 1, 1, "-accel", 1)
@@ -202,11 +229,19 @@ def three_storey_base_excitation(accel_values, dt, dashpot=0.0):
     ops.uniaxialMaterial("Elastic", 1, STOREY_STIFFNESS_N_PER_M)
     if dashpot:
         ops.uniaxialMaterial("Viscous", 2, dashpot, 1.0)
+    coordinates = (0.0, 1.0, 2.0, 3.0)
     for index in range(1, 4):
         ops.element("truss", index, index, index + 1, 1.0, 1)
         ops.mass(index + 1, STOREY_MASS_KG)
-        if dashpot:
-            ops.element("zeroLength", 10 + index, index, index + 1, "-mat", 2, "-dir", 1)
+        _coincident_dashpot(
+            ops,
+            dashpot,
+            mass_node=index + 1,
+            coordinate=coordinates[index],
+            anchor_node=index,
+            element_tag=30 + index,
+            copy_tag=20 + index,
+        )
     ops.timeSeries("Path", 1, "-dt", dt, "-values", *accel_values, "-factor", 1.0)
     ops.pattern("UniformExcitation", 1, 1, "-accel", 1)
     _transient_ready(ops)
