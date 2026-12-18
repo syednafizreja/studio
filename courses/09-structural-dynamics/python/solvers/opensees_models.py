@@ -75,6 +75,97 @@ def sdof_step():
     return {"displacement_m": ops.nodeDisp(2, 1), "status": status, "excitation": "constant force"}
 
 
+def _transient_ready(ops):
+    ops.constraints("Plain")
+    ops.numberer("Plain")
+    ops.system("BandGeneral")
+    ops.test("NormDispIncr", 1.0e-12, 25, 0)
+    ops.algorithm("Linear")
+    ops.integrator("Newmark", 0.5, 0.25)
+    ops.analysis("Transient")
+
+
+def sdof_history(force_values, dt, displacement=0.0, velocity=0.0, dashpot=0.0):
+    """Relative motion of the classroom oscillator. force_values[i] acts at step i.
+
+    Average acceleration: gamma = 1/2, beta = 1/4. A UniformExcitation is not used
+    here; the caller puts -m*ag into force_values when the load is ground acceleration.
+    """
+    ops = load_ops()
+    ops.wipe()
+    ops.model("basic", "-ndm", 1, "-ndf", 1)
+    ops.node(1, 0.0)
+    ops.node(2, 1.0)
+    ops.fix(1, 1)
+    ops.uniaxialMaterial("Elastic", 1, STIFFNESS_N_PER_M)
+    ops.element("truss", 1, 1, 2, 1.0, 1)
+    if dashpot:
+        ops.uniaxialMaterial("Viscous", 2, dashpot, 1.0)
+        ops.element("zeroLength", 2, 1, 2, "-mat", 2, "-dir", 1)
+    ops.mass(2, MASS_KG)
+    ops.timeSeries("Path", 1, "-dt", dt, "-values", *force_values)
+    ops.pattern("Plain", 1, 1)
+    ops.load(2, 1.0)
+    _transient_ready(ops)
+    if displacement or velocity:
+        ops.setNodeDisp(2, 1, displacement, "-commit")
+        ops.setNodeVel(2, 1, velocity, "-commit")
+    history = [ops.nodeDisp(2, 1)]
+    speeds = [ops.nodeVel(2, 1)]
+    relative = [ops.nodeAccel(2, 1)]
+    for _step in range(len(force_values) - 1):
+        status = ops.analyze(1, dt)
+        if status != 0:
+            raise RuntimeError("OpenSees transient analysis did not complete.")
+        history.append(ops.nodeDisp(2, 1))
+        speeds.append(ops.nodeVel(2, 1))
+        relative.append(ops.nodeAccel(2, 1))
+    return {"displacement_m": history, "velocity_m_s": speeds, "relative_accel_m_s2": relative, "dt_s": dt}
+
+
+def sdof_base_excitation(accel_values, dt, dashpot=0.0):
+    """Ground acceleration through UniformExcitation. Nodal displacement is relative to the ground."""
+    ops = load_ops()
+    ops.wipe()
+    ops.model("basic", "-ndm", 1, "-ndf", 1)
+    ops.node(1, 0.0)
+    ops.node(2, 1.0)
+    ops.fix(1, 1)
+    ops.uniaxialMaterial("Elastic", 1, STIFFNESS_N_PER_M)
+    ops.element("truss", 1, 1, 2, 1.0, 1)
+    if dashpot:
+        ops.uniaxialMaterial("Viscous", 2, dashpot, 1.0)
+        ops.element("zeroLength", 2, 1, 2, "-mat", 2, "-dir", 1)
+    ops.mass(2, MASS_KG)
+    ops.timeSeries("Path", 1, "-dt", dt, "-values", *accel_values, "-factor", 1.0)
+    ops.pattern("UniformExcitation", 1, 1, "-accel", 1)
+    _transient_ready(ops)
+    history = [ops.nodeDisp(2, 1)]
+    relative = [ops.nodeAccel(2, 1)]
+    for _step in range(len(accel_values) - 1):
+        status = ops.analyze(1, dt)
+        if status != 0:
+            raise RuntimeError("OpenSees base excitation did not complete.")
+        history.append(ops.nodeDisp(2, 1))
+        relative.append(ops.nodeAccel(2, 1))
+    return {"relative_displacement_m": history, "relative_accel_m_s2": relative, "dt_s": dt}
+
+
+def three_storey_frequencies():
+    ops = load_ops()
+    ops.wipe()
+    ops.model("basic", "-ndm", 1, "-ndf", 1)
+    for index, coord in enumerate((0.0, 1.0, 2.0, 3.0)):
+        ops.node(index + 1, coord)
+    ops.fix(1, 1)
+    ops.uniaxialMaterial("Elastic", 1, STOREY_STIFFNESS_N_PER_M)
+    for index in range(1, 4):
+        ops.element("truss", index, index, index + 1, 1.0, 1)
+        ops.mass(index + 1, STOREY_MASS_KG)
+    values = ops.eigen("-fullGenLapack", 3)
+    return {"omega_rad_s": sorted(value**0.5 for value in values), "storeys": 3}
+
+
 def shear_frequencies_opensees():
     ops = load_ops()
     ops.wipe()

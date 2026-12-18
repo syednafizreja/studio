@@ -32,13 +32,19 @@ def run_deck(inp_path, executable=None):
     program = executable or find_ccx()
     if program is None:
         raise FileNotFoundError("CalculiX ccx was not found on PATH.")
-    completed = subprocess.run(
-        [program, inp_path.stem],
-        cwd=inp_path.parent,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    def once(args):
+        return subprocess.run(
+            args,
+            cwd=str(inp_path.parent),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    completed = once([program, inp_path.stem])
+    blob = f"{completed.stdout}\n{completed.stderr}"
+    if completed.returncode != 0 and "-i" in blob and "jobname" in blob.lower():
+        completed = once([program, "-i", inp_path.stem])
     return completed
 
 

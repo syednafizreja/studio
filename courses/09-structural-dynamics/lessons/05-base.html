@@ -70,7 +70,7 @@
       <h2 id="worked">Worked example</h2>
       <p>m = 1000 kg and a ground acceleration of 1 m/s^2 gives an instantaneous right-hand side of -1000 N. The static displacement under a constant 1000 N force would be 0.001 m. A ground acceleration that varies at the natural frequency produces a much larger relative displacement, as Lesson 04 would predict for a harmonic force of amplitude 1000 N. The constant-force answer is only the r = 0 limit.</p>
       <h2 id="python">Python</h2>
-      <p><a href="../exercises/base_excitation.py">base_excitation.py</a> prints the harmonic-base pseudo-acceleration and the absolute-acceleration peak, and checks that they differ.</p>
+      <p><a href="../exercises/base_excitation.py">base_excitation.py</a> prints the harmonic-base pseudo-acceleration and the absolute-acceleration peak, and checks that they differ. <a href="../project/run_project.py">run_project.py --solve</a> runs OpenSeesPy <code>UniformExcitation</code> on a synthetic half-sine of 0.5 m/s^2 and 0.2 s. The nodal displacement from that pattern matches the same relative equation integrated independently with Newmark gamma = 1/2 and beta = 1/4. Absolute acceleration is the recorded relative acceleration plus the ground acceleration. The pulse is synthetic. It is not a recorded earthquake. The page does not run OpenSeesPy.</p>
       <h2 id="experiment">Interactive experiment</h2>
       <p><a href="../labs/base.html">Open the base-excitation laboratory</a> computes the same relations in JavaScript. It does not run Python and it does not run OpenSeesPy. Change a number with the keyboard or a pointer. The readout states the unit.</p>
       <h2 id="practice">Practice</h2>
