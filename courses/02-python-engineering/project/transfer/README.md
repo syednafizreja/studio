@@ -9,8 +9,9 @@ This is a second table, not T1 and not `data/bars.csv`. The rows were written fo
 | File | Role |
 | --- | --- |
 | `hanger_bars.csv` | Eight hangers. H6 has no force. H7 has a zero width. H8 has no modulus. |
-| `study.py` | Loads the table, names the bad rows, and stops. You write `member_report` and `save_stress_plot`. |
-| `test_hanger.py` | Rejects a silent zero, checks the plot labels, and locks H1 once your function exists. |
+| `study.py` | Loads the table and calls `member_report` and `save_stress_plot`. Those two functions are still yours to write. |
+| `test_hanger.py` | Starter checks pass now. Two tests stay red until you write the two functions. |
+| `samples/hanger_stress.png` | Created only after both functions exist. Do not commit it. |
 
 ## Command
 
@@ -23,13 +24,31 @@ python -m pytest project\transfer\test_hanger.py
 
 `python -m pytest` with no path still runs the course suite in `tests/`. It does not run this file until you pass the path above.
 
+## Before you write the two functions
+
+`python project\transfer\study.py` loads the CSV, prints the shape and the cells, and names every complete, partial, and rejected row. H6 and H8 stay missing. H7 is rejected. The command then says `member_report` is still an exercise, calculates no stresses, and does not write a figure. It prints the path the figure will use: `project/transfer/samples/hanger_stress.png`.
+
 ## What you write
 
-1. Read the printed shape, the column names, and the blank cells.
-2. Keep H6 and H8 missing. Reject H7. Do not write zero into a blank.
-3. In `member_report`, return `area_mm2`, `stress_mpa`, and `elongation_mm` for one complete row. Use newtons, square metres, and pascals on the way to MPa and mm.
-4. `test_h1_hand_values_once_you_write_member_report` locks H1 with a tolerance. Derive that row by hand, then read the assertion. A match is one arithmetic check.
-5. In `save_stress_plot`, call `label_stress_axes`, plot force against stress for the complete rows only, and save a figure. The axis starts at 0. Both axes name the unit. The 250 MPa line is the course's steel classroom limit. It is not a code check and it is not an allowable stress for the aluminium rows.
-6. Say what the stresses do not establish: a measured member, a code check, or a safe hanger.
+1. `member_report(row)` returns `area_mm2`, `stress_mpa`, and `elongation_mm` for one complete row. Use newtons, square metres, and pascals on the way to MPa and mm. Do not call it on a missing force.
+2. `save_stress_plot(reports, path)` calls `label_stress_axes`, plots force against stress, and saves that path. Skip a report when `accepted` is false or when the force or the stress is missing. Do not draw a missing value as zero. The axis starts at 0. Both axes name the unit. The 250 MPa line is the course's steel classroom limit. It is not a code check and it is not an allowable stress for the aluminium rows.
 
-A passing test shows that your function matches the locked H1 arithmetic. It does not show that a real hanger carries that load.
+`main` already calls those functions. It does not contain a second calculation. After both functions exist, the same `study.py` command prints the result table with units and writes `samples/hanger_stress.png`.
+
+## Tests
+
+From the course folder:
+
+```powershell
+python -m pytest project\transfer\test_hanger.py -k "not once_you_write"
+python -m pytest project\transfer\test_hanger.py
+```
+
+The first command is the starter. It checks the blank rows, the axis helper, and that `main` passes only the five complete names into the two functions. Those tests pass before you write anything.
+
+These two tests fail until you write the functions. The failure is `NotImplementedError`, which is the unfinished exercise, not a broken table:
+
+- `test_h1_hand_values_once_you_write_member_report`
+- `test_save_stress_plot_once_you_write_it`
+
+Derive H1 by hand, then read the assertion. A match is one arithmetic check. It does not show that a real hanger carries that load. The Academy page does not run this file and does not score that sentence.

@@ -6,3 +6,4 @@ __pycache__/
 .pytest_cache/
 .venv/
 courses/06-computational-geometry/project/gmsh-shell.msh
+courses/02-python-engineering/project/transfer/samples/

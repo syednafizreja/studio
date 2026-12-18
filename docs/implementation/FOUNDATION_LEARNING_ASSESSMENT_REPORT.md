@@ -62,6 +62,10 @@ The browser item now asks for hanger H3. The lesson does not print that stress. 
 
 The third-miss rule was already shared. A new test walks hint, step, near, explicit reveal, and a correct entry after reveal on the first item of every bank from Course 01 through Course 16, and asserts that entry is not mastery. Course 03 lesson 00 and Course 10 lesson 00 were exercised in the browser the same way. Their lesson text and question banks were not edited.
 
+## Execution workflow
+
+`study.py` now has one command for both states. Before the learner writes the two functions, it prints the table and the row classes, then stops on `NotImplementedError` without a stress table or a figure. After `member_report` and `save_stress_plot` exist, the same command prints the result table with units and saves `project/transfer/samples/hanger_stress.png`. `main` does not calculate the stress itself. The axis helper draws from 0 to 280 MPa so the 250 MPa classroom line is on the figure. The two `once_you_write` tests stay red until those functions exist. The other hanger tests pass on the starter.
+
 ## Diagnostic examples
 
 - 3750 left as millimetres, or 850 left as millimetres, is a factor-of-1000 partial. The message names the factor and not the metre value.

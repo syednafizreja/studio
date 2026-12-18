@@ -165,6 +165,7 @@ test("the hanger transfer loads locally and leaves the calculation to the learne
   const lesson = read(path.join(course, "lessons", "13-project.html"));
   assert.match(study, /NotImplementedError/);
   assert.equal(study.includes("25.462963"), false);
+  assert.equal(readme.includes("25.462963"), false);
   assert.match(spec, /pytest\.approx/);
   assert.match(spec, /abs=0\.01/);
   assert.match(readme, /python -m pytest project\\transfer\\test_hanger\.py/);
@@ -184,20 +185,23 @@ test("the hanger transfer loads locally and leaves the calculation to the learne
   assert.match(ran.stdout, /H8 partial/);
   assert.match(ran.stdout, /young_GPa/);
   assert.match(ran.stdout, /Not replaced with zero/);
+  assert.match(ran.stdout, /member_report is still an exercise/);
+  assert.match(ran.stdout, /hanger_stress\.png/);
   assert.equal(ran.stdout.includes("stress_mpa"), false);
+  assert.equal(existsSync(path.join(dir, "samples", "hanger_stress.png")), false);
   const stress = (11 * 1000) / ((12 * 36) / 1e6) / 1e6;
   const elongation = ((stress * 1e6) / (200 * 1e9)) * 1.6 * 1000;
   assert.ok(Math.abs(stress - 25.462963) < 1e-6);
   assert.ok(Math.abs(elongation - 0.203704) < 1e-6);
   const passing = spawnSync(
     "python",
-    ["-m", "pytest", "project/transfer/test_hanger.py", "-k", "not hand", "-q"],
+    ["-m", "pytest", "project/transfer/test_hanger.py", "-k", "not once_you_write", "-q"],
     { encoding: "utf8", cwd: course },
   );
   assert.equal(passing.status, 0, `${passing.stdout}\n${passing.stderr}`);
   const pending = spawnSync(
     "python",
-    ["-m", "pytest", "project/transfer/test_hanger.py", "-k", "hand", "-q"],
+    ["-m", "pytest", "project/transfer/test_hanger.py", "-k", "once_you_write", "-q"],
     { encoding: "utf8", cwd: course },
   );
   assert.notEqual(pending.status, 0);

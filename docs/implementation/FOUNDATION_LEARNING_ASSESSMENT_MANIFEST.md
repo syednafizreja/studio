@@ -23,8 +23,8 @@ Branch `feature/foundation-learning-assessment`, parent `ff37c02231dbf54b558ea48
 | `docs/implementation/FOUNDATION_LEARNING_ASSESSMENT_TEST_REPORT.md` | Suite and browser evidence |
 | `docs/implementation/NEXT_IMPLEMENTATION_SEQUENCE.md` | Slice 04 is on this branch and is not merged |
 | `courses/02-python-engineering/project/transfer/hanger_bars.csv` | Eight hangers, including a blank force, a zero width, and a blank modulus |
-| `courses/02-python-engineering/project/transfer/study.py` | Local starter. Load and reject are written. The calculation and the plot are not |
-| `courses/02-python-engineering/project/transfer/test_hanger.py` | Rejection, axis labels, and one locked hand value |
+| `courses/02-python-engineering/project/transfer/study.py` | One command. It calls the two learner functions and stops cleanly while they are unfinished |
+| `courses/02-python-engineering/project/transfer/test_hanger.py` | Starter checks, plus two tests that stay red until the functions exist |
 | `courses/02-python-engineering/project/transfer/README.md` | Files and the exact commands |
 | `courses/02-python-engineering/lessons/13-project.html` | Links the transfer files and says the page does not run them |
 | `courses/02-python-engineering/exercises/RUN.md` | The same commands beside the existing install |

@@ -129,4 +129,4 @@ python project\transfer\study.py
 python -m pytest project\transfer\test_hanger.py
 ```
 
-`study.py` loads `hanger_bars.csv`, names the blank and non-positive rows, and does not calculate them. You write `member_report` and `save_stress_plot`. The brief is `project/transfer/README.md`. The Academy page does not run the file.
+Before `member_report` and `save_stress_plot` exist, `study.py` prints the table and the row classes, then stops without a figure. After you write both, the same command prints the stresses and saves `project/transfer/samples/hanger_stress.png`. Starter tests pass with `-k "not once_you_write"`. The two `once_you_write` tests fail until those functions exist. The brief is `project/transfer/README.md`. The Academy page does not run the file.

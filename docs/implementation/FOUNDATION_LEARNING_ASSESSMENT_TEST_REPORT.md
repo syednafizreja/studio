@@ -89,3 +89,13 @@ The hanger check runs `project/transfer/study.py`, which exits 0, names H6, H7, 
 Edge 159.0.4402.55 again. Lesson 13 at the eight widths did not overflow. Course 03 lesson 00 and Course 10 lesson 00, by keyboard: three misses did not show `10.0` or `0.2000`, the hint, step, and near-worked structure appeared in that order, the reveal showed the formatted value, and entering it did not award mastery. Lesson 13's practice miss for H3 did not show 16.41. A screen reader is still not installed, so that pass remains outstanding.
 
 Screenshots for this pass, outside the repository: `lesson13-transfer-360.png`, `lesson13-transfer-1280.png`, `lesson13-practice-390.png`, `course03-reveal-1280.png`, `course10-reveal-1280.png`, and `lesson08-transfer-1280.png`.
+
+## Workflow wiring
+
+`main` now classifies every row, then calls `member_report` on the complete rows only and `save_stress_plot` on those reports. While either function still raises `NotImplementedError`, the command exits 0, prints that the function is still an exercise, and does not write `samples/hanger_stress.png` or a stress table.
+
+Starter tests, `pytest project/transfer/test_hanger.py -k "not once_you_write"`: 5 passed. They cover the blank and rejected rows, the axis helper from 0 to 280 MPa, the stop before a calculation, and a monkeypatched run in which only H1 to H5 reach the calculation and the plot.
+
+Learner tests, `-k once_you_write`: 2 failed with `NotImplementedError` on the published starter. They are `test_h1_hand_values_once_you_write_member_report` and `test_save_stress_plot_once_you_write_it`. A reference implementation that is not in the repository was substituted only long enough to run those two tests: both passed, and the saved file was a PNG of 20421 bytes whose vertical axis ran from 0 to 280, with five complete hangers and neither H6 nor H7. The independent H1 values remain 432 mm2, 25.46296296 MPa, and 0.20370370 mm.
+
+`node --test` after this wiring, again on Python 3.12.15 and pymoo 0.6.2: **253 passed, 0 failed, 96.3 s**. The count is unchanged from the quality pass because the new hanger checks sit inside the existing test. The 251-pass run remains the baseline recorded above.
