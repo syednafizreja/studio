@@ -5,6 +5,8 @@ Modulus 200 GPa, Poisson 0.3, tensile traction 100 MPa.
 Left edge fixed in x. One node fixed in y. Top and bottom traction free.
 """
 
+import json
+import math
 from pathlib import Path
 
 from academy_sim.quadmesh import rectangle_quads
@@ -116,18 +118,73 @@ def write_inp(mesh, path):
     return {"points": points, "quads": quads, "groups": groups, "anchor": anchor, "forces": forces}
 
 
-def write_vtu(path, model, displacements):
-    """ASCII VTU of the solver displacement. Deformation is not scaled."""
+def save_model(path, model):
+    payload = {
+        "points": {str(tag): [coords[0], coords[1]] for tag, coords in model["points"].items()},
+        "quads": model["quads"],
+        "groups": {name: list(tags) for name, tags in model["groups"].items()},
+        "anchor": model["anchor"],
+    }
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def load_model(path):
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    return {
+        "points": {int(tag): (coords[0], coords[1]) for tag, coords in payload["points"].items()},
+        "quads": payload["quads"],
+        "groups": {name: [int(tag) for tag in tags] for name, tags in payload["groups"].items()},
+        "anchor": int(payload["anchor"]),
+    }
+
+
+def element_stresses(dat_text):
+    """Mean CPS4 stress on each element, in pascals.
+
+    A .dat stress line is the element, then the integration point, then
+    sxx, syy, szz, sxy. `_blocks` drops the element id, so column 0 of a
+    stored row is the integration point. The mean uses that element's rows
+    only. Von Mises is the plane-stress value of those mean components.
+    Nothing is copied onto a neighbouring element, and nothing is extrapolated
+    to the nodes.
+    """
+    fields = {}
+    for element, rows in _blocks(dat_text, "stresses").items():
+        if not rows or any(len(row) < 5 for row in rows):
+            raise RuntimeError(f"element {element} did not print sxx, syy, and sxy")
+        sxx = sum(row[1] for row in rows) / len(rows)
+        syy = sum(row[2] for row in rows) / len(rows)
+        txy = sum(row[4] for row in rows) / len(rows)
+        mises = math.sqrt(max(0.0, sxx * sxx - sxx * syy + syy * syy + 3.0 * txy * txy))
+        fields[element] = {
+            "stress_xx_pa": sxx,
+            "stress_yy_pa": syy,
+            "stress_xy_pa": txy,
+            "von_mises_pa": mises,
+            "integration_points": len(rows),
+        }
+    return fields
+
+
+def write_vtu(path, model, displacements, stresses):
+    """ASCII VTU. Coordinates stay on the mesh. Displacement is not magnified."""
     points = model["points"]
     quads = model["quads"]
     tags = sorted(points)
+    missing = [element for element in range(1, len(quads) + 1) if element not in stresses]
+    if missing:
+        raise RuntimeError(f"no stress row for element {missing[0]}")
     coords = []
     disp = []
+    magnitude = []
     for tag in tags:
         x, y = points[tag]
-        ux, uy, _uz = displacements.get(tag, (0.0, 0.0, 0.0))
-        coords.append(f"{x:.8g} {y:.8g} 0")
-        disp.append(f"{ux:.8g} {uy:.8g} 0")
+        ux, uy, uz = displacements.get(tag, (0.0, 0.0, 0.0))[:3]
+        coords.append(f"{x:.10g} {y:.10g} 0")
+        disp.append(f"{ux:.10g} {uy:.10g} {uz:.10g}")
+        magnitude.append(f"{math.hypot(ux, uy, uz):.10g}")
     connectivity = []
     offsets = []
     cursor = 0
@@ -136,7 +193,10 @@ def write_vtu(path, model, displacements):
         connectivity.append(" ".join(str(index[tag]) for tag in quad))
         cursor += 4
         offsets.append(str(cursor))
-    types = " ".join(["9"] * len(quads))
+
+    def cells(name):
+        return " ".join(f"{stresses[element][name]:.10g}" for element in range(1, len(quads) + 1))
+
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
@@ -149,8 +209,24 @@ def write_vtu(path, model, displacements):
             '<DataArray type="Float64" Name="displacement_m" NumberOfComponents="3" format="ascii">',
             " ".join(disp),
             "</DataArray>",
+            '<DataArray type="Float64" Name="displacement_magnitude_m" NumberOfComponents="1" format="ascii">',
+            " ".join(magnitude),
+            "</DataArray>",
             "</PointData>",
-            "<CellData></CellData>",
+            "<CellData>",
+            '<DataArray type="Float64" Name="stress_xx_pa" NumberOfComponents="1" format="ascii">',
+            cells("stress_xx_pa"),
+            "</DataArray>",
+            '<DataArray type="Float64" Name="stress_yy_pa" NumberOfComponents="1" format="ascii">',
+            cells("stress_yy_pa"),
+            "</DataArray>",
+            '<DataArray type="Float64" Name="stress_xy_pa" NumberOfComponents="1" format="ascii">',
+            cells("stress_xy_pa"),
+            "</DataArray>",
+            '<DataArray type="Float64" Name="von_mises_pa" NumberOfComponents="1" format="ascii">',
+            cells("von_mises_pa"),
+            "</DataArray>",
+            "</CellData>",
             "<Points>",
             '<DataArray type="Float64" NumberOfComponents="3" format="ascii">',
             " ".join(coords),
@@ -164,7 +240,7 @@ def write_vtu(path, model, displacements):
             " ".join(offsets),
             "</DataArray>",
             '<DataArray type="UInt8" Name="types" format="ascii">',
-            types,
+            " ".join(["9"] * len(quads)),
             "</DataArray>",
             "</Cells>",
             "</Piece>",
@@ -177,17 +253,25 @@ def write_vtu(path, model, displacements):
 
 
 def _blocks(dat_text, marker):
+    """Rows after each `marker` header. A later block for the same id is kept last.
+
+    A blank line directly under the header is not the end of the block. The
+    blank line after the first data row is. Buckling decks print a reference
+    field and then the eigenmode; the mode is the last block.
+    """
     rows = {}
     collecting = False
+    seen = False
     for line in dat_text.splitlines():
         lower = line.lower()
         if marker in lower and "for set" in lower:
             collecting = True
+            seen = False
             continue
         if not collecting:
             continue
         if not line.strip():
-            if rows:
+            if seen:
                 collecting = False
             continue
         parts = line.split()
@@ -196,6 +280,7 @@ def _blocks(dat_text, marker):
         except (ValueError, IndexError):
             collecting = False
             continue
+        seen = True
         rows.setdefault(key, []).append(tuple(float(part) for part in parts[1:]))
     return rows
 

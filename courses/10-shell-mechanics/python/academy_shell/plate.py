@@ -10,6 +10,7 @@ from pathlib import Path
 COURSES = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(COURSES / "08-structural-simulation" / "python"))
 
+from academy_shell.shell_vtu import corner_normal, write_vtu
 from academy_sim.quadmesh import rectangle_quads
 from academy_sim.strip import _blocks, _wrapped
 from solvers.calculix_run import run_deck
@@ -45,6 +46,8 @@ def write_plate(path, nx=10, ny=2):
     lines.extend(_wrapped(groups["left"]))
     lines.append("*NSET, NSET=NRIGHT")
     lines.extend(_wrapped(groups["right"]))
+    lines.append("*NSET, NSET=NALL")
+    lines.extend(_wrapped(sorted(points)))
     lines.extend([
         "*MATERIAL, NAME=STEEL",
         "*ELASTIC",
@@ -65,11 +68,35 @@ def write_plate(path, nx=10, ny=2):
     lines.extend(["*STEP", "*STATIC", "*CLOAD"])
     for tag, share in shares.items():
         lines.append(f"{tag}, 3, {-TIP_N * share:.10g}")
-    lines.extend(["*NODE PRINT, NSET=NRIGHT", "U", "*END STEP", ""])
+    lines.extend(["*NODE PRINT, NSET=NALL", "U", "*END STEP", ""])
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines), encoding="utf-8")
-    return {"points": points, "groups": groups}
+    nodes = {tag: (coords[0], coords[1], 0.0) for tag, coords in points.items()}
+    if any(corner_normal(nodes, quad)[2] <= 0.0 for quad in quads):
+        raise RuntimeError("an S4 quad does not have a +z normal")
+    return {
+        "points": points,
+        "quads": quads,
+        "groups": groups,
+        "thickness_m": THICKNESS_M,
+        "modulus_pa": MODULUS_PA,
+        "poisson": POISSON,
+        "element": "S4",
+    }
+
+
+def write_plate_vtu(path, model, displacements):
+    """Nodal displacement in metres. Coordinates stay on the flat mesh."""
+    tags = sorted(model["points"])
+    index = {tag: position for position, tag in enumerate(tags)}
+    coordinates = [(model["points"][tag][0], model["points"][tag][1], 0.0) for tag in tags]
+    cells = [[index[tag] for tag in quad] for quad in model["quads"]]
+    values = []
+    for tag in tags:
+        ux, uy, uz = displacements.get(tag, (0.0, 0.0, 0.0))[:3]
+        values.append((ux, uy, uz))
+    write_vtu(path, coordinates, cells, {"displacement_m": values})
 
 
 def tip_displacement(model, dat_text):

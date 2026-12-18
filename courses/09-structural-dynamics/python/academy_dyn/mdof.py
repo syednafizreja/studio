@@ -64,6 +64,29 @@ def participation(mass=STOREY_MASS_KG):
     return {"gamma": tuple(factors), "effective_kg": tuple(effective), "total_kg": sum(effective)}
 
 
+def uniform_shear_matrices(storeys, mass=STOREY_MASS_KG, stiffness=STOREY_STIFFNESS_N_PER_M, dashpot=0.0):
+    """Mass, damping, and stiffness for a uniform shear building.
+
+    Floor 1 is the first free floor. The matrix is storeys by storeys.
+    A storey dashpot uses the same pattern as the storey stiffness.
+    """
+    if storeys < 1:
+        raise ValueError("a shear building needs at least one free floor")
+    stiff = [[0.0 for _column in range(storeys)] for _row in range(storeys)]
+    stiff[0][0] += stiffness
+    for level in range(storeys - 1):
+        stiff[level][level] += stiffness
+        stiff[level + 1][level + 1] += stiffness
+        stiff[level][level + 1] -= stiffness
+        stiff[level + 1][level] -= stiffness
+    mass_matrix = [[mass if row == column else 0.0 for column in range(storeys)] for row in range(storeys)]
+    if dashpot:
+        damping = [[dashpot / stiffness * value for value in row] for row in stiff]
+    else:
+        damping = [[0.0 for _column in range(storeys)] for _row in range(storeys)]
+    return mass_matrix, damping, stiff
+
+
 def orthogonality(mass=STOREY_MASS_KG):
     shapes = shear_shapes()
     return _dot_mass(shapes[0], shapes[1], mass)

@@ -1,0 +1,47 @@
+# Course 09 project
+
+The page does not run OpenSeesPy. Paths are resolved from this script, so the shell can start in another directory.
+
+```
+python -I path/to/project/run_project.py
+python -I path/to/project/run_project.py --check
+python -I path/to/project/run_project.py --solve
+python -I path/to/project/run_project.py --all
+```
+
+No arguments prints the historical oscillator, the refused plastic demand, and the diaphragm check. `--check` prints the closed-form period and the three shear-building frequencies and says whether OpenSeesPy imports. `--solve` runs the solvers and writes `project/out/three_storey.csv`. `--all` also writes four PNG figures. `project/out/` is gitignored.
+
+## Environment
+
+Python 3.12. The course requirements are numpy, scipy, matplotlib, and pytest. OpenSeesPy 3.8.0.0 was the local solver. Do not install packages into a global interpreter if a project environment already exists. The checked local interpreter is `C:\Users\ASUS\Research\studio-implementation-2026-12-17\py312-test\Scripts\python.exe`.
+
+## Model
+
+One mass of 1000 kg and one stiffness of 1e6 N/m, then the same pair in each storey of a three-storey shear building. Damping ratio 0.05. The storey dashpot is `2 zeta sqrt(k m)`, about 3162.3 N s/m, in the same pattern as the stiffness. The ground acceleration is `0.5 sin(2 pi t / 0.2)` m/s^2 for `t <= 0.2` s and zero after that. It is synthetic. It is not a recorded earthquake.
+
+OpenSees uses `UniformExcitation` in direction 1, Newmark gamma = 1/2 and beta = 1/4. Nodal displacement, velocity, and acceleration are relative to the ground. Absolute acceleration is relative acceleration plus the ground acceleration.
+
+The independent check is a matrix Newmark step on
+
+```
+M = 1000 I
+K = 1e6 * [[2, -1, 0], [-1, 2, -1], [0, -1, 1]]
+```
+
+with `C` the same pattern as `K` scaled by the storey dashpot. It does not call OpenSees.
+
+## Checked result
+
+Closed-form frequencies are about 14.0735, 39.4330, and 56.9823 rad/s. OpenSees matches them, and the mode-shape order matches `uniform_shear_shape`.
+
+On `dt = 0.002` s for 0.4 s, the largest absolute gap between OpenSees and the matrix Newmark was about 3e-17 m. The peak relative displacement was 0.003092 m. At 0.4 s the roof was 0.001510 m. The same roof at `dt = 0.01` s was 0.001499 m. The difference is about 1.2e-5 m. Average acceleration did not blow up. The two histories are still not the same number, so stability is not a claim of arbitrary time-step accuracy.
+
+OpenSees prints `ZeroLength::setDomain` because each dashpot spans the storey length of 1 m. The force law matched the independent dashpot. The warning was not removed by shortening the element, which would change the spring.
+
+## Outputs
+
+`three_storey.csv` columns are time in seconds, ground acceleration in m/s^2, and for each floor the relative displacement in metres, relative velocity in m/s, relative acceleration in m/s^2, and absolute acceleration in m/s^2. The plots are the ground acceleration, the relative floor displacements, the absolute floor accelerations, and the OpenSees mode shapes. The mode-shape figure is the solver eigenvector, scaled to a unit peak. It is not a static deflection.
+
+## Limits
+
+No recorded earthquake, no code spectrum, no geometric stiffness, no laboratory specimen. A passing comparison is not professional competence.

@@ -312,3 +312,7 @@ The record still uses `studio-arrows-cleared`, `academy-learn-v1`, and `academy-
 
 On a wide screen the force picture stays on the left and the live check, the task, and Try stay in a panel beside it. On a narrow screen they stack, and the picture keeps a bounded height so the buttons are not covered. Help and the theme control sit in the header instead of over the page. The pass and fail rule is unchanged.
 
+## 2026-12-18 - The Course 08 column factor is not an Euler screen
+
+`column_buckle.inp` places 1000 N in the static step. The `*BUCKLE` step has no `*CLOAD`. CalculiX scales the load written in the buckling step, so the printed factor is not an Euler multiplier of that 1000 N. Windows 2.22 printed 732.8435, Ubuntu 2.21 parsed a non-finite first factor, and Windows 2.24 `ccx_i4_static` printed 18.43138. The band from 50 to 5000 described the 2.22 print. It was withdrawn. The page check remains the analytical Euler load. The buckling comparison that does put a reference load inside `*BUCKLE` is the Course 10 simply supported S8R plate against `plate_ncr`.
+

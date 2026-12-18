@@ -30,10 +30,11 @@ Windows 10.0.26300.
 | NumPy | 2.5.5 | import succeeded |
 | SciPy | 1.18.1 | installed. The shear frequencies use the course closed form, not a SciPy call. |
 | pandas | 3.1.2 | installed. This release does not need it for the checks. |
-| Matplotlib | 3.11.2 | installed. The checked figures are VTU text and CalculiX `.dat` tables. |
-| ParaView and pvpython | not on PATH | not run |
-| ccx2paraview | not installed | not vendored. The strip writer emits VTK XML directly from the `.dat` displacements. |
-| CI | Ubuntu `calculix-ccx`, plus pip `openseespy` and `gmsh` | GitHub Actions already installed CalculiX. Gmsh was added to that install line. |
+| Matplotlib | 3.11.2 | Agg backend. Course 09 writes PNG files under `project/out/`. |
+| meshio | 5.3.5 | installed in the local test environment and on the CI pip line. It reads the strip VTU. |
+| ParaView and pvpython | not on PATH | the GUI was not opened |
+| ccx2paraview | not installed | not vendored. The writers emit VTK XML from the CalculiX tables. |
+| CI | Ubuntu `calculix-ccx`, Python 3.12, pip `openseespy`, `gmsh`, and `meshio` | The job fails if `ccx` is missing. `node --test` remains. A second step runs `python -m pytest` on the Course 08, 09, and 10 solver tests with `REQUIRE_SOLVERS=1`, so a missing solver is a failure rather than a skip. |
 
 `ccx_i8.exe` from the same zip did not start (missing DLL). The static i4 executable did.
 
@@ -57,9 +58,13 @@ Checked on CalculiX 2.24, meshes 4 by 2 and 8 by 4:
 | sigma_x | 100 MPa | 100 MPa |
 | sigma_y | 0 | numerical noise below 1 Pa on the coarse mesh, and under 1 Pa on the fine mesh after averaging |
 
-One vertical restraint removes the rigid mode. The top and bottom edges are not fixed. Output is under `project/out/`, which is gitignored. `strip_8.vtu` carries `displacement_m` with three components. ParaView was not opened.
+One vertical restraint removes the rigid mode. The top and bottom edges are not fixed. Output is under `project/out/`, which is gitignored.
 
-The older `column_buckle.inp` factor on this 2.24 binary was about 18.4, outside the 50 to 5000 band recorded for the 2.22 build. That deck is still not an Euler load. The assertion was not widened.
+`strip_8.vtu` carries `displacement_m` and `displacement_magnitude_m` on the points, in metres, and `stress_xx_pa`, `stress_yy_pa`, `stress_xy_pa`, and `von_mises_pa` on the cells. Each cell stress is the mean of that element's integration points. Von Mises is the plane-stress value of those means. Coordinates are not magnified. meshio 5.3.5 read the file. ParaView was not opened.
+
+`--check`, `--mesh`, `--solve`, and `--convert` do different work. `--convert` reads the existing `.dat` and does not call CalculiX.
+
+The column deck's first factor on this 2.24 binary is 18.43138. Windows 2.22 printed 732.8435. Ubuntu 2.21 parsed a non-finite first factor. The `*BUCKLE` step contains no `*CLOAD`, so none of these is the Euler multiplier of about 1028. The 50 to 5000 screen was withdrawn rather than widened.
 
 ## Course 09
 
@@ -67,7 +72,11 @@ The older `column_buckle.inp` factor on this 2.24 binary was about 18.4, outside
 
 OpenSeesPy `UniformExcitation` nodal displacement matched the equivalent force `-m a_g` and an independent Newmark integrator (`gamma = 1/2`, `beta = 1/4`) to better than 1e-8 m, with 5 percent damping. Absolute acceleration reconstructed as relative acceleration plus ground acceleration matched `(-c v - k u) / m`.
 
-A three-storey shear building matched `uniform_shear_frequencies(3)` to about 1e-14 rad/s. The frequencies are about 14.073, 39.433, and 56.982 rad/s for 1000 kg and 1e6 N/m. A step of 0.01 s does not reproduce the 0.002 s history. Unconditional stability of average acceleration is not accuracy at an arbitrary step.
+A three-storey shear building matched `uniform_shear_frequencies(3)`. The frequencies are about 14.0735, 39.4330, and 56.9823 rad/s for 1000 kg and 1e6 N/m, and the OpenSees eigenvectors follow `uniform_shear_shape` once each vector is scaled.
+
+The same synthetic pulse drives `UniformExcitation` on that building. Storey dashpots use `c = 2 zeta sqrt(k m)` with zeta = 0.05. An independent matrix Newmark on the same `M`, `C`, and `K` matched the OpenSees relative displacement to about 3e-17 m over 0.4 s at `dt = 0.002` s. The peak relative displacement was 0.003092 m. At 0.4 s the roof was 0.001510 m with `dt = 0.002` s and 0.001499 m with `dt = 0.01` s. The difference is about 1.2e-5 m. The coarse step did not diverge. It is still not the fine-step value. OpenSees warns that each zeroLength dashpot has length 1 m. The comparison used that warning as printed.
+
+`project/out/three_storey.csv` is the OpenSees history, with units in the header. The plots use the Agg backend. They are not a reconstruction drawn from the Newmark arrays.
 
 ## Course 10
 
@@ -75,7 +84,18 @@ The force-density joint with supports 2 m apart, density 500 N/m, and a downward
 
 The S4 cantilever plate, 1 m by 0.05 m by 0.01 m, E = 200 GPa, nu = 0, tip load 10 N, displaced -0.003990 m. The beam formula is -0.004 m. Poisson ratio is 0 so the plate rigidity is the beam EI. This is a shell section, not CPS4.
 
-Scordelis n4 on CalculiX 2.24 gave a most negative vertical displacement of -0.30325 m, against the course target 0.3024. The same pair, 0.29802 and 0.30325, was already recorded for a 2.23 run. This rerun confirms it. It is a numerical benchmark, not an experiment. Linear eigenvalue buckling of the old column deck was not adopted as a new result.
+Scordelis n4 on CalculiX 2.24 again placed the most negative vertical displacement within 0.005 m of -0.3024. The shell normals from the first corner of each S8R element agree in direction. Thickness is 0.25 m and E is 4.32e8 Pa. This is a static benchmark. It is not a buckling result. `scordelis_n4.vtu` stores the printed displacement. The ParaView window was not opened.
+
+The buckling comparison is a simply supported square plate, side 1 m, thickness 0.01 m, E = 200 GPa, Poisson ratio 0.3, S8R from a Gmsh quad mesh. w = 0 on every edge, rotations free, u = 0 on x = 0, v = 0 on y = 0. The reference stress is 1 MPa, applied as a consistent quadratic force inside `*BUCKLE`. The reference line load is 10000 N/m. `plate_ncr` is 723048 N/m.
+
+| Mesh | Factor | Critical line load | Ratio to N_cr |
+| --- | --- | --- | --- |
+| 8 by 8 | 71.87273 | 718727 N/m | 0.9940 |
+| 12 by 12 | 71.68309 | 716831 N/m | 0.9914 |
+
+The mode is the last displacement block. Its peak transverse component is near the centre. The 12 by 12 result is slightly farther from `N_cr` than the 8 by 8 result, so the pair is not a convergence proof and not a physical validation. An S4 probe of the same supports was about 37 percent high at 8 by 8 and farther at 12 by 12, and was not adopted. Holding only two points instead of the straight loaded edge gave a factor near 79.4 on one 8 by 8 S8R probe. A linear eigenvalue is not a collapse load.
+
+The two-cable joint remains a cable joint. It is not a shell.
 
 ## Commands
 
@@ -89,7 +109,7 @@ python -I project/run_project.py --solve
 python -I project/run_project.py --all
 ```
 
-Course 09 has no separate mesh command. `--check` and `--solve` run the OpenSees comparison. Paths are resolved from the script file, so the shell's current directory does not have to be the script directory if you pass the script path.
+Course 08 separates `--check`, `--mesh`, `--solve`, and `--convert`. Course 09 uses `--check` for the closed form and `--solve` for OpenSees. Course 10 uses `--check` for the analytical set, `--solve` for the S4 plate and Scordelis, and `--all` for those runs plus the S8R plate buckling. Paths are resolved from the script file. The Node suite and the Python solver step are different CI commands. A green Node count does not replace the pytest step.
 
 ## Rubric
 
@@ -106,4 +126,4 @@ A project response needs all of these, not a single displacement:
 
 ## What this release does not do
 
-It does not add a lesson or a laboratory. It does not change prerequisites, colours, or progress keys. It does not open ParaView. It does not vendor ccx2paraview. It does not treat the column buckling factor as an Euler load. It does not claim a physical experiment or professional competence.
+It does not add a lesson or a laboratory. It does not change prerequisites, colours, or progress keys. It does not open ParaView. It does not vendor ccx2paraview. It does not treat the column buckling factor as an Euler load. It does not treat the S8R plate ratio as an experiment or as proof that a finer mesh has converged. It does not claim professional competence.

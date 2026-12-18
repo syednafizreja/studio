@@ -2,7 +2,27 @@
 
 Two models. Two theories. Neither one is asked to impersonate the other.
 
-The page does not run Python. Run `python -I project/run_project.py` from the course directory. `python -I project/run_project.py --all` also builds the Gmsh strip and, when `CCX` or `ccx` is available, solves it.
+The page does not run Python. From any working directory:
+
+```
+python -I path/to/project/run_project.py
+python -I path/to/project/run_project.py --check
+python -I path/to/project/run_project.py --mesh
+python -I path/to/project/run_project.py --solve
+python -I path/to/project/run_project.py --convert
+python -I path/to/project/run_project.py --all
+```
+
+`--check` prints the analytical strip and whether Gmsh and CalculiX can be found. It does not mesh. `--mesh` writes `project/out/strip_8.msh`, `strip_8.inp`, and `strip_8.json`. `--solve` runs CalculiX on that input and stops if the input is missing. `--convert` writes `strip_8.vtu` from the existing `.dat` and does not run CalculiX. `--all` is those three steps in order. Generated files stay in `project/out/`, which is gitignored.
+
+On this Windows machine the checked executable is `ccx_i4_static.exe` from the CalculiX 2.24 bundle, stored outside the repository. PowerShell:
+
+```
+$env:Path = "C:\Users\ASUS\Research\studio-implementation-2026-12-17\py312-test\Scripts;" + $env:Path
+$env:CCX = "C:\Users\ASUS\Research\studio-structural-simulation\ccx-win\extracted\calculix_2.24_4win\ccx_i4_static.exe"
+```
+
+`CCX` may be a full path, including a path that contains spaces. The runner passes that path as one argument. Names also recognised on `PATH` are `ccx`, `ccx.exe`, `ccx_i4_static.exe`, `ccx_static.exe`, and `ccx_dynamic.exe`. Ubuntu `calculix-ccx` provides `ccx`. `ccx_i8.exe` from the same zip did not start. Do not install the solver into the repository.
 
 ## Part A. CalculiX plane-stress patch
 
@@ -34,7 +54,11 @@ Supports: every left node has u_x = 0. One bottom-left node has u_y = 0. The top
 
 Reference, derived before the solver: axial strain 0.0005, extension 0.0005 m, height contraction 0.00003 m, resultant 200000 N, sigma_x = 100 MPa, sigma_y = 0.
 
-Solver: CalculiX `*STATIC`. The checked `.dat` on CalculiX 2.24 matched those values on a 4 by 2 mesh and an 8 by 4 mesh. The script writes `project/out/strip_8.vtu` with the nodal displacement in metres. ParaView was not installed here, so the VTU was checked as a file rather than opened in the ParaView window. The drawing scale is 1. A magnified view would not be the physical displacement.
+Solver: CalculiX `*STATIC`. The checked `.dat` on CalculiX 2.24 matched those values on a 4 by 2 mesh and an 8 by 4 mesh.
+
+`strip_8.vtu` is ASCII VTK XML. Point data: `displacement_m` (three components, metres) and `displacement_magnitude_m`. Cell data: `stress_xx_pa`, `stress_yy_pa`, `stress_xy_pa`, and `von_mises_pa`. A cell value is the mean of that element's integration-point stresses. Von Mises uses the plane-stress formula on those mean components. No integration point is copied onto a neighbour, and the point coordinates are not magnified. meshio 5.3.5 read the file in the local test environment and on the CI install line. The ParaView window was not opened.
+
+Troubleshooting: if `--solve` says the input is missing, run `--mesh`. If `--convert` says the table is missing, run `--solve`. If CalculiX is missing, the message names `ccx` and no displacement is invented.
 
 This strip is not the 6 m beam from Course 07.
 

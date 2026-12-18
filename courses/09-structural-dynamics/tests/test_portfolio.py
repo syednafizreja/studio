@@ -1,6 +1,8 @@
 """OpenSeesPy against an independent Newmark step and the shear-building formula."""
 
+import csv
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -8,12 +10,22 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
 
-pytest.importorskip("openseespy")
+if os.environ.get("REQUIRE_SOLVERS") == "1":
+    import openseespy  # noqa: F401
+else:
+    pytest.importorskip("openseespy")
 
-from academy_dyn.constants import MASS_KG, STIFFNESS_N_PER_M
-from academy_dyn.integrate import newmark
-from academy_dyn.mdof import uniform_shear_frequencies
-from solvers.opensees_models import sdof_base_excitation, sdof_history, three_storey_frequencies
+from academy_dyn.constants import MASS_KG, STIFFNESS_N_PER_M, STOREY_MASS_KG, STOREY_STIFFNESS_N_PER_M, ZETA
+from academy_dyn.history import HEADER, write_history_csv, write_history_plots
+from academy_dyn.integrate import newmark, newmark_system
+from academy_dyn.mdof import uniform_shear_frequencies, uniform_shear_matrices, uniform_shear_shape
+from solvers.opensees_models import (
+    sdof_base_excitation,
+    sdof_history,
+    three_storey_base_excitation,
+    three_storey_frequencies,
+    three_storey_modes,
+)
 
 
 def _ground(time):
@@ -50,6 +62,100 @@ def test_uniform_excitation_matches_newmark_and_states_relative_motion():
     absolute = base["relative_accel_m_s2"][index] + accel[index]
     from_equation = (-damping * forced["velocity_m_s"][index] - STIFFNESS_N_PER_M * forced["displacement_m"][index]) / MASS_KG
     assert absolute == pytest.approx(from_equation, abs=1e-6)
+
+
+def _dashpot():
+    return 2.0 * ZETA * math.sqrt(STOREY_STIFFNESS_N_PER_M * STOREY_MASS_KG)
+
+
+def _force_at(time, mass):
+    scale = -_ground(time)
+    return [scale * mass[row][row] for row in range(3)]
+
+
+def test_shear_matrices_match_the_three_storey_building():
+    mass, damping, stiff = uniform_shear_matrices(3, dashpot=0.0)
+    assert stiff[0][0] == pytest.approx(2.0 * STOREY_STIFFNESS_N_PER_M)
+    assert stiff[2][2] == pytest.approx(STOREY_STIFFNESS_N_PER_M)
+    assert stiff[0][1] == pytest.approx(-STOREY_STIFFNESS_N_PER_M)
+    assert stiff[1][0] == pytest.approx(-STOREY_STIFFNESS_N_PER_M)
+    assert mass[1][1] == pytest.approx(STOREY_MASS_KG)
+    assert damping[0][0] == 0.0
+
+
+def test_modes_follow_the_closed_form_order():
+    analytical = [uniform_shear_shape(3, mode) for mode in (1, 2, 3)]
+    for (omega, shape), expect, reference in zip(three_storey_modes(), uniform_shear_frequencies(3), analytical):
+        assert omega == pytest.approx(expect, rel=1e-8, abs=1e-8)
+        pivot = max(range(3), key=lambda index: abs(reference[index]))
+        scale = reference[pivot] / shape[pivot]
+        for left, right in zip(reference, shape):
+            assert left == pytest.approx(scale * right, rel=1e-6, abs=1e-8)
+
+
+def test_three_storey_transient_matches_matrix_newmark(tmp_path):
+    import numpy as np
+
+    dt = 0.002
+    steps = 200
+    accel = [_ground(index * dt) for index in range(steps + 1)]
+    mass, damping, stiff = uniform_shear_matrices(3, dashpot=_dashpot())
+    building = three_storey_base_excitation(accel, dt, dashpot=_dashpot())
+    independent = newmark_system(mass, damping, stiff, lambda time: _force_at(time, mass), dt, steps)
+    gap = max(
+        abs(building["relative_displacement_m"][floor][index] - independent["displacement"][index][floor])
+        for floor in range(3)
+        for index in range(steps + 1)
+    )
+    assert gap < 1.0e-6
+    index = 25
+    displacement = np.array([building["relative_displacement_m"][floor][index] for floor in range(3)])
+    velocity = np.array([building["relative_velocity_m_s"][floor][index] for floor in range(3)])
+    relative = np.array([building["relative_acceleration_m_s2"][floor][index] for floor in range(3)])
+    residual = (
+        np.asarray(mass) @ relative
+        + np.asarray(damping) @ velocity
+        + np.asarray(stiff) @ displacement
+        + np.asarray(mass) @ np.ones(3) * accel[index]
+    )
+    assert np.max(np.abs(residual)) < 1.0e-6
+    absolute = relative + accel[index]
+    from_equation = np.linalg.solve(np.asarray(mass), -(np.asarray(damping) @ velocity + np.asarray(stiff) @ displacement))
+    assert absolute == pytest.approx(from_equation, abs=1.0e-6)
+    peak = max(abs(value) for floor in building["relative_displacement_m"] for value in floor)
+    assert 1.0e-6 < peak < 0.05
+    assert all(math.isfinite(value) for floor in building["relative_velocity_m_s"] for value in floor)
+    path = write_history_csv(tmp_path / "three_storey.csv", building, accel, dt)
+    with path.open(encoding="utf-8", newline="") as handle:
+        rows = list(csv.reader(handle))
+    assert rows[0] == HEADER
+    assert "m_s2" in rows[0][1]
+    assert len(rows) == len(accel) + 1
+    assert float(rows[index + 1][2]) == pytest.approx(building["relative_displacement_m"][0][index])
+    plots = write_history_plots(tmp_path, building, accel, dt, three_storey_modes())
+    assert len(plots) == 4
+    for plot in plots:
+        assert plot.read_bytes().startswith(b"\x89PNG")
+
+
+def test_two_time_steps_are_not_interchangeable():
+    """Average acceleration is unconditionally stable here. The coarse step is still a different history."""
+    mass, damping, stiff = uniform_shear_matrices(3, dashpot=_dashpot())
+    fine_dt = 0.002
+    fine_steps = 200
+    fine_accel = [_ground(index * fine_dt) for index in range(fine_steps + 1)]
+    coarse_dt = 0.01
+    coarse_steps = 40
+    coarse_accel = [_ground(index * coarse_dt) for index in range(coarse_steps + 1)]
+    fine = three_storey_base_excitation(fine_accel, fine_dt, dashpot=_dashpot())
+    coarse = three_storey_base_excitation(coarse_accel, coarse_dt, dashpot=_dashpot())
+    fine_ref = newmark_system(mass, damping, stiff, lambda time: _force_at(time, mass), fine_dt, fine_steps)
+    coarse_ref = newmark_system(mass, damping, stiff, lambda time: _force_at(time, mass), coarse_dt, coarse_steps)
+    fine_gap = abs(fine["relative_displacement_m"][2][-1] - fine_ref["displacement"][-1][2])
+    coarse_gap = abs(coarse["relative_displacement_m"][2][-1] - coarse_ref["displacement"][-1][2])
+    assert fine_gap < 1.0e-6
+    assert coarse_gap < 1.0e-6
+    assert abs(fine["relative_displacement_m"][2][-1] - coarse["relative_displacement_m"][2][-1]) > 1.0e-6
 
 
 def test_a_coarser_step_is_not_the_same_history():

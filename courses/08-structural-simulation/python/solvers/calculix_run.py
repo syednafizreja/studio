@@ -1,6 +1,7 @@
 """Run a CalculiX deck when ccx is on PATH. A missing executable is not a result."""
 
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -9,13 +10,24 @@ from pathlib import Path
 def find_ccx():
     """Return a CalculiX executable.
 
-    Ubuntu names it ccx. The Windows bundle from www.dhondt.de names
-    ccx_static.exe and ccx_dynamic.exe. CCX may point at one file.
+    Ubuntu names it ccx. CCX may point at one file, including a path
+    that contains spaces. The Windows bundle from www.dhondt.de that was
+    run here is ccx_i4_static.exe. ccx_i8.exe from that zip did not start.
     """
     named = os.environ.get("CCX")
     if named and Path(named).is_file():
         return named
-    for name in ("ccx", "ccx.exe", "ccx_static", "ccx_static.exe", "ccx_dynamic", "ccx_dynamic.exe"):
+    names = (
+        "ccx",
+        "ccx.exe",
+        "ccx_i4_static",
+        "ccx_i4_static.exe",
+        "ccx_static",
+        "ccx_static.exe",
+        "ccx_dynamic",
+        "ccx_dynamic.exe",
+    )
+    for name in names:
         found = shutil.which(name)
         if found:
             return found
@@ -133,3 +145,40 @@ def buckle_factors(text):
         except ValueError:
             continue
     return factors
+
+
+def frd_displacements(text):
+    """Nodal displacements from the last DISP block of an ASCII .frd file.
+
+    Each component is 12 characters wide. A minus sign consumes the separator,
+    so the numbers can touch. The amplitude in a buckling block is the solver
+    normalisation, not a physical displacement in metres.
+    """
+    rows = {}
+    capturing = False
+    for line in text.splitlines():
+        if line.startswith(" -4") and "DISP" in line:
+            rows = {}
+            capturing = True
+            continue
+        if capturing and line.startswith(" -3"):
+            capturing = False
+            continue
+        if not capturing or not line.startswith(" -1"):
+            continue
+        match = re.match(r"^\s*-1\s+(\d+)(.*)$", line)
+        if not match or len(match.group(2)) < 36:
+            continue
+        blob = match.group(2)
+        rows[int(match.group(1))] = tuple(float(blob[start:start + 12]) for start in range(0, 36, 12))
+    return rows
+
+
+def noteworthy_lines(log):
+    """CalculiX *ERROR and *WARNING lines. The GPL banner is not a warning."""
+    found = []
+    for line in log.splitlines():
+        upper = line.upper()
+        if "*ERROR" in upper or "*WARNING" in upper:
+            found.append(line.strip())
+    return found

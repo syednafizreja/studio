@@ -166,6 +166,76 @@ def three_storey_frequencies():
     return {"omega_rad_s": sorted(value**0.5 for value in values), "storeys": 3}
 
 
+def three_storey_modes():
+    """Eigenvalues paired with eigenvectors before sorting. Not a transient."""
+    ops = load_ops()
+    ops.wipe()
+    ops.model("basic", "-ndm", 1, "-ndf", 1)
+    for index, coord in enumerate((0.0, 1.0, 2.0, 3.0)):
+        ops.node(index + 1, coord)
+    ops.fix(1, 1)
+    ops.uniaxialMaterial("Elastic", 1, STOREY_STIFFNESS_N_PER_M)
+    for index in range(1, 4):
+        ops.element("truss", index, index, index + 1, 1.0, 1)
+        ops.mass(index + 1, STOREY_MASS_KG)
+    values = ops.eigen("-fullGenLapack", 3)
+    modes = []
+    for mode in range(1, 4):
+        shape = tuple(ops.nodeEigenvector(node, mode, 1) for node in (2, 3, 4))
+        modes.append((values[mode - 1] ** 0.5, shape))
+    modes.sort(key=lambda item: item[0])
+    return modes
+
+
+def three_storey_base_excitation(accel_values, dt, dashpot=0.0):
+    """UniformExcitation of the three-storey shear building. Displacements are relative.
+
+    Node acceleration from OpenSees is relative to the ground. Absolute floor
+    acceleration is that value plus the ground acceleration at the same time.
+    """
+    ops = load_ops()
+    ops.wipe()
+    ops.model("basic", "-ndm", 1, "-ndf", 1)
+    for index, coord in enumerate((0.0, 1.0, 2.0, 3.0)):
+        ops.node(index + 1, coord)
+    ops.fix(1, 1)
+    ops.uniaxialMaterial("Elastic", 1, STOREY_STIFFNESS_N_PER_M)
+    if dashpot:
+        ops.uniaxialMaterial("Viscous", 2, dashpot, 1.0)
+    for index in range(1, 4):
+        ops.element("truss", index, index, index + 1, 1.0, 1)
+        ops.mass(index + 1, STOREY_MASS_KG)
+        if dashpot:
+            ops.element("zeroLength", 10 + index, index, index + 1, "-mat", 2, "-dir", 1)
+    ops.timeSeries("Path", 1, "-dt", dt, "-values", *accel_values, "-factor", 1.0)
+    ops.pattern("UniformExcitation", 1, 1, "-accel", 1)
+    _transient_ready(ops)
+    displacement = [[], [], []]
+    velocity = [[], [], []]
+    acceleration = [[], [], []]
+
+    def grab():
+        for level, node in enumerate((2, 3, 4)):
+            displacement[level].append(ops.nodeDisp(node, 1))
+            velocity[level].append(ops.nodeVel(node, 1))
+            acceleration[level].append(ops.nodeAccel(node, 1))
+
+    grab()
+    for _step in range(len(accel_values) - 1):
+        status = ops.analyze(1, dt)
+        if status != 0:
+            raise RuntimeError("OpenSees three-storey transient did not complete.")
+        grab()
+    return {
+        "relative_displacement_m": displacement,
+        "relative_velocity_m_s": velocity,
+        "relative_acceleration_m_s2": acceleration,
+        "dt_s": dt,
+        "floors": 3,
+        "source": "OpenSeesPy UniformExcitation",
+    }
+
+
 def shear_frequencies_opensees():
     ops = load_ops()
     ops.wipe()
