@@ -1,5 +1,9 @@
 # Next implementation sequence
 
+## Status after Courses 11 and 12 identification
+
+Pull request 10 is merged. The next open work is the branch `feature/nonlinear-constitutive-and-robust-identification-11-12`. It keeps the existing `niti_update` and adds synthetic holdout calibration, a Jacobian singular-value check, a whole-history noise envelope, and a one-dimensional wire search. It does not add a course, a lesson, or a laboratory. It does not claim a coupon, a fatigue life, or a solver material card.
+
 ## Status
 
 Recorded after the merge. Slice 01 is on `main` through pull request 5, merge commit `af45ad161a0d76d58b67721c83847f8a2f7d57a0`. Slice 02 is on `main` through pull request 6. The merge commit is `9530753b5c72eb63e7e5e95e06634d8e46afe5ff`. Its second parent is the Slice 02 feature commit `2ba18fbd5ef90690a9ff50217f1cdd87d3ef3e4a`. Pages run `50115337391` succeeded for the merge commit. Pull request 6 is merged. It is not open, and it does not need to be left unmerged.

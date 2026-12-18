@@ -332,3 +332,7 @@ The coincident dashpot nodes were already in place. The helper still created a t
 
 The GitHub pytest step had named three files. Course 08 matched the local 19 tests. Course 09 ran `test_portfolio.py` (9) and omitted `test_dynamics.py`. Course 10 ran `test_solver_projects.py` (7) and omitted `test_shell.py`. The step now collects and runs each course test directory. `REQUIRE_SOLVERS=1` still turns a missing CalculiX or OpenSeesPy import into a failure. No test is excluded to keep the job green.
 
+## 2026-12-18 - Courses 11 and 12 share one NiTi forward model
+
+`niti_update` stays the isothermal signed-martensite step. Two thresholds are fitted on a synthetic 0.03 cycle and scored on a synthetic 0.045 cycle. A forward-only path does not identify the reverse threshold. A noise shift is applied to a whole history, not to independent points. The resulting range is not a confidence interval. A one-dimensional wire search minimises mass and minus cycle energy under a force gap. It is not a damper design and it does not run inside OpenSees or CalculiX. No coupon was added. The model still has no fatigue damage.
+

@@ -1160,7 +1160,7 @@ def bodies() -> list[dict]:
                 + num("teaching_population", 0)
                 + " and "
                 + num("teaching_generations", 0)
-                + " generations, seeds 7, 19, and 42, on surrogate means. The unconstrained call passes no inequality. The constrained call passes the beam stress gap and the beam deflection gap, with g at most 0 meaning feasible. Each returned candidate is passed back through response(). The feasible non-dominated set uses only candidates that pass both classroom constraints. The report states the carbon boundary and refuses a whole-life claim and a code-compliant claim.",
+                + " generations, seeds 7, 19, and 42, on surrogate means. A separate one-dimensional NiTi wire search minimises mass and minus cycle energy. Its force inequality is feasible when the gap is at most 0. It is not the beam surrogate and not a damper design. The page does not run that search. The unconstrained call passes no inequality. The constrained call passes the beam stress gap and the beam deflection gap, with g at most 0 meaning feasible. Each returned candidate is passed back through response(). The feasible non-dominated set uses only candidates that pass both classroom constraints. The report states the carbon boundary and refuses a whole-life claim and a code-compliant claim.",
                 "The reference deflection "
                 + deflect
                 + " mm is a beam number, not a surrogate number. The project script does not start CalculiX. A missing solver number is not a deflection.",

@@ -22,6 +22,26 @@ def relative_tangent_error(strain: float, z_n: float, params: NiTiParams, step: 
     return abs((tangent - numerical) / numerical)
 
 
+def one_sided_difference(strain: float, z_n: float, params: NiTiParams, step: float, side: float) -> float:
+    """Difference that stays on one side of a branch change.
+
+    side is +1 or -1. A central difference that crosses a transformation
+    threshold is not this quantity.
+    """
+
+    if step <= 0.0 or side not in (1.0, -1.0):
+        raise ValueError("step must be positive and side must be +1 or -1")
+    base = niti_update(strain, z_n, params)[0]
+    other = niti_update(strain + side * step, z_n, params)[0]
+    return (other - base) / (side * step)
+
+
+def tangent_step_study(strain: float, z_n: float, params: NiTiParams, steps: tuple[float, ...] = (1e-4, 1e-5, 1e-6, 1e-7)) -> list[float]:
+    """Relative central-difference errors on a smooth branch, finest step last."""
+
+    return [relative_tangent_error(strain, z_n, params, step) for step in steps]
+
+
 def max_relative_tangent_error(params: NiTiParams, step: float = 1e-7) -> float:
     """The four states used by optimize_nsga2._constitutive_metadata."""
 
