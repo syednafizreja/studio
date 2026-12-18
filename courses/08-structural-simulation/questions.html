@@ -167,7 +167,7 @@
         <p><strong>Relevant mathematical or software explanation.</strong> lambda in (K + lambda Kg) phi = 0 multiplies the reference load from the last static step. A non-finite factor is not a load.</p>
         <p><strong>Common weak answer.</strong> Reporting the factor as a force in newtons.</p>
         <p><strong>Challenging follow-up.</strong> What was the first factor of the shipped B31 deck on Windows CalculiX 2.22?</p>
-        <p><strong>Expected defence.</strong> 732.8435 for a 1000 N reference on Windows CalculiX 2.22 ccx_static. The Euler load is about 1.028 MN. They are not the same result. Ubuntu calculix-ccx 2.21 parsed a non-finite first factor for the same deck. That value is not a load.</p>
+        <p><strong>Expected defence.</strong> 732.8435 on Windows CalculiX 2.22 ccx_static, 18.43138 on Windows CalculiX 2.24 ccx_i4_static, and a non-finite first factor on Ubuntu calculix-ccx 2.21. The buckling step has no *CLOAD, so none of those prints is the Euler load of about 1.028 MN. A non-finite factor is not a load.</p>
       </details>
     </article>
     <article class="question" id="q12">

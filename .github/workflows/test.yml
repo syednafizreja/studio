@@ -9,6 +9,32 @@ jobs:
         with: { node-version: 22 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: sudo apt-get update && sudo apt-get install -y libglu1-mesa calculix-ccx
-      - run: python -m pip install -r courses/02-python-engineering/requirements.txt -r courses/03-calculus-differential-equations/requirements.txt -r courses/04-linear-algebra-numerical-methods/requirements.txt -r courses/05-statics-structural-mechanics/requirements.txt -r courses/06-computational-geometry/requirements.txt -r courses/07-finite-element-methods/requirements.txt -r courses/08-structural-simulation/requirements.txt -r courses/09-structural-dynamics/requirements.txt -r courses/10-shell-mechanics/requirements.txt -r courses/11-computational-materials/requirements.txt -r courses/12-engineering-optimisation/requirements.txt -r courses/13-sustainable-engineering/requirements.txt -r courses/14-research-software-reproducibility/requirements.txt openseespy
-      - run: node --test
+      - name: Install CalculiX and require the ccx executable
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libglu1-mesa calculix-ccx
+          if ! command -v ccx >/dev/null 2>&1; then
+            echo "calculix-ccx did not provide an executable named ccx. The solver tests will not be skipped."
+            exit 1
+          fi
+          echo "ccx executable: $(command -v ccx)"
+          ccx -v || true
+      - name: Install Python packages
+        run: python -m pip install -r courses/02-python-engineering/requirements.txt -r courses/03-calculus-differential-equations/requirements.txt -r courses/04-linear-algebra-numerical-methods/requirements.txt -r courses/05-statics-structural-mechanics/requirements.txt -r courses/06-computational-geometry/requirements.txt -r courses/07-finite-element-methods/requirements.txt -r courses/08-structural-simulation/requirements.txt -r courses/09-structural-dynamics/requirements.txt -r courses/10-shell-mechanics/requirements.txt -r courses/11-computational-materials/requirements.txt -r courses/12-engineering-optimisation/requirements.txt -r courses/13-sustainable-engineering/requirements.txt -r courses/14-research-software-reproducibility/requirements.txt openseespy gmsh meshio
+      - name: Node lesson suite
+        run: node --test
+      - name: Python solver project tests
+        env:
+          REQUIRE_SOLVERS: "1"
+        run: |
+          python -c "import gmsh, meshio, openseespy, shutil; assert shutil.which('ccx'), 'ccx is not on PATH'"
+          # Separate processes. Course 08 and Course 10 both ship a package named solvers.
+          echo "Collected Course 08"
+          python -m pytest --collect-only -q courses/08-structural-simulation/tests
+          echo "Collected Course 09"
+          python -m pytest --collect-only -q courses/09-structural-dynamics
+          echo "Collected Course 10"
+          python -m pytest --collect-only -q courses/10-shell-mechanics
+          python -m pytest -q -ra courses/08-structural-simulation/tests
+          python -m pytest -q -ra courses/09-structural-dynamics
+          python -m pytest -q -ra courses/10-shell-mechanics

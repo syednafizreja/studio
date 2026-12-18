@@ -22,6 +22,41 @@ def newmark(mass, stiffness, force_at, dt, steps, damping=0.0, beta=0.25, gamma=
     return {"displacement": history, "velocity": velocities, "acceleration": accelerations, "status": 0}
 
 
+def newmark_system(mass, damping, stiffness, force_at, dt, steps, beta=0.25, gamma=0.5):
+    """Average-acceleration Newmark for a linear matrix system. Rest at t = 0.
+
+    Unconditional stability for beta = 1/4 and gamma = 1/2 does not make an
+    arbitrary time step accurate. Compare two steps before calling one exact.
+    """
+    import numpy as np
+
+    mass = np.asarray(mass, dtype=float)
+    damping = np.asarray(damping, dtype=float)
+    stiffness = np.asarray(stiffness, dtype=float)
+    displacement = np.zeros(mass.shape[0])
+    velocity = np.zeros(mass.shape[0])
+    acceleration = np.linalg.solve(mass, np.asarray(force_at(0.0), dtype=float))
+    history = [displacement.copy()]
+    velocities = [velocity.copy()]
+    accelerations = [acceleration.copy()]
+    for step in range(1, steps + 1):
+        predicted = displacement + dt * velocity + dt * dt * (0.5 - beta) * acceleration
+        velocity_known = velocity + dt * (1.0 - gamma) * acceleration
+        effective = mass + damping * gamma * dt + stiffness * beta * dt * dt
+        force = np.asarray(force_at(step * dt), dtype=float)
+        acceleration = np.linalg.solve(effective, force - damping @ velocity_known - stiffness @ predicted)
+        displacement = predicted + beta * dt * dt * acceleration
+        velocity = velocity_known + dt * gamma * acceleration
+        history.append(displacement.copy())
+        velocities.append(velocity.copy())
+        accelerations.append(acceleration.copy())
+    return {
+        "displacement": np.vstack(history),
+        "velocity": np.vstack(velocities),
+        "acceleration": np.vstack(accelerations),
+    }
+
+
 def central_difference(mass, stiffness, force_at, dt, steps, displacement=0.0, velocity=0.0):
     """Undamped explicit central difference. The stability limit is dt < 2 / omega."""
     acceleration = (force_at(0.0) - stiffness * displacement) / mass

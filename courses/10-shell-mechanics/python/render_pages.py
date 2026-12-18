@@ -1,4 +1,9 @@
-"""Write the Course 10 pages. Running this file does not start CalculiX."""
+"""Write the Course 10 pages. Running this file does not start CalculiX.
+
+project/run_project.py is maintained as the project runner. This generator
+checks that the file is present and does not write it. A missing or obsolete
+runner stops the generator. It is not replaced by an older snapshot.
+"""
 
 from __future__ import annotations
 
@@ -7,6 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+_OUT = ROOT
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from lesson_bodies import bodies  # noqa: E402
@@ -107,9 +113,26 @@ def reject(name: str, text: str) -> None:
 
 def write(relative: str, text: str) -> None:
     reject(relative, text)
-    path = ROOT / relative
+    path = _OUT / relative
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def require_project_runner(root: Path) -> Path:
+    """The project runner is a source file. The generator does not emit one."""
+    path = root / "project" / "run_project.py"
+    if not path.is_file():
+        raise SystemExit(
+            "project/run_project.py is missing. The page generator does not recreate it. "
+            "Restore the maintained project runner, then run the generator again."
+        )
+    text = path.read_text(encoding="utf-8")
+    if "def check_shells(" not in text or "teaching_cable_net" not in text:
+        raise SystemExit(
+            "project/run_project.py is not the maintained Course 10 runner. "
+            "The page generator will not replace it with an older snapshot."
+        )
+    return path
 
 
 def head(title: str, depth: int, scheme: str = "light") -> str:
@@ -553,7 +576,8 @@ Analytical rows come from `academy_shell.snapshot`. Solver rows are the local Ca
 | Reaction balance | sum of root RF z | +10 N | solver | 1e-4 N | Balance is not a stiffness proof. |
 | Scordelis n = 2 and n = 4 | whole-roof S8R | 0.3024 | both within 5 percent, n = 4 closer | 5 percent | Numerical target. Not an experiment. |
 | NLGEOM strip | same 10 N | linear tip | within 1e-4 relative | stated in the test | Does not demonstrate geometric nonlinearity. |
-| Plate and strip *BUCKLE | not shipped | classical loads | not recovered | none | Identification failed. Not a capacity. |
+| Unidentified plate and strip *BUCKLE | not shipped | classical loads | not recovered | none | Identification failed. Not a capacity. |
+| S8R square plate *BUCKLE | generated deck, 8 to 24 divisions, w = 0 on edges, u = 0 on x = 0, v = 0 at one node | plate_ncr about 7.230e5 N/m | CalculiX 2.24 lowest factors about 71.55 to 71.68 | relative error under 0.02 | Perfect-geometry eigenvalue. 24 by 24 is not closer than 16 by 16. Not a collapse load. |
 | Normals and aspect | cylinder_patch | crown normal z = 1 | exact | exact | Parameter grid, not S8R. |
 | Gmsh | not executed | no invented count | reported absent if missing | n/a | Optional. |
 
@@ -582,9 +606,13 @@ Scordelis-Lo whole roof, translational supports only, target 0.3024:
 
 These are one Windows 2.23 record. The test recomputes them when ccx is present and accepts 5 percent. They are verification against a published numerical target. The journal PDF was not opened. 0.3086 is not the target.
 
+## S8R plate on CalculiX 2.24
+
+The project writes a simply supported square plate. w = 0 on every edge, u = 0 on x = 0, and v = 0 at one node. The reference line load inside `*BUCKLE` is 10000 N/m. The deck asks for four factors and the comparison uses the lowest. On `ccx_i4_static` built 15 Nov 2026 the lowest factors were 71.54751, 71.67249, 71.67924, and 71.67884 for 8, 12, 16, and 24 divisions. Relative to `plate_ncr` of 723048 N/m the errors are about -0.01047, -0.00874, -0.00865, and -0.00866. The 24 by 24 mesh is not closer than the 16 by 16 mesh. The centre mode is the first displacement block after the factor heading. This is a perfect-geometry eigenvalue. It is not a collapse load and not an experiment.
+
 ## Not evidence
 
-Flat-plate and flat-strip `*BUCKLE` decks, and a Scordelis buckling add-on, did not recover classical loads. The add-on ended with status 3221226356 and printed factors of order 1e9. Those decks are not in `calculix/`. The factors are not capacities.
+Older flat-plate and flat-strip `*BUCKLE` probes, and a Scordelis buckling add-on, did not recover classical loads. The add-on ended with status 3221226356 and printed factors of order 1e9. Those decks are not in `calculix/`. The factors are not capacities. The S8R plate above is a different deck and does not retire those failures.
 
 Ubuntu calculix-ccx in CI may be 2.21. A difference inside the stated band is not a new physical result. A missing executable is a skip.
 
@@ -601,8 +629,10 @@ Scordelis vertical displacement versus 0.3024: relative 0.05, and the n = 4 erro
 NLGEOM tip versus the linear tip: relative 1e-4 and absolute 1e-8, and within 1 percent of -0.001 m.
 Newton converged load versus 1000 N: absolute 1e-6 N.
 Plate and Zoelly closed forms: absolute 1e-2 in their units, against the same function.
+Teaching cable net: four free nodes, 33 cables, positive lengths and tensions, residual under 1e-8 N. Boundary z stays 0.
+S8R plate buckling: relative error of the critical line load versus plate_ncr under 0.02 on 8, 12, 16, and 24 divisions. The centre mode is transverse. A finer mesh is not required to be closer.
 
-A skipped solver is not a pass of a solver row. pytest skips those tests when ccx is absent.
+A skipped solver is not a pass of a solver row. pytest skips those tests when ccx is absent. With REQUIRE_SOLVERS=1 a missing solver is a failure.
 """)
     geo = ROOT / "exercises" / "cylinder.geo"
     if not geo.exists():
@@ -758,57 +788,43 @@ print(f"target {values['scordelis_target']:.4f}")
 if abs(values["hoop_n_per_m"] - 200000.0) > 1e-6:
     raise SystemExit("hand check failed")
 ''',
-    "project/run_project.py": '''"""Educational shell project. Prints the teaching set and does not rerun research."""
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "python"))
-from academy_shell.snapshot import snapshot
-values = snapshot()
-print("question: how does curvature, membrane force, and a stated imperfection change a teaching shell number?")
-print("geometry: parametric cylinder R = 4 m, plus a two-bar arch that is not that cylinder")
-print("form_found: no for the cylinder; yes for the tripod and the cable, with residuals printed")
-print(f"mean_1_per_m {values['cyl_mean_1_per_m']:.6f}")
-print(f"tripod_z_m {values['tripod_z_m']:.6f}")
-print(f"tripod_residual_n {values['tripod_residual_n']:.3e}")
-print(f"hoop_n_per_m {values['hoop_n_per_m']:.1f}")
-print(f"cantilever_tip_m {values['cantilever_tip_m']:.6f}")
-print(f"plate_ncr {values['plate_ncr_n_per_m']:.6f}")
-print(f"zoelly_pa {values['zoelly_pa']:.6f}")
-print(f"arch_peak_n {values['arch_peak_n']:.6f}")
-print(f"arch_imperfect_peak_n {values['arch_imperfect_peak_n']:.6f}")
-print(f"scordelis_target {values['scordelis_target']:.4f}")
-print("solver: not launched by this script")
-print("limitation: no experiment, no ShellForm reproduction, no ribs factors")
-if values["arch_peak_n"] <= values["arch_imperfect_peak_n"]:
-    raise SystemExit("project check failed")
-''',
 }
 
 
-def main() -> None:
-    lesson_body = bodies()
-    if len(lesson_body) != 20:
-        raise SystemExit(f"expected 20 lessons, got {len(lesson_body)}")
-    if len(QUESTIONS) < 42:
-        raise SystemExit(f"expected at least 42 questions, got {len(QUESTIONS)}")
-    for index, body in enumerate(lesson_body):
-        write(f"lessons/{LESSONS[index][1]}", lesson_page(index, body))
-    for spec in LABS:
-        write(f"labs/{spec[0]}", lab_page(*spec))
-    write("index.html", index_page())
-    write("questions.html", questions_page())
-    write("applications.html", applications_page())
-    write("prerequisites.html", prerequisites_page())
-    write("oral.html", oral_page())
-    write("assessment.html", assessment_page())
-    write_support()
-    for relative, text in EXERCISES.items():
-        write(relative, text)
-    from academy_shell.decks import write_decks
-    from academy_shell.snapshot import snapshot
-    write_decks()
-    write("data/snapshot.json", json.dumps(snapshot(), indent=2) + "\n")
-    print("wrote course 10 pages")
+def main(root: Path | None = None) -> None:
+    """Write pages under root. The project runner in that tree is left as it is."""
+    global _OUT
+    previous = _OUT
+    _OUT = Path(root) if root is not None else ROOT
+    try:
+        require_project_runner(_OUT)
+        if "project/run_project.py" in EXERCISES:
+            raise SystemExit("project/run_project.py must not be in the generator write map")
+        lesson_body = bodies()
+        if len(lesson_body) != 20:
+            raise SystemExit(f"expected 20 lessons, got {len(lesson_body)}")
+        if len(QUESTIONS) < 42:
+            raise SystemExit(f"expected at least 42 questions, got {len(QUESTIONS)}")
+        for index, body in enumerate(lesson_body):
+            write(f"lessons/{LESSONS[index][1]}", lesson_page(index, body))
+        for spec in LABS:
+            write(f"labs/{spec[0]}", lab_page(*spec))
+        write("index.html", index_page())
+        write("questions.html", questions_page())
+        write("applications.html", applications_page())
+        write("prerequisites.html", prerequisites_page())
+        write("oral.html", oral_page())
+        write("assessment.html", assessment_page())
+        write_support()
+        for relative, text in EXERCISES.items():
+            write(relative, text)
+        from academy_shell.decks import write_decks
+        from academy_shell.snapshot import snapshot
+        write_decks(_OUT / "calculix")
+        write("data/snapshot.json", json.dumps(snapshot(), indent=2) + "\n")
+        print("wrote course 10 pages")
+    finally:
+        _OUT = previous
 
 
 if __name__ == "__main__":

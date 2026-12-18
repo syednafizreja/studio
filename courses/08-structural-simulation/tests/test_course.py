@@ -4,6 +4,8 @@ A skip is not a result. A solver number is read from the run.
 """
 
 import math
+import os
+import re
 import sys
 from pathlib import Path
 
@@ -24,6 +26,9 @@ from solvers.calculix_run import (
 
 ROOT = Path(__file__).resolve().parents[1]
 CALCULIX = ROOT / "calculix"
+
+if os.environ.get("REQUIRE_SOLVERS") == "1" and find_ccx() is None:
+    raise RuntimeError("CalculiX ccx was required and was not found")
 
 
 def test_snapshot_closed_forms():
@@ -83,19 +88,32 @@ def test_calculix_patch_and_kingpost():
     assert king[3][1] == pytest.approx(-0.00057, abs=1e-9)
 
 
+def test_column_deck_buckle_step_has_no_reference_load():
+    deck = (CALCULIX / "column_buckle.inp").read_text(encoding="utf-8")
+    match = re.search(r"(?m)^\*BUCKLE\b", deck)
+    assert match
+    buckle_step = deck[match.end():].split("*END STEP", 1)[0]
+    assert "*CLOAD" not in buckle_step.upper()
+
+
 @pytest.mark.skipif(find_ccx() is None, reason="CalculiX ccx is not installed")
-def test_calculix_buckle_is_a_bending_scale_factor_not_euler():
+def test_calculix_buckle_is_not_an_euler_factor():
+    """The 1000 N load is in the static step. The buckle step does not scale it.
+
+    Windows 2.22 ccx_static printed 732.8435. Windows 2.24 ccx_i4_static printed
+    18.43138, with later modes near 1e16. Ubuntu calculix-ccx 2.21 parsed a
+    non-finite first factor. The Euler factor on a 1000 N reference would be
+    about 1028. None of those prints is that factor. The old 50 to 5000 screen
+    accepted one build and rejected another, so it is not the check.
+    """
     ran = run_deck(CALCULIX / "column_buckle.inp")
     assert ran.returncode == 0, ran.stdout
     factors = buckle_factors(_dat("column_buckle"))
     assert factors
-    # Windows 2.22 ccx_static printed 732.8435. A locked rotation set printed
-    # about 4.35e10. Ubuntu calculix-ccx 2.21 on the test runner parsed a
-    # non-finite first factor. A finite factor must stay in the bending band.
-    # A non-finite factor is not the Euler load and is not used as one.
     first = factors[0]
+    euler_factor = snapshot()["euler_pcr_n"] / 1000.0
     if math.isfinite(first):
-        assert 50 < first < 5000
+        assert abs(first - euler_factor) / euler_factor > 0.2
 
 
 @pytest.mark.skipif(find_ccx() is None, reason="CalculiX ccx is not installed")

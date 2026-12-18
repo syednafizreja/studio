@@ -579,7 +579,7 @@ REST = [
             _p("For the teaching D and a = 1 m, N_cr is about 7.230e5 N/m. The derivation is the plate equation D nabla^4 w + N_x w,xx = 0 with that mode. Timoshenko's book was not re-opened for this sentence. The formula is the standard separation result and is marked for the author to confirm against that text."),
         ]),
         "engineering": [
-            "CalculiX *BUCKLE prints factors for the reference step you gave it. A plate probe and a strip probe on version 2.23 did not recover these classical loads. Those decks are not shipped. The analytical N_cr is the teaching value.",
+            "CalculiX *BUCKLE prints factors for the reference step you gave it. Older plate and strip probes on version 2.23 did not recover these classical loads. Those decks are not shipped. The project writes a separate simply supported S8R plate, with the reference compression inside *BUCKLE, and compares the lowest factor with this N_cr. The analytical N_cr remains the teaching value. A factor is not a collapse load.",
             "Do not read lambda as a design capacity, a code factor, or an experimental collapse load.",
         ],
         "worked": [
@@ -768,7 +768,7 @@ REST = [
         "technical": "".join([
             _p("Scordelis-Lo, as transcribed by ShellBench validation/benchmarks.csv at e3a724f from MacNeal and Harder (1985): the normalisation displacement is 0.3024. The deep-shell value 0.3086 is a different citation in that paper and is not the target. The journal PDF was not opened."),
             _p("The course meshes are a whole roof. n = 2 means 4 by 4 S8R elements. n = 4 means 8 by 8. A local CalculiX 2.23 run gave vertical displacements 0.298019 and 0.303253 at the free-edge midpoint. The ratios to 0.3024 are about 0.986 and 1.003. The test asks for 5 percent and for the finer mesh to be closer. Those digits are a Windows 2.23 record in verification/EVIDENCE.md. They are not experimental measurements. Ubuntu 2.21 may differ inside the band."),
-            _p("The force-density residual, the curvature identities, the vessel resultants, the plate N_cr, the arch peaks, and the reaction balance are the other rows. Each row in the matrix states a limitation. The failed buckling identifications are a row, not a hidden success."),
+            _p("The force-density residual, the curvature identities, the vessel resultants, the plate N_cr, the arch peaks, and the reaction balance are the other rows. Each row in the matrix states a limitation. The failed buckling identifications are a row, not a hidden success. A separate simply supported S8R plate is compared with the teaching N_cr on meshes of 8, 12, 16, and 24 divisions. w is zero on every edge, u is zero along x = 0, and v is zero at one node. On CalculiX 2.24 the error fell from the 8 by 8 mesh to the 16 by 16 mesh and did not fall again at 24 by 24. That comparison is a perfect-geometry eigenvalue. It is not a collapse load, it does not retire the failed identifications, and the Scordelis roof is not that plate."),
         ]),
         "engineering": [
             "Numerical uncertainty: mesh, element, solver tolerance. Model-form uncertainty: theory, supports, nu, imperfections, load idealisation. Refining n reduces only part of the first list.",
@@ -815,10 +815,10 @@ REST = [
         "technical": "".join([
             _p("Use the teaching cylinder or the cantilever strip or the arch, and say which. Recommended minimum: curvatures with the normal sign, one membrane resultant or the beam tip, the plate or Zoelly formula with its hypothesis, the arch peaks with the stress-free rise stated, and the Scordelis target labelled as numerical."),
             _p("If ccx is available, add the cantilever reaction balance and the two Scordelis meshes from the test, and point to verification/EVIDENCE.md. If it is not, say the solver step was not run. Do not paste a contour the browser invented."),
-            _p("The project script prints the analytical set and stops. It does not launch a research campaign."),
+            _p("With no arguments the project script prints the analytical set and stops. --check prints the cable joint, the teaching N_cr, and whether ccx is available. --solve runs the S4 cantilever plate and the Scordelis deck when ccx is found, and writes displacement VTU files. --all runs a simply supported S8R plate in *BUCKLE on 8, 12, 16, and 24 divisions and compares the lowest factor with N_cr. w is zero on the edges, u is zero on x = 0, and v is zero at one node. On CalculiX 2.24 the error fell from 8 by 8 to 16 by 16 and did not fall again at 24 by 24. The two-cable joint is one free node, not a net. project/run_project.py --check also solves a 4 by 4 triangulated cable net with a fixed boundary and four free nodes, and writes the coordinates to CSV. That calculation is Python. This page does not run it. The form-found net is not a shell, and it is not ready to be analysed as one until a shell idealisation is stated. The Scordelis result is a static benchmark, not a buckling load. A linear eigenvalue on a perfect plate is not a collapse load and not an experiment. The page does not run CalculiX. It does not launch a research campaign."),
         ]),
         "engineering": [
-            "Mesh sensitivity in the browser is the trapezoid of the beam curvature. Say that, so nobody reads it as an S8R study. The S8R study is the Scordelis pair, and only when the solver ran.",
+            "Mesh sensitivity in the browser is the trapezoid of the beam curvature. Say that, so nobody reads it as an S8R study. The Scordelis pair is a static roof check, and only when the solver ran. The plate buckling table is the project *BUCKLE study.",
             "Parameter sensitivity can be the thickness in D, which scales as t cubed, or the rise of the arch. One parameter, one plot, one sentence.",
         ],
         "worked": [

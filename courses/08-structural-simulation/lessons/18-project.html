@@ -71,7 +71,7 @@
 <p>Part A analytical stress is 80 MPa. Part B base shear on the frame is -10 kN and the teaching drift is the snapshot value. A solver result is added only by running the script. The project runner prints a clear absence message when ccx or OpenSeesPy is missing.</p>
 <p>Hand checks for the bar, the truss, the beam, the Euler load, and the oscillator sit in solutions/hand_checks.py. They do not depend on either solver.</p>
 <h2 id="python">Python</h2>
-<p><a href="../project/run_project.py">run_project.py</a> runs the educational checks and the solvers when they exist. Read <a href="../project/README.md">the project brief</a>.</p>
+<p><a href="../project/run_project.py">run_project.py</a> runs the educational checks and the solvers when they exist. Read <a href="../project/README.md">the project brief</a>. --check prints the analytical strip and whether Gmsh and CalculiX are available. --mesh writes the mesh and the input. --solve runs CalculiX on that input. --convert writes the VTU from the existing table and does not run CalculiX again. --all runs mesh, solve, and convert in that order. The page does not run them.</p>
 <h2 id="experiment">Interactive experiment</h2>
 <p><a href="../labs/fields.html">The field laboratory</a> and <a href="../labs/builder.html">the builder</a> are the browser views of the two parts. They remain educational calculations.</p>
 <h2 id="practice">Practice</h2>

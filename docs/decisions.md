@@ -312,3 +312,23 @@ The record still uses `studio-arrows-cleared`, `academy-learn-v1`, and `academy-
 
 On a wide screen the force picture stays on the left and the live check, the task, and Try stay in a panel beside it. On a narrow screen they stack, and the picture keeps a bounded height so the buttons are not covered. Help and the theme control sit in the header instead of over the page. The pass and fail rule is unchanged.
 
+## 2026-12-18 - The Course 08 column factor is not an Euler screen
+
+`column_buckle.inp` places 1000 N in the static step. The `*BUCKLE` step has no `*CLOAD`. CalculiX scales the load written in the buckling step, so the printed factor is not an Euler multiplier of that 1000 N. Windows 2.22 printed 732.8435, Ubuntu 2.21 parsed a non-finite first factor, and Windows 2.24 `ccx_i4_static` printed 18.43138. The band from 50 to 5000 described the 2.22 print. It was withdrawn. The page check remains the analytical Euler load. The buckling comparison that does put a reference load inside `*BUCKLE` is the Course 10 simply supported S8R plate against `plate_ncr`.
+
+## 2026-12-18 - Cable net, coincident dashpots, and the plate mesh study
+
+The two-cable joint stays one free node. The teaching cable net is a separate 4 by 4 triangulated network with a fixed boundary and four free nodes. Its coordinates come from the force-density matrix. The net is not a shell.
+
+Course 09 storey dashpots now join nodes that share a coordinate. The 0.05 used to size each dashpot is the ratio of one oscillator. The building modal ratios are about 0.0223, 0.0623, and 0.0901. They are not relabelled as 5 percent.
+
+The S8R plate holds w = 0 on every edge, u = 0 on x = 0, and v = 0 at one node. On CalculiX 2.24 the lowest factors on 8, 12, 16, and 24 divisions were 71.54751, 71.67249, 71.67924, and 71.67884. The 24 by 24 mesh is not closer to `plate_ncr` than the 16 by 16 mesh. Asking for one factor did not always return that lowest mode, so the deck asks for four. The eigenvalue is not a collapse load. ParaView was not opened.
+
+## 2026-12-18 - Analysis setup, the page generator, and the full Python directories
+
+The coincident dashpot nodes were already in place. The helper still created a transient analysis, and the caller then set the constraint handler again. OpenSees printed `can't set handler after analysis is created`. The helper now only adds the node, the constraint, and the element. The analysis object is created once, after the model and the loads. Each public solve still starts with `wipe()`.
+
+`courses/10-shell-mechanics/python/render_pages.py` kept an old short copy of `project/run_project.py` in its write map. Running the generator would have replaced the maintained runner. That entry was removed. The generator checks that the runner is present and contains the cable-net solve, and it does not write the file.
+
+The GitHub pytest step had named three files. Course 08 matched the local 19 tests. Course 09 ran `test_portfolio.py` (9) and omitted `test_dynamics.py`. Course 10 ran `test_solver_projects.py` (7) and omitted `test_shell.py`. The step now collects and runs each course test directory. `REQUIRE_SOLVERS=1` still turns a missing CalculiX or OpenSeesPy import into a failure. No test is excluded to keep the job green.
+

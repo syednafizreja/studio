@@ -20,7 +20,8 @@ Analytical rows come from `academy_shell.snapshot`. Solver rows are the local Ca
 | Reaction balance | sum of root RF z | +10 N | solver | 1e-4 N | Balance is not a stiffness proof. |
 | Scordelis n = 2 and n = 4 | whole-roof S8R | 0.3024 | both within 5 percent, n = 4 closer | 5 percent | Numerical target. Not an experiment. |
 | NLGEOM strip | same 10 N | linear tip | within 1e-4 relative | stated in the test | Does not demonstrate geometric nonlinearity. |
-| Plate and strip *BUCKLE | not shipped | classical loads | not recovered | none | Identification failed. Not a capacity. |
+| Unidentified plate and strip *BUCKLE | not shipped | classical loads | not recovered | none | Identification failed. Not a capacity. |
+| S8R square plate *BUCKLE | generated deck, 8 to 24 divisions, w = 0 on edges, u = 0 on x = 0, v = 0 at one node | plate_ncr about 7.230e5 N/m | CalculiX 2.24 lowest factors about 71.55 to 71.68 | relative error under 0.02 | Perfect-geometry eigenvalue. 24 by 24 is not closer than 16 by 16. Not a collapse load. |
 | Normals and aspect | cylinder_patch | crown normal z = 1 | exact | exact | Parameter grid, not S8R. |
 | Gmsh | not executed | no invented count | reported absent if missing | n/a | Optional. |
 

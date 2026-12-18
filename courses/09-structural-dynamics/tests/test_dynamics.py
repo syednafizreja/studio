@@ -1,6 +1,7 @@
 """Hand checks for the classroom oscillator. A snapshot key is not the source of the expected value."""
 
 import math
+import os
 from pathlib import Path
 
 import pytest
@@ -158,7 +159,10 @@ def test_synthetic_motion_is_not_a_record_and_matches_its_file():
 
 
 def test_opensees_matches_where_the_formulation_is_the_same():
-    pytest.importorskip("openseespy")
+    if os.environ.get("REQUIRE_SOLVERS") == "1":
+        import openseespy  # noqa: F401
+    else:
+        pytest.importorskip("openseespy")
     from solvers.opensees_models import diaphragm_static, sdof_frequency, sdof_step, shear_frequencies_opensees
 
     assert sdof_frequency()["period_s"] == pytest.approx(natural_period(), rel=1e-8)

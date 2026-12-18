@@ -88,4 +88,6 @@ Architecture. The mastery bank in `src/learn/bank-01.js` and `bank-02.js` is the
 
 Pull request 8 is merged. The merge commit on `main` is `eda0004c9e78b0aef675f3893aae45323c0e1026`. Slice 04, including the hanger transfer, is the public baseline. Courses 08 to 16 were not part of that release.
 
-Courses 03 to 07 are on `feature/mathematics-to-computational-mechanics`, pull request 9. That pull request is not merged. The release keeps the lesson lists. Five existing lessons show one shared simply supported beam, each with its own picture. The last lesson of each course has retrieval and a transfer item. The beam-element picture reports the relative L2 error of the whole curve, not only the midspan node. It does not add a course, a laboratory, or a storage key. A screen reader was not run. Leave `C:\Users\ASUS\studio` and pull requests 2 and 4 alone. Do not start another course from this branch until pull request 9 is reviewed.
+Pull request 9 is merged. The merge commit on `main` is `43bbba9619199625fc39cab11a4bbcf7a85d3808`. Its parents are `eda0004c9e78b0aef675f3893aae45323c0e1026` and `fb7f90a2f6f4a6e847aa3072fbf1f9c3055f0616`. Pages run 50232404914 succeeded for that commit.
+
+The next release is Courses 07 to 10 on `feature/real-structural-simulation-08-10`. It is not merged. It keeps the lesson lists and adds local Gmsh, CalculiX, and OpenSeesPy project commands. It does not add a course, a laboratory, or a storage key. Leave `C:\Users\ASUS\studio` and pull requests 2 and 4 alone.

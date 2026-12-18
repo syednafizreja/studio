@@ -1,5 +1,8 @@
 ** Pinned column for a linear buckling step. B31 is not an Euler-Bernoulli beam.
-** The reference load is 1000 N. The factor is not a measured collapse load.
+** The 1000 N load is in the static step. The *BUCKLE step has no *CLOAD.
+** CalculiX scales the load written inside *BUCKLE, so this printed factor
+** is not an Euler multiplier and is not stable across builds.
+** The factor is not a measured collapse load.
 ** Translation in z is restrained. Rotations 4 and 5 are left free: fixing them
 ** on CalculiX 2.22 ccx_static removed the bending mode.
 *NODE

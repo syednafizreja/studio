@@ -124,6 +124,7 @@
       <p>A paper that reports one mesh has not finished solution verification. A paper that reports only a residual has not started validation. This course stops at code checks and solution checks against closed forms. It does not claim a physical experiment.</p>
       <h2 id="summary">Summary</h2>
       <p>Code verification checks the implementation. Solution verification checks the mesh against the same model. Validation would check the world, and it is not done here. The UDL beam matches 0.0072140625 m at the station x = 1.5 m once that station is a node. The curve between nodes is a separate error. The triangle tips 0.000179 m, 0.000568 m, and 0.001443 m are a different model from the 0.0048 m beam. A contour is not a proof.</p>
+      <p>Three different calculations now sit beside this beam. The page panel is the JavaScript Hermite element. <code>python/bench_beam.py</code> is the analytical quartic and does not assemble an element. Course 08 runs Gmsh and CalculiX on a plane-stress strip, which is a different geometry, and writes a VTU from that solver output. None of those is a laboratory measurement. The strip instructions are in <a href="../../08-structural-simulation/project/README.md">the Course 08 project brief</a>.</p>
       <h2 id="next">Next</h2>
       <p>Lesson 15 collects the failures that look like a successful run.</p>
 

@@ -210,7 +210,7 @@ QUESTIONS = [
     ("OpenSeesPy model construction", "What do ndm and ndf mean?", "ndm is the space dimension. ndf is the number of unknowns at a node. A plane truss uses 2 and 2. A plane frame uses 2 and 3.", "model(basic, ndm, ndf) comes before nodes and elements.", "Using ndf = 2 for a beam.", "What does a Linear geomTransf exclude?", "Geometric nonlinearity. P-delta and corotational transformations are different models."),
     ("Static analysis", "What closes the static check on the portal?", "The sum of the horizontal support reactions plus the 10 kN load is zero. The teaching drift is a separate displacement check.", "Sum of horizontal reactions = -10 kN on the frame.", "Reporting drift without the reactions.", "Which program is asked to match that Euler frame?", "OpenSees elasticBeamColumn with a Linear transformation, when the library is actually imported."),
     ("Nonlinear convergence", "What does a fallen residual prove?", "That the discrete residual of that step met the test. It does not prove that the idealisation is the physical structure.", "R(u) = k u + c u cubed - P for the scalar loop.", "Calling a residual an experiment.", "What nonlinear flag does bar_nlgeom.inp set?", "NLGEOM on one elastic truss. No plasticity and no imperfection."),
-    ("Eigenvalue buckling", "What does a buckling factor multiply?", "The reference load of the previous static step. The product is the critical load of that discrete model, not a measured collapse load.", "lambda in (K + lambda Kg) phi = 0 multiplies the reference load from the last static step. A non-finite factor is not a load.", "Reporting the factor as a force in newtons.", "What was the first factor of the shipped B31 deck on Windows CalculiX 2.22?", "732.8435 for a 1000 N reference on Windows CalculiX 2.22 ccx_static. The Euler load is about 1.028 MN. They are not the same result. Ubuntu calculix-ccx 2.21 parsed a non-finite first factor for the same deck. That value is not a load."),
+    ("Eigenvalue buckling", "What does a buckling factor multiply?", "The reference load of the previous static step. The product is the critical load of that discrete model, not a measured collapse load.", "lambda in (K + lambda Kg) phi = 0 multiplies the reference load from the last static step. A non-finite factor is not a load.", "Reporting the factor as a force in newtons.", "What was the first factor of the shipped B31 deck on Windows CalculiX 2.22?", "732.8435 on Windows CalculiX 2.22 ccx_static, 18.43138 on Windows CalculiX 2.24 ccx_i4_static, and a non-finite first factor on Ubuntu calculix-ccx 2.21. The buckling step has no *CLOAD, so none of those prints is the Euler load of about 1.028 MN. A non-finite factor is not a load."),
     ("Modal analysis", "What does ops.eigen return for the teaching oscillator?", "omega squared. The circular frequency is the square root. The period is 2 pi over that frequency.", "T = 2 pi sqrt(m/k).", "Labelling the eigenvalue as hertz.", "Is that period the portal period?", "No. The portal static model has no mass in this course."),
     ("Damping", "What does zero damping mean in the step-force check?", "It is a modelling choice. Free vibration would not decay. It is not a measured damping ratio of a building.", "c = 0 in m u_double_dot + c u_dot + k u = F.", "Calling zero damping a conservative code rule.", "Where would a damping ratio enter?", "In the damping term. This check leaves it out and says so."),
     ("Newmark integration", "Which beta and gamma define average acceleration?", "beta = 1/4 and gamma = 1/2. The method is unconditionally stable for a linear oscillator and still has period error.", "u(t) = (F/k) (1 - cos omega t) is the exact step solution.", "Saying the time step removes modelling error.", "What is the exact half-period displacement under 1000 N?", "0.002 m, because F/k is 0.001 m and 1 - cos(pi) is 2."),
@@ -709,6 +709,8 @@ A skip is not a result. A solver number is read from the run.
 """
 
 import math
+import os
+import re
 import sys
 from pathlib import Path
 
@@ -788,18 +790,24 @@ def test_calculix_patch_and_kingpost():
     assert king[3][1] == pytest.approx(-0.00057, abs=1e-9)
 
 
+def test_column_deck_buckle_step_has_no_reference_load():
+    deck = (CALCULIX / "column_buckle.inp").read_text(encoding="utf-8")
+    match = re.search(r"(?m)^\\*BUCKLE\\b", deck)
+    assert match
+    buckle_step = deck[match.end():].split("*END STEP", 1)[0]
+    assert "*CLOAD" not in buckle_step.upper()
+
+
 @pytest.mark.skipif(find_ccx() is None, reason="CalculiX ccx is not installed")
-def test_calculix_buckle_is_a_bending_scale_factor_not_euler():
+def test_calculix_buckle_is_not_an_euler_factor():
     ran = run_deck(CALCULIX / "column_buckle.inp")
     assert ran.returncode == 0, ran.stdout
     factors = buckle_factors(_dat("column_buckle"))
     assert factors
-    # Windows 2.22 ccx_static printed 732.8435. A locked rotation set printed
-    # about 4.35e10. Ubuntu calculix-ccx 2.21 on the test runner parsed a
-    # non-finite first factor. A finite factor must stay in the bending band.
     first = factors[0]
+    euler_factor = snapshot()["euler_pcr_n"] / 1000.0
     if math.isfinite(first):
-        assert 50 < first < 5000
+        assert abs(first - euler_factor) / euler_factor > 0.2
 
 
 @pytest.mark.skipif(find_ccx() is None, reason="CalculiX ccx is not installed")
