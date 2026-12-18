@@ -18,6 +18,7 @@ import {
   surfaceMesh,
   triangleMetrics,
 } from "../../courses/06-computational-geometry/js/geometry.js";
+import { benchStations } from "../../src/mechanics/bench-beam.js";
 import { choice, numeric, option, pair } from "./bank.js";
 
 const opt = option;
@@ -443,3 +444,55 @@ export const problems = [
     ),
   ),
 ];
+
+export const retrieval = [
+  numeric(
+    "The shared 6 m beam is sampled by 4 equal segments along its elastic curve. What is the length of one segment, in metres? This is a teaching polyline, not a Gmsh mesh.",
+    "Equal segments divide the span. They do not solve a stress.",
+    "6 m divided by 4.",
+    "One segment is the span divided by the segment count.",
+    () => benchStations(4).segment_m,
+    1e-9,
+    1,
+    "m",
+    0,
+    {
+      id: "06:retrieve:segment",
+      title: "Discretisation",
+      level: "retrieve",
+      tags: ["mesh", "geometry"],
+    },
+  ),
+];
+
+export const transfer = numeric(
+  "Sample the same 6 m curve with 5 equal segments. What is the x coordinate, in metres, of the station two segments from the left end? The length of one segment is not the answer, and the stations are still not a Gmsh mesh.",
+  "Find one segment length, then step twice from the left end.",
+  "Two times 6 m divided by 5.",
+  "The station coordinate is the segment length times the number of segments you have crossed.",
+  () => benchStations(5).points[2].x_m,
+  1e-9,
+  3,
+  "m",
+  0,
+  {
+    id: "06:transfer:station",
+    title: "Transfer",
+    level: "transfer",
+    tags: ["mesh", "transfer"],
+    objective: "Locate a station after the segment count changes.",
+    rubric: [
+      "State the span and the new segment count.",
+      "Divide the span by the count to get one segment.",
+      "Step two segments from the left end.",
+      "Report that x coordinate with its unit.",
+      "Say that the stations are a teaching sample, not a Gmsh mesh and not a stress result.",
+    ],
+    fault: (got) => {
+      if (Math.abs(got - benchStations(5).segment_m) < 0.02) return "That is one segment. The station is two segments from the left end.";
+      if (Math.abs(got - benchStations(4).segment_m) < 0.02) return "That is the segment length for 4 segments. This count is 5.";
+      if (Math.abs(got - 3) < 0.02) return "3 m is midspan. Count two of the new segments.";
+      return null;
+    },
+  },
+);

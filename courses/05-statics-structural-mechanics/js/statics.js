@@ -2,11 +2,13 @@
    Teaching models for Course 05. These functions are JavaScript.
    They do not run Python. A beam drawn here is not a building. */
 
-export const E_PA = 200.0e9;
-export const BEAM_L_M = 6.0;
+import { BENCH, benchDeflectionDownM } from "../../../src/mechanics/bench-beam.js";
+
+export const E_PA = BENCH.modulus_Pa;
+export const BEAM_L_M = BENCH.length_m;
 export const BEAM_P_N = 12000.0;
 export const BEAM_A_M = 2.0;
-export const UDL_W_N_PER_M = 4000.0;
+export const UDL_W_N_PER_M = BENCH.intensity_N_per_m;
 export const TRUSS_SPAN_M = 6.0;
 export const TRUSS_HEIGHT_M = 4.0;
 export const TRUSS_P_N = 12000.0;
@@ -17,8 +19,8 @@ export const BRACKET_P_N = 12000.0;
 export const BAR_L_M = 2.0;
 export const BAR_A_M2 = 500.0e-6;
 export const BAR_N_N = 40000.0;
-export const WIDTH_M = 0.05;
-export const DEPTH_M = 0.2;
+export const WIDTH_M = BENCH.width_m;
+export const DEPTH_M = BENCH.depth_m;
 export const NU = 0.3;
 export const ALPHA_PER_K = 12.0e-6;
 export const DELTA_T_K = 40.0;
@@ -89,6 +91,10 @@ export function shearUdlN(xM, intensity = UDL_W_N_PER_M, spanM = BEAM_L_M) {
   if (xM < 0 || xM > spanM) throw new Error("x is outside the span.");
   const [left] = udlReactions(intensity, spanM);
   return left - intensity * xM;
+}
+
+export function udlDeflectionDownM(xM, intensity = UDL_W_N_PER_M, spanM = BEAM_L_M) {
+  return benchDeflectionDownM(xM, intensity, spanM);
 }
 
 export function momentUdlNm(xM, intensity = UDL_W_N_PER_M, spanM = BEAM_L_M) {

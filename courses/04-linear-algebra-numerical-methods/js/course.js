@@ -11,6 +11,7 @@ import {
   snapshot,
 } from "./linalg.js";
 import { bootLearning } from "../../../src/learn/course-boot.js";
+import { mountBenchBeam } from "../../../src/mechanics/bench-panel.js";
 import { blockMark, checksPassed, missWithoutAnswer } from "../../../src/learn/check-gate.js";
 
 const STORAGE_KEY = "academy-course-04";
@@ -198,6 +199,7 @@ export function boot() {
   wireChecks();
   wireTools();
   wireComplete(record);
+  mountBenchBeam(document);
   void bootLearning();
 }
 

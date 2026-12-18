@@ -26,6 +26,7 @@ import {
   zeroPivotCase,
   modalPair,
 } from "../../courses/04-linear-algebra-numerical-methods/js/linalg.js";
+import { benchReactionSolve } from "../../courses/04-linear-algebra-numerical-methods/js/linalg.js";
 import { choice, numeric, option, pair } from "./bank.js";
 
 const opt = option;
@@ -407,3 +408,57 @@ export const problems = [
     ),
   ),
 ];
+
+export const retrieval = [
+  numeric(
+    "The shared beam is 4 kN/m on a 6 m simple span. The two equilibrium equations are solved by elimination. What is one support reaction, in kN?",
+    "The two supports share a symmetric load. The whole load is not one reaction.",
+    "Sum of the vertical forces equals the total load. Moment about the left end fixes the right reaction.",
+    "Each reaction is half of the total uniform load.",
+    () => benchReactionSolve().solved_N[0] / 1000,
+    1e-6,
+    1,
+    "kN",
+    0,
+    {
+      id: "04:retrieve:reaction",
+      title: "Linear system",
+      level: "retrieve",
+      tags: ["equilibrium", "conditioning"],
+      fault: (got) => (Math.abs(got - 24) < 0.05 ? "24 kN is the whole load. Two supports share it." : null),
+    },
+  ),
+];
+
+export const transfer = numeric(
+  "The same 6 m span now carries 2.5 kN/m. The second equilibrium equation is the moment about the left support. What is the right-hand side of that equation, in kN m? It is not a support reaction, and solving it is not a stiffness analysis.",
+  "The total new load acts at the centroid of a uniform load. Multiply that force by its distance from the left end.",
+  "The whole load is 2.5 kN/m times 6 m. Its centroid is 3 m from the left end.",
+  "The moment equation's right-hand side is the moment of the whole load about the left end.",
+  () => benchReactionSolve(2500).rhs[1] / 1000,
+  1e-6,
+  1,
+  "kN m",
+  0,
+  {
+    id: "04:transfer:moment-rhs",
+    title: "Transfer",
+    level: "transfer",
+    tags: ["equilibrium", "transfer"],
+    objective: "Build the moment equation for a load that is not the shared beam.",
+    rubric: [
+      "Sketch the span, the uniform load, and the two unknown reactions.",
+      "State the moment centre and the units.",
+      "Write the moment of the total load about the left end.",
+      "Compute that right-hand side.",
+      "Say that this number is not a reaction, not a stiffness entry, and not a safety check.",
+    ],
+    near: "The right-hand side is a moment. Do not enter one reaction or the total force.",
+    fault: (got) => {
+      if (Math.abs(got - benchReactionSolve(2500).solved_N[0] / 1000) < 0.05) return "That is one support reaction. The question asks for the moment on the right-hand side.";
+      if (Math.abs(got - 15) < 0.05) return "15 kN is the whole new load. The moment equation needs that force times its distance.";
+      if (Math.abs(got - benchReactionSolve().rhs[1] / 1000) < 0.05) return "That is the 4 kN/m shared beam. This intensity is 2.5 kN/m.";
+      return null;
+    },
+  },
+);

@@ -2,6 +2,7 @@
 
 import { LESSONS, formatNumber, parseNumber, snapshot } from "./fem.js";
 import { bootLearning } from "../../../src/learn/course-boot.js";
+import { mountBenchBeam } from "../../../src/mechanics/bench-panel.js";
 import { blockMark, checksPassed, missWithoutAnswer } from "../../../src/learn/check-gate.js";
 
 const STORAGE_KEY = "academy-course-07";
@@ -156,6 +157,7 @@ export function boot() {
   writeProgress(record);
   wireChecks();
   wireComplete(record);
+  mountBenchBeam(document);
   void bootLearning();
 }
 

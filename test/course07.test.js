@@ -149,6 +149,7 @@ test("course Python files run", () => {
     "solutions/benchmarks.py",
     "project/solver_study.py",
     "python/check_course.py",
+    "python/bench_beam.py",
     "python/examples/bar_end_load.py",
     "python/examples/truss_triangle.py",
     "python/examples/cst_patch.py",

@@ -1,6 +1,8 @@
 /* MIT. Copyright 2026 Syed Nafiz Reja Hasib. */
 
+import { udlAt } from "../../courses/07-finite-element-methods/js/fem.js";
 import { snapshot } from "../../courses/07-finite-element-methods/js/fem.js";
+import { BENCH, benchMidspanDownM } from "../../src/mechanics/bench-beam.js";
 import { choice, numeric, option, pair } from "./bank.js";
 
 const opt = option;
@@ -127,3 +129,73 @@ export const problems = [
       opt("shell", "A shell analysis.", "No shell element was derived."),
     ])),
 ];
+
+export const retrieval = [
+  numeric(
+    "The shared uniform beam is solved by the analytical formula, not by counting elements. What is the downward midspan deflection, in mm?",
+    "Use 5 w L^4 / (384 EI) for this simple span and this section. The page does not run Python.",
+    "Evaluate the closed form at midspan, then convert metres to millimetres.",
+    "The midspan value is the analytical beam, not an element count.",
+    () => benchMidspanDownM() * 1000,
+    0.01,
+    3,
+    "mm",
+    0,
+    {
+      id: "07:retrieve:midspan",
+      title: "Analytical beam",
+      level: "retrieve",
+      tags: ["deflection", "verification"],
+    },
+  ),
+  choice(
+    "On this uniform beam, two or more equal elements make the midspan node match the analytical deflection, while the curve between the nodes still differs. What has been checked?",
+    "The comparison is inside one mathematical model.",
+    "A matching node is the Hermite value at that node. The cubic between the nodes is a different check.",
+    "The check compares this beam element with the analytical quartic. It is not a laboratory test.",
+    "A node can match while the field still has error. Neither result is a measurement.",
+    "code",
+    [
+      opt("code", "This element against the analytical beam. A matching node is not a matching curve.", "Both live in the teaching model."),
+      opt("lab", "A laboratory measurement of a built beam.", "No specimen was loaded."),
+      opt("exact", "The whole displacement field is exact once the midspan node matches.", "The field between the nodes is still a cubic."),
+    ],
+    {
+      id: "07:retrieve:convergence",
+      title: "Verification",
+      level: "retrieve",
+      tags: ["convergence", "limits"],
+    },
+  ),
+];
+
+export const transfer = numeric(
+  "Keep the shared 4 kN/m beam, the 6 m span, and the same section. One Euler-Bernoulli element does not reproduce the analytical midspan deflection. What downward displacement does that single element give at midspan, in mm? The midpoint of one element is not a node.",
+  "The analytical value is the quartic. One cubic element matches the ends and misses the middle.",
+  "Read the one-element midspan sample, not 5 w L^4 / (384 EI).",
+  "One element interpolates a cubic through the two supports. Midspan is inside that cubic.",
+  () => udlAt(1, BENCH.length_m / 2) * 1000,
+  0.01,
+  3,
+  "mm",
+  0,
+  {
+    id: "07:transfer:one-element",
+    title: "Transfer",
+    level: "transfer",
+    tags: ["deflection", "transfer", "verification"],
+    objective: "Separate the one-element midspan sample from the analytical quartic.",
+    rubric: [
+      "State the span, supports, section, modulus, and the 4 kN/m intensity, with units.",
+      "Say that the exact deflection is a quartic and that one element is a cubic.",
+      "Give the one-element downward displacement at midspan.",
+      "Say why that number can differ from the analytical midspan even when the end nodes match.",
+      "Say that neither number is a measurement of a built beam, and that more elements are not a general certificate of accuracy.",
+    ],
+    fault: (got) => {
+      if (Math.abs(got - benchMidspanDownM() * 1000) < 0.05) return "That is the analytical midspan. One element does not reproduce it.";
+      if (Math.abs(got - benchMidspanDownM(2500) * 1000) < 0.05) return "That is the analytical value at 2.5 kN/m. This question keeps 4 kN/m and asks for one element.";
+      return null;
+    },
+  },
+);

@@ -32,6 +32,7 @@ import {
   solveLinear,
   trussModel,
   udlAt,
+  udlFieldReport,
   wrongSupport,
 } from "./fem.js";
 
@@ -311,9 +312,12 @@ function paintBeam(svg) {
     lines.push(`left reaction ${formatNumber(wrong.leftN, 4)} N`);
     lines.push(`reaction at the loaded node ${formatNumber(wrong.loadNodeN, 4)} N`);
   } else {
+    const field = udlFieldReport(elements);
     lines.push(`elements ${elements}`);
     lines.push(`downward at 1.5 m ${formatNumber(udlAt(elements, 1.5), 6)} m`);
     lines.push(`closed form at 1.5 m ${formatNumber(exactUdlDown(1.5), 6)} m`);
+    lines.push(`relative L2 of the whole curve ${formatNumber(field.relativeL2, 6)}`);
+    lines.push("A station can match because it is a node. The L2 number uses the curve between nodes.");
   }
   say(lines.join("\n"));
 }
@@ -444,7 +448,7 @@ function paintMesh(svg) {
 function paintConvergence(svg) {
   const station = read("station", 1.5);
   const exact = exactUdlDown(station);
-  const rows = [1, 2, 4].map((count) => ({ count, value: udlAt(count, station) }));
+  const rows = [1, 2, 4].map((count) => ({ count, value: udlAt(count, station), field: udlFieldReport(count).relativeL2 }));
   const tips = [2, 4, 8].map((count) => ({ count, value: cstTip(count, 2) }));
   const beam = cantilever().downM;
   text(svg, 28, 32, `UDL beam at ${formatNumber(station, 1)} m, downward metres`, INK, 14);
@@ -462,7 +466,8 @@ function paintConvergence(svg) {
   say([
     `station ${formatNumber(station, 1)} m`,
     `closed form ${formatNumber(exact, 6)} m`,
-    ...rows.map((row) => `${row.count} elements ${formatNumber(row.value, 6)} m`),
+    ...rows.map((row) => `${row.count} elements at the station ${formatNumber(row.value, 6)} m, relative L2 ${formatNumber(row.field, 6)}`),
+    "The station row is not the field error. Relative L2 integrates the curve.",
     `Euler-Bernoulli cantilever ${formatNumber(beam, 6)} m`,
     `finest CST tip ${formatNumber(tips[2].value, 6)} m`,
     "The CST values rise as the mesh is refined.",

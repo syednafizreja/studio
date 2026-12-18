@@ -33,6 +33,7 @@ import {
   triangularCentroidM,
   uniformResultantKN,
 } from "../../courses/03-calculus-differential-equations/js/maths.js";
+import { benchAccumulatedN, benchTotalLoadN } from "../../src/mechanics/bench-beam.js";
 import { choice, numeric, option, pair } from "./bank.js";
 
 const opt = option;
@@ -407,3 +408,63 @@ export const problems = [
     ),
   ),
 ];
+
+const transferLoad = 2500;
+
+export const retrieval = [
+  numeric(
+    "The shared beam is 4 kN/m over 6 m. What is the total vertical load, in kN? That total is the integral of a constant intensity.",
+    "Multiply the intensity by the length. Keep the unit in kilonewtons.",
+    "4 kN/m times 6 m.",
+    "The total load is the integral of the shared-beam intensity.",
+    () => benchTotalLoadN() / 1000,
+    1e-9,
+    1,
+    "kN",
+    0,
+    {
+      id: "03:retrieve:load",
+      title: "Integration",
+      level: "retrieve",
+      tags: ["integral", "units"],
+      fault: (got) => {
+        if (Math.abs(got - 4) < 1e-6) return "4 is the intensity in kN/m, not the total load.";
+        if (Math.abs(got - 6) < 1e-6) return "6 m is the span, not the total load.";
+        return null;
+      },
+    },
+  ),
+];
+
+export const transfer = numeric(
+  "A uniform intensity of 2.5 kN/m acts on the same 6 m span. How much vertical force has been accumulated from the left end to x = 2 m, in kN? The integral over the whole span is a different number.",
+  "Integrate only from 0 to 2 m. The intensity is not the accumulated force.",
+  "2.5 kN/m times 2 m. Stop at 2 m.",
+  "The accumulated force is the integral of the new intensity up to the station, not over the whole span.",
+  () => benchAccumulatedN(2, transferLoad) / 1000,
+  1e-9,
+  1,
+  "kN",
+  0,
+  {
+    id: "03:transfer:accumulated",
+    title: "Transfer",
+    level: "transfer",
+    tags: ["integral", "transfer"],
+    objective: "Integrate a new intensity up to a station, not over the whole span.",
+    rubric: [
+      "State what the intensity means and which way the load acts.",
+      "Name the station and the intensity with units.",
+      "Write the integral of a constant from the left end to that station.",
+      "Compute the accumulated force and keep the unit.",
+      "Say that this force is not the whole-span total, not one support reaction, and not a safe-load check.",
+    ],
+    fault: (got) => {
+      if (Math.abs(got - benchTotalLoadN(transferLoad) / 1000) < 0.05) return "That is the integral over the whole 6 m. The station is 2 m.";
+      if (Math.abs(got - 2.5) < 0.05) return "2.5 is the intensity in kN/m, not the accumulated force.";
+      if (Math.abs(got - benchAccumulatedN(2) / 1000) < 0.05) return "That uses the 4 kN/m shared beam. This intensity is 2.5 kN/m.";
+      if (Math.abs(got - benchTotalLoadN() / 1000) < 0.05) return "That is the whole shared-beam load. This question stops at 2 m.";
+      return null;
+    },
+  },
+);

@@ -3,6 +3,8 @@
    These functions are JavaScript. They do not run Python.
    A chain of axial springs is not a finite-element program and not a building. */
 
+import { benchEquilibrium } from "../../../src/mechanics/bench-beam.js";
+
 export const STIFFNESS_N_PER_M = 100;
 export const END_LOAD_N = 10;
 export const PIVOT_TOL = 1e-12;
@@ -978,4 +980,14 @@ export function parseNumber(text) {
 
 export function formatRows(rows, digits = 4) {
   return rows.map((row) => row.map((value) => formatNumber(value, digits)).join("   ")).join("\n");
+}
+
+export function benchReactionSolve(intensity, spanM) {
+  const system = benchEquilibrium(intensity, spanM);
+  const solution = gaussianSolve(system.matrix, system.rhs);
+  return {
+    ...system,
+    solved_N: solution,
+    residual_N: norm2(residual(system.matrix, solution, system.rhs)),
+  };
 }
