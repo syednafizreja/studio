@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the pinned OpenSees Tcl interpreter with NiTiSuperelastic registered.
 set -euo pipefail
-ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"
+ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 NATIVE="$ROOT/courses/11-computational-materials/native"
 SRC="${OPENSEES_SRC:-$HOME/opensees-v3.8.0}"
 BUILD="${OPENSEES_BUILD:-$HOME/opensees-niti-build}"
