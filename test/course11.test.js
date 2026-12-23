@@ -189,6 +189,18 @@ test("course Python files run", () => {
   assert.equal(pytest.status, 0, `${pytest.stdout}\n${pytest.stderr}`);
 });
 
+test("lessons 18 and 19 state the material contract and the two force ledgers", () => {
+  const structural = read(path.join(course, "lessons", "18-structural.html"));
+  const response = read(path.join(course, "lessons", "19-response.html"));
+  assert.match(structural, /setTrialStrain/);
+  assert.match(structural, /commitState/);
+  assert.match(structural, /NiTiSuperelastic/);
+  assert.match(structural, /OpenSeesPy wheel does not load this class/);
+  assert.match(response, /not the same quantity/);
+  assert.match(response, /3807\.17216487557/);
+  assert.match(response, /does not run OpenSees/);
+});
+
 test("the notebooks execute away from the Academy page", () => {
   const notebooks = readdirSync(path.join(course, "notebooks")).filter((name) => name.endsWith(".ipynb"));
   assert.ok(notebooks.length >= 2);

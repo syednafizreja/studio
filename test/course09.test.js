@@ -199,6 +199,14 @@ test("course Python files run", () => {
   assert.equal(pytest.status, 0, `${pytest.stdout}\n${pytest.stderr}`);
 });
 
+test("the project separates the quasi-static NiTi brace from the oscillator", () => {
+  const project = read(path.join(course, "lessons", "20-project.html"));
+  assert.match(project, /Quasi-static NiTi brace/);
+  assert.match(project, /not an OpenSeesPy run/);
+  assert.match(project, /run_niti_brace\.py/);
+  assert.match(project, /does not run that script/);
+});
+
 test("the notebooks execute away from the Academy page", () => {
   const notebooks = readdirSync(path.join(course, "notebooks")).filter((name) => name.endsWith(".ipynb"));
   assert.ok(notebooks.length >= 2);

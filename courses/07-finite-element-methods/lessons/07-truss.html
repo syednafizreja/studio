@@ -123,6 +123,27 @@
       <p>Large truss models are this element, assembled sparsely, often with buckling checks this course does not perform. A frame element adds bending afterwards. It is not obtained by leaving a blank row in this matrix.</p>
       <h2 id="summary">Summary</h2>
       <p>Direction cosines rotate the axial bar into the plane and produce a 4 by 4 stiffness. There is no bending unknown. The king-post truss reproduces the Course 05 forces, -7500 N and +4500 N, and moves the apex down by 0.00057 m.</p>
+      <h2 id="nonlinear">Material nonlinearity on the same truss</h2>
+      <p>The linear triangle above keeps E constant. A pin-jointed bay can keep the same geometry and still be nonlinear if one bar has a path-dependent stress. The classroom bay is 4000 mm by 3000 mm. Both base nodes are fixed. The left column, the right column, and the top chord are elastic, with E = 200000 MPa and area 2000 mm squared. The diagonal from node 1 to node 4 is the NiTi brace, area 100 mm squared. It is a braced truss. It is not a moment-resisting frame.</p>
+      <p>The direction cosines stay at the original axes. For the diagonal, nx = 0.8, ny = 0.6, and L = 5000 mm. The strain is the axial projection of the end displacements, divided by that original length. The element force uses the current stress. The element stiffness uses the algorithmic tangent of the same update. A consistent tangent is the derivative of that discrete stress, not a secant from the origin and not E on every branch.</p>
+      <p>Material nonlinearity means the stress depends on the strain history. Geometric nonlinearity would update the length and the direction as the truss moves. This model does neither. A solver iteration is one Newton correction of the free displacements. A material state update is the trial stress computed from the last committed martensite fraction. Convergence means the free residual is small. Numerical stability is a separate question from whether that residual is small.</p>
+      <p>The roof displacement is imposed from 0 to 120 mm, back to 0, to -120 mm, and through a second cycle. At the first 120 mm station the reference brace strain is 0.01917888751101552, the stress is 390.9720182311108 MPa, the signed fraction is 0.15674311758729587, and the tangent is the forward value 1133.6032388663969 MPa. The base shear is 31277.761458488865 N. Those numbers are the stored reference. This page does not run the solver.</p>
+      <p id="niti-note"></p>
+      <div class="controls">
+        <label>Accepted step
+          <input id="niti-step" type="range" min="0" max="36" value="0" step="1">
+        </label>
+        <button type="button" id="niti-prev">Previous step</button>
+        <button type="button" id="niti-next">Next step</button>
+        <button type="button" id="niti-reset">Reset</button>
+      </div>
+      <div id="niti-truss-figure"></div>
+      <div id="niti-force"></div>
+      <div id="niti-stress"></div>
+      <div id="niti-z"></div>
+      <div id="niti-residual"></div>
+      <p id="niti-status" role="status"></p>
+      <p>The thick diagonal is the NiTi brace. The force-displacement curve is the structural loop. The stress-strain curve is the brace only. They are different plots. On this reference, each accepted step needed one Newton correction: the free residual started near 2e6 N and fell to roundoff. That count is a result of this model, not a general rule.</p>
       <h2 id="next">Next</h2>
       <p>Lesson 08 derives the Euler-Bernoulli beam, which does carry moment and rotation.</p>
 
@@ -139,6 +160,7 @@
     </div>
   </footer>
   <script type="module" src="../js/course.js"></script>
+  <script type="module" src="../js/niti-truss.js"></script>
   <script type="module" src="../../../src/atlas/visual/mount.js"></script>
 </body>
 </html>

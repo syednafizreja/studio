@@ -178,3 +178,20 @@ test("the notebooks execute away from the Academy page", () => {
     assert.equal(ran.status, 0, `${name}\n${ran.stdout}\n${ran.stderr}`);
   }
 });
+
+test("the braced NiTi figure is a stored reference, not a solver run", () => {
+  const solving = read(path.join(course, "lessons", "06-solving.html"));
+  const truss = read(path.join(course, "lessons", "07-truss.html"));
+  const figure = read(path.join(course, "js", "niti-truss.js"));
+  const reference = read(path.join(course, "js", "niti-reference.js"));
+  assert.match(solving, /consistent tangent/);
+  assert.match(solving, /material nonlinearity with linear geometry/);
+  assert.match(truss, /id="niti-truss-figure"/);
+  assert.match(truss, /src="\.\.\/js\/niti-truss\.js"/);
+  assert.match(truss, /does not run the solver/);
+  assert.match(truss, /31277\.761458488865/);
+  assert.match(figure, /does not run OpenSees or C\+\+/);
+  assert.match(reference, /This page does not run OpenSees or C\+\+/);
+  assert.equal(truss.includes("\u2014"), false);
+  assert.equal(figure.includes("\u2014"), false);
+});

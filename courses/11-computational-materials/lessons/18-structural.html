@@ -103,6 +103,10 @@
       <p>solver_opensees.py is pathway A. constitutive_sma.py is pathway B. Keep both citations.</p>
       <h2 id="summary">Summary</h2>
       <p>Integration needs an element interface. Numerical agreement is not that interface.</p>
+      <h2 id="adapter">From the material point to a solver material</h2>
+      <p>The Python return map is still the one-dimensional isothermal update. A solver can use it only through a material object that keeps a committed fraction and a trial fraction. setTrialStrain computes the trial from the committed fraction every time. Repeated global iterations must not feed the previous trial fraction back in. commitState accepts the trial. revertToLastCommit restores the last accepted state. revertToStart returns to austenite. getCopy makes an independent object.</p>
+      <p>The C++ class NiTiSuperelastic is an adapter around that update. It is not identical to the Python function until the conformance suite compares stress, fraction, and tangent on the same strain path. The OpenSeesPy wheel does not load this class. The structural run uses a Tcl interpreter built from OpenSees v3.8.0 with the class registered in that build. SelfCentering and Steel02 remain the diagrid fuses. They are not this adapter.</p>
+      <p>The model stays one-dimensional. A positive hysteresis area is dissipated work of this isothermal law. It is not a fatigue life, and it is not an experimental validation.</p>
       <h2 id="next">Next</h2>
       <p>A single spring shows how the material choice changes a displacement.</p>
       <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>
