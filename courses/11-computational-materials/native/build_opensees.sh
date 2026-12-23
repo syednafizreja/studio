@@ -23,4 +23,17 @@ conan install . --build=missing -s build_type=Release
 cmake -S . -B "$BUILD" -DCMAKE_TOOLCHAIN_FILE="$SRC/build/Release/generators/conan_toolchain.cmake" -DCMAKE_BUILD_TYPE=Release
 cmake --build "$BUILD" --target OpenSees -j"$(nproc)"
 test -x "$BUILD/OpenSees"
+CONAN_ROOT="${CONAN_HOME:-$HOME/.conan2}"
+INIT="$(find "$CONAN_ROOT/p" -path "*/lib/tcl8.6/init.tcl" | head -n 1)"
+if [ -z "$INIT" ]; then
+  echo "Tcl init.tcl was not found under $CONAN_ROOT/p" >&2
+  exit 1
+fi
+mkdir -p "$BUILD/lib"
+rm -rf "$BUILD/lib/tcl8.6" "$BUILD/lib/tcl8"
+cp -R "$(dirname "$INIT")" "$BUILD/lib/tcl8.6"
+if [ -d "$(dirname "$INIT")/../tcl8" ]; then
+  cp -R "$(dirname "$INIT")/../tcl8" "$BUILD/lib/tcl8"
+fi
+test -f "$BUILD/lib/tcl8.6/init.tcl"
 echo "OpenSees $BUILD/OpenSees"

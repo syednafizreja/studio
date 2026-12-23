@@ -31,6 +31,7 @@ jobs:
           sudo apt-get install -y gfortran cmake ninja-build
           bash courses/11-computational-materials/native/build_opensees.sh
           echo "OPENSEES=$HOME/opensees-niti-build/OpenSees" >> "$GITHUB_ENV"
+          echo "TCL_LIBRARY=$HOME/opensees-niti-build/lib/tcl8.6" >> "$GITHUB_ENV"
       - name: Node lesson suite
         run: node --test
       - name: Python solver project tests
