@@ -100,6 +100,10 @@
       <p>Use the diagrid source map as the standard of citation, and keep its numbers out of the beam results file. The two studies meet in the oral, not in a shared output table.</p>
       <h2 id="summary">Summary</h2>
       <p>A trustworthy result shows the model, the split, the uncertainty, the search, and the check, and it stops before the claims those objects cannot support.</p>
+      <h2 id="structure">From the fitted thresholds to the truss</h2>
+      <p>The wire fit returns sigma_Ms and sigma_Af. The export writes those values, with E, eps_L, and the two hardening slopes, into a parameter record and a Tcl file. The structural script sources that file. The numbers are not copied by hand.</p>
+      <p>On the noiseless synthetic cycle the fit recovers sigma_Ms = 379.9999999999356 MPa and sigma_Af = 109.99999999999741 MPa. The training RMSE is 4.149415346078253e-11 MPa. The classroom truss peak base shear is 31277.761458488865 N. The identified parameters give 31277.761458483852 N. Raising sigma_Ms by 40 MPa, with H_f held, raises the peak base shear to 34386.88287583367 N and lowers the maximum signed fraction from 0.15674311758729587 to 0.1405147992560132. That shift is a deterministic sensitivity. It is not a reliability assessment, and the whole-history offset ensemble is still not a confidence distribution.</p>
+      <p>The closed brace energy moves from 3807.172164875569 J to 3821.9669862763785 J under that shift. A parameter that barely moved the response would be reported as such. This page does not run the fit or the truss.</p>
       <h2 id="next">Next</h2>
       <p>Use the assessment rubric and the oral bank. Then stop where the evidence stops.</p>
       <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>

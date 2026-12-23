@@ -108,6 +108,10 @@
       <p>The defence should be able to point at the diaphragm study, the diagrid study, the NiTi model, and the shell eigenvalue, and say what this project did not do. That map is <a href="../applications.html">applications.html</a>.</p>
       <h2 id="summary">Summary</h2>
       <p>One documented oscillator, checked by hand, checked in two implementations where both exist, with a visible failure case and a named modelling limit, is the project. A campaign and a code check are out of scope.</p>
+      <h2 id="niti-brace">Quasi-static NiTi brace</h2>
+      <p>A separate structural check puts the NiTi return map into a pin-jointed braced truss. The Tcl model chooses the material, assigns the diagonal, fixes both base nodes, and imposes the roof displacement. The analysis is nonlinear static and displacement controlled. Convergence is the free residual, not a picture of the loop.</p>
+      <p>The material is isothermal and rate independent. A quasi-static cycle does not predict frequency-dependent behaviour, temperature change, or fatigue. The run uses the OpenSees Tcl interpreter built with NiTiSuperelastic. It is not an OpenSeesPy run. The oscillator project above stays the linear dynamic check. The brace study does not replace it.</p>
+      <p>Run python project/run_niti_brace.py from the course directory after the Tcl interpreter has been built. The script writes the comparison. This page does not run that script. A missing interpreter is a missing result, not a reason to paste the Python reference into the solver column.</p>
       <h2 id="next">Next</h2>
       <p>Use the assessment and the oral bank. Then read the research connections before you cite a repository.</p>
       <p><button type="button" id="mark-complete">Mark this lesson in this browser</button></p>

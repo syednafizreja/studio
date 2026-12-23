@@ -203,6 +203,14 @@ test("course Python files run", () => {
   assert.equal(pytest.status, 0, `${pytest.stdout}\n${pytest.stderr}`);
 });
 
+test("the project states the parameter export and the deterministic sensitivity", () => {
+  const project = read(path.join(course, "lessons", "20-project.html"));
+  assert.match(project, /not copied by hand/);
+  assert.match(project, /379\.9999999999356/);
+  assert.match(project, /34386\.88287583367/);
+  assert.match(project, /not a reliability assessment/);
+});
+
 test("the notebooks execute away from the Academy page", () => {
   const notebooks = readdirSync(path.join(course, "notebooks")).filter((name) => name.endsWith(".ipynb"));
   assert.ok(notebooks.length >= 2);

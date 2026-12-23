@@ -127,6 +127,9 @@ Kcf uf + Kcc uc = Fc</pre>
       <p>Penalty springs, Lagrange multipliers, and elimination are three ways production codes impose essential conditions. This course uses elimination only. A penalty that exists to hide a singular teaching model is not one of those methods.</p>
       <h2 id="summary">Summary</h2>
       <p>Free displacements satisfy Kff uf = Ff - Kfc uc. Reactions are K u - F on the fixed rows. The two-element bar gives 0, 0.0004 m, 0.0008 m and a reaction of -40000 N. An unrestrained model is singular and is reported as such.</p>
+      <h2 id="newton">Nonlinear global equilibrium</h2>
+      <p>The linear solve above uses one stiffness. A path-dependent bar changes that stiffness with the trial strain. The chain is: material stress update, algorithmic tangent, element tangent, global stiffness, residual, Newton correction, convergence, then committed state. The global iteration uses the consistent tangent because that tangent is the derivative of the same discrete residual the iteration is trying to zero. A secant slope, or E on every branch, is a different matrix and does not give the Newton direction of this residual.</p>
+      <p>On the braced truss in Lesson 07, the top-right horizontal displacement is imposed. The other free displacements are unknown. Each trial starts from the committed martensite fraction. The fraction is replaced only after the free residual has converged. A failed step leaves the committed history unchanged. This is material nonlinearity with linear geometry. It is not a geometric nonlinear analysis.</p>
       <h2 id="next">Next</h2>
       <p>Lesson 07 turns the same bar into a pin-jointed member in the plane.</p>
 

@@ -8,5 +8,6 @@ __pycache__/
 courses/06-computational-geometry/project/gmsh-shell.msh
 courses/08-structural-simulation/project/out/
 courses/09-structural-dynamics/project/out/
+courses/11-computational-materials/native/build/
 courses/10-shell-mechanics/project/out/
 courses/02-python-engineering/project/transfer/samples/

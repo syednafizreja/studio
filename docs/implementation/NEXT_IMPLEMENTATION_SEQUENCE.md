@@ -1,5 +1,11 @@
 # Next implementation sequence
 
+## Status after the NiTi structural branch
+
+Pull request 11 is merged. The merge commit on `main` is `1ff6a5a588d1e957a3179f70a672817c413f56b1`. Its parents are `80d32fbd1e80da8abcd15b049e829aaa532a8290` and `2bc94a60e10baefcdc9bacdf2fa58804a8d04324`. The tree is `8f7e46c63b5b850be3a47d7ee64e8afed95e4d89`. Pages run 50271623679 succeeded for that merge.
+
+The next branch is `feature/niti-opensees-nonlinear-structural-mechanics`. It keeps the existing `niti_update` and places that update in a geometrically linear braced truss, with a C++ adapter for an OpenSees Tcl interpreter built from v3.8.0. It does not add a course, a lesson, or a laboratory. It does not claim a three-dimensional law, a fatigue life, or an experimental validation. The pull request for this branch is not merged by this note.
+
 ## Status after Courses 11 and 12 identification
 
 Pull request 10 is merged. The next open work is the branch `feature/nonlinear-constitutive-and-robust-identification-11-12`. It keeps the existing `niti_update` and adds synthetic holdout calibration, a Jacobian singular-value check, a whole-history noise envelope, and a one-dimensional wire search. It does not add a course, a lesson, or a laboratory. It does not claim a coupon, a fatigue life, or a solver material card.

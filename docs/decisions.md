@@ -338,3 +338,7 @@ The GitHub pytest step had named three files. Course 08 matched the local 19 tes
 
 The whole-history offset was first named `cycle_bootstrap`. That name overstated the calculation. The function is now `whole_history_offset_ensemble`. The old name remains as a deprecated alias. The wire search accepts the fitted parameter object. A central difference checks each smooth branch of the discrete update, and invalid parameters raise ValueError instead of being clipped.
 
+## 2026-12-23 - The NiTi update enters a linear truss through OpenSees UniaxialMaterial
+
+The signed-martensite update stays one-dimensional and isothermal. It is placed in a pin-jointed braced truss whose direction cosines stay at the original axes. The OpenSees interface is `UniaxialMaterial`, compiled into a Tcl interpreter built from v3.8.0. The OpenSeesPy wheel is not the loader. CalculiX is not given a three-dimensional mapping of this law. SelfCentering and Steel02 remain the diagrid fuses. A closed-cycle energy match after the elastic bars unload is not a fatigue result.
+

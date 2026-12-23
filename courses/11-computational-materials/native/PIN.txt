@@ -1,0 +1,7 @@
+OpenSees source pin
+repository: https://github.com/OpenSees/OpenSees
+tag: v3.8.0
+commit: 6e55293513192aa05c7e1205e66a5a1a1ed088c4
+wheel checked on this machine: OpenSeesPy version() returned 3.8.0 and pyversion() returned 3.8.0.0
+The structural run uses a Tcl interpreter built from this pin with NiTiSuperelastic registered in that build.
+It does not load the material into the OpenSeesPy wheel.
